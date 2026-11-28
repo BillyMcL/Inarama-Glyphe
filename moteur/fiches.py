@@ -2439,7 +2439,7 @@ NEWPF_NEC = {
 "defoliate": NC("Défoliation", P, ["plante", "nécrose"], why="une boule de nécrose qui tue les plantes"),
 "depilate": CU("Dépilation", 3, ["poil", "laideur"], why="chauve et sans charme une semaine"),
 "divine-transfer": EP("Transfert divin", REL, 2, ["vie", "partage", "garde"], why="ta vie donnée, et la garde contre l'hostile"),
-"dress-corpse": EP("Toilette du mort", ID, 1, ["cadavre", "indice"], why="les indices d'un cadavre maquillés", cible_obj=["cadavre"]),
+"dress-corpse": EP("Toilette du mort", V("visibilite", True), 1, ["cadavre", "indice"], why="les indices d'un cadavre maquillés", cible_obj=["cadavre"]),
 "empathy-conduit": EP("Conduit d'empathie", REL, 2, ["lien", "compagnon", "sort"], why="toucher l'un à travers l'autre", cond=["compagnon"]),
 "entrap-spirit": EP("Esprit piégé", V("ordre", True), 3, ["esprit", "miroir"], why="un esprit enfermé dans un miroir", cond=["MORTVIVANT"]),
 "epidemic": CU("Épidémie", 3, ["maladie", "contagion"], why="une maladie qui se répand vite"),

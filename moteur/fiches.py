@@ -1085,7 +1085,7 @@ NEW35c = {
 "dimensional-lock": dict(src="3.5", fr="Verrou dimensionnel", verb=V("mouvement", True), cible=P, impact=(P, ["passage", "plan"], "nul voyage extradimensionnel dans la zone")),
 "protection-from-spells": dict(src="3.5", fr="Protection contre les sorts", verb=SEP, cible=2, qty_cible=3, comp=["diamant"], consumed=True, impact=(8, ["résistance", "sort"], "une résistance accrue à la magie (8 ajouté aux sauvegardes contre les sorts)")),
 "repel-metal-or-stone": dict(src="3.5", fr="Répulsion du métal et de la pierre", verb=V("force", True), cible=1, cible_obj=["métal", "pierre"], impact=(P, ["répulsion"], "repoussés jusqu'au bout de la portée")),
-"freedom": dict(src="3.5", fr="Liberté", verb=V("mouvement"), cible=2, impact=(P, ["libération", "entrave", "prison"], "délivrée de toute entrave, même emprisonnée")),
+"freedom": dict(src="3.5", fr="Liberté", verb=V("qualite"), cible=2, impact=(P, ["libération", "entrave", "prison"], "délivrée de toute entrave, même emprisonnée")),
 "mages-disjunction": dict(src="3.5", fr="Disjonction", verb=V("ordre", True), cible=P, impact=(P, ["magie", "disjonction"], "sorts défaits, objets magiques éteints")),
 }
 FICHES.update(NEW35c)
@@ -2439,7 +2439,7 @@ NEWPF_NEC = {
 "defoliate": NC("Défoliation", P, ["plante", "nécrose"], why="une boule de nécrose qui tue les plantes"),
 "depilate": CU("Dépilation", 3, ["poil", "laideur"], why="chauve et sans charme une semaine"),
 "divine-transfer": EP("Transfert divin", REL, 2, ["vie", "partage", "garde"], why="ta vie donnée, et la garde contre l'hostile"),
-"dress-corpse": EP("Toilette du mort", ID, 1, ["cadavre", "indice"], why="les indices d'un cadavre maquillés", cible_obj=["cadavre"]),
+"dress-corpse": EP("Toilette du mort", V("visibilite", True), 1, ["cadavre", "indice"], why="les indices d'un cadavre maquillés", cible_obj=["cadavre"]),
 "empathy-conduit": EP("Conduit d'empathie", REL, 2, ["lien", "compagnon", "sort"], why="toucher l'un à travers l'autre", cond=["compagnon"]),
 "entrap-spirit": EP("Esprit piégé", V("ordre", True), 3, ["esprit", "miroir"], why="un esprit enfermé dans un miroir", cond=["MORTVIVANT"]),
 "epidemic": CU("Épidémie", 3, ["maladie", "contagion"], why="une maladie qui se répand vite"),

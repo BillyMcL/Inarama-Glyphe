@@ -21,6 +21,9 @@ Deuxième passe (28 novembre 2026) : deux actions de plus sur la forme entière 
   créer la forme     une forme de plus, copiée de la forme visée (une forme par choix au lancement) ; ses cercles
                      se changent par des lignes qui visent son nouveau libellé, dans le même lot, après la ligne de création
   renommer la forme  le libellé de la forme change
+Passe 1 de la charte (9 décembre 2026) : une action de plus sur la forme entière :
+  retirer la forme   la forme est effacée (une forme que la source ne donne pas, principe 6) ; elle est comptée avec les
+                     formes fondues (FONDUES, forme gardée vide), pour que les contrôles l'admettent comme retirée
 et les formes combinées (B12) : leurs lignes visent les cercles COMMUNS (numéro parmi les cercles communs de ce critère) ;
 la forme est redessinée par le dessin des formes combinées (combinees.py).
 Une ligne qui ne s'accorde pas avec la forme arrête la construction (ValueError) : rien n'est contourné. Elden Ring n'est
@@ -44,7 +47,7 @@ for _p in FICHIERS:
 CLES = {k[0] for _, L in LOTS for k in L}
 FAITS, VU = [], set()
 ACTIONS = ("modifier", "ajouter avant", "ajouter après", "retirer")
-FORMES_ACTIONS = ("créer la forme", "renommer la forme", "noter")      # « noter » : la colonne « lecture » s'ajoute aux notes de la forme
+FORMES_ACTIONS = ("créer la forme", "renommer la forme", "noter", "retirer la forme")      # « noter » : la colonne « lecture » s'ajoute aux notes de la forme
 CREEES = []          # (lot, clé, forme modèle, forme créée)
 FONDUES = []         # (lot, clé, forme gardée, forme fondue) : formes que le chantier rend identiques à une autre forme du même sort
 
@@ -200,6 +203,10 @@ def appliquer(cle, formes):
             if not ls: out.append(f); continue
             if f["label"] in vus: raise ValueError(f"chantier 2 : deux formes « {f['label']} » ({cle})")
             vus.add(f["label"]); VU.add((lot, cle, f["label"]))
+            if any(l["action"] == "retirer la forme" for l in ls):
+                if K.est_elden_ring(f): raise ValueError(f"chantier 2 : Elden Ring n'est jamais touché ({cle}, {f['label']})")
+                if len(ls) > 1: raise ValueError(f"chantier 2 : forme retirée et changée ({cle}, {f['label']})")
+                FONDUES.append((lot, cle, "", f["label"])); continue
             lf = [l for l in ls if l["action"] not in FORMES_ACTIONS]
             g = _forme(f, lf, cle, lot) if lf else f
             ren = [l for l in ls if l["action"] == "renommer la forme"]

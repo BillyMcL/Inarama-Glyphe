@@ -112,6 +112,9 @@ ECRITURES = {3240: [9, 9, 5, 4, 2], 3150: [9, 7, 5, 5, 2], 3024: [9, 7, 4, 4, 3]
              64: [4, 4, 2, 2], 192: [4, 4, 3, 2, 2], 448: [7, 4, 4, 2, 2], 729: [9, 9, 3, 3]}
 GARDE = (64, 192, 448, 729)                      # valeur gardée, seule l'écriture change
 ADDITIONS = {29: [9, 9, 7, 4], 31: [9, 9, 7, 4, 2], 34: [9, 9, 7, 5, 4]}       # valeur gardée, addition conforme
+# passe 1 de la charte (9 décembre 2026, Bloc 3 (4) : un nombre s'écrit exactement dès qu'une écriture conforme existe) :
+# 33 et 37, arrondis jusqu'ici à 32 et 36, s'écrivent en addition conforme (formes 1, 2, 3, 4, 5, 7, 9 ; cinq au plus, deux fois au plus)
+ADDITIONS.update({33: [9, 9, 7, 4, 4], 37: [9, 9, 7, 7, 5]})
 for (_e, _v), _n in REPET.items():
     assert regle(_v) == _n and conformes(_n) == ECRITURES[_n], (_e, _v, _n)
 for _g in GARDE: assert conformes(_g) == ECRITURES[_g], _g

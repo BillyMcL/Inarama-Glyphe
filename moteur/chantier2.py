@@ -21,6 +21,8 @@ Deuxième passe (28 novembre 2026) : deux actions de plus sur la forme entière 
   créer la forme     une forme de plus, copiée de la forme visée (une forme par choix au lancement) ; ses cercles
                      se changent par des lignes qui visent son nouveau libellé, dans le même lot, après la ligne de création
   renommer la forme  le libellé de la forme change
+Passe 2 (10 décembre 2026) : « retirer la note » : la note de la forme dont le texte est EXACTEMENT la colonne « lecture »
+est retirée (une note fausse ou qui dit un effet que les cercles ne portent pas) ; une note introuvable arrête la construction.
 Passe 1 de la charte (9 décembre 2026) : une action de plus sur la forme entière :
   retirer la forme   la forme est effacée (une forme que la source ne donne pas, principe 6) ; elle est comptée avec les
                      formes fondues (FONDUES, forme gardée vide), pour que les contrôles l'admettent comme retirée
@@ -47,7 +49,7 @@ for _p in FICHIERS:
 CLES = {k[0] for _, L in LOTS for k in L}
 FAITS, VU = [], set()
 ACTIONS = ("modifier", "ajouter avant", "ajouter après", "retirer")
-FORMES_ACTIONS = ("créer la forme", "renommer la forme", "noter", "retirer la forme")      # « noter » : la colonne « lecture » s'ajoute aux notes de la forme
+FORMES_ACTIONS = ("créer la forme", "renommer la forme", "noter", "retirer la forme", "retirer la note")      # « noter » : la colonne « lecture » s'ajoute aux notes de la forme
 CREEES = []          # (lot, clé, forme modèle, forme créée)
 FONDUES = []         # (lot, clé, forme gardée, forme fondue) : formes que le chantier rend identiques à une autre forme du même sort
 
@@ -213,6 +215,13 @@ def appliquer(cle, formes):
             if ren: g = dict(g, label=ren[0]["nouvelle_forme"].strip())
             nts = [l["lecture"].strip() for l in ls if l["action"] == "noter"]
             if nts: g = dict(g, notes=list(g.get("notes") or []) + nts)
+            rns = [l["lecture"].strip() for l in ls if l["action"] == "retirer la note"]
+            if rns:
+                ns = list(g.get("notes") or [])
+                for x in rns:
+                    if x not in ns: raise ValueError(f"chantier 2 : note introuvable « {x[:60]} » ({cle}, {f['label']})")
+                    ns.remove(x)
+                g = dict(g, notes=ns)
             out.append(g)
             for l in [l for l in ls if l["action"] == "créer la forme"]:
                 nom = l["nouvelle_forme"].strip()

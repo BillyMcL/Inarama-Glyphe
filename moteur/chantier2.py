@@ -229,7 +229,11 @@ def appliquer(cle, formes):
                 nf = dict(f, label=nom, cree_4b=[r0, "chantier d'écriture 2 : une forme par choix au lancement"])
                 ln = L.get((cle, nom), [])
                 vus.add(nom); VU.add((lot, cle, nom))
-                out.append(_forme(nf, ln, cle, lot) if ln else nf)
+                lf2 = [l for l in ln if l["action"] not in FORMES_ACTIONS]          # passe 2 : « noter » sur une forme créée
+                g2 = _forme(nf, lf2, cle, lot) if lf2 else nf
+                nts2 = [l["lecture"].strip() for l in ln if l["action"] == "noter"]
+                if nts2: g2 = dict(g2, notes=list(g2.get("notes") or []) + nts2)
+                out.append(g2)
                 CREEES.append((lot, cle, f["label"], nom))
         # Fusion (décision de l'utilisateur, 28 novembre 2026) : une forme que ce lot rend identique à une autre forme du même sort
         # (une autre édition) est fondue dans la première, comme le moteur le fait pour la 3.5 et PF1 (un glyphe, un sort).

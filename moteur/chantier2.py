@@ -78,6 +78,7 @@ def _sats(t, r):
     for s in json.loads(t):
         pos, v = s[0], s[1]
         if isinstance(v, list) and len(v) == 2 and v[0] == "sym": v = ("sym", v[1])
+        if isinstance(v, list) and len(v) == 2 and v[0] == "angle": v = ("angle", v[1])      # passe 2 : courbure d'une Forme (calotte)
         if pos == "auto": auto = True
         x = [pos, v]
         if len(s) > 2:

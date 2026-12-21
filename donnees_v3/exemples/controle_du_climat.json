@@ -1,0 +1,90 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Contrôle du climat",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {"verbe": "transformer", "a_trier": true},
+ "etages": [
+  {"critere": "cible", "cercles": [{"id": "cible", "valeur": {"sorte": "barrieres", "formes": "plein"}, "mots": ["ciel"]}]},
+  {"critere": "forme", "cercles": [{"id": "forme", "valeur": {"sorte": "silhouette", "forme": "plein"}, "satellites": [
+   {"type": "simple", "id": "forme-proportion", "critere": "forme", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}}
+  ]}]},
+  {"critere": "ampleur", "cercles": [{"id": "ampleur", "valeur": {"sorte": "nombre", "formes": [4, 4], "operation": "produit"}, "mesure": "diamètre", "unite": "kilomètres"}]},
+  {"critere": "localisation", "cercles": [{"id": "localisation", "valeur": {"sorte": "vide", "nature": "nombre"}}]},
+  {"critere": "durée", "cercles": [{
+    "id": "duree",
+    "valeur": {"sorte": "nombre", "formes": [4, 4], "operation": "somme"},
+    "unite": "heures",
+    "satellites": [
+     {"type": "simple", "id": "duree-fin", "critere": "condition", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["tantque", "ciel"]}
+    ]
+  }]},
+  {"critere": "condition", "cercles": [{"id": "condition", "valeur": {"sorte": "nombre", "formes": [3], "operation": "somme"}, "mots": ["parole", "ciel", "concentration"]}]},
+  {"critere": "composante", "cercles": [
+   {"id": "incantation", "valeur": {"sorte": "nombre", "formes": [5, 5], "operation": "somme"}, "mots": ["incantation"], "unite": "minutes"},
+   {"id": "matiere", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["encens", "terre", "bois", "eau"]}
+  ]},
+  {"critere": "impact",
+   "ancrage": {
+    "id": "saisie",
+    "valeur": {"sorte": "plein", "nature": "degre"},
+    "mots": ["saisie", "ciel"],
+    "satellites": [
+     {"type": "simple", "id": "rythme", "critere": "durée", "valeur": {"sorte": "nombre", "formes": [5, 5], "operation": "produit"}, "mots": ["chaque"], "unite": "minutes"}
+    ]
+   },
+   "cercles": [
+    {
+     "id": "vent",
+     "valeur": {"sorte": "degre", "forme": 7},
+     "mots": ["climat"],
+     "symboles": [{"element": "air", "maniere": "vent"}],
+     "angles": [{"mot": "plafond", "porte": "forme"}],
+     "satellites": [
+      {"type": "simple", "critere": "quantité", "id": "vent-moins", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["soustrait"]},
+      {"type": "simple", "critere": "quantité", "id": "vent-plus", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["ajout"]},
+      {"type": "simple", "critere": "impact", "id": "vent-direction", "valeur": {"sorte": "plein", "nature": "degre"}, "mots": ["direction"]}
+     ]
+    },
+    {
+     "id": "precipitations",
+     "valeur": {"sorte": "degre", "forme": 7},
+     "mots": ["climat"],
+     "symboles": [{"element": "eau", "maniere": "pluie"}],
+     "angles": [{"mot": "plafond", "porte": "forme"}],
+     "satellites": [
+      {"type": "simple", "critere": "quantité", "id": "precipitations-moins", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["soustrait"]},
+      {"type": "simple", "critere": "quantité", "id": "precipitations-plus", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["ajout"]}
+     ]
+    }
+   ]
+  },
+  {"critere": "interaction", "cercles": [{"id": "interaction", "valeur": {"sorte": "attente", "ancienne": {"sorte": "degre", "forme": 9}}}]}
+ ],
+ "liens": [
+  {"de": "vent-moins", "vers": "vent-plus", "mot": "choix", "egaux": true},
+  {"de": "precipitations-moins", "vers": "precipitations-plus", "mot": "choix", "egaux": true}
+ ],
+ "source": "Control Weather. Level 8, transmutation. Casting time: 10 minutes. Range: Self. Components: V, S, M (Burning incense and bits of earth and wood mixed in water.). Duration: Up to 8 hours. Concentration: yes. You take control of the weather within 5 miles of you for the duration. You must be outdoors to cast this spell. Moving to a place where you don't have a clear path to the sky ends the spell early. When you cast the spell, you change the current weather conditions, which are determined by the GM based on the climate and season. You can change precipitation, temperature, and wind. It takes 1d4 x 10 minutes for the new conditions to take effect. Once they do so, you can change the conditions again. When the spell ends, the weather gradually returns to normal. When you change the weather conditions, find a current condition on the following tables and change its stage by one, up or down. When changing the wind, you can change its direction. Precipitation: 1 Clear; 2 Light clouds; 3 Overcast or ground fog; 4 Rain, hail, or snow; 5 Torrential rain, driving hail, or blizzard. Temperature: 1 Unbearable heat; 2 Hot; 3 Warm; 4 Cool; 5 Cold; 6 Arctic cold. Wind: 1 Calm; 2 Moderate wind; 3 Strong wind; 4 Gale; 5 Storm.",
+ "ressenti": "Le lanceur, à ciel ouvert, se saisit du ciel tout autour de lui. Pas à pas, il fait monter ou retomber le vent et ce qui tombe du ciel, et tourne le vent où il veut ; s'il perd le ciel de vue, le sort se défait.",
+ "clauses": [
+  {"n": 1, "texte": "Le lanceur prend la maîtrise du ciel sur 8 km tout autour de lui.", "devenir": "écrite", "cercles": ["cible", "forme", "forme-proportion", "ampleur", "localisation", "saisie"], "jeu": "within 5 miles of you"},
+  {"n": 2, "texte": "Il doit être à ciel ouvert pour lancer le sort.", "devenir": "écrite", "cercles": ["condition"], "jeu": "outdoors"},
+  {"n": 3, "texte": "S'il va là où il ne voit plus le ciel, le sort prend fin.", "devenir": "écrite", "cercles": ["duree-fin"], "jeu": "clear path to the sky"},
+  {"n": 4, "texte": "Le temps qu'il fait au départ dépend du climat et de la saison.", "devenir": "non écrite", "regle": "RN-01"},
+  {"n": 5, "texte": "Il change ce qui tombe du ciel.", "devenir": "écrite", "cercles": ["precipitations"], "jeu": "precipitation"},
+  {"n": 6, "texte": "Il change la température.", "devenir": "manque", "manque": "le mot de l'échelle de la température n'est donné nulle part (RD-13, RD-14) ; l'écrivain le reprendra à l'étape 3", "jeu": "temperature"},
+  {"n": 7, "texte": "Il change le vent.", "devenir": "écrite", "cercles": ["vent"], "jeu": "wind"},
+  {"n": 8, "texte": "Chaque changement met un moment à prendre ; ensuite, il peut changer de nouveau.", "devenir": "écrite", "cercles": ["rythme"], "jeu": "1d4 x 10 minutes (25)"},
+  {"n": 9, "texte": "Quand le sort finit, le temps redevient peu à peu ce qu'il était.", "devenir": "non écrite", "regle": "RN-05"},
+  {"n": 10, "texte": "Chaque changement fait monter ou descendre l'état d'un cran.", "devenir": "écrite", "cercles": ["vent-moins", "vent-plus", "precipitations-moins", "precipitations-plus"], "jeu": "change its stage by one, up or down"},
+  {"n": 11, "texte": "Les états vont du calme à la tempête, du ciel clair au déluge.", "devenir": "écrite", "cercles": ["vent", "precipitations"], "jeu": "tables à cinq crans"},
+  {"n": 12, "texte": "Il peut aussi changer la direction du vent.", "devenir": "écrite", "cercles": ["vent-direction"], "jeu": "change its direction"},
+  {"n": 13, "texte": "Le sort dure huit heures, tant que le lanceur se concentre.", "devenir": "écrite", "cercles": ["duree", "condition"], "jeu": "Up to 8 hours ; concentration"},
+  {"n": 14, "texte": "Le lanceur prononce des paroles.", "devenir": "écrite", "cercles": ["condition"], "jeu": "V"},
+  {"n": 15, "texte": "Le lanceur fait un geste.", "devenir": "non écrite", "regle": "NE-01", "jeu": "S"},
+  {"n": 16, "texte": "Il faut de l'encens qui brûle, de la terre et du bois mêlés à de l'eau.", "devenir": "écrite", "cercles": ["matiere"], "jeu": "M"},
+  {"n": 17, "texte": "Le sort se lance en dix minutes.", "devenir": "écrite", "cercles": ["incantation"], "jeu": "10 minutes"},
+  {"n": 18, "texte": "Ce qui tombe peut être aussi la grêle ou la neige, et le ciel peut se couvrir de nuages ou de brouillard.", "devenir": "manque", "manque": "la grêle et la neige (symbole de la Glace), le brouillard et les nuages (symbole de la Brume) : un Impact ne porte qu'une énergie (charte SY-09) et quatre symboles au plus (SY-23) ; seule la pluie (symbole de l'Eau) est écrite, comme dans l'écriture validée du 20 décembre ; à trancher à l'étape 3", "jeu": "Rain, hail, or snow ; Overcast or ground fog"}
+ ]
+}

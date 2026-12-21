@@ -1,0 +1,28 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Blessure",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {"verbe": "détruire"},
+ "etages": [
+  {"critere": "cible", "cercles": [{"id": "cible", "valeur": {"sorte": "barrieres", "formes": [3]}}]},
+  {"critere": "localisation", "cercles": [{"id": "localisation", "valeur": {"sorte": "nombre", "formes": [2], "operation": "somme"}, "unite": "mètres"}]},
+  {"critere": "durée", "cercles": [{"id": "duree", "valeur": {"sorte": "vide", "nature": "nombre"}}]},
+  {"critere": "condition", "cercles": [{"id": "condition", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["parole"]}]},
+  {"critere": "composante", "cercles": [{"id": "incantation", "valeur": {"sorte": "nombre", "formes": [2], "operation": "somme"}, "mots": ["incantation"], "unite": "secondes"}]},
+  {"critere": "impact", "cercles": [{"id": "impact", "valeur": {"sorte": "nombre", "formes": [9, 5, 3], "operation": "somme"}}]},
+  {"critere": "interaction", "cercles": [{"id": "interaction", "valeur": {"sorte": "attente", "ancienne": {"sorte": "degre", "forme": 2}}}]}
+ ],
+ "source": "Inflict Wounds. Level 1, necromancy. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Instantaneous. Make a melee spell attack against a creature you can reach. On a hit, the target takes 3d10 necrotic damage. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d10 for each slot level above 1st.",
+ "ressenti": "Le lanceur touche un être, et la force du sort le blesse aussitôt.",
+ "clauses": [
+  {"n": 1, "texte": "Le lanceur doit toucher un être à sa portée.", "devenir": "écrite", "cercles": ["cible", "localisation"], "jeu": "attaque de sort au corps à corps ; portée : contact"},
+  {"n": 2, "texte": "L'être touché est blessé.", "devenir": "écrite", "cercles": ["impact"], "jeu": "3d10"},
+  {"n": 3, "texte": "La blessure est nécrotique.", "devenir": "non écrite", "regle": "RX-05", "jeu": "necrotic"},
+  {"n": 4, "texte": "Le coup est instantané.", "devenir": "écrite", "cercles": ["duree"], "jeu": "Instantaneous"},
+  {"n": 5, "texte": "Le lanceur prononce des paroles.", "devenir": "écrite", "cercles": ["condition"], "jeu": "V"},
+  {"n": 6, "texte": "Le lanceur fait un geste.", "devenir": "non écrite", "regle": "NE-01", "jeu": "S"},
+  {"n": 7, "texte": "Le sort se lance le temps d'une action.", "devenir": "écrite", "cercles": ["incantation"], "jeu": "1 action"},
+  {"n": 8, "texte": "Lancé plus fort, le sort blesse davantage.", "devenir": "non écrite", "regle": "RN-09"}
+ ]
+}

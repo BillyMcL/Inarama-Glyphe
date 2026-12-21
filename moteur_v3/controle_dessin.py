@@ -1,0 +1,227 @@
+# -*- coding: utf-8 -*-
+"""Le contrôle du dessin : il MESURE le dessin produit (les tracés et les textes que le moteur a peints, dans leur ordre de
+peinture), il ne relit pas le code. Demandé par l'utilisateur le 21 décembre 2026 à 21 h 04.
+
+Pour chaque glyphe, il liste :
+  1. tout texte traversé ou touché par un trait (cercle, forme, trait d'orbite, lien, arc) qui ne le porte pas (RT-03 bis, RG-13) ;
+  2. tout texte qui sort de sa bande, de son arc ou de son trait, ou que son propre trait touche (RG-13, RT-03 bis) ;
+  3. tout chevauchement de deux textes (ce qui comprend un mot d'arc sur une annotation d'anneau) (RG-13) ;
+  4. tout texte caché, même en partie, sous un papier peint après lui (un satellite, un anneau, un lien) (RG-13) ;
+  5. tout lien qui ne touche pas ses deux cercles, et tout lien peint au-dessus d'un satellite ou d'un Noyau (RL-04) ;
+  6. tout texte plus petit que le seuil de lisibilité (SEUIL_AK), et tout mot écrit en cercle qui s'enroule (plus de 24°
+     par syllabe autour du centre de son cercle) ;
+  7. toute annotation posée en diagonale, avec sa raison (RG-12) ;
+  8. tout mot de cercle vide qui court le long du tracé d'une forme, parallèle à lui (RG-18) ;
+  9. toutes formes trop serrées dans leur cercle (une tache noire) (RS-06) ; et tout trait d'orbite peint sur un satellite ;
+ 10. toute forme cachée en partie sous la pièce de papier d'une étiquette de son propre cercle (RT-03 bis).
+Un objet du dessin peut porter une explication pour un contrôle (« expl ») : c'est un conflit réel entre deux règles, que le
+moteur a dû trancher en le disant ; la ligne est alors donnée avec son explication.
+
+Un point n'entre en compte que s'il se voit : rien de peint après lui ne le recouvre.
+"""
+import math
+from collections import defaultdict
+
+import geometrie as G
+
+SEUIL_AK = 0.15        # taille d'écriture minimale : 75 % de celle des anneaux (0,2) ; une syllabe y fait 13,4 unités de haut, marques comprises
+CELLULE = 8.0
+TOL_TOUCHE = 0.3       # un trait à moins de 0,3 unité (au-delà de sa demi-épaisseur) d'une zone de texte la touche
+TOL_LIEN = 1.0         # un lien « touche » son cercle si son bout est à moins d'une unité du bord
+PENETRATION = 1.0      # un lien est « au-dessus » d'un satellite s'il entre de plus d'une unité dans son disque
+DENSITE_MAX = 0.25     # formes : au plus 0,25 unité de trait par unité de surface (un nonagone seul de rayon 20 : 0,10)
+
+
+def _cellules(x0, y0, x1, y1):
+    for i in range(int(math.floor(x0 / CELLULE)), int(math.floor(x1 / CELLULE)) + 1):
+        for j in range(int(math.floor(y0 / CELLULE)), int(math.floor(y1 / CELLULE)) + 1):
+            yield i, j
+
+
+class Visibilite:
+    """Un point peint à l'ordre o se voit si aucun papier peint après lui ne le couvre."""
+    def __init__(self, geo):
+        self.papiers = [p for p in geo if p["t"] == "papier"]
+        self.grille = defaultdict(list)
+        for p in self.papiers:
+            if p["forme"] == "disque":
+                bb = (p["cx"] - p["r"], p["cy"] - p["r"], p["cx"] + p["r"], p["cy"] + p["r"])
+            else:
+                xs, ys = [q[0] for q in p["pts"]], [q[1] for q in p["pts"]]
+                bb = (min(xs), min(ys), max(xs), max(ys))
+            for c in _cellules(*bb):
+                self.grille[c].append(p)
+
+    def recouvert_par(self, x, y, ordre, marge=0.2):
+        for p in self.grille.get((int(math.floor(x / CELLULE)), int(math.floor(y / CELLULE))), ()):
+            if p["ordre"] > ordre and G.couvre(p, x, y, marge):
+                return p
+        return None
+
+    def visible(self, x, y, ordre):
+        return self.recouvert_par(x, y, ordre) is None
+
+
+def _nom(it):
+    q = it.get("quoi", it["t"])
+    i = it.get("id")
+    return f"{q} « {i} »" if i not in (None, "") else q
+
+
+def _texte(t):
+    return f"« {t.get('mots', '?')} » ({_nom(t)})"
+
+
+def controler(geo):
+    """Liste de (contrôle, règle, message, explication ou None)."""
+    vis = Visibilite(geo)
+    lignes = []
+    textes = [it for it in geo if it["t"] == "texte"]
+    traces = [it for it in geo if it["t"] in ("trait", "tache")]
+
+    # grille des points de tracé
+    grille = defaultdict(list)
+    for it in traces:
+        for x, y, rad in G.echantillons(it, 0.8):
+            grille[(int(math.floor(x / CELLULE)), int(math.floor(y / CELLULE)))].append((x, y, rad, it))
+
+    def ajouter(ctl, regle, msg, it=None, cle=None):
+        expl = (it or {}).get("expl", {}).get(cle or ctl)
+        lignes.append((ctl, regle, msg, expl))
+
+    # 1 et 2 : textes et tracés
+    for t in textes:
+        z = t["hull"]
+        x0, y0, x1, y1 = G.boite_zone(z)
+        vus = {}
+        for c in _cellules(x0 - 4, y0 - 4, x1 + 4, y1 + 4):
+            for x, y, rad, it in grille.get(c, ()):
+                if id(it) in vus:
+                    continue
+                if G.dist_zone(z, x, y) < rad + TOL_TOUCHE:
+                    if vis.visible(x, y, it["ordre"]) and vis.visible(x, y, t["ordre"]) if G.dist_zone(z, x, y) == 0 else vis.visible(x, y, it["ordre"]):
+                        vus[id(it)] = it
+        for it in vus.values():
+            if it.get("groupe") is not None and it.get("groupe") == t.get("groupe"):
+                ajouter("sortie", "RG-13, RT-03 bis", f"{_texte(t)} : sort de sa bande ou touche son propre trait ({_nom(it)})", t)
+            else:
+                ajouter("traverse", "RT-03 bis, RG-13", f"{_texte(t)} : traversé ou touché par {_nom(it)}", t)
+        # 4 : caché sous un papier peint après lui
+        cache = None
+        for x, y in G.points_zone(z, 2.0):
+            p = vis.recouvert_par(x, y, t["ordre"], marge=0.3)
+            if p is not None:
+                cache = p
+                break
+        if cache is not None:
+            ajouter("cache", "RG-13", f"{_texte(t)} : caché en partie sous {_nom(cache)}, peint après lui", t)
+        # 6 bis : un mot écrit en cercle qui s'enroule (une syllabe tourne de plus de 24° autour de son centre)
+        if z["forme"] == "secteur":
+            pas = math.degrees(t["ak"] * 34 * 1.18 / max(z["r0"], 0.1))
+            if pas > 24.0 + 1e-6:
+                ajouter("taille", "RG-12, RS-06", f"{_texte(t)} : écrit sur un cercle trop petit, il s'enroule ({pas:.0f}° par syllabe, au plus 24°)", t)
+        # 6 : lisibilité
+        if t["ak"] < SEUIL_AK - 1e-9:
+            ajouter("taille", "RS-06, RA-05", f"{_texte(t)} : taille d'écriture {t['ak']} sous le seuil {SEUIL_AK}", t)
+        # 7 : diagonale
+        if t.get("annotation") and t.get("centre") is not None:
+            e = min(abs((t["centre"] - c + 180) % 360 - 180) for c in (0, 90, 180, 270))
+            if e > 22.5:
+                ajouter("diagonale", "RG-12", f"{_texte(t)} : posée à {t['centre'] % 360:.0f}°, hors des points cardinaux"
+                        + (f" — raison donnée par le moteur : {t['raison']}" if t.get("raison") else " — sans raison donnée"), t)
+
+    # 3 : deux textes qui se chevauchent (visibles tous les deux)
+    boites = [(G.boite_zone(t["hull"]), t) for t in textes]
+    grille_t = defaultdict(list)
+    for k, (bb, t) in enumerate(boites):
+        for c in _cellules(*bb):
+            grille_t[c].append(k)
+    deja = set()
+    for k, (bb, t) in enumerate(boites):
+        voisins = set()
+        for c in _cellules(*bb):
+            voisins.update(grille_t[c])
+        for j in voisins:
+            if j <= k or (k, j) in deja:
+                continue
+            bb2, u = boites[j]
+            if bb[2] < bb2[0] or bb2[2] < bb[0] or bb[3] < bb2[1] or bb2[3] < bb[1]:
+                continue
+            for x, y in G.points_zone(t["hull"], 1.2):
+                if G.dist_zone(u["hull"], x, y) < 0.2 and vis.visible(x, y, t["ordre"]) and vis.visible(x, y, u["ordre"]):
+                    deja.add((k, j))
+                    ajouter("chevauchement", "RG-13", f"{_texte(t)} et {_texte(u)} se chevauchent", t)
+                    break
+
+    # 5 : les liens
+    for L in [it for it in geo if it["t"] == "lien"]:
+        for bout, (cx, cy, r, nom) in (("de", L["bout_de"]), ("vers", L["bout_vers"])):
+            p = L["p"] if bout == "de" else L["q"]
+            d = abs(math.hypot(p[0] - cx, p[1] - cy) - r)
+            if d > TOL_LIEN:
+                ajouter("lien", "RL-04", f"lien « {L.get('mot')} » ({L['de']} → {L['vers']}) : son bout ne touche pas {nom} (écart {d:.1f})", L)
+        poly = L["pts"]
+        for p in [q for q in geo if q["t"] == "papier" and q["ordre"] < L["ordre"] and q.get("quoi") in ("satellite", "symbole", "satellite complexe", "Noyau")]:
+            if p["forme"] != "disque":
+                continue
+            d = G.dist_point_poly(p["cx"], p["cy"], poly)
+            if p["r"] - d > PENETRATION:
+                ajouter("lien", "RL-04", f"lien « {L.get('mot')} » ({L['de']} → {L['vers']}) : peint au-dessus de {_nom(p)}", L)
+
+    # 5 bis : un trait d'orbite (ou un côté de polygone) peint au-dessus d'un satellite
+    for tr in [it for it in geo if it["t"] == "trait" and it.get("quoi") in ("trait d'orbite", "côté de polygone")]:
+        for p in [q for q in geo if q["t"] == "papier" and q["ordre"] < tr["ordre"] and q.get("quoi") in ("satellite", "symbole", "satellite complexe")]:
+            if p["forme"] != "disque":
+                continue
+            d = G.dist_point_segment(p["cx"], p["cy"], tr["x1"], tr["y1"], tr["x2"], tr["y2"])
+            if p["r"] - d > PENETRATION:
+                ajouter("lien", "RS-04, RS-02 bis", f"{_nom(tr)} « {tr.get('id')} » : peint au-dessus de {_nom(p)}", tr)
+
+    # 9 : formes trop serrées dans leur cercle (une tache noire, capture 17) : longueur de trait par unité de surface
+    par_cercle = defaultdict(list)
+    for it in geo:
+        if it["t"] == "trait" and it.get("quoi") == "forme" and it.get("cercle"):
+            par_cercle[(it.get("id"), tuple(round(v, 1) for v in it["cercle"]))].append(it)
+    for (cid, (cx, cy, r)), segs in par_cercle.items():
+        longueur = sum(math.hypot(s["x2"] - s["x1"], s["y2"] - s["y1"]) for s in segs)
+        densite = longueur / (math.pi * r * r) if r > 0 else 99
+        if densite > DENSITE_MAX:
+            ajouter("formes", "RS-06, RA-05", f"formes de « {cid} » trop serrées dans leur cercle (rayon {r:.0f}, {densite:.2f} unité de trait par unité de surface, au plus {DENSITE_MAX})")
+
+    # 10 : une pièce de papier sous une étiquette qui cache une forme de son propre cercle (la forme paraît coupée)
+    for p in [q for q in geo if q["t"] == "papier" and q.get("sous_texte")]:
+        for f in [it for it in geo if it["t"] == "trait" and it.get("quoi") == "forme" and it.get("id") == p.get("id") and it["ordre"] < p["ordre"]]:
+            if any(G.dans_poly(x, y, p["pts"]) for x, y, _ in G.echantillons(f, 1.0)):
+                quoi = "l'angle complet" if p.get("quoi") == "angle complet" else "la pièce de papier sous l'étiquette"
+                ajouter("masque", "RA-06" if p.get("quoi") == "angle complet" else "RT-03 bis, RS-06",
+                        f"{quoi} de « {p.get('id')} » cache une partie de ses formes", p)
+                break
+
+    # 8 : mots de cercle vide le long d'une forme
+    formes = [it for it in geo if it["t"] == "trait" and it.get("quoi") == "forme" and it["forme"] == "seg"]
+    for t in textes:
+        if not t.get("vide"):
+            continue
+        z = t["hull"]
+        a_mid = math.radians((z["a0"] + z["a1"]) / 2)
+        tang = (math.sin(a_mid), math.cos(a_mid))           # direction tangente (repère SVG, y vers le bas)
+        haut = z["r1"] - z["r0"]
+        for s in formes:
+            dx, dy = s["x2"] - s["x1"], s["y2"] - s["y1"]
+            L = math.hypot(dx, dy) or 1
+            cosang = abs((dx * tang[0] + dy * tang[1]) / L)
+            if cosang < math.cos(math.radians(25)):
+                continue
+            pts = G.echantillons(s, 1.0)
+            proches = [(x, y) for x, y, _ in pts if G.dist_zone(z, x, y) < haut]
+            if len(proches) >= 3 and any(vis.visible(x, y, s["ordre"]) for x, y in proches):
+                ajouter("parallele", "RG-18", f"{_texte(t)} : court le long d'un côté de forme, parallèle à lui ({_nom(s)})", t)
+                break
+    return lignes
+
+
+def resume(lignes):
+    """Les lignes sans explication, et celles qui en ont une."""
+    sans = [l for l in lignes if not l[3]]
+    avec = [l for l in lignes if l[3]]
+    return sans, avec

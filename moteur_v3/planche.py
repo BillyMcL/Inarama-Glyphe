@@ -17,6 +17,7 @@ import glyphe as G                       # noqa: E402
 from glyphe import parcourir, liste      # noqa: E402
 from controle import controler, REFUS      # noqa: E402
 from dessin import dessiner                # noqa: E402
+import controle_dessin as CD               # noqa: E402
 
 QUESTION = "question pour l'utilisateur"
 
@@ -187,7 +188,8 @@ def page(cle, nom, montre, glyphes, res, sortie):
     bilan = []
     for chemin, g in glyphes:
         base = os.path.splitext(os.path.basename(chemin))[0]
-        svg, cs_moteur = dessiner(g)
+        svg, cs_moteur, ctl = dessiner(g)
+        sans, avec = CD.resume(ctl)
         open(os.path.join(sortie, base + ".svg"), "w", encoding="utf-8").write(svg)
         cs_controle = controler(g)
         objets = parcourir(g)
@@ -234,8 +236,18 @@ def page(cle, nom, montre, glyphes, res, sortie):
         out.append("<h2>Ce que le moteur n'a pas su faire</h2>"
                    + ("<ul>" + "".join(lm) + "</ul>" if lm else "<p>Rien : toutes les places ont été trouvées par les règles.</p>")
                    + f"<p><b>Indications de placement employées :</b> {'aucune' if not ind else E(json.dumps(ind, ensure_ascii=False))}.</p>"
-                   + "<h3>Le contrôle</h3>" + ("<ul>" + "".join(lk) + "</ul>" if lk else "<p>Aucun constat.</p>"))
+                   + "<h3>Le contrôle du format</h3>" + ("<ul>" + "".join(lk) + "</ul>" if lk else "<p>Aucun constat.</p>"))
+        ld = "".join(f"<li class='refus'><b>[{E(c)} · {E(r)}]</b> {E(msg)}</li>" for c, r, msg, e in sans)
+        le = "".join(f"<li><b>[{E(c)} · {E(r)}]</b> {E(msg)}<br><i>expliqué : {E(e)}</i></li>" for c, r, msg, e in avec)
+        out.append("<h2>Le contrôle du dessin</h2>"
+                   f"<p class='ref'>Il mesure le dessin produit (textes traversés ou touchés par un trait, textes hors de leur bande, "
+                   f"chevauchements, textes cachés, liens qui ne touchent pas ou qui passent au-dessus d'un satellite, écriture plus petite "
+                   f"que {CD.SEUIL_AK} (60 % de celle des anneaux), annotations en diagonale, mots de cercle vide le long d'une forme). "
+                   f"Planche rendue : {'oui' if not sans else 'NON'}.</p>"
+                   + (f"<p><b>Lignes sans explication ({len(sans)}) :</b></p><ul>{ld}</ul>" if sans else "<p>Aucune ligne sans explication.</p>")
+                   + (f"<p><b>Lignes expliquées par un conflit réel entre deux règles ({len(avec)}) :</b></p><ul>{le}</ul>" if avec else ""))
         bilan.append({"fichier": base, "forme": g.get("forme"), "refus": len(refus), "moteur": cs_moteur,
+                      "dessin_sans": [list(x) for x in sans], "dessin_avec": [list(x) for x in avec],
                       "controle": [(c.niveau, c.regle, c.message) for c in cs_controle]})
     # l'écrivain et le relecteur
     e, r = (res or {}).get("ecrivain") or {}, (res or {}).get("relecteur") or {}
@@ -272,12 +284,13 @@ def index(sortie, ordre, noms, bilans, res):
         b = bilans.get(cle, [])
         lignes.append(f"<tr><td><a href='{E(cle)}.html'>{E(noms.get(cle))}</a></td><td>{E(MONTRE.get(cle))}</td><td>{len(b)}</td>"
                       f"<td>{'oui' if b and all(x['refus'] == 0 for x in b) else 'non'}</td><td>{sum(len(x['moteur']) for x in b)}</td>"
+                      f"<td>{sum(len(x['dessin_sans']) for x in b)} / {sum(len(x['dessin_avec']) for x in b)}</td>"
                       f"<td>{len(e.get('doutes', []))}</td><td>{cnt.get('erreur certaine', 0)}</td><td>{cnt.get('erreur possible', 0)}</td>"
                       f"<td>{cnt.get('manque', 0)}</td><td>{cnt.get(QUESTION, 0)}</td></tr>")
     html_ = (TETE.format(titre="Refonte du moteur : les planches de l'étape 3")
              + "<h1>Refonte du moteur : les planches de l'étape 3</h1><p>Écriture déclarée, nouveau moteur. Le rapport à lire en premier est "
                "<code>refonte_moteur\\rapport.md</code>.</p><table><tr><th>sort</th><th>ce qu'il montre</th><th>formes</th><th>dessiné</th>"
-               "<th>constats du moteur</th><th>doutes de l'écrivain</th><th>erreurs certaines</th><th>erreurs possibles</th><th>manques</th>"
+               "<th>constats du moteur</th><th>contrôle du dessin (sans explication / expliquées)</th><th>doutes de l'écrivain</th><th>erreurs certaines</th><th>erreurs possibles</th><th>manques</th>"
                "<th>questions</th></tr>" + "".join(lignes) + "</table></div></body></html>")
     open(os.path.join(sortie, "index.html"), "w", encoding="utf-8").write(html_)
 

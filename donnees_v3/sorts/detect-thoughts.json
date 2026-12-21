@@ -1,0 +1,377 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Détection des pensées",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [1]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [1],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "duree-fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [1],
+        "operation": "somme"
+       },
+       "mots": ["tantque", "sans", "sursaut"]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [2],
+      "operation": "somme"
+     },
+     "mots": ["parole", "concentration"]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "ancrage": {
+    "id": "sens",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": ["sens", "psyché"],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "sens-portee",
+      "critere": "ampleur",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [9],
+       "operation": "somme"
+      },
+      "mesure": "distance",
+      "unite": "mètres"
+     },
+     {
+      "type": "simple",
+      "id": "sens-obstacle",
+      "critere": "condition",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [1],
+       "operation": "somme"
+      },
+      "mots": ["sans", "pierre", "métal"]
+     },
+     {
+      "type": "simple",
+      "id": "sens-etres",
+      "critere": "cible",
+      "valeur": {
+       "sorte": "barrieres",
+       "formes": [3]
+      },
+      "mots": ["raison", "langue"]
+     }
+    ]
+   },
+   "cercles": [
+    {
+     "id": "presence",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 2
+     },
+     "mots": ["savoir", "présence"]
+    },
+    {
+     "id": "lecture",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": ["savoir", "lecture"],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "sondage",
+       "anneaux": [
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "sondage-savoir",
+           "valeur": {
+            "sorte": "degre",
+            "forme": 9
+           },
+           "mots": ["savoir"]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [2],
+      "operation": "somme"
+     },
+     "mots": ["incantation"],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [1],
+      "operation": "somme"
+     },
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "presence",
+   "vers": "sens",
+   "mot": "choix"
+  },
+  {
+   "de": "lecture",
+   "vers": "sens",
+   "mot": "choix"
+  }
+ ],
+ "source": "Detect Thoughts. Level 2, divination. Casting time: 1 action. Range: Self. Components: V, S, M (A copper coin.). Duration: Up to 1 minute. Concentration: yes. For the duration, you can read the thoughts of certain creatures. When you cast the spell and as your action on each turn until the spell ends, you can focus your mind on any one creature that you can see within 30 feet of you. If the creature you choose has an Intelligence of 3 or lower or doesn't speak any language, the creature is unaffected. You initially learn the surface thoughts of the creature - what is most on its mind in that moment. As an action, you can either shift your attention to another creature's thoughts or attempt to probe deeper into the same creature's mind. If you probe deeper, the target must make a Wisdom saving throw. If it fails, you gain insight into its reasoning (if any), its emotional state, and something that looms large in its mind (such as something it worries over, loves, or hates). If it succeeds, the spell ends. Either way, the target knows that you are probing into its mind, and unless you shift your attention to another creature's thoughts, the creature can use its action on its turn to make an Intelligence check contested by your Intelligence check; if it succeeds, the spell ends. Questions verbally directed at the target creature naturally shape the course of its thoughts, so this spell is particularly effective as part of an interrogation. You can also use this spell to detect the presence of thinking creatures you can't see. When you cast the spell or as your action during the duration, you can search for thoughts within 30 feet of you. The spell can penetrate barriers, but 2 feet of rock, 2 inches of any metal other than lead, or a thin sheet of lead blocks you. You can't detect a creature with an Intelligence of 3 or lower or one that doesn't speak any language. Once you detect the presence of a creature in this way, you can read its thoughts for the rest of the duration as described above, even if you can't see it, but it must still be within range.",
+ "ressenti": "Le lanceur ouvre en lui un sens des esprits, qui porte à quelques pas autour de lui. Il le tourne à son gré : tantôt il sent la présence des êtres qui pensent, même cachés derrière un mur, tantôt il se pose sur l'un d'eux et lit ce qui occupe sa pensée ; s'il fouille plus loin, il en saisit les raisons, l'humeur et ce qui pèse le plus en lui. La pierre et le métal arrêtent ce sens, et les êtres sans raison ni langue lui restent clos. Si l'esprit fouillé s'arrache à lui, le sort se défait.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Pendant toute la durée, le lanceur reçoit un sens qui lui fait lire les pensées de certains êtres.",
+   "devenir": "écrite",
+   "cercles": ["cible", "sens", "lecture"],
+   "jeu": "Range: Self ; For the duration, you can read the thoughts of certain creatures."
+  },
+  {
+   "n": 2,
+   "texte": "Ce sens part du lanceur et porte jusqu'à 9 m de lui.",
+   "devenir": "écrite",
+   "cercles": ["localisation", "sens-portee"],
+   "jeu": "within 30 feet of you"
+  },
+  {
+   "n": 3,
+   "texte": "Il se pose sur un seul être à la fois.",
+   "devenir": "manque",
+   "manque": "aucune règle ne dit où écrire « un seul être à la fois » quand la Cible du sort est le lanceur (RE-01) et que les êtres perçus sont dans le satellite Cible de l'ancrage, commun à la présence (tous les êtres à portée) et à la lecture (un seul) : RC-10 met la Quantité sur la Cible, ce qui bornerait aussi la présence",
+   "jeu": "focus your mind on any one creature"
+  },
+  {
+   "n": 4,
+   "texte": "Il le fait en lançant le sort, puis à chaque tour, au prix de son action.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "When you cast the spell and as your action on each turn until the spell ends"
+  },
+  {
+   "n": 5,
+   "texte": "Un être qui ne raisonne pas, ou à peine, ou qui ne parle aucune langue, n'est pas touché.",
+   "devenir": "écrite",
+   "cercles": ["sens-etres"],
+   "jeu": "Intelligence of 3 or lower or doesn't speak any language"
+  },
+  {
+   "n": 6,
+   "texte": "Il apprend d'abord ce qui occupe le plus la pensée de l'être à cet instant.",
+   "devenir": "écrite",
+   "cercles": ["lecture"],
+   "jeu": "surface thoughts"
+  },
+  {
+   "n": 7,
+   "texte": "Il peut alors tourner son attention vers un autre être, ou fouiller plus loin dans le même esprit.",
+   "devenir": "écrite",
+   "cercles": ["sens", "lecture", "sondage"],
+   "jeu": "As an action, you can either shift your attention to another creature's thoughts or attempt to probe deeper"
+  },
+  {
+   "n": 8,
+   "texte": "S'il fouille plus loin, l'être fait un jet de sauvegarde de Sagesse.",
+   "devenir": "non écrite",
+   "regle": "NE-31",
+   "jeu": "Wisdom saving throw"
+  },
+  {
+   "n": 9,
+   "texte": "Si l'être échoue, le lanceur saisit ses raisons, son humeur et ce qui pèse le plus dans son esprit (ce qu'il craint, ce qu'il aime ou ce qu'il hait).",
+   "devenir": "écrite",
+   "cercles": ["sondage", "sondage-savoir"],
+   "jeu": "insight into its reasoning (if any), its emotional state, and something that looms large in its mind"
+  },
+  {
+   "n": 10,
+   "texte": "Si l'être résiste, le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": ["duree-fin"],
+   "jeu": "If it succeeds, the spell ends."
+  },
+  {
+   "n": 11,
+   "texte": "Dans les deux cas, l'être sait qu'on fouille son esprit.",
+   "devenir": "non écrite",
+   "regle": "RN-04",
+   "jeu": "Either way, the target knows that you are probing into its mind"
+  },
+  {
+   "n": 12,
+   "texte": "Tant que le lanceur reste sur lui, l'être peut lutter pour le chasser de son esprit ; s'il l'emporte, le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": ["duree-fin"],
+   "jeu": "Intelligence check contested by your Intelligence check; if it succeeds, the spell ends"
+  },
+  {
+   "n": 13,
+   "texte": "Des questions posées à voix haute orientent les pensées de l'être : le sort sert bien un interrogatoire.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "particularly effective as part of an interrogation"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur peut aussi chercher, jusqu'à 9 m autour de lui, la présence d'êtres qui pensent et qu'il ne voit pas.",
+   "devenir": "écrite",
+   "cercles": ["presence", "sens-portee"],
+   "jeu": "detect the presence of thinking creatures you can't see ; within 30 feet of you"
+  },
+  {
+   "n": 15,
+   "texte": "Le sens traverse les obstacles, sauf la pierre et le métal.",
+   "devenir": "écrite",
+   "cercles": ["sens-obstacle"],
+   "jeu": "The spell can penetrate barriers, but ... rock ... metal ... lead blocks you"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut 60 cm de roche, 5 cm de métal ou une mince feuille de plomb pour l'arrêter.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "2 feet of rock, 2 inches of any metal other than lead, or a thin sheet of lead"
+  },
+  {
+   "n": 17,
+   "texte": "Il ne sent pas un être qui ne raisonne pas, ou à peine, ou qui ne parle aucune langue.",
+   "devenir": "écrite",
+   "cercles": ["sens-etres"],
+   "jeu": "You can't detect a creature with an Intelligence of 3 or lower or one that doesn't speak any language."
+  },
+  {
+   "n": 18,
+   "texte": "Un être dont il a senti la présence, il peut en lire les pensées même sans le voir, tant qu'il reste à portée.",
+   "devenir": "écrite",
+   "cercles": ["presence", "lecture", "sens-portee"],
+   "jeu": "even if you can't see it, but it must still be within range"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort dure une minute, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": ["duree", "condition"],
+   "jeu": "Up to 1 minute ; concentration"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": ["condition"],
+   "jeu": "V"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut une pièce de cuivre, que le sort ne détruit pas.",
+   "devenir": "écrite",
+   "cercles": ["matiere"],
+   "jeu": "M (A copper coin.)"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": ["incantation"],
+   "jeu": "1 action (2 secondes)"
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Armure de mage",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "mots": [
+      "garde"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "armure"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "sans",
+      "armure"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "attente"
+     },
+     "mots": [
+      "cuir"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "seuil",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 2
+     },
+     "mots": [
+      "seuil"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Mage Armor. Level 1, abjuration. Casting time: 1 action. Range: Touch. Components: V, S, M (A piece of cured leather.). Duration: 8 hours. You touch a willing creature who isn't wearing armor, and a protective magical force surrounds it until the spell ends. The target's base AC becomes 13 + its Dexterity modifier. The spell ends if the target dons armor or if you dismiss the spell as an action.",
+ "ressenti": "Le lanceur touche un allié qui ne porte pas d'armure. Une force magique l'enveloppe et détourne les coups mieux que sa seule peau, sans gêner son agilité, qui continue de le défendre. Elle tient huit heures, et se défait dès qu'il revêt une armure.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Touch"
+  },
+  {
+   "n": 2,
+   "texte": "L'être doit le vouloir.",
+   "devenir": "non écrite",
+   "regle": "RN-03",
+   "jeu": "willing creature"
+  },
+  {
+   "n": 3,
+   "texte": "L'être ne doit pas porter d'armure quand le sort est lancé.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "who isn't wearing armor"
+  },
+  {
+   "n": 4,
+   "texte": "Une force magique l'entoure et le protège jusqu'à la fin du sort : sa défense de base est fixée 3 au-dessus de l'ordinaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "seuil"
+   ],
+   "jeu": "base AC becomes 13 (10 + 3) ; seuil 2 = moitié de 3 arrondie au-dessus (charte DG-11, DG-28, DG-29)"
+  },
+  {
+   "n": 5,
+   "texte": "Son adresse continue de le défendre, en plus de cette force.",
+   "devenir": "écrite",
+   "cercles": [
+    "seuil"
+   ],
+   "jeu": "+ its Dexterity modifier (le seuil fixe la base, charte DG-29)"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "8 hours"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort prend fin si l'être revêt une armure.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "The spell ends if the target dons armor"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut aussi y mettre fin quand il le veut.",
+   "devenir": "manque",
+   "manque": "aucune règle ne dit si la fin du sort au gré du lanceur s'écrit (RE-04 ne parle que de la résistance) ; si elle s'écrit, aucun mot n'est choisi pour elle",
+   "jeu": "or if you dismiss the spell as an action"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 11,
+   "texte": "Il faut un morceau de cuir tanné ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A piece of cured leather"
+  },
+  {
+   "n": 12,
+   "texte": "Ce que vaut le morceau de cuir.",
+   "devenir": "manque",
+   "manque": "prix à chercher : la liste d'équipement du SRD 5.1 (dnd5eapi.co, lue le 21 décembre 2026) n'a pas de « cured leather » (RC-30)",
+   "jeu": "A piece of cured leather"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "1 action = 2 secondes (charte NB-54)"
+  }
+ ]
+}

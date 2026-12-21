@@ -1,0 +1,328 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Ennemi subconscient",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "effroi",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "effroi"
+     ]
+    },
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9,
+       4
+      ],
+      "operation": "somme"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        9,
+        1
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Weird. Level 9, illusion. Casting time: 1 action. Range: 120 feet. Components: V, S. Duration: Up to 1 minute. Concentration: yes. Drawing on the deepest fears of a group of creatures, you create illusory creatures in their minds, visible only to them. Each creature in a 30-foot-radius sphere centered on a point of your choice within range must make a wisdom saving throw. On a failed save, a creature becomes frightened for the duration. The illusion calls on the creature's deepest fears, manifesting its worst nightmares as an implacable threat. At the start of each of the frightened creature's turns, it must succeed on a wisdom saving throw or take 4d10 psychic damage. On a successful save, the spell ends for that creature.",
+ "ressenti": "Le lanceur puise dans les peurs les plus profondes d'un groupe d'êtres réunis en un lieu qu'il choisit au loin : dans l'esprit de chacun naît une menace implacable, faite de ses pires cauchemars, que lui seul voit. Qui ne s'en défend pas est saisi d'effroi et, dans le même temps, son esprit est blessé à chaque instant ; celui qui parvient à s'en arracher en est délivré. Le lanceur doit tenir sa concentration, une minute au plus.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur puise dans les peurs les plus profondes d'un groupe d'êtres et fait naître dans leur esprit des créatures illusoires, que seuls ils voient.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Drawing on the deepest fears of a group of creatures, you create illusory creatures in their minds, visible only to them"
+  },
+  {
+   "n": 2,
+   "texte": "Sont touchés tous les êtres d'une sphère de 9 m de rayon, soit 18 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "Each creature in a 30-foot-radius sphere"
+  },
+  {
+   "n": 3,
+   "texte": "La sphère est centrée sur un point au choix du lanceur, à 36 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point of your choice within range ; range 120 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Chaque être fait un jet de sauvegarde de Sagesse.",
+   "devenir": "non écrite",
+   "regle": "NE-31",
+   "jeu": "must make a wisdom saving throw"
+  },
+  {
+   "n": 5,
+   "texte": "S'il échoue, il est saisi d'effroi pendant toute la durée du sort : ses pires cauchemars lui apparaissent comme une menace implacable.",
+   "devenir": "écrite",
+   "cercles": [
+    "effroi"
+   ],
+   "jeu": "On a failed save, a creature becomes frightened for the duration. The illusion calls on the creature's deepest fears, manifesting its worst nightmares as an implacable threat."
+  },
+  {
+   "n": 6,
+   "texte": "Au début de chacun de ses tours, l'être effrayé est blessé dans son esprit, à moins de s'en défendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "rythme",
+    "cible"
+   ],
+   "jeu": "At the start of each of the frightened creature's turns, it must succeed on a wisdom saving throw or take 4d10 psychic damage"
+  },
+  {
+   "n": 7,
+   "texte": "S'il s'en défend, le sort prend fin pour lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "On a successful save, the spell ends for that creature"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "Components: V"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "Components: S"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action"
+  }
+ ]
+}

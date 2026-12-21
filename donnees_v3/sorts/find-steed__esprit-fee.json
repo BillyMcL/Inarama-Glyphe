@@ -1,0 +1,465 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Appel de destrier",
+ "jeu": "5e",
+ "forme": "Esprit fée",
+ "noyau": {
+  "verbe": "invoquer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "mots": [
+      "fée"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "appel",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "appel"
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "etre",
+       "anneaux": [
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "sejour",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "nombre"
+           }
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "puissance",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "puissance",
+            "monture"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "langue",
+           "valeur": {
+            "sorte": "degre",
+            "forme": 3
+           },
+           "mots": [
+            "langue"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "injonction",
+           "valeur": {
+            "sorte": "degre",
+            "forme": 7
+           },
+           "mots": [
+            "injonction"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "quantité",
+         "cercles": [
+          {
+           "id": "nombre-de-montures",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "angles": [
+            {
+             "mot": "plafond",
+             "porte": "forme"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "telepathie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "lien",
+      "télépathie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "kilomètres"
+      }
+     ]
+    },
+    {
+     "id": "partage",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "partage",
+      "sort"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "en-selle",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "monture"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Find Steed. Level 2, conjuration. Casting time: 10 minutes. Range: 30 feet. Components: V, S. Duration: Instantaneous. You summon a spirit that assumes the form of an unusually intelligent, strong, and loyal steed, creating a long-lasting bond with it. Appearing in an unoccupied space within range, the steed takes on a form that you choose, such as a warhorse, a pony, a camel, an elk, or a mastiff. (Your GM might allow other animals to be summoned as steeds.) The steed has the statistics of the chosen form, though it is a celestial, fey, or fiend (your choice) instead of its normal type. Additionally, if your steed has an Intelligence of 5 or less, its Intelligence becomes 6, and it gains the ability to understand one language of your choice that you speak. Your steed serves you as a mount, both in combat and out, and you have an instinctive bond with it that allows you to fight as a seamless unit. While mounted on your steed, you can make any spell you cast that targets only you also target your steed. When the steed drops to 0 hit points, it disappears, leaving behind no physical form. You can also dismiss your steed at any time as an action, causing it to disappear. In either case, casting this spell again summons the same steed, restored to its hit point maximum. While your steed is within 1 mile of you, you can communicate with it telepathically. You can't have more than one steed bonded by this spell at a time. As an action, you can release the steed from its bond at any time, causing it to disappear.",
+ "ressenti": "Après dix minutes de paroles, le lanceur appelle une fée, qui paraît près de lui sous la forme d'une bête de monte de son choix : plus forte, plus vive et plus fidèle qu'une bête ordinaire, elle comprend sa langue et le porte au combat comme ailleurs. Ils se parlent par la pensée tant qu'un kilomètre et demi au plus les sépare ; en selle, les sorts qu'il se donne la touchent aussi. Elle reste à ses côtés jusqu'à ce qu'il la renvoie ou qu'elle tombe, et il n'en a jamais qu'une.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur appelle un esprit, qui prend la forme d'une bête de monte et se lie à lui pour longtemps.",
+   "devenir": "écrite",
+   "cercles": [
+    "appel",
+    "etre",
+    "puissance",
+    "sejour"
+   ],
+   "jeu": "You summon a spirit that assumes the form of a steed, creating a long-lasting bond with it"
+  },
+  {
+   "n": 2,
+   "texte": "La monture apparaît dans un espace libre, à 9 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 30 feet ; an unoccupied space within range"
+  },
+  {
+   "n": 3,
+   "texte": "La bête dont l'esprit prend la forme est au choix du lanceur : cheval de guerre, poney, chameau, élan, mâtin.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "a warhorse, a pony, a camel, an elk, or a mastiff"
+  },
+  {
+   "n": 4,
+   "texte": "Le meneur de jeu peut permettre d'autres bêtes.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Your GM might allow other animals"
+  },
+  {
+   "n": 5,
+   "texte": "La monture a la force et le corps de la bête choisie : elle est forte, plus qu'une bête ordinaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "strong ; the statistics of the chosen form"
+  },
+  {
+   "n": 6,
+   "texte": "Mais c'est une fée, et non une bête ordinaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "fey instead of its normal type"
+  },
+  {
+   "n": 7,
+   "texte": "La sorte d'esprit se choisit avant de lancer : les deux autres sortes d'esprit (céleste, fiélon) sont deux autres formes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "a celestial, fey, or fiend (your choice)"
+  },
+  {
+   "n": 8,
+   "texte": "Son esprit est plus vif que celui d'une bête : s'il est très borné, il s'éveille un peu.",
+   "devenir": "manque",
+   "manque": "la vivacité d'esprit donnée à l'être n'a pas d'écriture : le chiffre de jeu (Intelligence portée à 6) est une conversion en chiffres de jeu qui attend le barème (RO-04) ; ni la puissance ni la langue ne la disent",
+   "jeu": "unusually intelligent ; if Intelligence 5 or less, it becomes 6"
+  },
+  {
+   "n": 9,
+   "texte": "Elle comprend une langue que parle le lanceur, celle qu'il choisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "langue"
+   ],
+   "jeu": "understand one language of your choice that you speak"
+  },
+  {
+   "n": 10,
+   "texte": "Elle sert le lanceur de monture, fidèlement, au combat comme ailleurs.",
+   "devenir": "écrite",
+   "cercles": [
+    "injonction",
+    "puissance"
+   ],
+   "jeu": "loyal ; serves you as a mount, both in combat and out"
+  },
+  {
+   "n": 11,
+   "texte": "Un lien d'instinct les fait combattre comme un seul être.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "an instinctive bond ... fight as a seamless unit"
+  },
+  {
+   "n": 12,
+   "texte": "Quand le lanceur est en selle, les sorts qu'il ne lance que sur lui-même touchent aussi sa monture.",
+   "devenir": "écrite",
+   "cercles": [
+    "partage",
+    "en-selle"
+   ],
+   "jeu": "While mounted ... any spell you cast that targets only you also target your steed"
+  },
+  {
+   "n": 13,
+   "texte": "Quand la monture tombe, elle disparaît sans laisser de corps.",
+   "devenir": "écrite",
+   "cercles": [
+    "sejour"
+   ],
+   "jeu": "drops to 0 hit points, it disappears, leaving behind no physical form"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur peut la renvoyer à tout moment ; elle disparaît.",
+   "devenir": "écrite",
+   "cercles": [
+    "sejour"
+   ],
+   "jeu": "dismiss your steed at any time as an action"
+  },
+  {
+   "n": 15,
+   "texte": "Relancer le sort rappelle la même monture, remise de ses blessures.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "casting this spell again summons the same steed, restored to its hit point maximum"
+  },
+  {
+   "n": 16,
+   "texte": "Tant que la monture est à un mille au plus du lanceur (un peu plus d'un kilomètre et demi, écrit 2 km), ils se parlent par la pensée.",
+   "devenir": "écrite",
+   "cercles": [
+    "telepathie",
+    "portee"
+   ],
+   "jeu": "within 1 mile ... communicate with it telepathically"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur n'a jamais qu'une monture liée par ce sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "nombre-de-montures"
+   ],
+   "jeu": "You can't have more than one steed bonded by this spell at a time"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur peut à tout moment délier la monture ; elle disparaît.",
+   "devenir": "écrite",
+   "cercles": [
+    "sejour"
+   ],
+   "jeu": "As an action, you can release the steed from its bond at any time"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort agit d'un coup ; la monture reste ensuite, sans fin de durée.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "sejour"
+   ],
+   "jeu": "Duration: Instantaneous"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort se lance en dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes"
+  }
+ ]
+}

@@ -1,0 +1,363 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Boule de feu",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       3
+      ],
+      "operation": "produit"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "brulure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "embrasement"
+     ],
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "éclat",
+      "grondement"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Fireball. Level 3, evocation. Casting time: 1 action. Range: 150 feet. Components: V, S, M (A tiny ball of bat guano and sulfur.). Duration: Instantaneous. A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an explosion of flame. Each creature in a 20-foot-radius sphere centered on that point must make a dexterity saving throw. A target takes 8d6 fire damage on a failed save, or half as much damage on a successful one. The fire spreads around corners. It ignites flammable objects in the area that aren't being worn or carried. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd.",
+ "ressenti": "Un trait de lumière vive file du doigt du lanceur jusqu'au point qu'il désigne, puis s'ouvre dans un grondement sourd en une boule de flammes de 12 m de large. Le feu emplit toute la sphère, jusque derrière les obstacles : il brûle tous ceux qui s'y trouvent (qui s'en garde n'en reçoit que la moitié) et embrase ce qui peut prendre feu alentour. Puis il n'en reste rien que ce qui brûle encore.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un trait de lumière vive jaillit du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "A bright streak flashes"
+  },
+  {
+   "n": 2,
+   "texte": "Le trait part du doigt que le lanceur pointe.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "from your pointing finger"
+  },
+  {
+   "n": 3,
+   "texte": "Le trait va jusqu'à un point que le lanceur choisit, à 45 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "a point you choose within range ; Range: 150 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Là, il s'ouvre dans un grondement sourd.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "blossoms with a low roar"
+  },
+  {
+   "n": 5,
+   "texte": "Il s'ouvre en une explosion de flammes : une sphère de 6 m de rayon, centrée sur ce point.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur",
+    "brulure"
+   ],
+   "jeu": "an explosion of flame ; 20-foot-radius sphere centered on that point"
+  },
+  {
+   "n": 6,
+   "texte": "Sont touchés tous les êtres qui sont dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in a 20-foot-radius sphere"
+  },
+  {
+   "n": 7,
+   "texte": "Chaque être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "dexterity saving throw"
+  },
+  {
+   "n": 8,
+   "texte": "Le feu brûle ceux qui sont dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "8d6 fire damage on a failed save (moyenne 28)"
+  },
+  {
+   "n": 9,
+   "texte": "Celui qui s'en garde n'est brûlé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "or half as much damage on a successful one"
+  },
+  {
+   "n": 10,
+   "texte": "Le feu se répand derrière les obstacles : il emplit toute la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "ampleur"
+   ],
+   "jeu": "The fire spreads around corners"
+  },
+  {
+   "n": 11,
+   "texte": "Le feu embrase ce qui peut brûler dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "It ignites flammable objects in the area"
+  },
+  {
+   "n": 12,
+   "texte": "Sauf ce qu'un être porte sur lui ou tient.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that aren't being worn or carried"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Instantaneous"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut une petite boule de guano de chauve-souris et de soufre.",
+   "devenir": "manque",
+   "manque": "mots à trouver : « guano » et « soufre » ne sont pas au lexique fermé (RP-04 ; « chauvesouris » y est, mais ne nomme pas la matière). Sans mot qui nomme l'objet, pas de composante (charte CP-01) : le cercle de matière n'est pas tracé, et l'incantation reste seule dans la pile (RC-29).",
+   "jeu": "M : A tiny ball of bat guano and sulfur"
+  },
+  {
+   "n": 17,
+   "texte": "Ce que vaut la boule de guano et de soufre.",
+   "devenir": "manque",
+   "manque": "prix à chercher : la liste d'équipement du SRD 5.1 (dnd5eapi.co, lue le 21 décembre 2026) n'a ni « bat guano » ni « sulfur » (RC-30)",
+   "jeu": "A tiny ball of bat guano and sulfur"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "1 action"
+  },
+  {
+   "n": 19,
+   "texte": "Lancé plus fort, le sort brûle davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "+1d6 par niveau d'emplacement au-dessus du 3e"
+  }
+ ]
+}

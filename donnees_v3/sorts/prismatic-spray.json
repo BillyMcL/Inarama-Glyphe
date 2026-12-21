@@ -1,0 +1,897 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Embruns prismatiques",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 3
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion-2",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-proportion-1",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "longueur",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "ancrage": {
+    "id": "eclat",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "éclat",
+     "couleur"
+    ]
+   },
+   "cercles": [
+    {
+     "id": "rayon-rouge",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "rouge-impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "produit"
+         },
+         "symboles": [
+          {
+           "element": "feu"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "cercle"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "rouge-cosmetique",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "rouge"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rayon-orange",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "orange-impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "produit"
+         },
+         "symboles": [
+          {
+           "element": "Acide sulfurique"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "cercle"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "orange-cosmetique",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "orange"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rayon-jaune",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "jaune-impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "produit"
+         },
+         "symboles": [
+          {
+           "element": "Foudre"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "cercle"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "jaune-cosmetique",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "jaune"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rayon-vert",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "vert-impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "produit"
+         },
+         "symboles": [
+          {
+           "element": "Ammoniac"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "cercle"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "vert-cosmetique",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "vert"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rayon-bleu",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "bleu-impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "produit"
+         },
+         "symboles": [
+          {
+           "element": "Glace"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "cercle"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "bleu-cosmetique",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "bleu"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rayon-indigo",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "indigo-entrave",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 9
+         },
+         "mots": [
+          "entrave"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "indigo-lutte",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "indigo-petrification",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "paralysie",
+          "pétrification"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "indigo-delai",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "délai"
+           ],
+           "unite": "instants"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "indigo-cosmetique",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "indigo"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rayon-violet",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "violet-aveuglement",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 9
+         },
+         "mots": [
+          "aveuglement"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "violet-aveuglement-duree",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3,
+             3
+            ],
+            "operation": "somme"
+           },
+           "unite": "secondes"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "violet-exil",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "exil",
+          "plan"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "violet-delai",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "délai"
+           ],
+           "unite": "instants"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "violet-cosmetique",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "violet"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "rayon-rouge",
+   "vers": "eclat",
+   "mot": "hasard"
+  },
+  {
+   "de": "rayon-orange",
+   "vers": "eclat",
+   "mot": "hasard"
+  },
+  {
+   "de": "rayon-jaune",
+   "vers": "eclat",
+   "mot": "hasard"
+  },
+  {
+   "de": "rayon-vert",
+   "vers": "eclat",
+   "mot": "hasard"
+  },
+  {
+   "de": "rayon-bleu",
+   "vers": "eclat",
+   "mot": "hasard"
+  },
+  {
+   "de": "rayon-indigo",
+   "vers": "eclat",
+   "mot": "hasard"
+  },
+  {
+   "de": "rayon-violet",
+   "vers": "eclat",
+   "mot": "hasard"
+  }
+ ],
+ "source": "Prismatic Spray. Level 7, evocation. Casting time: 1 action. Range: Self. Components: V, S. Duration: Instantaneous. Concentration: no. Eight multicolored rays of light flash from your hand. Each ray is a different color and has a different power and purpose. Each creature in a 60-foot cone must make a dexterity saving throw. For each target, roll a d8 to determine which color ray affects it. 1. Red. The target takes 10d6 fire damage on a failed save, or half as much damage on a successful one. 2. Orange. The target takes 10d6 acid damage on a failed save, or half as much damage on a successful one. 3. Yellow. The target takes 10d6 lightning damage on a failed save, or half as much damage on a successful one. 4. Green. The target takes 10d6 poison damage on a failed save, or half as much damage on a successful one. 5. Blue. The target takes 10d6 cold damage on a failed save, or half as much damage on a successful one. 6. Indigo. On a failed save, the target is restrained. It must then make a constitution saving throw at the end of each of its turns. If it successfully saves three times, the spell ends. If it fails its save three times, it permanently turns to stone and is subjected to the petrified condition. The successes and failures don't need to be consecutive; keep track of both until the target collects three of a kind. 7. Violet. On a failed save, the target is blinded. It must then make a wisdom saving throw at the start of your next turn. A successful save ends the blindness. If it fails that save, the creature is transported to another plane of existence of the GM's choosing and is no longer blinded. (Typically, a creature that is on a plane that isn't its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes.) 8. Special. The target is struck by two rays. Roll twice more, rerolling any 8.",
+ "ressenti": "De la main du lanceur jaillit un éventail de rayons de lumière de toutes les couleurs, sur dix-huit mètres devant lui. Chaque être pris dans le cône est frappé par un rayon, sans que personne choisisse lequel : le rouge le brûle, l'orange le ronge, le jaune le foudroie, le vert l'empoisonne, le bleu le glace, et il en garde au moins la moitié même s'il s'en défend ; l'indigo l'entrave, et s'il ne parvient pas à s'en arracher, le change en pierre pour toujours ; le violet l'aveugle un instant, puis le jette hors de ce monde, sur un autre plan.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "De la main du lanceur jaillissent des rayons de lumière de toutes les couleurs.",
+   "devenir": "écrite",
+   "cercles": [
+    "eclat"
+   ],
+   "jeu": "Eight multicolored rays of light flash from your hand"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort part du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Self ; from your hand"
+  },
+  {
+   "n": 3,
+   "texte": "Chaque rayon a sa couleur, et chaque couleur fait autre chose.",
+   "devenir": "écrite",
+   "cercles": [
+    "rayon-rouge",
+    "rayon-orange",
+    "rayon-jaune",
+    "rayon-vert",
+    "rayon-bleu",
+    "rayon-indigo",
+    "rayon-violet",
+    "rouge-cosmetique",
+    "orange-cosmetique",
+    "jaune-cosmetique",
+    "vert-cosmetique",
+    "bleu-cosmetique",
+    "indigo-cosmetique",
+    "violet-cosmetique"
+   ],
+   "jeu": "Each ray is a different color and has a different power and purpose"
+  },
+  {
+   "n": 4,
+   "texte": "Sont touchés tous les êtres d'un cône de 18 m qui part du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "forme-proportion-2",
+    "forme-proportion-1",
+    "ampleur"
+   ],
+   "jeu": "60-foot cone"
+  },
+  {
+   "n": 5,
+   "texte": "Chaque être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-31",
+   "jeu": "dexterity saving throw"
+  },
+  {
+   "n": 6,
+   "texte": "Chaque être est frappé par un seul rayon, tiré au sort : personne ne choisit lequel.",
+   "devenir": "écrite",
+   "cercles": [
+    "eclat",
+    "rayon-rouge",
+    "rayon-orange",
+    "rayon-jaune",
+    "rayon-vert",
+    "rayon-bleu",
+    "rayon-indigo",
+    "rayon-violet"
+   ],
+   "jeu": "For each target, roll a d8 to determine which color ray affects it"
+  },
+  {
+   "n": 7,
+   "texte": "Le rayon rouge brûle l'être par le feu ; même s'il s'en défend, il en garde la moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "rayon-rouge",
+    "rouge-impact",
+    "rouge-cosmetique"
+   ],
+   "jeu": "10d6 fire damage (35), half as much on a successful save"
+  },
+  {
+   "n": 8,
+   "texte": "Le rayon orange ronge l'être comme un acide ; même s'il s'en défend, il en garde la moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "rayon-orange",
+    "orange-impact",
+    "orange-cosmetique"
+   ],
+   "jeu": "10d6 acid damage (35), half as much on a successful save"
+  },
+  {
+   "n": 9,
+   "texte": "Le rayon jaune foudroie l'être ; même s'il s'en défend, il en garde la moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "rayon-jaune",
+    "jaune-impact",
+    "jaune-cosmetique"
+   ],
+   "jeu": "10d6 lightning damage (35), half as much on a successful save"
+  },
+  {
+   "n": 10,
+   "texte": "Le rayon vert empoisonne l'être ; même s'il s'en défend, il en garde la moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "rayon-vert",
+    "vert-impact",
+    "vert-cosmetique"
+   ],
+   "jeu": "10d6 poison damage (35), half as much on a successful save"
+  },
+  {
+   "n": 11,
+   "texte": "Le rayon bleu glace l'être ; même s'il s'en défend, il en garde la moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "rayon-bleu",
+    "bleu-impact",
+    "bleu-cosmetique"
+   ],
+   "jeu": "10d6 cold damage (35), half as much on a successful save"
+  },
+  {
+   "n": 12,
+   "texte": "Le rayon indigo entrave l'être.",
+   "devenir": "écrite",
+   "cercles": [
+    "rayon-indigo",
+    "indigo-entrave",
+    "indigo-cosmetique"
+   ],
+   "jeu": "restrained"
+  },
+  {
+   "n": 13,
+   "texte": "À chaque instant, l'être entravé lutte contre l'entrave.",
+   "devenir": "écrite",
+   "cercles": [
+    "indigo-lutte"
+   ],
+   "jeu": "constitution saving throw at the end of each of its turns"
+  },
+  {
+   "n": 14,
+   "texte": "S'il l'emporte trois fois, il est délivré et le sort prend fin.",
+   "devenir": "non écrite",
+   "regle": "RE-06",
+   "jeu": "If it successfully saves three times, the spell ends"
+  },
+  {
+   "n": 15,
+   "texte": "S'il cède trois fois, il est changé en pierre, pour toujours ; cela ne peut venir qu'au bout de trois instants au moins.",
+   "devenir": "écrite",
+   "cercles": [
+    "indigo-petrification",
+    "indigo-delai"
+   ],
+   "jeu": "If it fails its save three times, it permanently turns to stone (petrified)"
+  },
+  {
+   "n": 16,
+   "texte": "Les réussites et les échecs n'ont pas à se suivre : on les compte jusqu'à en avoir trois d'une sorte.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "keep track of both until the target collects three of a kind"
+  },
+  {
+   "n": 17,
+   "texte": "Le rayon violet aveugle l'être, jusqu'au début du tour suivant du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "rayon-violet",
+    "violet-aveuglement",
+    "violet-aveuglement-duree",
+    "violet-cosmetique"
+   ],
+   "jeu": "blinded ; until the start of your next turn (6 s)"
+  },
+  {
+   "n": 18,
+   "texte": "L'être aveuglé fait alors un jet de sauvegarde de Sagesse ; s'il le réussit, il recouvre la vue.",
+   "devenir": "non écrite",
+   "regle": "NE-31",
+   "jeu": "wisdom saving throw ; a successful save ends the blindness"
+  },
+  {
+   "n": 19,
+   "texte": "S'il échoue, il est jeté sur un autre plan, un instant plus tard, et n'est plus aveugle.",
+   "devenir": "écrite",
+   "cercles": [
+    "violet-exil",
+    "violet-delai",
+    "violet-aveuglement-duree"
+   ],
+   "jeu": "transported to another plane of existence ; no longer blinded"
+  },
+  {
+   "n": 20,
+   "texte": "Le plan où il arrive ne dépend pas du sort : d'ordinaire, l'être qui n'est pas chez lui y retourne, les autres sont jetés sur le plan astral ou éthéré.",
+   "devenir": "non écrite",
+   "regle": "RN-13",
+   "jeu": "of the GM's choosing ; typically banished home, or cast into the Astral or Ethereal planes"
+  },
+  {
+   "n": 21,
+   "texte": "Parfois, un être est frappé par deux rayons.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "8. Special. The target is struck by two rays. Roll twice more, rerolling any 8"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Instantaneous"
+  },
+  {
+   "n": 23,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 24,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 25,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "1 action"
+  }
+ ]
+}

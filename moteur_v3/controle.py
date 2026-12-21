@@ -19,6 +19,7 @@ from dataclasses import dataclass, asdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tables as T                                        # noqa: E402
+import alde_v3                                            # noqa: E402
 from glyphe import (FORMAT, parcourir, formes_tracees, valeur_d_un_nombre, exception_valide,   # noqa: E402
                     nom_critere, est_medaillon, est_petite_pile, est_complexe, liste, repere_sous_glyphe)
 
@@ -334,7 +335,7 @@ class Controle:
         if crit == "cible" and sorte != "barrieres":
             self.add(REFUS, "RC-05", ch, "la valeur d'une Cible est de la sorte « barrieres »")
         if crit == "forme" and dans_la_pile and sorte != "silhouette":
-            self.add(AVERT, "charte F-06 (proposition)", ch, "la valeur du cercle Forme est la silhouette de sa primitive : sorte « silhouette » proposée, à valider")
+            self.add(REFUS, "charte F-06", ch, "la valeur du cercle Forme est la silhouette de sa primitive : sorte « silhouette »")
         if crit == "interaction" and not (sorte in ("degre", "attente", "au_lancement")
                                           or (sorte in ("vide", "plein") and isinstance(v, dict) and v.get("nature") == "degre")):
             self.add(REFUS, "RC-42", ch, "l'Interaction est un degré")
@@ -356,7 +357,7 @@ class Controle:
         if s == "barrieres" and crit != "cible":
             self.add(REFUS, "RC-05", ch, f"{dans} : la sorte « barrieres » est réservée à la Cible")
         if s == "silhouette" and crit != "forme":
-            self.add(REFUS, "charte F-06 (proposition)", ch, f"{dans} : la sorte « silhouette » est réservée à la Forme")
+            self.add(REFUS, "charte F-06", ch, f"{dans} : la sorte « silhouette » est réservée à la Forme")
         if s in ("vide", "plein"):
             if v.get("nature") not in ("degre", "nombre"):
                 self.add(REFUS, "RF-12 (Q16)", ch, f"{dans} {s} : « nature » vaut « degre » ou « nombre »")
@@ -384,7 +385,9 @@ class Controle:
                 self.add(REFUS, "RA-19", ch, f"{dans} : le plancher ({bas}) doit être sous le plafond ({haut})")
         elif s == "attente":
             a = v.get("ancienne")
-            if not isinstance(a, dict) or a.get("sorte") in (None, "attente", "au_lancement"):
+            if "ancienne" not in v:
+                self.add(AVERT, "RC-30, RC-45", ch, f"{dans} : valeur en attente, sans valeur d'aujourd'hui : le moteur ne trace aucune forme (une clause « manque » doit le dire)")
+            elif not isinstance(a, dict) or a.get("sorte") in (None, "attente", "au_lancement"):
                 self.add(REFUS, "RC-45 (Q15)", ch, f"{dans} : « ancienne » est une valeur complète (sorte et formes)")
             else:
                 self.une_valeur(a, crit, ch, f"{dans} › ancienne")
@@ -401,7 +404,7 @@ class Controle:
             if _virgule(f):
                 self.add(REFUS, "RF-11", ch, f"{dans} : silhouette {f} : jamais de virgule")
             elif f != "plein" and not (_entier(f) and f in T.FORMES_PREMIERES):
-                self.add(REFUS, "charte F-06 (proposition)", ch, f"{dans} : silhouette « {f} » : une forme première ou « plein »")
+                self.add(REFUS, "charte F-06", ch, f"{dans} : silhouette « {f} » : une forme première ou « plein »")
         elif s == "au_lancement":
             self.add(AVERT, "RF-09 (C9)", ch, f"{dans} : valeur fixée au lancement : aucun signe n'est encore choisi, le moteur ne la dessinera pas")
         else:
@@ -516,6 +519,9 @@ class Controle:
                 self.add(AVERT, "charte G-27", ch, f"{ou} : « {mot} » est écrit autrement qu'au lexique (« {n.lower()} »)")
             if n in T.PROVISOIRES_A_CHOISIR:
                 self.add(PROV, "annexe B", ch, f"{ou} : {T.PROVISOIRES_A_CHOISIR[n]}")
+        if n in alde_v3.HOMOGRAPHES:
+            autres = ", ".join(f"« {x.lower()} »" for x in alde_v3.HOMOGRAPHES[n])
+            self.add(AVERT, "RG-16 bis", ch, f"{ou} : « {mot} » a le même dessin en Alde que {autres} (transcription provisoire)")
         return n
 
     def mots(self, o):

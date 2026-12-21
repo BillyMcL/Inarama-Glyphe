@@ -104,8 +104,11 @@
        "id": "fin",
        "critere": "condition",
        "valeur": {
-        "sorte": "plein",
-        "nature": "nombre"
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
        },
        "mots": [
         "tantque",

@@ -162,6 +162,50 @@ def regles_montrees(g, objets):
     return r
 
 
+def tableau_bases(m):
+    """RG-21 à RG-23 : pour chaque cercle, la base choisie, ce qui est posé sur ses emplacements, et pourquoi."""
+    lignes = []
+    for cid, place, d, traits, rin, rout in m.dispositions:
+        elems = ", ".join(d.elements or []) or "rien"
+        lignes.append(f"<tr><td><code>{E(cid)}</code></td><td>{E(place)}</td><td>{d.base}</td><td>{E(elems)}</td><td>{E(d.raison)}</td></tr>")
+    return ("<h2>Les bases de disposition (RG-21 à RG-23)</h2><p class='ref'>Pour chaque cercle : la base choisie (la base b divise le "
+            "cercle en 2b emplacements, le premier au nord), ce qui occupe ses emplacements (angles en degrés, 90 = nord, 0 = est), "
+            "et pourquoi cette base.</p><table><tr><th>cercle</th><th>place</th><th>base</th><th>emplacements occupés</th><th>raison</th></tr>"
+            + "".join(lignes) + "</table>")
+
+
+def tableau_tailles(m):
+    """RG-26 : pour chaque cercle, sa taille et ce qui l'a fixée (chaque raison qui l'a fait grandir, dans l'ordre)."""
+    lignes = []
+    vus = set()
+    for cid, place, d, traits, rin, rout in m.dispositions:
+        if cid in vus:
+            continue
+        vus.add(cid)
+        c = m.cercles.get(cid)
+        etapes = getattr(c, "tailles", []) if c is not None else []
+        quoi = " → ".join(f"{r:g} : {t}" for r, t in etapes) or "—"
+        fixe = etapes[-1][1] if etapes else "—"
+        lignes.append(f"<tr><td><code>{E(cid)}</code></td><td>{E(place)}</td><td>{rin:.0f}</td><td>{rout:.0f}</td>"
+                      f"<td><b>{E(fixe)}</b><br><span class='ref'>{E(quoi)}</span></td></tr>")
+    piles = []
+    for p in m.pile.toutes_les_piles():
+        if p.id is not None and not p.principal:
+            piles.append(f"<li><code>{E(p.id)}</code> : rayon de la pile {p.r_pile:.0f}, encombrement {p.r_total:.0f} (la somme de ses anneaux)</li>")
+    return ("<h2>Les tailles (RG-26)</h2><p class='ref'>Rayon du cercle intérieur (où sont inscrites les formes, où passe le trait "
+            "d'une étiquette) et rayon extérieur. En gras, ce qui a fixé la taille ; dessous, chaque raison qui l'a fait grandir, dans "
+            "l'ordre (rayon atteint : raison). Un cercle prend la plus petite taille où ses formes et son écriture se lisent.</p>"
+            "<table><tr><th>cercle</th><th>place</th><th>r. intérieur</th><th>r. extérieur</th><th>ce qui l'a fixée</th></tr>"
+            + "".join(lignes) + "</table>" + (("<h3>Les piles secondaires</h3><ul>" + "".join(piles) + "</ul>") if piles else ""))
+
+
+def liste_bandeaux(m):
+    if not m.bandeaux_etiquette:
+        return "<h3>Étiquettes passées en bandeau (RG-25)</h3><p>Aucune.</p>"
+    return ("<h3>Étiquettes passées en bandeau (RG-25)</h3><ul>"
+            + "".join(f"<li><code>{E(i)}</code> : {E(q)}</li>" for i, q in m.bandeaux_etiquette) + "</ul>")
+
+
 TETE = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{titre}</title><style>
 body {{ margin:0; background:#E7EAE6; color:#1D2327; font-family:"Segoe UI",system-ui,sans-serif; font-size:15px; line-height:1.45 }}
 .wrap {{ max-width:1180px; margin:auto; padding:24px; display:grid; gap:18px }}
@@ -188,7 +232,7 @@ def page(cle, nom, montre, glyphes, res, sortie):
     bilan = []
     for chemin, g in glyphes:
         base = os.path.splitext(os.path.basename(chemin))[0]
-        svg, cs_moteur, ctl = dessiner(g)
+        svg, cs_moteur, ctl, mot = dessiner(g, avec_moteur=True)
         sans, avec = CD.resume(ctl)
         open(os.path.join(sortie, base + ".svg"), "w", encoding="utf-8").write(svg)
         cs_controle = controler(g)
@@ -239,16 +283,22 @@ def page(cle, nom, montre, glyphes, res, sortie):
                    + "<h3>Le contrôle du format</h3>" + ("<ul>" + "".join(lk) + "</ul>" if lk else "<p>Aucun constat.</p>"))
         ld = "".join(f"<li class='refus'><b>[{E(c)} · {E(r)}]</b> {E(msg)}</li>" for c, r, msg, e in sans)
         le = "".join(f"<li><b>[{E(c)} · {E(r)}]</b> {E(msg)}<br><i>expliqué : {E(e)}</i></li>" for c, r, msg, e in avec)
+        out.append(tableau_bases(mot) + liste_bandeaux(mot) + tableau_tailles(mot))
         out.append("<h2>Le contrôle du dessin</h2>"
                    f"<p class='ref'>Il mesure le dessin produit (textes traversés ou touchés par un trait, textes hors de leur bande, "
                    f"chevauchements, textes cachés, liens qui ne touchent pas ou qui passent au-dessus d'un satellite, écriture plus petite "
-                   f"que {CD.SEUIL_AK} (60 % de celle des anneaux), annotations en diagonale, mots de cercle vide le long d'une forme). "
+                   f"que {CD.SEUIL_AK} (75 % de celle des anneaux), annotations hors des points cardinaux, mots de cercle vide le long d'une "
+                   f"forme, pointes de polygone cachées (RG-24), copies hors de leur base ou non symétriques (RG-21, RG-23)). "
                    f"Planche rendue : {'oui' if not sans else 'NON'}.</p>"
                    + (f"<p><b>Lignes sans explication ({len(sans)}) :</b></p><ul>{ld}</ul>" if sans else "<p>Aucune ligne sans explication.</p>")
                    + (f"<p><b>Lignes expliquées par un conflit réel entre deux règles ({len(avec)}) :</b></p><ul>{le}</ul>" if avec else ""))
         bilan.append({"fichier": base, "forme": g.get("forme"), "refus": len(refus), "moteur": cs_moteur,
                       "dessin_sans": [list(x) for x in sans], "dessin_avec": [list(x) for x in avec],
-                      "controle": [(c.niveau, c.regle, c.message) for c in cs_controle]})
+                      "controle": [(c.niveau, c.regle, c.message) for c in cs_controle],
+                      "bases": [(cid, place, d.base, d.elements, d.raison) for cid, place, d, tr, ri, ro in mot.dispositions],
+                      "tailles": {cid: (round(ri, 1), round(ro, 1), getattr(mot.cercles.get(cid), "tailles", []))
+                                  for cid, place, d, tr, ri, ro in mot.dispositions},
+                      "bandeaux": mot.bandeaux_etiquette})
     # l'écrivain et le relecteur
     e, r = (res or {}).get("ecrivain") or {}, (res or {}).get("relecteur") or {}
     par = {}
@@ -288,8 +338,9 @@ def index(sortie, ordre, noms, bilans, res):
                       f"<td>{len(e.get('doutes', []))}</td><td>{cnt.get('erreur certaine', 0)}</td><td>{cnt.get('erreur possible', 0)}</td>"
                       f"<td>{cnt.get('manque', 0)}</td><td>{cnt.get(QUESTION, 0)}</td></tr>")
     html_ = (TETE.format(titre="Refonte du moteur : les planches de l'étape 3")
-             + "<h1>Refonte du moteur : les planches de l'étape 3</h1><p>Écriture déclarée, nouveau moteur. Le rapport à lire en premier est "
-               "<code>refonte_moteur\\rapport.md</code>.</p><table><tr><th>sort</th><th>ce qu'il montre</th><th>formes</th><th>dessiné</th>"
+             + "<h1>Refonte du moteur : les planches de l'étape 3</h1><p>Écriture déclarée, nouveau moteur, second tour de correction du "
+               "dessin (22 décembre). À lire en premier : <code>refonte_moteur\\correction_dessin_2.md</code> ; les questions d'encodage "
+               "attendent dans <code>refonte_moteur\\rapport.md</code>.</p><table><tr><th>sort</th><th>ce qu'il montre</th><th>formes</th><th>dessiné</th>"
                "<th>constats du moteur</th><th>contrôle du dessin (sans explication / expliquées)</th><th>doutes de l'écrivain</th><th>erreurs certaines</th><th>erreurs possibles</th><th>manques</th>"
                "<th>questions</th></tr>" + "".join(lignes) + "</table></div></body></html>")
     open(os.path.join(sortie, "index.html"), "w", encoding="utf-8").write(html_)

@@ -13,7 +13,11 @@ Pour chaque glyphe, il liste :
   7. toute annotation posée en diagonale, avec sa raison (RG-12) ;
   8. tout mot de cercle vide qui court le long du tracé d'une forme, parallèle à lui (RG-18) ;
   9. toutes formes trop serrées dans leur cercle (une tache noire) (RS-06) ; et tout trait d'orbite peint sur un satellite ;
- 10. toute forme cachée en partie sous la pièce de papier d'une étiquette de son propre cercle (RT-03 bis).
+ 10. toute forme cachée en partie sous la pièce de papier d'une étiquette de son propre cercle (RT-03 bis) ;
+ 11. toute pointe de polygone cachée : ses deux côtés ne se voient pas sur 8 unités depuis le sommet (RG-24, demandé par
+     l'utilisateur le 22 décembre : « tout sommet de forme caché par un satellite ») ;
+ 12. toute copie d'annotation hors des emplacements de sa base (RG-21), et tout groupe de copies qui n'est pas symétrique
+     par rapport à l'axe vertical (RG-23).
 Un objet du dessin peut porter une explication pour un contrôle (« expl ») : c'est un conflit réel entre deux règles, que le
 moteur a dû trancher en le disant ; la ligne est alors donnée avec son explication.
 
@@ -23,6 +27,7 @@ import math
 from collections import defaultdict
 
 import geometrie as G
+import bases as B
 
 SEUIL_AK = 0.15        # taille d'écriture minimale : 75 % de celle des anneaux (0,2) ; une syllabe y fait 13,4 unités de haut, marques comprises
 CELLULE = 8.0
@@ -127,8 +132,9 @@ def controler(geo):
         if t.get("annotation") and t.get("centre") is not None:
             e = min(abs((t["centre"] - c + 180) % 360 - 180) for c in (0, 90, 180, 270))
             if e > 22.5:
+                deja = (t.get("expl") or {}).get("diagonale")
                 ajouter("diagonale", "RG-12", f"{_texte(t)} : posée à {t['centre'] % 360:.0f}°, hors des points cardinaux"
-                        + (f" — raison donnée par le moteur : {t['raison']}" if t.get("raison") else " — sans raison donnée"), t)
+                        + ("" if deja else (f" — raison donnée par le moteur : {t['raison']}" if t.get("raison") else " — sans raison donnée")), t)
 
     # 3 : deux textes qui se chevauchent (visibles tous les deux)
     boites = [(G.boite_zone(t["hull"]), t) for t in textes]
@@ -196,6 +202,53 @@ def controler(geo):
                 ajouter("masque", "RA-06" if p.get("quoi") == "angle complet" else "RT-03 bis, RS-06",
                         f"{quoi} de « {p.get('id')} » cache une partie de ses formes", p)
                 break
+
+    # 11 : RG-24 : la pointe d'un polygone se voit (ses deux côtés, sur 8 unités depuis le sommet)
+    for s in [it for it in geo if it["t"] == "sommets"]:
+        for a, vx, vy, d1, d2 in s["pts"]:
+            couv, caches = None, 0
+            for dx, dy in (d1, d2):
+                vu = 0
+                for k in range(9):
+                    x, y = vx + dx * k, vy + dy * k
+                    p = vis.recouvert_par(x, y, s["ordre"], marge=0.0)
+                    if p is None:
+                        vu += 1
+                    elif couv is None:
+                        couv = p
+                if vu < 3:
+                    caches += 1
+            p0 = vis.recouvert_par(vx, vy, s["ordre"], marge=0.0)
+            if p0 is not None:                       # le sommet lui-même est couvert : la pointe ne se lit plus
+                caches, couv = 2, p0
+            if caches == 2 and couv is not None:
+                q = couv.get("quoi")
+                expl = None
+                if q == "bandeau d'angle complet":
+                    expl = "RA-06 : l'angle complet s'écrit en bandeau et les formes s'arrêtent à son bord"
+                elif q == "lien":
+                    expl = ("RL-04, RS-02 bis : le lien passe par-dessus les étages plus bas que le sien ; il tient son axe (RG-08) et la "
+                            "forme ne tourne pas (RG-15)")
+                elif any(abs((a - x + 180) % 360 - 180) < 1.0 for x in s.get("inevitables", ())):
+                    expl = s.get("raison_inevitables")
+                ajouter("sommet", "RG-24", f"la pointe à {a:.0f}° de « {s['id']} » est cachée par {_nom(couv)}",
+                        {"expl": {"sommet": expl}} if expl else None)
+
+    # 12 : RG-21, RG-23 : chaque copie sur un emplacement de sa base ; les copies d'un groupe symétriques par rapport à l'axe vertical
+    groupes = defaultdict(list)
+    for t in textes:
+        if t.get("base") is None:
+            continue
+        e = t["emplacement"]
+        hors = min(abs((e - x + 180) % 360 - 180) for x in B.emplacements(t["base"])) > 0.5
+        if hors or abs((t["centre"] - e + 180) % 360 - 180) > 0.5:
+            ajouter("base", "RG-21", f"{_texte(t)} : posée à {t['centre']:.0f}°, hors des emplacements de sa base {t['base']}", t)
+        groupes[t.get("groupe")].append(t)
+    for gr, ts in groupes.items():
+        angs = [t["emplacement"] for t in ts]
+        if len(B.symetrique(angs)) != len(angs):
+            ajouter("symetrie", "RG-23", f"{_texte(ts[0])} : ses copies ({', '.join(f'{x:.0f}°' for x in sorted(angs))}) ne sont pas "
+                    "symétriques par rapport à l'axe vertical", ts[0])
 
     # 8 : mots de cercle vide le long d'une forme
     formes = [it for it in geo if it["t"] == "trait" and it.get("quoi") == "forme" and it["forme"] == "seg"]

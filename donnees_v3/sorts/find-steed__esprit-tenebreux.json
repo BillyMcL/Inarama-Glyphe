@@ -96,99 +96,101 @@
    "critere": "impact",
    "cercles": [
     {
-     "id": "appel",
-     "valeur": {
-      "sorte": "plein",
-      "nature": "degre"
-     },
-     "mots": [
-      "appel"
-     ],
-     "satellites": [
+     "id": "etre",
+     "etages": [
       {
-       "type": "complexe",
-       "id": "etre",
-       "anneaux": [
+       "critere": "durée",
+       "cercles": [
         {
-         "critere": "durée",
-         "cercles": [
+         "id": "sejour",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "puissance",
+          "monture"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "langue",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 3
+         },
+         "mots": [
+          "langue"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "injonction",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 7
+         },
+         "mots": [
+          "injonction"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "quantité",
+       "cercles": [
+        {
+         "id": "nombre-de-montures",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "angles": [
           {
-           "id": "sejour",
-           "valeur": {
-            "sorte": "plein",
-            "nature": "nombre"
-           }
+           "mot": "plafond",
+           "porte": "forme"
           }
          ]
-        },
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
         {
-         "critere": "impact",
-         "cercles": [
-          {
-           "id": "puissance",
-           "valeur": {
-            "sorte": "nombre",
-            "formes": [
-             1
-            ],
-            "operation": "somme"
-           },
-           "mots": [
-            "puissance",
-            "monture"
-           ]
-          }
-         ]
-        },
-        {
-         "critere": "impact",
-         "cercles": [
-          {
-           "id": "langue",
-           "valeur": {
-            "sorte": "degre",
-            "forme": 3
-           },
-           "mots": [
-            "langue"
-           ]
-          }
-         ]
-        },
-        {
-         "critere": "impact",
-         "cercles": [
-          {
-           "id": "injonction",
-           "valeur": {
-            "sorte": "degre",
-            "forme": 7
-           },
-           "mots": [
-            "injonction"
-           ]
-          }
-         ]
-        },
-        {
-         "critere": "quantité",
-         "cercles": [
-          {
-           "id": "nombre-de-montures",
-           "valeur": {
-            "sorte": "nombre",
-            "formes": [
-             1
-            ],
-            "operation": "somme"
-           },
-           "angles": [
-            {
-             "mot": "plafond",
-             "porte": "forme"
-            }
-           ]
-          }
+         "id": "appel",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "appel"
          ]
         }
        ]

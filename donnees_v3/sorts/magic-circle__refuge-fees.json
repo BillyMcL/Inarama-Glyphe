@@ -135,8 +135,8 @@
     {
      "id": "barriere",
      "valeur": {
-      "sorte": "plein",
-      "nature": "degre"
+      "sorte": "degre",
+      "forme": 9
      },
      "mots": [
       "barrière"
@@ -397,10 +397,12 @@
   },
   {
    "n": 11,
-   "texte": "Si elle cherche à y entrer par téléportation, ou en passant par un autre plan, le refuge lui résiste, et elle doit le forcer.",
-   "devenir": "non écrite",
-   "regle": "RN-03",
-   "jeu": "If the creature tries to use teleportation or interplanar travel to do so : la téléportation forcée hors de Cercle magique"
+   "texte": "Si elle cherche à y entrer par téléportation, ou en passant par un autre plan, le refuge lui résiste, et elle doit le forcer ; c'est très difficile.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere"
+   ],
+   "jeu": "If the creature tries to use teleportation or interplanar travel to do so, it must first succeed on a charisma saving throw : degré 9, une échappatoire très difficile (RD-04)"
   },
   {
    "n": 12,

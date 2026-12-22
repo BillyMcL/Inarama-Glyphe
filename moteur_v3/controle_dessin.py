@@ -20,6 +20,9 @@ Pour chaque glyphe, il liste :
      de ses pointes se voient ou se devinent, RG-24 précisée) ou quand un angle complet la recouvre (RA-08) ;
  12. toute copie d'annotation hors des emplacements de sa base (RG-21), et tout groupe de copies qui n'est pas symétrique
      par rapport à l'axe vertical (RG-23).
+ 13. tout 1 ou tout 2 rendu illisible par un trait d'orbite ou un lien qui suit un de ses bras et le recouvre (RL-04, règle de
+     l'utilisateur du 23 décembre) : la forme passe au-dessus, et le trait d'orbite prend le tracé d'un lien. Une forme que le
+     lien ne fait que couper se lit encore : elle ne compte pas.
 Un objet du dessin peut porter une explication pour un contrôle (« expl ») : c'est un conflit réel entre deux règles, que le
 moteur a dû trancher en le disant ; la ligne est alors donnée avec son explication.
 
@@ -211,6 +214,14 @@ def controler(geo):
     # 11 : RG-24 : la pointe d'un polygone se voit (ses deux côtés, sur 8 unités depuis le sommet) ; RG-24 précisée : une pointe
     # cachée se devine quand ses deux côtés se voient ; elle est expliquée tant que sa forme se reconnaît (la moitié au moins de ses
     # pointes se voient ou se devinent) ; RA-08 : un angle complet peut recouvrir des sommets
+    repeints = [it for it in geo if it["t"] == "trait" and it.get("dessus") and it["forme"] == "seg"]
+
+    def recouvert(x, y, s):                     # RL-04 : ce qui est repeint au-dessus d'un lien se voit
+        p = vis.recouvert_par(x, y, s["ordre"], marge=0.0)
+        if p is not None and p.get("quoi") in ("lien", "trait d'orbite") and any(
+                r["id"] == s["id"] and G.dist_point_segment(x, y, r["x1"], r["y1"], r["x2"], r["y2"]) < 0.8 for r in repeints):
+            return None
+        return p
     for s in [it for it in geo if it["t"] == "sommets"]:
         formes = s.get("formes") or [(0, len(s["pts"]))] * len(s["pts"])
         constats = []
@@ -224,14 +235,14 @@ def controler(geo):
                 vu = 0
                 for k in range(9):
                     x, y = vx + dx * k, vy + dy * k
-                    p = vis.recouvert_par(x, y, s["ordre"], marge=0.0)
+                    p = recouvert(x, y, s)
                     if p is None:
                         vu += 1
                     elif couv is None:
                         couv = p
                 if vu < 3:
                     caches += 1
-            p0 = vis.recouvert_par(vx, vy, s["ordre"], marge=0.0)
+            p0 = recouvert(vx, vy, s)
             if p0 is not None:                       # le sommet lui-même est couvert : la pointe ne se lit plus
                 caches, couv = 2, p0
             if caches == 2 and couv is not None:
@@ -256,7 +267,7 @@ def controler(geo):
             if q == "bandeau d'angle complet":
                 expl = ("RA-08 : un angle complet peut recouvrir les sommets des formes, c'est voulu ; RA-06 : les formes s'arrêtent "
                         "au bord de son bandeau")
-            elif q == "lien":
+            elif q in ("lien", "trait d'orbite"):
                 expl = ("RL-04, RS-02 bis : le lien passe par-dessus les étages plus bas que le sien ; il tient son axe (RG-08) et la "
                         "forme ne tourne pas (RG-15)")
             elif devine:
@@ -284,6 +295,38 @@ def controler(geo):
         if len(B.symetrique(angs)) != len(angs):
             ajouter("symetrie", "RG-23", f"{_texte(ts[0])} : ses copies ({', '.join(f'{x:.0f}°' for x in sorted(angs))}) ne sont pas "
                     "symétriques par rapport à l'axe vertical", ts[0])
+
+    # 13 : RL-04 : un trait de 1 ou un bras de 2 que recouvre un trait d'orbite, un côté de polygone ou un lien, alors que rien d'autre
+    # ne le cache et qu'il n'est pas repeint au-dessus
+    bandes = [p for p in geo if p["t"] == "papier" and p.get("quoi") in ("lien", "trait d'orbite")]
+    simples = [it for it in geo if it["t"] == "trait" and it.get("quoi") == "forme" and it.get("simple") and not it.get("dessus")]
+    droits = [it for it in geo if it["t"] == "trait" and it["forme"] == "seg" and it.get("quoi") in ("trait d'orbite", "côté de polygone", "lien")]
+    for f in simples:
+        L = math.hypot(f["x2"] - f["x1"], f["y2"] - f["y1"])
+        n = max(8, int(L))
+        paralleles = [o for o in droits if abs((f["x2"] - f["x1"]) * (o["y2"] - o["y1"]) - (f["y2"] - f["y1"]) * (o["x2"] - o["x1"]))
+                      < 0.03 * L * (math.hypot(o["x2"] - o["x1"], o["y2"] - o["y1"]) or 1)]
+        siens = [r for r in repeints if r["id"] == f["id"]]
+        cache, par, vue, suivi = 0, None, 0, 0
+        axe = [p for p in bandes if abs((f["x2"] - f["x1"]) * (p["pts"][1][1] - p["pts"][0][1]) - (f["y2"] - f["y1"]) * (p["pts"][1][0] - p["pts"][0][0]))
+               < 0.05 * L * math.dist(p["pts"][0], p["pts"][1])]
+        for k in range(n + 1):
+            x, y = f["x1"] + (f["x2"] - f["x1"]) * k / n, f["y1"] + (f["y2"] - f["y1"]) * k / n
+            dessus = [p for p in bandes if p["ordre"] > f["ordre"] and G.couvre(p, x, y, 0.3)]
+            droit = [o for o in paralleles if o["ordre"] > f["ordre"] and G.dist_point_segment(x, y, o["x1"], o["y1"], o["x2"], o["y2"]) < 1.2]
+            if any(p["ordre"] > f["ordre"] and p.get("quoi") not in ("lien", "trait d'orbite") and G.couvre(p, x, y)
+                   for p in vis.grille.get((int(math.floor(x / CELLULE)), int(math.floor(y / CELLULE))), ())):
+                continue
+            vue += 1
+            if not dessus and not droit:
+                continue
+            if dessus and not droit and any(G.dist_point_segment(x, y, r["x1"], r["y1"], r["x2"], r["y2"]) < 0.8 for r in siens):
+                continue
+            cache += 1
+            suivi += 1 if droit or any(p in axe for p in dessus) else 0
+            par = (dessus or droit)[0]
+        if suivi * L / n >= 6 or (cache * L / n >= 6 and cache >= 0.6 * vue):
+            ajouter("cache-forme", "RL-04", f"le trait de « {f['id']} » (un 1 ou un 2) est caché sur {cache * L / n:.0f} unités par {_nom(par)}")
 
     # 8 : mots de cercle vide le long d'une forme
     formes = [it for it in geo if it["t"] == "trait" and it.get("quoi") == "forme" and it["forme"] == "seg"]

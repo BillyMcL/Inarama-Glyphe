@@ -1021,10 +1021,9 @@
   {
    "n": 27,
    "texte": "Le tourbillon est au centre de la zone.",
-   "devenir": "manque",
-   "manque": "une règle pour placer la Forme d'une orbite dans la zone de la pile (« centre » n'est pas non plus au lexique)",
-   "jeu": "in the center of the area",
-   "_question": "une règle qui manque : où se tient la Forme portée par un cercle d'orbite, quand elle n'a pas de Localisation ?"
+   "devenir": "non écrite",
+   "regle": "RC-17",
+   "jeu": "in the center of the area (une Forme en orbite, sans Localisation, se tient au centre de la zone du sort : RC-17, 23 décembre)"
   },
   {
    "n": 28,
@@ -1048,10 +1047,9 @@
   {
    "n": 30,
    "texte": "Sa pointe est en bas, et large d'un mètre et demi.",
-   "devenir": "manque",
-   "manque": "une règle pour un cône à la pointe coupée : la Forme du cône n'a que deux rapports, la hauteur et le rayon (RC-12, charte F-01, F-06) ; aucun ne dit la largeur de la pointe, ni de quel côté elle est",
-   "jeu": "5 feet wide at the base",
-   "_question": "une règle qui manque : comment dire la pointe d'un cône, sa largeur et son côté ?"
+   "devenir": "non écrite",
+   "regle": "RC-12",
+   "jeu": "5 feet wide at the base (on n'écrit ni l'angle ni la pointe d'un cône : RC-12, 23 décembre)"
   },
   {
    "n": 31,

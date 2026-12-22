@@ -658,7 +658,21 @@ class Moteur:
                 a.porteur.paires_liees.append((a.id, b.id))
                 if l.get("egaux") is True:
                     w = 2 * largeur(unites([l.get("mot", "")]), AK_LIEN) + 12
-                    a.porteur.liens_egaux.append((a.id, b.id, w))
+                    a.porteur.liens_egaux.append((a.id, b.id, w, 0.0))
+                # RL-04 (23 décembre) : un bras d'un 1 ou d'un 2 du cercle porteur, dans l'axe de ce lien (les deux satellites sont à
+                # l'ouest et à l'est, RG-07), serait caché tout du long : il passe au-dessus, et le mot garde sa place à côté de lui.
+                # Une croix que le lien ne fait que couper (en diagonale) se lit encore : rien ne change (l'utilisateur, 23 décembre)
+                bras = angles_bras(a.porteur.val.spec)
+                dans_l_axe = any(min(ecart(x, 0), ecart(x, 180)) < 3 for x in bras)
+                coupe = [x for x in bras if min(ecart(x, 0), ecart(x, 180)) >= 3]
+                l["_large"] = dans_l_axe and l.get("egaux") is not True
+                if l["_large"]:
+                    w, moitie = largeur(unites([l.get("mot", "")]), AK_LIEN) + 2 * MARGE_MOT, 0.0
+                    if coupe:                      # la forme partage le lien en deux : une copie du mot de chaque côté (RG-27)
+                        t_ = min(abs(math.tan(math.radians(x))) for x in coupe)
+                        demi = LARGEUR_LIEN / max(t_, 0.2) + EP_S + MARGE
+                        w, moitie = 2 * (w + demi), w + demi
+                    a.porteur.liens_egaux.append((a.id, b.id, w, moitie))
         pile.mesurer()
         pile.placer(0.0, 0.0)
         self.preparer_liens(pile)
@@ -696,7 +710,7 @@ class Moteur:
             if not a or not b:
                 self.dire("RL-04", f"lien {l.get('de')} → {l.get('vers')} : un bout n'est pas dessiné, le lien ne l'est pas non plus")
                 continue
-            self.preparer_bande(a, b, l.get("mot", ""), l.get("egaux") is True, f"lien{k}", l.get("de"), l.get("vers"))
+            self.preparer_bande(a, b, l.get("mot", ""), l.get("egaux") is True, f"lien{k}", l.get("de"), l.get("vers"), large=l.get("_large", False))
             if (l.get("mot") in ("choix", "hasard")) and b.get("genre") == "ancrage" and a.get("orbite_obj") is not None:
                 a["orbite_obj"].sans_trait = True              # RS-04 : le lien remplace le trait simple
         for p in pile.toutes_les_piles():
@@ -712,7 +726,11 @@ class Moteur:
             for o in p.orbites:
                 p.preparer_traits(o)
 
-    def preparer_bande(self, a, b, mot, egaux, cle, de, vers):
+    def preparer_bande(self, a, b, mot, egaux, cle, de, vers, large=False, prop=None, attacher=True):
+        """large (RL-04, 23 décembre) : un 1 ou un 2 passe au-dessus du lien, dans son axe, sur toute sa longueur : la bande prend
+        deux fois sa largeur, et le mot s'écrit de part et d'autre de la forme (RG-27 : une copie par espace ; critère de Claude).
+        attacher=False : un trait d'orbite qui prend le tracé d'un lien ; il est rendu à son orbite, qui le peint à son étage."""
+        demi_l = LARGEUR_LIEN * (1.0 if large else 0.5)
         cb = (b["x"], b["y"]) if b.get("genre") not in ("anneau", "ancrage") else (b["cx"], b["cy"])
         ca = (a["x"], a["y"]) if a.get("genre") not in ("anneau", "ancrage") else (a["cx"], a["cy"])
         if a.get("genre") in ("anneau", "ancrage") and b.get("genre") in ("anneau", "ancrage"):
@@ -721,24 +739,31 @@ class Moteur:
         p = self.bord(a, cb)
         q = self.bord(b, ca if a.get("genre") not in ("anneau", "ancrage") else p)
         L = math.hypot(q[0] - p[0], q[1] - p[1]) or 1
-        nx, ny = -(q[1] - p[1]) / L * LARGEUR_LIEN / 2, (q[0] - p[0]) / L * LARGEUR_LIEN / 2
-        pts = [(p[0] + nx, p[1] + ny), (q[0] + nx, q[1] + ny), (q[0] - nx, q[1] - ny), (p[0] - nx, p[1] - ny)]
-        prop = {de, vers}
+        nx, ny = -(q[1] - p[1]) / L * demi_l, (q[0] - p[0]) / L * demi_l
+        pp_, qq_ = p, q
+        if large:                      # ses coins entrent sous les deux satellites, peints après lui
+            ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L
+            fp, fq = [o_["r"] - math.sqrt(max(0.0, o_["r"] ** 2 - demi_l ** 2)) + 1.0 for o_ in (a, b)]
+            pp_, qq_ = (p[0] - ux * fp, p[1] - uy * fp), (q[0] + ux * fq, q[1] + uy * fq)
+        pts = [(pp_[0] + nx, pp_[1] + ny), (qq_[0] + nx, qq_[1] + ny), (qq_[0] - nx, qq_[1] - ny), (pp_[0] - nx, pp_[1] - ny)]
+        prop = set(prop or ()) | {de, vers}
         for pl in self.pile.toutes_les_piles():
             if pl.id in (de, vers):
                 prop |= proprietaires(pl)
         # RG-28 : la partie du lien qui se voit hors des piles qu'il traverse (il part d'un anneau, il passe sur les anneaux
         # extérieurs) : son mot s'y écrit
-        info = {"bouts_visibles": ((a, p, 1), (b, q, -1)), "cle": cle, "forme": "poly", "pts": pts, "p": p, "q": q, "mot": mot, "egaux": egaux, "de": de, "vers": vers, "proprietaires": prop,
+        info = {"bouts_visibles": ((a, p, 1), (b, q, -1)), "cle": cle, "forme": "poly", "pts": pts, "p": p, "q": q, "mot": mot, "egaux": egaux, "de": de, "vers": vers, "proprietaires": prop, "large": large, "demi": demi_l,
                 "n": (nx, ny),
                 "bout_de": (a.get("cx", a["x"]) if a.get("genre") in ("anneau", "ancrage") else a["x"],
                             a.get("cy", a["y"]) if a.get("genre") in ("anneau", "ancrage") else a["y"], a["r"], f"« {de} »"),
                 "bout_vers": (b.get("cx", b["x"]) if b.get("genre") in ("anneau", "ancrage") else b["x"],
                               b.get("cy", b["y"]) if b.get("genre") in ("anneau", "ancrage") else b["y"], b["r"], f"« {vers} »")}
         self.ajouter_structure(info)
+        if not attacher:
+            return info
         self.mots_ecrits.append(mot)
         for bout, pt_ in ((a, p), (b, q)):
-            if bout.get("genre") == "satellite":
+            if bout.get("genre") == "satellite" and not large:
                 self.raccords.setdefault(bout.get("id_obj"), []).append((pt_, (nx, ny), (b if bout is a else a)))
         # l'étage du lien : celui du bout le plus intérieur (RL-04)
         if a.get("porteur_obj") is not None and a.get("porteur_obj") is b.get("porteur_obj"):
@@ -753,26 +778,105 @@ class Moteur:
         bout = cands[0][2]
         bout["pile"].au_niveau(bout.get("niveau", 0), ("lien", info))
 
-    def peindre_lien(self, info):
-        """Un lien : une bande double fermée, son mot écrit de celui qui porte vers celui qui reçoit (RL-01 à RL-03, RL-07)."""
+    def tracer_dessus(self, info):
+        """RL-04 (23 décembre) : un 1 ou un 2 qu'un lien ou un trait d'orbite en bande rendrait illisible (il suit un de ses bras et le
+        recouvre) passe au-dessus de la bande, et la bande passe sous tout le tracé du cercle qui le porte. Une forme que la bande ne
+        fait que couper se lit encore : elle reste dessous (l'utilisateur, 23 décembre). Rend les morceaux à repeindre, pris dans
+        ce qui se voyait juste avant : [(genre, géométrie, l'objet d'origine)]."""
+        (px_, py_), (qx_, qy_) = info["p"], info["q"]
+        L_axe = math.hypot(qx_ - px_, qy_ - py_) or 1
+        pts = info["pts"]
+        xs, ys = [x for x, _ in pts], [y for _, y in pts]
+        x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
+        papiers = [it for it in self.geo if it["t"] == "papier" and it.get("quoi") not in ("lien", "trait d'orbite")]
+
+        def morceaux(it):
+            """les parties du tracé it qui sont sous la bande et que rien d'autre ne cache, en paramètre 0..1"""
+            if it["forme"] == "seg":
+                L_ = math.hypot(it["x2"] - it["x1"], it["y2"] - it["y1"])
+                n = max(2, int(L_ / 0.4))
+
+                def point(t):
+                    return it["x1"] + (it["x2"] - it["x1"]) * t, it["y1"] + (it["y2"] - it["y1"]) * t
+            else:
+                n = max(90, int(2 * math.pi * it["r"] / 0.4))
+
+                def point(t):
+                    return G.pt_math(it["cx"], it["cy"], it["r"], 360 * t)
+            run, runs = None, []
+            for j in range(n + 1):
+                x, y = point(j / n)
+                ok = (x0 <= x <= x1 and y0 <= y <= y1 and G.dans_poly(x, y, pts)
+                      and not (it["forme"] == "cercle" and G.dans_trous(360 * j / n, it.get("trous") or ()))
+                      and not any(p_["ordre"] > it["ordre"] and G.couvre(p_, x, y) for p_ in papiers))
+                if ok:
+                    run = [j / n, j / n] if run is None else [run[0], j / n]
+                elif run is not None:
+                    runs.append(run)
+                    run = None
+            if run is not None:
+                runs.append(run)
+            return [r for r in runs if r[1] > r[0]]
+        concernes = {}
+        for it in self.geo:
+            if it["t"] == "trait" and it.get("quoi") == "forme" and it.get("simple"):
+                L_ = math.hypot(it["x2"] - it["x1"], it["y2"] - it["y1"]) or 1
+                if abs((it["x2"] - it["x1"]) * (qy_ - py_) - (it["y2"] - it["y1"]) * (qx_ - px_)) > 0.05 * L_ * L_axe:
+                    continue                          # il coupe la bande, il ne la suit pas
+                if sum(b_ - a_ for a_, b_ in morceaux(it)) * L_ >= 3.0:
+                    concernes[(it["id"], tuple(round(v, 1) for v in it["cercle"][:2]))] = True
+        out = []
+        if concernes:
+            for it in list(self.geo):
+                if it["t"] != "trait" or it["forme"] not in ("seg", "cercle") or it.get("dessus"):
+                    continue
+                centre = it["cercle"][:2] if it.get("cercle") else (it.get("cx", 1e9), it.get("cy", 1e9))
+                if it.get("quoi") in ("forme", "bande", "trait de l'étiquette") and (it["id"], tuple(round(v, 1) for v in centre)) in concernes:
+                    out += [(it["forme"], r_, it) for r_ in morceaux(it)]
+        return out
+
+    def peindre_dessus(self, morceaux):
+        """Repeint par-dessus une bande les morceaux que donne tracer_dessus ; rend leurs points, pour que le mot les évite."""
+        out = []
+        for forme, (a_, b_), it in morceaux:
+            commun = {"t": "trait", "ep": EP_S, "quoi": it["quoi"], "id": it["id"], "dessus": True, "groupe": it.get("groupe"),
+                      "simple": it.get("simple", False)}
+            if forme == "seg":
+                dx, dy = it["x2"] - it["x1"], it["y2"] - it["y1"]
+                xa, ya, xb, yb = it["x1"] + dx * a_, it["y1"] + dy * a_, it["x1"] + dx * b_, it["y1"] + dy * b_
+                nouv = dict(commun, forme="seg", x1=xa, y1=ya, x2=xb, y2=yb)
+                self.emit(f'<line x1="{xa:.2f}" y1="{ya:.2f}" x2="{xb:.2f}" y2="{yb:.2f}" class="ink-s"/>', nouv)
+            else:
+                nouv = dict(commun, forme="cercle", cx=it["cx"], cy=it["cy"], r=it["r"], trous=[(360 * b_, 360 * a_ + 360)])
+                self.emit(svg_arc(it["cx"], it["cy"], it["r"], 360 * a_, 360 * b_), nouv)
+            out += [(x, y) for x, y, _ in G.echantillons(nouv, 0.8)]
+        return out
+
+    def peindre_lien(self, info, quoi="lien"):
+        """Un lien : une bande double fermée, son mot écrit de celui qui porte vers celui qui reçoit (RL-01 à RL-03, RL-07).
+        quoi : « trait d'orbite » quand c'est un trait d'orbite qui prend le tracé d'un lien (RL-04, 23 décembre) ; son mot, le nom
+        de l'étage, se lit alors de gauche à droite et de haut en bas, comme sur un trait simple."""
         p, q, pts, mot = info["p"], info["q"], info["pts"], info["mot"]
         grp = "lien:" + info["cle"]
+        quoi_mot = "mot de lien" if quoi == "lien" else f"nom d'étage ({quoi})"
+        morceaux = self.tracer_dessus(info)
         L = math.hypot(q[0] - p[0], q[1] - p[1]) or 1
         self.emit('<polygon points="%s" class="paper-f"/>' % " ".join(f"{x:.2f},{y:.2f}" for x, y in pts),
-                  {"t": "papier", "forme": "poly", "pts": pts, "quoi": "lien", "id": info["cle"]})
+                  {"t": "papier", "forme": "poly", "pts": pts, "quoi": quoi, "id": info["cle"]})
         self.emit("", {"t": "lien", "forme": "poly", "pts": pts, "p": p, "q": q, "de": info["de"], "vers": info["vers"], "mot": mot,
                        "bout_de": info["bout_de"], "bout_vers": info["bout_vers"], "porteur": info.get("porteur")})
         for i in range(4):
             (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % 4]
             self.emit(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" class="ink-s"/>',
-                      {"t": "trait", "forme": "seg", "x1": x1, "y1": y1, "x2": x2, "y2": y2, "ep": EP_S, "quoi": "lien", "id": info["cle"], "groupe": grp})
+                      {"t": "trait", "forme": "seg", "x1": x1, "y1": y1, "x2": x2, "y2": y2, "ep": EP_S, "quoi": quoi, "id": info["cle"], "groupe": grp})
+        barres = self.peindre_dessus(morceaux)
         u = unites([mot])
         ak = AK_LIEN
         if (2 * largeur(u, ak) + 8 if info["egaux"] else largeur(u, ak) + 6) > L:
             self.dire("RL-01", f"lien « {mot} » : la bande est trop courte pour son mot ({L:.0f} unités)")
         if info["egaux"]:      # le mot deux fois, de chaque bout vers le milieu (RL-07)
             for (x1, y1), (x2, y2) in ((p, q), (q, p)):
-                svg, it, _ = ecrire_ligne(x1, y1, x2, y2, u, ak, debut=3, groupe=grp, quoi="mot de lien", id=info["cle"], mots=mot)
+                svg, it, _ = ecrire_ligne(x1, y1, x2, y2, u, ak, debut=3, groupe=grp, quoi=quoi_mot, id=info["cle"], mots=mot)
                 self.emit(svg, it)
         else:
             v0, v1 = 0.0, L
@@ -823,21 +927,45 @@ class Moteur:
                 if 0 <= s_ <= 1 and v0 < t_ < v1:
                     demi = (LARGEUR_LIEN / 2) / max(abs(den) / math.hypot(ex, ey), 0.2) + 3.0
                     coupes.append((t_ - demi, t_ + demi))
-            parts, deb_ = [], v0
-            for a_c, b_c in sorted(coupes):
-                if a_c > deb_:
-                    parts.append((deb_, a_c))
-                deb_ = max(deb_, b_c)
-            if deb_ < v1:
-                parts.append((deb_, v1))
-            bonnes = [pp for pp in parts if pp[1] - pp[0] >= w + 4]
-            if bonnes:
-                v0, v1 = max(bonnes, key=lambda pp: pp[1] - pp[0])
-            debut = (v0 + v1 - w) / 2 if v1 - v0 >= w + 4 else None       # RG-28 : au milieu de sa partie visible
-            svg, it, _ = ecrire_ligne(p[0], p[1], q[0], q[1], u, ak, debut=debut, groupe=grp, quoi="mot de lien", id=info["cle"], mots=mot)
-            self.emit(svg, it)
-        self.etendre(p[0], p[1], LARGEUR_LIEN)
-        self.etendre(q[0], q[1], LARGEUR_LIEN)
+            haut = H_ECR * ak / 2 + 1.0
+            info["pose"] = False
+            for decal in ((-LARGEUR_LIEN / 2, LARGEUR_LIEN / 2) if info.get("large") else (0.0,)):
+                # RL-04 (23 décembre) : le mot ne se pose pas là où la forme qui passe au-dessus le barrerait
+                ts = sorted((x - p[0]) * ux_ + (y - p[1]) * uy_ for x, y in barres if abs(-(x - p[0]) * uy_ + (y - p[1]) * ux_ - decal) < haut)
+                sous_forme = []
+                for t_ in ts:
+                    if sous_forme and t_ - sous_forme[-1][1] < 2.0:
+                        sous_forme[-1][1] = t_
+                    else:
+                        sous_forme.append([t_, t_])
+                parts, deb_ = [], v0
+                for a_c, b_c in sorted(coupes + [(a_ - EP_S - 1.5, b_ + EP_S + 1.5) for a_, b_ in sous_forme]):
+                    if a_c > deb_:
+                        parts.append((deb_, min(a_c, v1)))
+                    deb_ = max(deb_, b_c)
+                if deb_ < v1:
+                    parts.append((deb_, v1))
+                bonnes = [pp for pp in parts if pp[1] - pp[0] >= w + 4]
+                if bonnes:
+                    long_ = max(pp[1] - pp[0] for pp in bonnes)
+                    # RG-27 : une copie par espace, quand la forme qui passe au-dessus partage le lien en espaces égaux
+                    ici = [pp for pp in bonnes if pp[1] - pp[0] >= 0.6 * long_] if sous_forme or info.get("large") else [max(bonnes, key=lambda pp: pp[1] - pp[0])]
+                    info["pose"] = True
+                else:
+                    ici = [max(parts, key=lambda pp: pp[1] - pp[0])] if parts and sous_forme else [(v0, v1)]
+                    if sous_forme:
+                        self.dire("RL-04, RG-27", f"lien « {mot} » : la forme qui passe au-dessus ne laisse pas de place à son mot")
+                for v0_, v1_ in ici:
+                    debut = (v0_ + v1_ - w) / 2 if v1_ - v0_ >= w + 4 else None       # RG-28 : au milieu de sa partie visible
+                    nx_, ny_ = -uy_ * decal, ux_ * decal
+                    if quoi == "lien" or q[0] > p[0] + 0.5 or (abs(q[0] - p[0]) <= 0.5 and q[1] > p[1]):
+                        bouts, deb_mot = (p[0] + nx_, p[1] + ny_, q[0] + nx_, q[1] + ny_), debut
+                    else:
+                        bouts, deb_mot = (q[0] + nx_, q[1] + ny_, p[0] + nx_, p[1] + ny_), (None if debut is None else L - debut - w)
+                    svg, it, _ = ecrire_ligne(*bouts, u, ak, debut=deb_mot, groupe=grp, quoi=quoi_mot, id=info["cle"], mots=mot)
+                    self.emit(svg, it)
+        self.etendre(p[0], p[1], info.get("demi", LARGEUR_LIEN / 2) + LARGEUR_LIEN / 2)
+        self.etendre(q[0], q[1], info.get("demi", LARGEUR_LIEN / 2) + LARGEUR_LIEN / 2)
 
     # -------------------------------------------------------------- contrôles de dessin
     def verifier_chevauchements(self):
@@ -1777,11 +1905,13 @@ class Pile:
                 if d_ > 0:
                     need = max(need, (rs[i] + rs[j] + 4) / (2 * math.sin(math.radians(d_) / 2)))
         ids = [s.id for s in c.satellites]
-        for ia, ib, w in c.liens_egaux:                    # RL-07 : la place des deux mots entre les deux satellites
+        for ia, ib, w, moitie in c.liens_egaux:            # RL-07 : la place des deux mots entre les deux satellites
             if ia in ids and ib in ids:
                 i, j = ids.index(ia), ids.index(ib)
                 d_ = max(ecart(angs[i], angs[j]), 1)
                 need = max(need, (w + rs[i] + rs[j]) / (2 * math.sin(math.radians(d_) / 2)))
+                if moitie:                                  # la même place des deux côtés de la forme, quel que soit le plus gros des deux
+                    need = max(need, moitie + max(rs[i], rs[j]))
         return need
 
     # -------------------------------------------------------------- l'évaluation d'un rayon (même disposition que la peinture)
@@ -2935,10 +3065,19 @@ class Pile:
         for j, (x, ang, r, dist) in enumerate(zip(o["membres"], o["angles"], o["rs"], o["dists"])):
             if getattr(x, "sans_trait", False):
                 continue                                  # un lien « choix » ou « hasard » remplace le trait simple
+            niv = self.anneaux[o["niveau"]].get("cercle")
+            if self.cache_un_bras(o, ang) and m.ancres.get(x.id):
+                # RL-04 (23 décembre) : ce trait recouvrirait un 1 ou un 2 d'un anneau extérieur : il prend le tracé d'un lien
+                a_ = {"genre": "anneau", "x": ox, "y": oy, "cx": ox, "cy": oy, "r": o["r_niveau"], "pile": self, "niveau": o["niveau"]}
+                info = m.preparer_bande(a_, m.ancres[x.id], o["critere"], False, f"trait:{id(o)}:{j}", niv.id if niv is not None else o["critere"], x.id,
+                                        prop=proprietaires(x), attacher=False)
+                if info is not None:
+                    info.update({"membre": x, "ang": ang, "dist": dist, "x1": info["p"][0], "y1": info["p"][1], "x2": info["q"][0], "y2": info["q"][1]})
+                    o["traits"].append(info)
+                    continue
             p1 = TR.pt(o["r_niveau"], ang)
             fin = dist - (x.r_pile if isinstance(x, Pile) else (x.r_formes + x.r_bande))
             p2 = TR.pt(fin, ang)
-            niv = self.anneaux[o["niveau"]].get("cercle")
             seg = {"cle": f"trait:{id(o)}:{j}", "forme": "seg", "x1": ox + p1[0], "y1": oy + p1[1], "x2": ox + p2[0], "y2": oy + p2[1],
                    "ep": EP_S, "membre": x, "ang": ang, "dist": dist,
                    "proprietaires": proprietaires(x) | ({niv.id} if niv is not None else set())}
@@ -2976,6 +3115,12 @@ class Pile:
                 if abs(milieu - L / 2) > 0.15 * (L - va - vb):       # sinon le milieu entre les centres, à peu près le même
                     seg["t_milieu"] = milieu - ra
 
+    def cache_un_bras(self, o, ang):
+        """RL-04 (23 décembre) : le trait de l'orbite o, à l'angle ang, recouvrirait le trait d'un 1 ou un bras d'un 2 d'un anneau
+        extérieur au sien (il passe par-dessus ces anneaux, RS-02 bis)."""
+        return any(ecart(ang, b_) < 3 for a in self.anneaux[o["niveau"] + 1:] if a.get("cercle") is not None and not a["cercle"].vide
+                   for b_ in angles_bras(a["cercle"].val.spec))
+
     def peindre_traits(self, o):
         """RS-04 : chaque cercle d'orbite relié à la pile par un trait simple qui porte le nom de l'étage, du niveau de l'étage,
         par-dessus les anneaux extérieurs ; à partir de trois cercles, le polygone qui les joint, le nom sur chaque côté.
@@ -2991,7 +3136,11 @@ class Pile:
             # RL-04, RG-13 : un satellite posé au pied du trait passe par-dessus : le mot se centre sur ce qui reste visible
             t1 = min(L, seg["dist"] - self.bout_pose(seg["membre"], (seg["ang"] + 180) % 360) - o["r_niveau"])
             a_niv = self.anneaux[o["niveau"]].get("cercle")
-            pose = self.trait_annote(seg, u, t0, t1, "trait d'orbite", o["critere"], sauf_groupes=(f"annotation:{a_niv.id}",) if a_niv else ())
+            if seg.get("p") is not None:                 # RL-04 : un trait d'orbite qui a pris le tracé d'un lien
+                m.peindre_lien(seg, quoi="trait d'orbite")
+                pose = seg.get("pose", True)
+            else:
+                pose = self.trait_annote(seg, u, t0, t1, "trait d'orbite", o["critere"], sauf_groupes=(f"annotation:{a_niv.id}",) if a_niv else ())
             if not pose:
                 # RG-29, RS-04 : le polygone d'une orbite posée après celle-ci coupe le trait, et son mot n'a de place ni d'un côté ni
                 # de l'autre : au tour suivant du dessin, le cercle s'éloigne juste assez pour que le mot tienne au-delà
@@ -3176,7 +3325,7 @@ class Pile:
             return
         par_forme = [((r_traits if r_traits and kind in ("line", "cross") else r), [(kind, arg, rot)]) for kind, arg, rot in c.val.spec]
         items = [{"t": "trait", "forme": "seg", "x1": cx + x1, "y1": cy + y1, "x2": cx + x2, "y2": cy + y2, "ep": EP_S, "quoi": "forme", "id": c.id,
-                  "cercle": (cx, cy, r)}
+                  "cercle": (cx, cy, r), "simple": sp_[0][0] in ("line", "cross")}
                  for r_, sp_ in par_forme for (x1, y1), (x2, y2) in TR.strokes(r_, sp_)]
         som = c.sommets_polygones(r, cx, cy)
         if som:                                   # pour le contrôle du dessin : chaque pointe doit se voir (RG-24)
@@ -3479,7 +3628,7 @@ class Pile:
         # on prolonge les deux bords du lien jusqu'au cercle
         deja = {id(a) for _, _, a in m.raccords.get(s.id, [])}
         for L in [x for x in m.structures if x.get("p") is not None]:
-            if L.get("de") == s.id or L.get("vers") == s.id:
+            if (L.get("de") == s.id or L.get("vers") == s.id) and not L.get("large"):
                 continue
             P = L["pts"]
             for (ax, ay), (bx, by) in ((P[0], P[1]), (P[3], P[2])):
@@ -3504,6 +3653,14 @@ class Pile:
         for info in s.liens_internes:
             m.peindre_lien(info)
         self.peindre_satellites(s)
+
+
+def angles_bras(spec):
+    """Les angles des bras d'un 1 (un trait) et d'un 2 (une croix)."""
+    out = []
+    for kind, arg, rot in spec or ():
+        out += [rot % 360, (rot + 180) % 360] if kind == "line" else [(rot + 90 * j) % 360 for j in range(4)] if kind == "cross" else []
+    return out
 
 
 def proprietaires(x):

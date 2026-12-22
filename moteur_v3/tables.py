@@ -23,7 +23,8 @@ def norm(mot):
 LEXIQUE = frozenset(json.load(open(os.path.join(DEPOT, "donnees", "lexique_1001.json"), encoding="utf-8")))
 
 # Annexe B du document de règles : mots ABSENTS du lexique, admis pour l'essai mais listés à part.
-PROVISOIRES_ABSENTS = {norm(m): m for m in ("côté", "largeur", "humanoïde", "résolution", "tissu")}
+PROVISOIRES_ABSENTS = {norm(m): m for m in ("côté", "largeur", "humanoïde", "résolution", "tissu",
+                                             "tout", "pure", "astrale", "ordinaire")}      # les quatre derniers : annexe F bis (23 décembre)
 # Annexe B : mots AU LEXIQUE, mais dont l'emploi est un choix provisoire (« à choisir »), listés à part eux aussi.
 PROVISOIRES_A_CHOISIR = {
     norm("sursaut"): "sursaut (le mot de la résistance, à choisir)",

@@ -149,17 +149,6 @@
      },
      "mots": [
       "vie"
-     ],
-     "satellites": [
-      {
-       "type": "simple",
-       "id": "vie-duree",
-       "critere": "durée",
-       "valeur": {
-        "sorte": "plein",
-        "nature": "nombre"
-       }
-      }
      ]
     }
    ]
@@ -222,12 +211,9 @@
   {
    "n": 5,
    "texte": "Ce surcroît de vie disparaît quand le sort finit.",
-   "devenir": "écrite",
-   "cercles": [
-    "vie-duree"
-   ],
-   "jeu": "which are lost when the spell ends : satellite Durée plein (charte D-25, I-70)",
-   "_question": "Un satellite Durée plein dit ici « ce que dure le sort » (charte D-25, I-70) ; ailleurs le même tracé dit « pour toujours » (RC-36, charte D-24). Écriture validée gardée en attendant la réponse."
+   "devenir": "non écrite",
+   "regle": "RN-05, RC-22",
+   "jeu": "which are lost when the spell ends : une vie prêtée dure ce que dure le sort ; pas de satellite Durée plein, qui veut dire « pour toujours » (RC-22, 23 décembre)"
   },
   {
    "n": 6,

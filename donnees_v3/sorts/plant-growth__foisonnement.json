@@ -18,7 +18,8 @@
       "formes": "plein"
      },
      "mots": [
-      "plante"
+      "plante",
+      "ordinaire"
      ],
      "satellites": [
       {
@@ -280,9 +281,11 @@
   {
    "n": 6,
    "texte": "Seules les plantes ordinaires le sont.",
-   "devenir": "manque",
-   "manque": "mot qui manque : « ordinaire » (ni « normal » ni « naturel » ne sont au lexique ; l'écriture de « non magique » est un point ouvert, RO-05). Le jour venu, il ira sur la Cible, à côté de « plante »",
-   "jeu": "normal plants"
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "normal plants (« ordinaire » : ce qui est à l'opposé de toute magie, annexe F bis ; mot provisoire, annexe B)"
   },
   {
    "n": 7,

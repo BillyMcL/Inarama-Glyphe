@@ -141,7 +141,7 @@
   }
  ],
  "source": "Mage Armor. Level 1, abjuration. Casting time: 1 action. Range: Touch. Components: V, S, M (A piece of cured leather.). Duration: 8 hours. You touch a willing creature who isn't wearing armor, and a protective magical force surrounds it until the spell ends. The target's base AC becomes 13 + its Dexterity modifier. The spell ends if the target dons armor or if you dismiss the spell as an action.",
- "ressenti": "Le lanceur, qui ne porte pas d'armure, s'entoure d'une force magique. Elle l'enveloppe et détourne les coups mieux que sa seule peau, sans gêner son agilité, qui continue de le défendre. Elle tient huit heures, et se défait dès qu'il revêt une armure.",
+ "ressenti": "Il te faut un morceau de cuir tanné : il ne vaut presque rien, et le sort ne le détruit pas. Il faut aussi que tu ne portes pas d'armure. Tu traces le glyphe, tu prononces la formule, et en deux secondes une force t'entoure et te protège. Elle arrête les coups mieux que ta seule peau, et ton agilité te défend autant qu'avant. Elle tient huit heures, sans que tu aies à y penser. Si tu revêts une armure, elle se défait aussitôt ; tu peux aussi la défaire quand tu le veux. Le glyphe que je te décris est celui qu'on lance sur soi ; on peut aussi l'écrire pour quelqu'un d'autre : il faut alors que tu le touches, qu'il y consente et qu'il ne porte pas d'armure.",
  "clauses": [
   {
    "n": 1,
@@ -180,16 +180,14 @@
     "seuil",
     "duree"
    ],
-   "jeu": "base AC becomes 13 (10 + 3) ; seuil 2 = moitié de 3 arrondie au-dessus (charte DG-11, DG-28, DG-29), en attente du barème"
+   "jeu": "base AC becomes 13 (10 + 3) ; seuil 2 = moitié de 3 arrondie au-dessus (charte DG-11, DG-28, DG-29), en attente du barème ; le mot « seuil » dit la défense relevée, pas la force qui entoure l'être : à revoir avec le barème (D6)"
   },
   {
    "n": 5,
    "texte": "Son adresse continue de le défendre, en plus de cette force.",
-   "devenir": "écrite",
-   "cercles": [
-    "seuil"
-   ],
-   "jeu": "+ its Dexterity modifier (le seuil fixe la base, charte DG-29)"
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "+ its Dexterity modifier (« seuil » dit la base relevée, il ne dit rien de l'adresse)"
   },
   {
    "n": 6,
@@ -261,7 +259,7 @@
   },
   {
    "n": 14,
-   "texte": "Le lanceur peut aussi poser le sort sur un autre être.",
+   "texte": "Le lanceur peut aussi poser le sort, en le touchant, sur un autre être.",
    "devenir": "non écrite",
    "regle": "RC-11",
    "jeu": "You touch a willing creature"

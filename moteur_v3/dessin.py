@@ -56,6 +56,9 @@ R_SYMBOLE = 10           # rayon d'un symbole (gen_glyphs)
 CARDINAUX = (90, 270, 0, 180)   # nord, sud, est, ouest (RG-12)
 DIAGONALES = (45, 135, 225, 315)
 PROFONDEUR_ARC = 0.42    # un arc d'angle ne descend pas plus loin que 0,42 rayon dans sa forme (RA-05) : ses formes restent visibles
+PROFONDEUR_ARC_SAT = 0.60    # RA-05 (22 décembre, 20 h 11) : dans un satellite, un arc peut occuper jusqu'à 60 % du rayon
+RAYON_PETIT_SAT = 40.0   # RA-05 : un satellite est « petit » sous ce rayon intérieur : son mot s'y répète deux fois au plus, pas quatre
+                         # (critère de Claude Code : les petits satellites font 13 à 28, les grands 76 et plus)
 
 ORDRE = {c: i for i, c in enumerate(T.CRITERES)}      # l'ordre canonique de la charte G-13 (RS-01)
 
@@ -465,7 +468,7 @@ def sous_groupes(grp, couche):
     return res
 
 
-def choisir_copies(b, occ, libre, sans_chevauchement, etendues=(), w=0.0, blanc=3.0, un_par_espace=False):
+def choisir_copies(b, occ, libre, sans_chevauchement, etendues=(), w=0.0, blanc=3.0, un_par_espace=False, plafond=None):
     """RG-27 (Baptiste, 22 décembre) : les copies d'une annotation se centrent dans les espaces libres entre les éléments déjà
     posés, une par espace, et chaque copie a son miroir ; RG-21 : sur les emplacements de la base b (la base se choisit en
     comptant les copies avec les éléments : deux copies et un satellite font une base 3, également répartie).
@@ -488,6 +491,8 @@ def choisir_copies(b, occ, libre, sans_chevauchement, etendues=(), w=0.0, blanc=
         choisir_copies.voulues = 2
         for ic, L in enumerate(B.couches(b)):
             for sg in sous_groupes(B.symetrique(L), L):
+                if plafond and len(sg) > plafond:
+                    continue                        # RA-05 : dans un petit satellite, le mot se répète deux fois, pas quatre
                 if all(libre(e) for e in sg) and sans_chevauchement(sg):
                     return sg, ic, 0.0
         return [], -1, 0.0
@@ -562,6 +567,15 @@ def choisir_copies(b, occ, libre, sans_chevauchement, etendues=(), w=0.0, blanc=
             if B.sur(e, E) and not occ[B.accrocher(e, b)[0]] and libre(B.accrocher(e, b)[0]):
                 return [B.accrocher(e, b)[0]], (0 if B.sur(e, L1) else 1), 0.0
         return [], -1, 0.0
+    if plafond and len(copies) > plafond:
+        # RA-05 : dans un petit satellite, deux copies, pas quatre : une paire en miroir, du côté du nord si elle est en diagonale
+        paires = [sorted({round(e, 2), round(B.norm(B.miroir(e)), 2)}) for e in copies]
+        axe = [e for e in copies if ecart(e, B.miroir(e)) < 0.5]                  # nord et sud : chacune est son propre miroir
+        doubles = [[e for e in copies if B.sur(e, p)] for p in paires if len(p) == 2]
+        if len(axe) == 2:
+            copies = axe
+        elif doubles:
+            copies = min(doubles, key=lambda p: (not B.sur(p[0], (0.0, 180.0)), ecart(p[0], 90)))
     sur_l1 = sum(1 for e in copies if B.sur(e, L1))
     return copies, (0 if sur_l1 * 2 >= len(copies) else 1), max([ecarts.get(round(e, 2), 0.0) for e in copies] + [0.0])
 
@@ -877,6 +891,8 @@ class Cercle:
         arcs s'appuient sur le trait ET sur le cercle, ils doivent toucher les deux (RA-01, RA-03, RA-04)."""
         if self.place != "satellite":
             return 0.0
+        if len(self.val.spec) == 1 and self.val.spec[0][0] == "line":
+            return 0.0                  # RG-15 (22 décembre, 20 h 11) : le trait du 1 va jusqu'à son cercle, même dans un petit satellite
         return 0.0 if any(self.val.spec[i][0] in ("line", "cross") for i, _ in self.val.arcs if i < len(self.val.spec)) else 2.5
 
     def bande(self):
@@ -923,8 +939,8 @@ class Cercle:
         return RAYON_POINTE / f if f else 0.0
 
     def profondeur_angles(self):
-        """Jusqu'où les arcs et les bandeaux des angles complets descendent dans le cercle (RA-05, RA-06)."""
-        prof = 0.0
+        """Jusqu'où les arcs, puis les bandeaux des angles complets, descendent dans le cercle (RA-05, RA-06)."""
+        prof, prof_c = 0.0, 0.0
         for i, mot in self.val.arcs:
             if i >= len(self.val.spec):
                 continue
@@ -933,13 +949,14 @@ class Cercle:
                 _, rho = geo_arc(genre, ouverture, w)
                 prof = max(prof, profondeur_arc(rho, AK_ANGLE))
         for mot in self.val.complets:
-            prof = max(prof, rho_complet(largeur(unites([mot]), AK_ANGLE)) + BANDE_ANGLE + EP_T + 0.5)
-        return prof
+            prof_c = max(prof_c, rho_complet(largeur(unites([mot]), AK_ANGLE)) + BANDE_ANGLE + EP_T + 0.5)
+        return prof, prof_c
 
     def rayon_angles(self):
-        """RA-05 : le cercle grandit pour que ses arcs se lisent sans se toucher au centre."""
-        p = self.profondeur_angles()
-        return p / PROFONDEUR_ARC if p else 0.0
+        """RA-05 : le cercle grandit pour que ses arcs se lisent sans se toucher au centre ; un arc occupe jusqu'à 60 % du rayon
+        dans un satellite."""
+        p, pc = self.profondeur_angles()
+        return max(p / (PROFONDEUR_ARC_SAT if self.place == "satellite" else PROFONDEUR_ARC), pc / PROFONDEUR_ARC)
 
     def sommets_polygones(self, r, cx=0.0, cy=0.0):
         """Les pointes des formes du cercle (RG-24) : (angle, x, y, (dx1, dy1), (dx2, dy2)) avec la direction de ses deux côtés.
@@ -1322,7 +1339,7 @@ class Pile:
                                                   for t in self.radiaux_visibles(c)) else 3
                     if rmk + ps + marge > prec_sat:
                         prec_sat, qui_sat, accroc_b = rmk + ps + marge, pc.id, marge > 3
-        prof = c.profondeur_angles()
+        prof = max(c.profondeur_angles())
         if k == 0 and self.r0 is None:
             # RS-07 : pas de disque au centre, le premier anneau est le centre ; il grandit pour se lire (RS-06)
             rin = g(c, 0.0, 12.0, "taille de référence du cercle central (pile sans Noyau)")
@@ -1565,17 +1582,10 @@ class Pile:
             return s.r_total
         if getattr(s, "_foot", None) is not None:
             return s._foot
-        for _ in range(2):                                   # deux fois si l'étiquette passe en bandeau (RG-25)
-            etait = s.etiquette
-            garde = list(s.tailles) if (not etait and s.en_bandeau) else []
-            s.tailles = []
-            r = self.grandir(s, 0.0, s.rayon_formes_lisible("satellite") + s.retrait(), "RS-06 : ses formes se lisent (taille de référence d'un satellite)")
-            r = self.grandir(s, r, s.rayon_etoile() + s.retrait(), "RG-28 : les pointes de son étoile se lisent (un rond de 4 dans chaque pointe)")
-            r = self.grandir(s, r, s.rayon_angles() + s.retrait(), "RA-05 : ses arcs et bandeaux descendent au plus à 0,42 du rayon")
-            r = self.rayon_lisible(s, "satellite", r)
-            s.tailles = [x for x in garde if x[1].startswith("RG-25")] + s.tailles
-            if not (etait and not s.etiquette):
-                break
+        r = self.rayon_propre(s)
+        j = self.jumeau(s)
+        if j is not None:                                    # RG-04, RG-07 : deux satellites liés se font face, à la même taille
+            r = self.grandir(s, r, self.rayon_propre(j), f"RG-04, RG-07 : la taille de « {j.id} », qui lui fait face et lui est lié")
         bande = s.bande()
         s.r_base = r
         s.r_out = r + bande
@@ -1585,6 +1595,39 @@ class Pile:
         if kids:
             s._foot = max(s._foot, r + bande / 2 + kids)
         return s._foot
+
+    def jumeau(self, s):
+        """Le satellite lié à s, qui lui fait face à l'est ou à l'ouest (« moins » et « plus »), s'il est de taille semblable :
+        moins de 22 % d'écart, le critère de RG-07. Sinon None : chacun garde la sienne."""
+        c = s.porteur
+        if c is None:
+            return None
+        for a, b in getattr(c, "paires_liees", []):
+            if s.id in (a, b):
+                j = next((x for x in c.satellites if isinstance(x, Cercle) and x.id == (b if s.id == a else a)), None)
+                if j is None or j.etiquette != s.etiquette:
+                    return None
+                r1, r2 = sorted((self.rayon_propre(s) + s.bande(), self.rayon_propre(j) + j.bande()))
+                return j if r2 < r1 * SEMBLABLE else None
+        return None
+
+    def rayon_propre(self, s):
+        """Le rayon intérieur dont un satellite simple a besoin pour lui-même (RS-06), et ce qui l'a fixé."""
+        if getattr(s, "_r_propre", None) is not None:
+            return s._r_propre
+        for _ in range(2):                                   # deux fois si l'étiquette passe en bandeau (RG-25)
+            etait = s.etiquette
+            garde = list(s.tailles) if (not etait and s.en_bandeau) else []
+            s.tailles = []
+            r = self.grandir(s, 0.0, s.rayon_formes_lisible("satellite") + s.retrait(), "RS-06 : ses formes se lisent (taille de référence d'un satellite)")
+            r = self.grandir(s, r, s.rayon_etoile() + s.retrait(), "RG-28 : les pointes de son étoile se lisent (un rond de 4 dans chaque pointe)")
+            r = self.grandir(s, r, s.rayon_angles() + s.retrait(), "RA-05 : ses arcs descendent au plus à 0,60 du rayon d'un satellite (un bandeau, à 0,42)")
+            r = self.rayon_lisible(s, "satellite", r)
+            s.tailles = [x for x in garde if x[1].startswith("RG-25")] + s.tailles
+            if not (etait and not s.etiquette):
+                break
+        s._r_propre = r
+        return r
 
     def rayon_orbite(self, x):
         if isinstance(x, Pile):
@@ -1704,7 +1747,8 @@ class Pile:
                     "ses bandeaux d'angle complet tiennent sans se toucher (RA-06)",
                     "chaque forme garde au moins un arc lisible (RA-05)",
                     "l'arc de son exception est entier et fermé (RG-28)",
-                    "chacune de ses formes se reconnaît sous ses satellites : la moitié de ses pointes au moins se voient, ou se devinent par leurs côtés (RG-24)")
+                    "chacune de ses formes se reconnaît sous ses satellites : la moitié de ses pointes au moins se voient, ou se devinent par leurs côtés (RG-24)",
+                    "son trait, qui s'interrompt pour ses mots, reste tracé sur la moitié de son tour (RT-01, RG-28)")
 
     def manques(self, c, d, rf, sats, cx=0.0, cy=0.0):
         u = unites(c.mots)
@@ -1741,7 +1785,14 @@ class Pile:
         # plus. RA-08 (22 décembre) : un angle complet peut recouvrir des sommets, c'est même voulu : les bandeaux ne comptent pas
         disques = [(x, y, rr + 2.0, gg) for a, x, y, rr, gg in sats]
         pointes = 1 if self.forme_illisible(c, rf, disques, cx, cy) is not None else 0
-        return (texte, d.manque_complets, bd_ko, perdues, exc_coupe, pointes)
+        # RT-01, RT-04, RG-28 : un cercle dont ses mots effacent plus de la moitié du trait se lit comme un cercle vide (critère de
+        # Claude Code : la moitié ; partout ailleurs il en reste les deux tiers)
+        efface = 0
+        if u and c.etiquette and not c.vide and d.copies and c.place != "satellite":
+            z = secteur_texte(cx, cy, d.rb, 90.0, u, c.ak)
+            trou = z["a1"] - z["a0"] + 2 * math.degrees(TROU / max(d.rb - c.decalage(), 1.0))
+            efface = 1 if len(d.copies) * trou > 180.0 else 0
+        return (texte, d.manque_complets, bd_ko, perdues, exc_coupe, pointes, efface)
 
     def anneau_texte(self, c, rin, rout):
         """La couronne où s'écrit l'annotation de c : ce qui la traverse compte dans la répartition (RG-22)."""
@@ -2055,7 +2106,8 @@ class Pile:
             choisir_copies.voulues = None
             choisir_copies.toutes = None
             copies, couche, ecart_c = choisir_copies(b, occ, libre, sans_chevauchement, et, w_txt, blanc,
-                                                     un_par_espace=(c.place == "satellite"))   # un satellite reste petit : une par espace
+                                                     un_par_espace=(c.place == "satellite"),   # un satellite reste petit : une par espace
+                                                     plafond=2 if c.place == "satellite" and rin < RAYON_PETIT_SAT else None)
             voulues_c = choisir_copies.voulues
             toutes_c = choisir_copies.toutes
         else:

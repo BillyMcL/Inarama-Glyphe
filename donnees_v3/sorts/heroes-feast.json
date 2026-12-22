@@ -99,6 +99,7 @@
       "operation": "produit"
      },
      "mots": [
+      "récipient",
       "gemme",
       "consommé"
      ],
@@ -286,8 +287,8 @@
         "valeur": {
          "sorte": "nombre",
          "formes": [
-          9,
-          2
+          7,
+          4
          ],
          "operation": "somme"
         },
@@ -338,7 +339,7 @@
   }
  ],
  "source": "Heroes' Feast. Level 6, conjuration. Casting time: 10 minutes. Range: 30 feet. Components: V, S, M (A gem-encrusted bowl worth at least 1,000gp, which the spell consumes.). Duration: Instantaneous. Concentration: no. You bring forth a great feast, including magnificent food and drink. The feast takes 1 hour to consume and disappears at the end of that time, and the beneficial effects don't set in until this hour is over. Up to twelve other creatures can partake of the feast. A creature that partakes of the feast gains several benefits. The creature is cured of all diseases and poison, becomes immune to poison and being frightened, and makes all wisdom saving throws with advantage. Its hit point maximum also increases by 2d10, and it gains the same number of hit points. These benefits last for 24 hours.",
- "ressenti": "Le lanceur fait paraître, à quelques pas de lui, un festin aux mets et aux boissons magnifiques, beau à voir, à sentir et à goûter. Le lanceur et jusqu'à douze convives le partagent pendant une heure, puis il s'efface. Le repas fini, ceux qui en ont mangé sont guéris de leurs maladies et de leurs poisons ; pour un jour, ni poison ni peur n'a de prise sur eux, leur volonté tient mieux, et leurs forces vitales sont plus grandes.",
+ "ressenti": "Il te faut une coupe incrustée de gemmes, qui vaille au moins cent pièces de platine : le sort la détruit. Pendant dix minutes, tu traces le glyphe et tu prononces la formule ; puis un grand festin paraît d'un coup, à neuf mètres de toi au plus, avec des mets et des boissons magnifiques, un plaisir pour les yeux, le nez et la bouche ; tu n'as plus rien à tenir ensuite. Toi et douze autres convives au plus, vous mettez une heure à le manger. Cette heure passée, le festin disparaît, et ses bienfaits prennent alors, pas avant. Tous ceux qui en ont mangé sont guéris d'un coup de leurs maladies et de leurs poisons. Pendant un jour entier, ils ne peuvent plus être empoisonnés ni effrayés, leur volonté résiste mieux, et ils ont plus de force vitale.",
  "clauses": [
   {
    "n": 1,
@@ -458,7 +459,7 @@
    "cercles": [
     "vie"
    ],
-   "jeu": "hit point maximum increases by 2d10 (moyenne 11), and it gains the same number of hit points"
+   "jeu": "hit point maximum increases by 2d10 (moyenne 11), and it gains the same number of hit points : 7 + 4 (RF-04 bis)"
   },
   {
    "n": 14,
@@ -496,10 +497,12 @@
   },
   {
    "n": 18,
-   "texte": "Cet objet est une coupe.",
-   "devenir": "manque",
-   "manque": "nom absent du lexique : ni « coupe » ni « bol » n'y sont ; « récipient » y est. Proposition, pas encore tranchée par l'utilisateur : « récipient · gemme · consommé », à la même valeur (RC-30)",
-   "jeu": "A gem-encrusted bowl"
+   "texte": "Cet objet est un récipient.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "A gem-encrusted bowl : une coupe ; « récipient » est le mot le plus proche au lexique (ni « coupe » ni « bol » n'y sont, à reprendre avec la refonte du lexique)"
   },
   {
    "n": 19,

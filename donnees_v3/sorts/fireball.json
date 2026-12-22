@@ -56,8 +56,8 @@
      "valeur": {
       "sorte": "nombre",
       "formes": [
-       9,
-       3
+       7,
+       5
       ],
       "operation": "somme"
      },
@@ -198,7 +198,7 @@
   }
  ],
  "source": "Fireball. Level 3, evocation. Casting time: 1 action. Range: 150 feet. Components: V, S, M (A tiny ball of bat guano and sulfur.). Duration: Instantaneous. A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an explosion of flame. Each creature in a 20-foot-radius sphere centered on that point must make a dexterity saving throw. A target takes 8d6 fire damage on a failed save, or half as much damage on a successful one. The fire spreads around corners. It ignites flammable objects in the area that aren't being worn or carried. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd.",
- "ressenti": "Un trait de lumière vive file du doigt du lanceur jusqu'au point qu'il désigne, puis s'ouvre dans un grondement sourd en une explosion de flammes, une boule de 12 m de large. Le feu emplit toute la sphère, jusque derrière les obstacles : il brûle tous ceux qui s'y trouvent (qui s'en garde n'en reçoit que la moitié) et embrase ce qui peut y prendre feu. Puis il n'en reste rien que ce qui brûle encore.",
+ "ressenti": "Aie sur toi une petite boule de guano de chauve-souris et de soufre ; le sort ne la détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu pointes le doigt : un trait de lumière vive en jaillit et file jusqu'au point que tu as choisi, à quarante-cinq mètres au plus. Là, il s'ouvre dans un grondement sourd en une explosion de flammes : une boule de douze mètres de large, que le feu emplit tout entière, jusque derrière les obstacles. Tous ceux qui s'y trouvent sont brûlés ; celui qui s'en garde ne l'est qu'à moitié. Ce qui peut prendre feu s'embrase, sauf ce que quelqu'un porte ou tient. Tout se passe d'un coup : il ne reste ensuite que les brûlures, et ce qui a pris feu.",
  "clauses": [
   {
    "n": 1,
@@ -239,12 +239,13 @@
    "texte": "Il s'ouvre en une explosion de flammes : une sphère de 6 m de rayon, centrée sur ce point.",
    "devenir": "écrite",
    "cercles": [
+    "localisation",
     "forme",
     "forme-proportion",
     "ampleur",
     "brulure"
    ],
-   "jeu": "an explosion of flame ; 20-foot-radius sphere centered on that point"
+   "jeu": "an explosion of flame ; 20-foot-radius sphere centered on that point (12 m de diamètre : 7 + 5, RF-04 bis)"
   },
   {
    "n": 6,
@@ -283,13 +284,9 @@
   {
    "n": 10,
    "texte": "Le feu se répand derrière les obstacles : il emplit toute la sphère.",
-   "devenir": "écrite",
-   "cercles": [
-    "cible",
-    "forme",
-    "ampleur"
-   ],
-   "jeu": "The fire spreads around corners"
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The fire spreads around corners (aucun cercle ne parle d'obstacle ; la sphère est pleine)"
   },
   {
    "n": 11,

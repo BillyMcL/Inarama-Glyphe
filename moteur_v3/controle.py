@@ -6,10 +6,11 @@
 Il ne corrige rien et n'arrondit rien (RF-05) : il relève. Chaque constat cite la règle qui le fonde.
   REFUS          le glyphe est refusé (un seul suffit)
   AVERTISSEMENT  à regarder, le glyphe passe
-  PROVISOIRE     un mot de l'annexe B (absent du lexique, ou choix provisoire), admis pour l'essai
+  PROVISOIRE     un mot de l'annexe B (absent du lexique, ou choix provisoire), ou un degré en attente du barème, admis pour l'essai
   INDICATION     une indication de placement est écrite : le moteur la signalera à chaque emploi
 Le contrôle ne plante jamais sur un glyphe mal formé : il le refuse.
 """
+import itertools
 import json
 import os
 import re
@@ -24,6 +25,15 @@ from glyphe import (FORMAT, parcourir, formes_tracees, valeur_d_un_nombre, excep
                     nom_critere, est_medaillon, est_petite_pile, est_etre_appele, est_complexe, liste, repere_sous_glyphe)
 
 REFUS, AVERT, PROV, INDIC = "REFUS", "AVERTISSEMENT", "PROVISOIRE", "INDICATION"
+# RF-04 bis (22 décembre, 20 h 11) : les nombres dont l'utilisateur a fixé le tracé (6 et 8 : RF-03, refusés plus bas)
+TRACES_FIXES = {10: ([5, 5], "somme"), 11: ([7, 4], "somme"), 12: ([7, 5], "somme"), 16: ([4, 4], "produit"), 17: ([9, 5, 3], "somme")}
+
+
+def sommes_sans_neuf(total, n):
+    """Les additions de n formes premières sans 9 qui valent total (jamais plus de deux fois la même forme, RF-04 ter)."""
+    return [a for a in itertools.combinations_with_replacement((7, 5, 4, 3, 2, 1), n) if sum(a) == total and max(a.count(f) for f in a) <= 2]
+
+
 DEVENIRS = ("écrite", "non écrite", "manque")
 
 
@@ -269,9 +279,7 @@ class Controle:
                     self.add(REFUS, "RE-07", ch, "seul un étage d'Impact a un ancrage (« un Impact d'ancrage dans la pile »)")
                 if not isinstance(e["ancrage"], dict) or est_medaillon(e["ancrage"]) or est_petite_pile(e["ancrage"]):
                     self.add(REFUS, "RE-07", ch, "l'ancrage est un cercle simple")
-            if not complexe and "ancrage" not in e and len(liste(e.get("cercles"))) == 1 and est_etre_appele(e["cercles"][0]):
-                self.add(PROV, "RE-22, RS-03", ch, "l'être appelé est seul à son étage : sa petite pile reste en orbite (l'exception de RE-22 le "
-                                                   "permet) ; RS-03 mettrait un cercle seul dans la pile, où RE-22 demande un satellite complexe")
+            # RE-22 (22 décembre, 20 h 11) : un être appelé reste en orbite, même seul à son étage : rien à signaler
             if not complexe and "ancrage" not in e and len(liste(e.get("cercles"))) == 1 and est_medaillon(e["cercles"][0]):
                 self.add(PROV, "RS-09, RS-03", ch, "le médaillon est seul à son étage : il reste en orbite (RS-09 : un effet sous un autre verbe est "
                                                    "un médaillon d'orbite) ; son étage garde sa place dans la suite (« puis », RS-01)")
@@ -391,8 +399,10 @@ class Controle:
                 self.add(REFUS, "RA-19", ch, f"{dans} : le plancher ({bas}) doit être sous le plafond ({haut})")
         elif s == "attente":
             a = v.get("ancienne")
-            if "ancienne" not in v:
+            if "ancienne" not in v and crit == "composante":
                 self.add(AVERT, "RC-30, RC-45", ch, f"{dans} : valeur en attente, sans valeur d'aujourd'hui : le moteur ne trace aucune forme (une clause « manque » doit le dire)")
+            elif "ancienne" not in v:       # un degré que seul le barème fixera (« éveil ») : admis, la clause reste écrite (22 décembre, 20 h 11)
+                self.add(PROV, "RC-45", ch, f"{dans} : degré en attente du barème, sans valeur d'aujourd'hui : le moteur ne trace aucune forme")
             elif not isinstance(a, dict) or a.get("sorte") in (None, "attente", "au_lancement"):
                 self.add(REFUS, "RC-45 (Q15)", ch, f"{dans} : « ancienne » est une valeur complète (sorte et formes)")
             else:
@@ -494,9 +504,17 @@ class Controle:
             self.add(REFUS, "RF-03", ch, f"{dans} : 8 se trace 4 + 4, toujours (trouvé : {self._ecrit(formes, op, exc)})")
         if total in T.FORMES_PREMIERES and len(formes) > 1:
             self.add(AVERT, "RF-04 bis", ch, f"{dans} : {self._ecrit(formes, op, exc)} vaut {total}, qu'une seule forme écrit (« le moins de formes possible »)")
-        for t_, voulu in ((10, [5, 5]), (12, [3, 9])):
-            if total == t_ and not (sorted(formes) == voulu and op == "somme" and exc is None):
-                self.add(AVERT, "RF-04 bis", ch, f"{dans} : {t_} s'écrit {' + '.join(map(str, sorted(voulu, reverse=True)))} (trouvé : {self._ecrit(formes, op, exc)})")
+        # RF-04 bis (réponses du 22 décembre, 20 h 11) : cinq nombres ont leur tracé fixé ; pour les autres, « quand une addition sans 9
+        # existe avec le même nombre de formes, on la prend » : le contrôle le signale, l'auteur choisit
+        for t_, (voulu, op_) in TRACES_FIXES.items():
+            if total == t_ and not (sorted(formes, reverse=True) == voulu and op == op_ and exc is None):
+                ecrit = (" + " if op_ == "somme" else " × ").join(map(str, voulu))
+                self.add(AVERT, "RF-04 bis", ch, f"{dans} : {t_} s'écrit {ecrit} (trouvé : {self._ecrit(formes, op, exc)})")
+        if op == "somme" and 9 in formes and exc is None and total not in TRACES_FIXES:
+            autres = sommes_sans_neuf(total, len(formes))
+            if autres:
+                self.add(AVERT, "RF-04 bis", ch, f"{dans} : {self._ecrit(formes, op, exc)} : une addition sans 9 existe avec le même nombre de formes "
+                                                 f"({' ; '.join(' + '.join(map(str, a)) for a in autres)})")
         if op == "produit" and 1 in formes and (exc is None or exc["forme"] != 1):
             self.add(AVERT, "RF-04 bis", ch, f"{dans} : un trait (1) dans un produit ne multiplie rien")
 

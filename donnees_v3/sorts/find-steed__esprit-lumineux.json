@@ -118,12 +118,13 @@
          "valeur": {
           "sorte": "nombre",
           "formes": [
-           1
+           2
           ],
           "operation": "somme"
          },
          "mots": [
           "puissance",
+          "fractionné",
           "monture"
          ]
         }
@@ -136,7 +137,7 @@
          "id": "langue",
          "valeur": {
           "sorte": "degre",
-          "forme": 3
+          "forme": 4
          },
          "mots": [
           "langue"
@@ -249,8 +250,19 @@
            },
            "mots": [
             "tantque",
-            "monture"
+            "cavalier"
            ]
+          },
+          {
+           "type": "simple",
+           "id": "partage-soi",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             1
+            ]
+           }
           }
          ]
         }
@@ -312,11 +324,11 @@
   }
  ],
  "source": "Find Steed. Level 2, conjuration. Casting time: 10 minutes. Range: 30 feet. Components: V, S. Duration: Instantaneous. You summon a spirit that assumes the form of an unusually intelligent, strong, and loyal steed, creating a long-lasting bond with it. Appearing in an unoccupied space within range, the steed takes on a form that you choose, such as a warhorse, a pony, a camel, an elk, or a mastiff. (Your GM might allow other animals to be summoned as steeds.) The steed has the statistics of the chosen form, though it is a celestial, fey, or fiend (your choice) instead of its normal type. Additionally, if your steed has an Intelligence of 5 or less, its Intelligence becomes 6, and it gains the ability to understand one language of your choice that you speak. Your steed serves you as a mount, both in combat and out, and you have an instinctive bond with it that allows you to fight as a seamless unit. While mounted on your steed, you can make any spell you cast that targets only you also target your steed. When the steed drops to 0 hit points, it disappears, leaving behind no physical form. You can also dismiss your steed at any time as an action, causing it to disappear. In either case, casting this spell again summons the same steed, restored to its hit point maximum. While your steed is within 1 mile of you, you can communicate with it telepathically. You can't have more than one steed bonded by this spell at a time. As an action, you can release the steed from its bond at any time, causing it to disappear.",
- "ressenti": "Après dix minutes de paroles, le lanceur appelle un être de plan du côté de la lumière, qui paraît près de lui sous la forme d'une bête de monte de son choix : plus vive d'esprit et plus fidèle qu'une bête ordinaire, elle comprend sa langue et le porte au combat comme ailleurs. Ils se parlent par la pensée tant que seize cents mètres au plus les séparent ; en selle, les sorts qu'il se donne la touchent aussi. Elle reste à ses côtés jusqu'à ce qu'il la renvoie ou qu'elle tombe, et il n'en a jamais qu'une.",
+ "ressenti": "Celui-là est long : dix minutes à tracer le glyphe et à prononcer la formule, sans aucune matière. Au bout, un esprit répond à ton appel : un être de plan, du côté de la lumière. Il paraît à neuf mètres de toi au plus, là où il y a la place, sous la forme de la bête de selle que tu as choisie, par exemple un cheval de guerre, un poney, un chameau, un élan ou un mâtin. C'est une bête vigoureuse, qui a la force de celle que tu as choisie, sans en être une : son esprit est plus éveillé, et il comprend une des langues que tu parles, celle que tu veux. Il te sert de monture au combat comme ailleurs, fidèlement ; un lien durable vous unit, si instinctif que vous vous battez comme un seul être. Quand tu es en selle, un sort que tu ne lances que sur toi le touche aussi, si tu le veux. Tant que seize cents mètres au plus vous séparent, vous vous parlez par la pensée. Le sort, lui, agit d'un coup ; ta monture reste, sans limite de temps, jusqu'à ce qu'elle tombe ou que tu la renvoies. Elle disparaît alors sans laisser de corps, et si tu relances le sort, c'est elle qui revient, guérie. Tu n'en auras jamais qu'une à la fois, et tu peux rompre votre lien quand tu veux : elle s'en va aussitôt. Si tu préfères une fée, ou un être de plan du côté des ténèbres, ce sont deux autres glyphes : tu choisis avant de lancer.",
  "clauses": [
   {
    "n": 1,
-   "texte": "Le lanceur appelle un esprit, qui prend la forme d'une bête de monte et se lie à lui pour longtemps.",
+   "texte": "Le lanceur appelle un esprit, qui prend la forme d'une bête de selle et se lie à lui pour longtemps.",
    "devenir": "écrite",
    "cercles": [
     "cible",
@@ -345,7 +357,7 @@
   },
   {
    "n": 4,
-   "texte": "La bête dont l'esprit prend la forme est au choix du lanceur : cheval de guerre, poney, chameau, élan, mâtin.",
+   "texte": "La bête dont l'esprit prend la forme est au choix du lanceur, par exemple : cheval de guerre, poney, chameau, élan, mâtin.",
    "devenir": "non écrite",
    "regle": "G-49",
    "jeu": "a warhorse, a pony, a camel, an elk, or a mastiff"
@@ -359,12 +371,12 @@
   },
   {
    "n": 6,
-   "texte": "La monture a la force de la bête choisie.",
+   "texte": "La monture a la force de la bête choisie ; ici, celle du cheval de guerre, la plus forte des cinq.",
    "devenir": "écrite",
    "cercles": [
     "puissance"
    ],
-   "jeu": "the statistics of the chosen form"
+   "jeu": "the statistics of the chosen form : indice 1/2 (bestiaire SRD 5e 2014) : « puissance · fractionné » 2 sur l'anneau (RE-14) ; élan 1/4, poney, chameau et mâtin 1/8 ; « monture » dit son rôle (charte I-120)"
   },
   {
    "n": 7,
@@ -401,7 +413,7 @@
   },
   {
    "n": 11,
-   "texte": "Cela ne vaut que si la bête choisie est très bornée.",
+   "texte": "Cet éveil et cette langue ne valent que si la bête choisie est très bornée.",
    "devenir": "non écrite",
    "regle": "RC-11",
    "jeu": "if your steed has an Intelligence of 5 or less (les bêtes citées ont toutes 2 ou 3)"
@@ -413,7 +425,7 @@
    "cercles": [
     "langue"
    ],
-   "jeu": "understand one language of your choice that you speak"
+   "jeu": "understand one language of your choice that you speak (degré 4, juste sous parler, 5 ; RD-06)"
   },
   {
    "n": 13,
@@ -438,9 +450,10 @@
    "devenir": "écrite",
    "cercles": [
     "partage",
-    "en-selle"
+    "en-selle",
+    "partage-soi"
    ],
-   "jeu": "While mounted ... any spell you cast that targets only you also target your steed"
+   "jeu": "While mounted ... any spell you cast that targets only you also target your steed (« tantque · cavalier » ; satellite Cible 1 : les sorts que le lanceur ne lance que sur lui-même)"
   },
   {
    "n": 16,
@@ -453,7 +466,7 @@
    "n": 17,
    "texte": "Le lanceur peut la renvoyer à tout moment ; elle disparaît.",
    "devenir": "non écrite",
-   "regle": "RE-04",
+   "regle": "RE-22",
    "jeu": "dismiss your steed at any time as an action"
   },
   {
@@ -486,7 +499,7 @@
    "n": 21,
    "texte": "Le lanceur peut à tout moment délier la monture ; elle disparaît.",
    "devenir": "non écrite",
-   "regle": "RE-04",
+   "regle": "RE-22",
    "jeu": "As an action, you can release the steed from its bond at any time"
   },
   {

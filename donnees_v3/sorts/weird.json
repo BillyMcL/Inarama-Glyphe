@@ -166,7 +166,8 @@
       "forme": 5
      },
      "mots": [
-      "effroi"
+      "effroi",
+      "cauchemar"
      ]
     },
     {
@@ -222,19 +223,37 @@
   }
  ],
  "source": "Weird. Level 9, illusion. Casting time: 1 action. Range: 120 feet. Components: V, S. Duration: Up to 1 minute. Concentration: yes. Drawing on the deepest fears of a group of creatures, you create illusory creatures in their minds, visible only to them. Each creature in a 30-foot-radius sphere centered on a point of your choice within range must make a wisdom saving throw. On a failed save, a creature becomes frightened for the duration. The illusion calls on the creature's deepest fears, manifesting its worst nightmares as an implacable threat. At the start of each of the frightened creature's turns, it must succeed on a wisdom saving throw or take 4d10 psychic damage. On a successful save, the spell ends for that creature.",
- "ressenti": "Le lanceur puise dans les peurs les plus profondes d'un groupe d'êtres réunis en un lieu qu'il choisit au loin : dans l'esprit de chacun naît une menace implacable, faite de ses pires cauchemars, que lui seul voit. Qui ne s'en défend pas est saisi d'effroi et, dans le même temps, son esprit est blessé à chaque instant ; celui qui parvient à s'en arracher en est délivré. Le lanceur doit tenir sa concentration, une minute au plus.",
+ "ressenti": "Aucune matière : tu traces le glyphe, tu prononces la formule, et en deux secondes c'est lancé ; mais il te faut ensuite rester concentré, et le sort ne dure pas plus d'une minute. Tu choisis un point à trente-six mètres au plus. Tous ceux qui sont autour de ce point, dans une boule de dix-huit mètres de large, sont atteints dans leur esprit. Tu puises dans leurs peurs les plus profondes, et chacun voit naître des créatures faites de ses pires cauchemars, une menace implacable qui n'existe que pour lui. Celui qui ne s'en défend pas est saisi d'effroi, et son esprit est blessé, instant après instant. Il peut lutter tout du long ; s'il s'en arrache, il en est délivré, et le sort continue pour les autres.",
  "clauses": [
   {
    "n": 1,
-   "texte": "Le lanceur puise dans les peurs les plus profondes d'un groupe d'êtres et fait naître dans leur esprit des créatures illusoires, que seuls ils voient.",
+   "texte": "Le lanceur puise dans les peurs les plus profondes d'un groupe d'êtres.",
    "devenir": "écrite",
    "cercles": [
-    "cible"
+    "cible",
+    "effroi"
    ],
-   "jeu": "Drawing on the deepest fears of a group of creatures, you create illusory creatures in their minds, visible only to them"
+   "jeu": "Drawing on the deepest fears of a group of creatures (« effroi · cauchemar », RC-34)"
   },
   {
    "n": 2,
+   "texte": "Il fait naître des cauchemars dans l'esprit de chacun, et lui seul les voit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "effroi"
+   ],
+   "jeu": "in their minds, visible only to them (Cible « psyché » : tout se passe dans l'esprit, RC-11 bis ; « cauchemar » dit ce qui y naît)"
+  },
+  {
+   "n": 3,
+   "texte": "Ces cauchemars ont la forme de créatures.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "you create illusory creatures (l'habillage du cauchemar : aucun cercle ne le dit)"
+  },
+  {
+   "n": 4,
    "texte": "Sont touchés tous les êtres d'une sphère de 9 m de rayon, soit 18 m de diamètre.",
    "devenir": "écrite",
    "cercles": [
@@ -246,7 +265,7 @@
    "jeu": "Each creature in a 30-foot-radius sphere"
   },
   {
-   "n": 3,
+   "n": 5,
    "texte": "La sphère est centrée sur un point au choix du lanceur, à 36 m au plus.",
    "devenir": "écrite",
    "cercles": [
@@ -255,24 +274,50 @@
    "jeu": "centered on a point of your choice within range ; range 120 feet"
   },
   {
-   "n": 4,
+   "n": 6,
    "texte": "Chaque être fait un jet de sauvegarde de Sagesse.",
    "devenir": "non écrite",
    "regle": "NE-31",
    "jeu": "must make a wisdom saving throw"
   },
   {
-   "n": 5,
-   "texte": "S'il échoue, il est saisi d'effroi pendant toute la durée du sort : ses pires cauchemars lui apparaissent comme une menace implacable.",
+   "n": 7,
+   "texte": "L'être peut se défendre de l'effroi et de la blessure.",
+   "devenir": "écrite",
+   "cercles": [
+    "effroi",
+    "blessure"
+   ],
+   "jeu": "on a failed save ; it must succeed on a wisdom saving throw (ni « assuré » ni « imparable » : on peut résister, RA-16)"
+  },
+  {
+   "n": 8,
+   "texte": "L'être qui ne s'en défend pas est saisi d'effroi pendant toute la durée du sort.",
    "devenir": "écrite",
    "cercles": [
     "effroi",
     "duree"
    ],
-   "jeu": "On a failed save, a creature becomes frightened for the duration. The illusion calls on the creature's deepest fears, manifesting its worst nightmares as an implacable threat."
+   "jeu": "On a failed save, a creature becomes frightened for the duration"
   },
   {
-   "n": 6,
+   "n": 9,
+   "texte": "Ses pires cauchemars lui apparaissent.",
+   "devenir": "écrite",
+   "cercles": [
+    "effroi"
+   ],
+   "jeu": "The illusion calls on the creature's deepest fears, manifesting its worst nightmares (« effroi · cauchemar », RC-34)"
+  },
+  {
+   "n": 10,
+   "texte": "Ils ont l'air d'une menace implacable.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "as an implacable threat (une façon de dire l'effroi : aucun cercle ne le dit)"
+  },
+  {
+   "n": 11,
    "texte": "Au début de chacun de ses tours, l'être effrayé est blessé dans son esprit, à moins de s'en défendre.",
    "devenir": "écrite",
    "cercles": [
@@ -283,14 +328,14 @@
    "jeu": "At the start of each of the frightened creature's turns, it must succeed on a wisdom saving throw or take 4d10 psychic damage"
   },
   {
-   "n": 7,
+   "n": 12,
    "texte": "À chacun de ses tours, il peut de nouveau lutter pour s'en défendre.",
    "devenir": "non écrite",
    "regle": "RE-04",
    "jeu": "At the start of each of the frightened creature's turns, it must succeed on a wisdom saving throw"
   },
   {
-   "n": 8,
+   "n": 13,
    "texte": "S'il s'en défend, le sort prend fin pour lui.",
    "devenir": "écrite",
    "cercles": [
@@ -299,7 +344,7 @@
    "jeu": "On a successful save, the spell ends for that creature"
   },
   {
-   "n": 9,
+   "n": 14,
    "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
    "devenir": "écrite",
    "cercles": [
@@ -309,7 +354,7 @@
    "jeu": "Duration: Up to 1 minute ; Concentration: yes"
   },
   {
-   "n": 10,
+   "n": 15,
    "texte": "Le lanceur prononce des paroles.",
    "devenir": "écrite",
    "cercles": [
@@ -318,14 +363,14 @@
    "jeu": "Components: V"
   },
   {
-   "n": 11,
+   "n": 16,
    "texte": "Le lanceur fait un geste.",
    "devenir": "non écrite",
    "regle": "NE-01",
    "jeu": "Components: S"
   },
   {
-   "n": 12,
+   "n": 17,
    "texte": "Le sort se lance le temps d'une action.",
    "devenir": "écrite",
    "cercles": [

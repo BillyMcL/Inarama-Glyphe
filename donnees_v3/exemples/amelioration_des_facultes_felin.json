@@ -17,10 +17,7 @@
       "formes": [
        2
       ]
-     },
-     "mots": [
-      "adresse"
-     ]
+     }
     }
    ]
   },
@@ -123,6 +120,22 @@
      },
      "mots": [
       "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-adresse",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "adresse"
+       ]
+      }
      ]
     },
     {
@@ -148,7 +161,7 @@
           {
            "type": "simple",
            "id": "hauteur",
-           "critere": "localisation",
+           "critere": "ampleur",
            "valeur": {
             "sorte": "nombre",
             "formes": [
@@ -157,6 +170,7 @@
             ],
             "operation": "somme"
            },
+           "mesure": "hauteur",
            "unite": "mètres"
           }
          ]
@@ -184,7 +198,7 @@
   }
  ],
  "source": "Enhance Ability. Level 2, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (Fur or a feather from a beast.). Duration: Up to 1 hour. Concentration: yes. You touch a creature and bestow upon it a magical enhancement. Choose one of the following effects; the target gains that effect until the spell ends. Bear's Endurance. The target has advantage on constitution checks. It also gains 2d6 temporary hit points, which are lost when the spell ends. Bull's Strength. The target has advantage on strength checks, and his or her carrying capacity doubles. Cat's Grace. The target has advantage on dexterity checks. It also doesn't take damage from falling 20 feet or less if it isn't incapacitated. Eagle's Splendor. The target has advantage on Charisma checks. Fox's Cunning. The target has advantage on intelligence checks. Owl's Wisdom. The target has advantage on wisdom checks. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd.",
- "ressenti": "Le lanceur touche un allié et l'emplit, pour une heure au plus, de la souplesse du félin : ses gestes deviennent plus sûrs, et une chute de six mètres ou moins ne lui fait plus de mal.",
+ "ressenti": "Il te faut un peu de poil ou une plume d'une bête : cela ne vaut presque rien, et le sort ne le détruit pas. Tu traces le glyphe, tu prononces la formule et tu touches un être : en deux secondes, il reçoit la grâce du félin. Tant que tu restes concentré, une heure au plus, il réussit mieux tout ce qui demande de l'adresse, et une chute de six mètres ou moins ne le blesse pas, sauf s'il n'est plus en état de se recevoir. Le même sort s'écrit aussi pour l'ours, le taureau, l'aigle, le renard et le hibou : ce sont cinq autres glyphes, et tu choisis avant de lancer.",
  "clauses": [
   {
    "n": 1,
@@ -207,8 +221,8 @@
    "texte": "Grâce du félin : l'être est avantagé dans ce qui demande de l'adresse.",
    "devenir": "écrite",
    "cercles": [
-    "cible",
-    "vigueur"
+    "vigueur",
+    "vigueur-adresse"
    ],
    "jeu": "advantage on dexterity checks"
   },
@@ -264,7 +278,7 @@
   },
   {
    "n": 10,
-   "texte": "Il faut un poil ou une plume d'une bête.",
+   "texte": "Il faut un peu de poil ou une plume d'une bête ; le sort ne les détruit pas.",
    "devenir": "écrite",
    "cercles": [
     "matiere"

@@ -3,7 +3,7 @@
  "sort": "Blessure",
  "jeu": "5e",
  "forme": "Forme arcane",
- "_forme": "Une seule forme d'Arcane, celle de la source : le symbole de face ténébreux est revenu sur l'Impact (RX-05, correction du 22 décembre). La forme lumineuse d'aujourd'hui n'en diffère que par le symbole de face ; elle n'a pas d'appui dans la source, qui ne dit que « necrotic » : elle n'est pas reprise, et reste en doute (charte SY-16).",
+ "_forme": "Une seule forme en Arcane, celle de la source : « necrotic », donc la face ténébreuse. En Arcane, un sort ne garde que sa face d'origine ; la réciprocité lumineux/ténébreux de la charte (FO-17, SY-16) vaut pour la magie hybride (RX-05, réponse du 22 décembre, 20 h 11).",
  "noyau": {
   "verbe": "détruire"
  },
@@ -126,7 +126,7 @@
   }
  ],
  "source": "Inflict Wounds. Level 1, necromancy. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Instantaneous. Make a melee spell attack against a creature you can reach. On a hit, the target takes 3d10 necrotic damage. At Higher Levels: When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d10 for each slot level above 1st.",
- "ressenti": "Le lanceur prononce quelques mots et tend la main vers un être qui se tient tout près de lui. S'il le touche, une force de mort passe aussitôt dans son corps et le blesse. L'être peut esquiver ou écarter la main ; alors il n'arrive rien.",
+ "ressenti": "Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule et tu tends la main vers un être assez proche pour que tu le touches. Aucune matière à prévoir. Au contact, une force de mort passe de ta main dans son corps et le blesse d'un seul coup ; après cela, il ne reste du sort que la blessure. S'il esquive ou écarte ta main, il ne lui arrive rien.",
  "clauses": [
   {
    "n": 1,

@@ -58,12 +58,13 @@
      "valeur": {
       "sorte": "nombre",
       "formes": [
-       1
+       2
       ],
       "operation": "somme"
      },
      "mots": [
-      "parole"
+      "parole",
+      "vue"
      ]
     }
    ]
@@ -268,7 +269,7 @@
   }
  ],
  "source": "Finger of Death. Level 7, necromancy. Casting time: 1 action. Range: 60 feet. Components: V, S. Duration: Instantaneous. You send negative energy coursing through a creature that you can see within range, causing it searing pain. The target must make a constitution saving throw. It takes 7d8 + 30 necrotic damage on a failed save, or half as much damage on a successful one. A humanoid killed by this spell rises at the start of your next turn as a zombie that is permanently under your command, following your verbal orders to the best of its ability.",
- "ressenti": "Le lanceur fait passer à travers un être qu'il voit une énergie ténébreuse, une force de mort qui le brûle de douleur ; même s'il tient bon, il en sort durement blessé. Si cet être est un humanoïde et qu'il en meurt, son corps se relève un instant plus tard : un mort-vivant de peu de force, qui obéit pour toujours à la voix du lanceur.",
+ "ressenti": "Il faut que tu voies l'être que tu vises, et qu'il soit à dix-huit mètres au plus. Aucune matière : tu traces le glyphe, tu prononces la formule, et en deux secondes tu fais passer à travers lui une énergie de mort. La douleur le brûle, et il est très durement blessé, d'un seul coup ; s'il tient bon, il ne l'est qu'à moitié. Si c'est un humanoïde et qu'il en meurt, son cadavre se relève un instant plus tard : c'est maintenant un zombi, un mort-vivant de peu de force, et il est à toi pour toujours. Il suit les ordres que tu lui donnes de vive voix, du mieux qu'il peut.",
  "clauses": [
   {
    "n": 1,
@@ -291,9 +292,11 @@
   {
    "n": 3,
    "texte": "Le lanceur doit voir l'être qu'il vise.",
-   "devenir": "non écrite",
-   "regle": "RN-01",
-   "jeu": "that you can see"
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a creature that you can see within range (Condition « vue », RC-25 ; charte CD-39)"
   },
   {
    "n": 4,
@@ -410,7 +413,7 @@
   },
   {
    "n": 17,
-   "texte": "Il devient un zombi, un mort-vivant de peu de force.",
+   "texte": "C'est un être de peu de force.",
    "devenir": "écrite",
    "cercles": [
     "zombi",
@@ -420,24 +423,32 @@
   },
   {
    "n": 18,
-   "texte": "Il le reste pour toujours.",
-   "devenir": "écrite",
-   "cercles": [
-    "relever-duree"
-   ],
-   "jeu": "permanently : anneau Durée plein du médaillon (RS-10, RC-36)"
+   "texte": "C'est un zombi, un mort-vivant.",
+   "devenir": "manque",
+   "manque": "« zombi » n'est pas au lexique, « mortvivant » y est mais n'est sur aucun cercle ; prop. : « puissance · fractionné · mortvivant » 4, comme la monture du destrier (charte C-04, I-120)",
+   "jeu": "rises as a zombie"
   },
   {
    "n": 19,
-   "texte": "Il est sous le commandement du lanceur et suit les ordres qu'il lui donne de vive voix.",
+   "texte": "Il est pour toujours sous le commandement du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "relever-duree",
+    "zombi-domination"
+   ],
+   "jeu": "permanently under your command : anneau Durée plein du médaillon (RS-10, RC-36)"
+  },
+  {
+   "n": 20,
+   "texte": "Il suit les ordres que le lanceur lui donne de vive voix.",
    "devenir": "écrite",
    "cercles": [
     "zombi-domination"
    ],
-   "jeu": "under your command, following your verbal orders"
+   "jeu": "following your verbal orders"
   },
   {
-   "n": 20,
+   "n": 21,
    "texte": "Il obéit du mieux qu'il peut.",
    "devenir": "non écrite",
    "regle": "RE-24",

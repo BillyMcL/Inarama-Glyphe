@@ -393,7 +393,7 @@
   }
  ],
  "source": "Control Weather. Level 8, transmutation. Casting time: 10 minutes. Range: Self. Components: V, S, M (Burning incense and bits of earth and wood mixed in water.). Duration: Up to 8 hours. Concentration: yes. You take control of the weather within 5 miles of you for the duration. You must be outdoors to cast this spell. Moving to a place where you don't have a clear path to the sky ends the spell early. When you cast the spell, you change the current weather conditions, which are determined by the GM based on the climate and season. You can change precipitation, temperature, and wind. It takes 1d4 x 10 minutes for the new conditions to take effect. Once they do so, you can change the conditions again. When the spell ends, the weather gradually returns to normal. When you change the weather conditions, find a current condition on the following tables and change its stage by one, up or down. When changing the wind, you can change its direction. Precipitation: 1 Clear; 2 Light clouds; 3 Overcast or ground fog; 4 Rain, hail, or snow; 5 Torrential rain, driving hail, or blizzard. Temperature: 1 Unbearable heat; 2 Hot; 3 Warm; 4 Cool; 5 Cold; 6 Arctic cold. Wind: 1 Calm; 2 Moderate wind; 3 Strong wind; 4 Gale; 5 Storm.",
- "ressenti": "Le lanceur, à ciel ouvert, se saisit du ciel tout autour de lui. Pas à pas, il fait monter ou retomber le vent, ce qui tombe du ciel et la chaleur de l'air, et tourne le vent où il veut ; s'il quitte le ciel ouvert, le sort se défait.",
+ "ressenti": "Il te faut de l'encens qui brûle, et un peu de terre et de bois mêlés à de l'eau : presque rien, et le sort n'en détruit rien. Il faut surtout que tu sois à ciel ouvert. Pendant dix minutes, tu traces le glyphe et tu prononces la formule ; puis tu te saisis du ciel tout autour de toi, à huit kilomètres à la ronde, et cette prise te suit. Tu pars du temps qu'il fait, celui du pays et de la saison, et tu tiens trois choses à la fois : le vent, calme, modéré, fort, très fort, puis la tempête ; les nuages et la pluie, du ciel clair aux nuages légers, au ciel couvert, à la pluie, puis au déluge ; et la température, polaire, froide, fraîche, tiède, chaude, puis insoutenable. Chacune monte ou descend d'un cran à la fois, comme tu le veux, et jamais au-delà de ces bornes. Le premier changement part aussitôt ; il met environ vingt-cinq minutes à prendre, et ensuite tu peux recommencer. Quand tu changes le vent, tu peux aussi en changer la direction. Le brouillard, la neige et la grêle, en revanche, tu ne les choisis pas : ils viennent ou non, selon le reste. Tu tiens ainsi le ciel huit heures au plus, tant que tu restes concentré. Si tu vas là où le ciel n'est plus ouvert au-dessus de toi, le sort se défait. Quand il finit, le temps revient peu à peu à la normale.",
  "clauses": [
   {
    "n": 1,
@@ -435,7 +435,7 @@
   },
   {
    "n": 5,
-   "texte": "Il change ce qui tombe du ciel : le ciel s'éclaircit, se couvre de nuages ou de brouillard, se met à pleuvoir, jusqu'au déluge.",
+   "texte": "Il change ce qui tombe du ciel : le ciel s'éclaircit, se couvre de nuages, se met à pleuvoir, jusqu'au déluge.",
    "devenir": "écrite",
    "cercles": [
     "precipitations"
@@ -444,6 +444,13 @@
   },
   {
    "n": 6,
+   "texte": "Un brouillard peut se lever du sol au lieu des nuages : cela dépend du reste, pas du sort.",
+   "devenir": "non écrite",
+   "regle": "RN-13",
+   "jeu": "3 Overcast or ground fog : provoqué, pas décidé"
+  },
+  {
+   "n": 7,
    "texte": "Il change la température, du froid polaire à la chaleur insoutenable.",
    "devenir": "écrite",
    "jeu": "Temperature : 6 Arctic cold … 1 Unbearable heat",
@@ -452,7 +459,7 @@
    ]
   },
   {
-   "n": 7,
+   "n": 8,
    "texte": "Il change le vent.",
    "devenir": "écrite",
    "cercles": [
@@ -461,22 +468,22 @@
    "jeu": "wind"
   },
   {
-   "n": 8,
-   "texte": "Chaque changement met un moment à prendre ; ensuite, il peut changer de nouveau.",
+   "n": 9,
+   "texte": "Le premier changement part dès le lancement ; un changement met environ vingt-cinq minutes à prendre ; ensuite, il peut changer de nouveau.",
    "devenir": "écrite",
    "cercles": [
     "rythme"
    ],
-   "jeu": "1d4 x 10 minutes (25)"
+   "jeu": "When you cast the spell, you change the current weather conditions ; 1d4 x 10 minutes (25)"
   },
   {
-   "n": 9,
-   "texte": "Quand le sort finit, le temps redevient peu à peu ce qu'il était.",
+   "n": 10,
+   "texte": "Quand le sort finit, le temps revient peu à peu à la normale.",
    "devenir": "non écrite",
    "regle": "RN-05"
   },
   {
-   "n": 10,
+   "n": 11,
    "texte": "Chaque changement fait monter ou descendre l'état d'un cran.",
    "devenir": "écrite",
    "cercles": [
@@ -490,7 +497,7 @@
    "jeu": "change its stage by one, up or down"
   },
   {
-   "n": 11,
+   "n": 12,
    "texte": "Le vent va du calme à la tempête ; le ciel, du clair au déluge.",
    "devenir": "écrite",
    "cercles": [
@@ -500,7 +507,7 @@
    "jeu": "tables à cinq crans"
   },
   {
-   "n": 12,
+   "n": 13,
    "texte": "Il peut aussi changer la direction du vent.",
    "devenir": "écrite",
    "cercles": [
@@ -509,7 +516,7 @@
    "jeu": "change its direction"
   },
   {
-   "n": 13,
+   "n": 14,
    "texte": "Le sort dure huit heures au plus, tant que le lanceur se concentre.",
    "devenir": "écrite",
    "cercles": [
@@ -519,7 +526,7 @@
    "jeu": "Up to 8 hours ; concentration"
   },
   {
-   "n": 14,
+   "n": 15,
    "texte": "Le lanceur prononce des paroles.",
    "devenir": "écrite",
    "cercles": [
@@ -528,14 +535,14 @@
    "jeu": "V"
   },
   {
-   "n": 15,
+   "n": 16,
    "texte": "Le lanceur fait un geste.",
    "devenir": "non écrite",
    "regle": "NE-01",
    "jeu": "S"
   },
   {
-   "n": 16,
+   "n": 17,
    "texte": "Il faut de l'encens, de la terre, du bois et de l'eau.",
    "devenir": "écrite",
    "cercles": [
@@ -544,7 +551,7 @@
    "jeu": "M"
   },
   {
-   "n": 17,
+   "n": 18,
    "texte": "Le sort se lance en dix minutes.",
    "devenir": "écrite",
    "cercles": [
@@ -553,14 +560,14 @@
    "jeu": "10 minutes"
   },
   {
-   "n": 18,
+   "n": 19,
    "texte": "Ce qui tombe peut être de la grêle ou de la neige.",
    "devenir": "non écrite",
    "regle": "RN-13",
    "jeu": "Rain, hail, or snow ; driving hail, or blizzard"
   },
   {
-   "n": 19,
+   "n": 20,
    "texte": "Ce que valent l'encens, la terre, le bois et l'eau.",
    "devenir": "écrite",
    "cercles": [
@@ -569,7 +576,7 @@
    "jeu": "Burning incense and bits of earth and wood mixed in water ; aucun prix dans la liste d'équipement du SRD 5.1 (« Block of incense » y est à 0 cp) : valeur de référence de 1 pièce de cuivre pour toute la composante (RC-30) ; 1 pièce de cuivre est le prix des plus petits objets de cette liste (chandelle, craie)"
   },
   {
-   "n": 20,
+   "n": 21,
    "texte": "L'encens brûle ; la terre et le bois sont mêlés à l'eau.",
    "devenir": "manque",
    "manque": "mot qui manque : le lexique n'a aucun mot pour « mêlé à » ; pour l'encens qui brûle, « allumage » et « braise » y sont, mais ne le disent pas exactement ; et rien ne dit comment écrire l'état d'une matière sur une Composante",

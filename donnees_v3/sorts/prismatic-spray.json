@@ -145,8 +145,7 @@
      "nature": "degre"
     },
     "mots": [
-     "éclat",
-     "couleur"
+     "éclat"
     ]
    },
    "cercles": [
@@ -268,7 +267,7 @@
          },
          "symboles": [
           {
-           "element": "Foudre"
+           "element": "Éclair"
           }
          ],
          "angles": [
@@ -404,14 +403,17 @@
      "id": "rayon-indigo",
      "etages": [
       {
-       "critere": "durée",
+       "critere": "impact",
        "cercles": [
         {
-         "id": "indigo-duree",
+         "id": "indigo-entrave",
          "valeur": {
-          "sorte": "plein",
-          "nature": "nombre"
+          "sorte": "degre",
+          "forme": 9
          },
+         "mots": [
+          "entrave"
+         ],
          "satellites": [
           {
            "type": "simple",
@@ -438,28 +440,12 @@
        "critere": "impact",
        "cercles": [
         {
-         "id": "indigo-entrave",
-         "valeur": {
-          "sorte": "degre",
-          "forme": 9
-         },
-         "mots": [
-          "entrave"
-         ]
-        }
-       ]
-      },
-      {
-       "critere": "impact",
-       "cercles": [
-        {
          "id": "indigo-petrification",
          "valeur": {
           "sorte": "plein",
           "nature": "degre"
          },
          "mots": [
-          "paralysie",
           "pétrification"
          ],
          "satellites": [
@@ -535,12 +521,11 @@
            "valeur": {
             "sorte": "nombre",
             "formes": [
-             3,
-             3
+             1
             ],
             "operation": "somme"
            },
-           "unite": "secondes"
+           "unite": "instants"
           }
          ]
         }
@@ -550,44 +535,31 @@
        "critere": "impact",
        "cercles": [
         {
-         "id": "exil",
-         "noyau": {
-          "verbe": "bannir"
+         "id": "violet-exil",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
          },
-         "etages": [
+         "mots": [
+          "exil",
+          "plan"
+         ],
+         "satellites": [
           {
-           "critere": "impact",
-           "cercles": [
-            {
-             "id": "violet-exil",
-             "valeur": {
-              "sorte": "plein",
-              "nature": "degre"
-             },
-             "mots": [
-              "exil",
-              "plan"
-             ],
-             "satellites": [
-              {
-               "type": "simple",
-               "id": "violet-delai",
-               "critere": "durée",
-               "valeur": {
-                "sorte": "nombre",
-                "formes": [
-                 1
-                ],
-                "operation": "somme"
-               },
-               "mots": [
-                "délai"
-               ],
-               "unite": "instants"
-              }
-             ]
-            }
-           ]
+           "type": "simple",
+           "id": "violet-delai",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "délai"
+           ],
+           "unite": "instants"
           }
          ]
         }
@@ -611,7 +583,10 @@
         }
        ]
       }
-     ]
+     ],
+     "noyau": {
+      "verbe": "bannir"
+     }
     }
    ]
   },
@@ -673,14 +648,21 @@
   }
  ],
  "source": "Prismatic Spray. Level 7, evocation. Casting time: 1 action. Range: Self. Components: V, S. Duration: Instantaneous. Concentration: no. Eight multicolored rays of light flash from your hand. Each ray is a different color and has a different power and purpose. Each creature in a 60-foot cone must make a dexterity saving throw. For each target, roll a d8 to determine which color ray affects it. 1. Red. The target takes 10d6 fire damage on a failed save, or half as much damage on a successful one. 2. Orange. The target takes 10d6 acid damage on a failed save, or half as much damage on a successful one. 3. Yellow. The target takes 10d6 lightning damage on a failed save, or half as much damage on a successful one. 4. Green. The target takes 10d6 poison damage on a failed save, or half as much damage on a successful one. 5. Blue. The target takes 10d6 cold damage on a failed save, or half as much damage on a successful one. 6. Indigo. On a failed save, the target is restrained. It must then make a constitution saving throw at the end of each of its turns. If it successfully saves three times, the spell ends. If it fails its save three times, it permanently turns to stone and is subjected to the petrified condition. The successes and failures don't need to be consecutive; keep track of both until the target collects three of a kind. 7. Violet. On a failed save, the target is blinded. It must then make a wisdom saving throw at the start of your next turn. A successful save ends the blindness. If it fails that save, the creature is transported to another plane of existence of the GM's choosing and is no longer blinded. (Typically, a creature that is on a plane that isn't its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes.) 8. Special. The target is struck by two rays. Roll twice more, rerolling any 8.",
- "ressenti": "De la main du lanceur jaillit un éventail de rayons de lumière de toutes les couleurs, sur dix-huit mètres devant lui. Chaque être pris dans le cône est frappé par un rayon, sans que personne choisisse lequel : le rouge le brûle, l'orange le ronge, le jaune le foudroie, le vert l'empoisonne, le bleu le glace, et il en garde au moins la moitié même s'il s'en défend ; l'indigo l'entrave tant qu'il ne s'en est pas arraché et, s'il n'y parvient pas, le change en pierre pour toujours ; le violet l'aveugle un instant puis, s'il n'y résiste pas, le jette hors de ce monde, sur un autre plan.",
+ "ressenti": "Aucune matière : tu traces le glyphe, tu prononces la formule, et en deux secondes des rayons de lumière de toutes les couleurs jaillissent de ta main et s'ouvrent en cône devant toi, sur dix-huit mètres. Chaque être qui s'y trouve est frappé par un rayon, et personne ne choisit lequel, pas même toi ; il arrive, rarement, que deux rayons frappent le même. Le rouge le brûle, l'orange le ronge comme un acide, le jaune le frappe d'une décharge électrique, le vert l'empoisonne, le bleu le glace : pour ces cinq-là, même s'il s'en défend, il est blessé à moitié. Les deux derniers ne lui font rien s'il s'en défend. Sinon, l'indigo l'entrave ; il lutte, et s'il s'en arrache, il est délivré, mais s'il n'y parvient pas, il est changé en pierre, pour toujours, trois instants plus tard au plus tôt. Le violet l'aveugle, et il doit alors résister une seconde fois : un instant plus tard, il retrouve la vue, et s'il n'y est pas parvenu, il est jeté hors de ce monde, sur un autre plan. Ce plan, tu ne le choisis pas : d'ordinaire, celui qui n'est pas chez lui y retourne, et les autres sont jetés sur le plan astral ou un plan voisin. Les rayons, eux, s'éteignent aussitôt.",
  "clauses": [
   {
    "n": 1,
    "texte": "De la main du lanceur jaillissent des rayons de lumière de toutes les couleurs.",
    "devenir": "écrite",
    "cercles": [
-    "eclat"
+    "eclat",
+    "rouge-cosmetique",
+    "orange-cosmetique",
+    "jaune-cosmetique",
+    "vert-cosmetique",
+    "bleu-cosmetique",
+    "indigo-cosmetique",
+    "violet-cosmetique"
    ],
    "jeu": "Eight multicolored rays of light flash from your hand"
   },
@@ -737,6 +719,21 @@
   },
   {
    "n": 6,
+   "texte": "L'être peut se défendre du rayon qui le frappe.",
+   "devenir": "écrite",
+   "cercles": [
+    "rouge-impact",
+    "orange-impact",
+    "jaune-impact",
+    "vert-impact",
+    "bleu-impact",
+    "indigo-entrave",
+    "violet-aveuglement"
+   ],
+   "jeu": "dexterity saving throw : la moitié pour les cinq premiers (« assuré », RA-12) ; rien pour l'indigo et le violet (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 7,
    "texte": "Chaque être est frappé par un seul rayon, tiré au sort : personne ne choisit lequel.",
    "devenir": "écrite",
    "cercles": [
@@ -752,7 +749,7 @@
    "jeu": "For each target, roll a d8 to determine which color ray affects it"
   },
   {
-   "n": 7,
+   "n": 8,
    "texte": "Le rayon rouge brûle l'être par le feu ; même s'il s'en défend, il en garde la moitié.",
    "devenir": "écrite",
    "cercles": [
@@ -763,7 +760,7 @@
    "jeu": "10d6 fire damage (35), half as much on a successful save"
   },
   {
-   "n": 8,
+   "n": 9,
    "texte": "Le rayon orange ronge l'être comme un acide ; même s'il s'en défend, il en garde la moitié.",
    "devenir": "écrite",
    "cercles": [
@@ -774,18 +771,18 @@
    "jeu": "10d6 acid damage (35), half as much on a successful save"
   },
   {
-   "n": 9,
-   "texte": "Le rayon jaune foudroie l'être ; même s'il s'en défend, il en garde la moitié.",
+   "n": 10,
+   "texte": "Le rayon jaune frappe l'être d'une décharge électrique ; même s'il s'en défend, il en garde la moitié.",
    "devenir": "écrite",
    "cercles": [
     "rayon-jaune",
     "jaune-impact",
     "jaune-cosmetique"
    ],
-   "jeu": "10d6 lightning damage (35), half as much on a successful save"
+   "jeu": "10d6 lightning damage (35), half as much on a successful save ; « Éclair », l'électricité (RX-01) : feu, feu, feu, air"
   },
   {
-   "n": 10,
+   "n": 11,
    "texte": "Le rayon vert empoisonne l'être ; même s'il s'en défend, il en garde la moitié.",
    "devenir": "écrite",
    "cercles": [
@@ -796,7 +793,7 @@
    "jeu": "10d6 poison damage (35), half as much on a successful save"
   },
   {
-   "n": 11,
+   "n": 12,
    "texte": "Le rayon bleu glace l'être ; même s'il s'en défend, il en garde la moitié.",
    "devenir": "écrite",
    "cercles": [
@@ -807,35 +804,34 @@
    "jeu": "10d6 cold damage (35), half as much on a successful save"
   },
   {
-   "n": 12,
+   "n": 13,
    "texte": "Le rayon indigo entrave l'être.",
    "devenir": "écrite",
    "cercles": [
     "rayon-indigo",
     "indigo-entrave",
-    "indigo-duree",
     "indigo-cosmetique"
    ],
    "jeu": "restrained"
   },
   {
-   "n": 13,
+   "n": 14,
    "texte": "À chaque instant, l'être entravé lutte contre l'entrave.",
    "devenir": "non écrite",
    "regle": "RE-04",
    "jeu": "constitution saving throw at the end of each of its turns"
   },
   {
-   "n": 14,
-   "texte": "S'il s'en arrache, il est délivré et le sort prend fin pour lui.",
+   "n": 15,
+   "texte": "S'il s'en arrache, il est délivré.",
    "devenir": "écrite",
    "cercles": [
     "indigo-fin"
    ],
-   "jeu": "If it successfully saves three times, the spell ends (le compte de trois est du règlement de jeu : clause 16)"
+   "jeu": "If it successfully saves three times, the spell ends (le compte de trois est du règlement de jeu : clause 17)"
   },
   {
-   "n": 15,
+   "n": 16,
    "texte": "S'il n'y parvient pas, il est changé en pierre, pour toujours ; cela vient trois instants plus tard.",
    "devenir": "écrite",
    "cercles": [
@@ -846,15 +842,15 @@
    "jeu": "If it fails its save three times, it permanently turns to stone (petrified) (trois échecs : trois instants au plus tôt ; le glyphe écrit le délai le plus court)"
   },
   {
-   "n": 16,
+   "n": 17,
    "texte": "Les réussites et les échecs n'ont pas à se suivre : on les compte jusqu'à en avoir trois d'une sorte.",
    "devenir": "non écrite",
    "regle": "RN-01",
    "jeu": "keep track of both until the target collects three of a kind"
   },
   {
-   "n": 17,
-   "texte": "Le rayon violet aveugle l'être, jusqu'au début du tour suivant du lanceur.",
+   "n": 18,
+   "texte": "Le rayon violet aveugle l'être, un instant.",
    "devenir": "écrite",
    "cercles": [
     "rayon-violet",
@@ -862,21 +858,30 @@
     "violet-aveuglement-duree",
     "violet-cosmetique"
    ],
-   "jeu": "blinded ; until the start of your next turn (6 s)"
-  },
-  {
-   "n": 18,
-   "texte": "L'être aveuglé peut encore se défendre d'être jeté hors de ce monde (jet de sauvegarde de Sagesse).",
-   "devenir": "non écrite",
-   "regle": "NE-31",
-   "jeu": "wisdom saving throw ; a successful save ends the blindness (la fin de l'aveuglement est écrite : sa Durée)"
+   "jeu": "blinded ; until the start of your next turn (un instant)"
   },
   {
    "n": 19,
+   "texte": "L'être aveuglé fait un jet de sauvegarde de Sagesse.",
+   "devenir": "non écrite",
+   "regle": "NE-31",
+   "jeu": "wisdom saving throw"
+  },
+  {
+   "n": 20,
+   "texte": "Il peut résister à l'exil ; son aveuglement finit alors aussi.",
+   "devenir": "écrite",
+   "cercles": [
+    "violet-exil",
+    "violet-aveuglement-duree"
+   ],
+   "jeu": "a successful save ends the blindness (ni « assuré » ni « imparable », RA-16 ; la fin de l'aveuglement est écrite par sa Durée)"
+  },
+  {
+   "n": 21,
    "texte": "S'il n'y résiste pas, il est jeté sur un autre plan, un instant plus tard, et n'est plus aveugle.",
    "devenir": "écrite",
    "cercles": [
-    "exil",
     "violet-exil",
     "violet-delai",
     "violet-aveuglement-duree"
@@ -884,21 +889,21 @@
    "jeu": "transported to another plane of existence ; no longer blinded"
   },
   {
-   "n": 20,
+   "n": 22,
    "texte": "Le plan où il arrive ne dépend pas du sort : d'ordinaire, l'être qui n'est pas chez lui y retourne, les autres sont jetés sur le plan astral ou éthéré.",
    "devenir": "non écrite",
    "regle": "RN-13",
    "jeu": "of the GM's choosing ; typically banished home, or cast into the Astral or Ethereal planes"
   },
   {
-   "n": 21,
+   "n": 23,
    "texte": "Parfois, un être est frappé par deux rayons.",
    "devenir": "non écrite",
    "regle": "RN-08",
-   "jeu": "8. Special. The target is struck by two rays. Roll twice more, rerolling any 8"
+   "jeu": "8. Special. The target is struck by two rays. Roll twice more, rerolling any 8 (la source annonce huit rayons et n'en décrit que sept : le huitième résultat est le rayon double)"
   },
   {
-   "n": 22,
+   "n": 24,
    "texte": "Le sort est instantané.",
    "devenir": "écrite",
    "cercles": [
@@ -907,7 +912,7 @@
    "jeu": "Instantaneous"
   },
   {
-   "n": 23,
+   "n": 25,
    "texte": "Le lanceur prononce des paroles.",
    "devenir": "écrite",
    "cercles": [
@@ -916,14 +921,14 @@
    "jeu": "V"
   },
   {
-   "n": 24,
+   "n": 26,
    "texte": "Le lanceur fait un geste.",
    "devenir": "non écrite",
    "regle": "NE-01",
    "jeu": "S"
   },
   {
-   "n": 25,
+   "n": 27,
    "texte": "Le sort se lance le temps d'une action.",
    "devenir": "écrite",
    "cercles": [

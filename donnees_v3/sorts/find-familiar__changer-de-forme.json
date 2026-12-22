@@ -1,0 +1,303 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Appel de familier",
+ "jeu": "5e",
+ "forme": "Changer de forme",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "mots": [
+      "compagnon"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "metamorphose",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "métamorphose",
+      "bête"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nouvelle-force",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4,
+         4
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "puissance",
+        "fractionné"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "encens",
+      "herbe",
+      "consommé"
+     ],
+     "unite": "platine"
+    },
+    {
+     "id": "brasero",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "récipient",
+      "braise",
+      "métal"
+     ],
+     "unite": "cuivre"
+    },
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Find Familiar. Level 1, conjuration. Casting time: 1 hour. Range: 10 feet. Components: V, S, M (10gp worth of charcoal, incense, and herbs that must be consumed by fire in a brass brazier.). Duration: Instantaneous. Concentration: no. You gain the service of a familiar, a spirit that takes an animal form you choose: bat, cat, crab, frog (toad), hawk, lizard, octopus, owl, poisonous snake, fish (quipper), rat, raven, sea horse, spider, or weasel. Appearing in an unoccupied space within range, the familiar has the statistics of the chosen form, though it is a celestial, fey, or fiend (your choice) instead of a beast. Your familiar acts independently of you, but it always obeys your commands. In combat, it rolls its own initiative and acts on its own turn. A familiar can't attack, but it can take other actions as normal. When the familiar drops to 0 hit points, it disappears, leaving behind no physical form. It reappears after you cast this spell again. While your familiar is within 100 feet of you, you can communicate with it telepathically. Additionally, as an action, you can see through your familiar's eyes and hear what it hears until the start of your next turn, gaining the benefits of any special senses that the familiar has. During this time, you are deaf and blind with regard to your own senses. As an action, you can temporarily dismiss your familiar. It disappears into a pocket dimension where it awaits your summons. Alternatively, you can dismiss it forever. As an action while it is temporarily dismissed, you can cause it to reappear in any unoccupied space within 30 feet of you. You can't have more than one familiar at a time. If you cast this spell while you already have a familiar, you instead cause it to adopt a new form. Choose one of the forms from the above list. Your familiar transforms into the chosen creature. Finally, when you cast a spell with a range of touch, your familiar can deliver the spell as if it had cast the spell. Your familiar must be within 100 feet of you, and it must use its reaction to deliver the spell when you cast it. If the spell requires an attack roll, you use your action modifier for the roll.",
+ "ressenti": "Celui-là ne sert que si tu as déjà ton compagnon. Il te prend une heure entière, comme le premier, et il te demande la même chose : du charbon, de l'encens et des herbes, pour une pièce de platine en tout, que le feu détruit, et un brasero de laiton où les faire brûler, qui te reste. Tu traces le glyphe, tu prononces la formule, ton compagnon à trois mètres de toi au plus. Il ne t'en vient pas un second : c'est lui qui se change. Il prend la forme d'une autre petite bête, celle que tu as choisie : chauve-souris, chat, crabe, grenouille ou crapaud, faucon, lézard, pieuvre, chouette, serpent venimeux, poisson, rat, corbeau, hippocampe, araignée ou belette. Le sort agit d'un coup, et la nouvelle forme lui reste. Il a maintenant la force et les sens de cette bête-là. Pour le reste, c'est toujours lui : il t'obéit, vous vous parlez par la pensée, il porte tes sorts, comme le glyphe qui l'a appelé le veut. Si tu n'as pas de compagnon, ce sont trois autres glyphes, et tu choisis avant de lancer : une fée, un être de plan du côté de la lumière, ou un être de plan du côté des ténèbres.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur a déjà un compagnon : c'est lui que le sort vise.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "while you already have a familiar (Cible 2 « compagnon » : un être lié au lanceur, charte C-04 ; le mot reste sur la Cible : la charte I-120 porte sur le rôle d'un être qu'on appelle, et ici l'être est déjà là, c'est lui que le sort touche)"
+  },
+  {
+   "n": 2,
+   "texte": "Au lieu d'en appeler un autre, le sort le change en une autre bête.",
+   "devenir": "écrite",
+   "cercles": [
+    "metamorphose"
+   ],
+   "jeu": "you instead cause it to adopt a new form ... Your familiar transforms into the chosen creature (« métamorphose · bête » sous Transformer)"
+  },
+  {
+   "n": 3,
+   "texte": "Il a maintenant la force de la nouvelle bête ; ici, celle du serpent venimeux, la plus forte de la liste.",
+   "devenir": "écrite",
+   "cercles": [
+    "metamorphose",
+    "nouvelle-force"
+   ],
+   "jeu": "has the statistics of the chosen form : la puissance d'une forme prise s'écrit en satellite Impact (charte S-42, I-128) ; indice 1/8 (bestiaire SRD 5e 2014, poisonous-snake, challenge_rating 0.125), « puissance · fractionné » 8 = 4 + 4, comme dans les trois autres formes"
+  },
+  {
+   "n": 4,
+   "texte": "La bête est au choix du lanceur, dans la même liste : chauve-souris, chat, crabe, grenouille ou crapaud, faucon, lézard, pieuvre, chouette, serpent venimeux, poisson, rat, corbeau, hippocampe, araignée, belette.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "Choose one of the forms from the above list"
+  },
+  {
+   "n": 5,
+   "texte": "Le compagnon est à 3 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 10 feet"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort agit d'un coup, et le compagnon garde sa nouvelle forme.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (un effet qui reste, seul Impact de la pile : anneau Durée plein, RC-36)"
+  },
+  {
+   "n": 7,
+   "texte": "Appeler un compagnon quand on n'en a pas, et tout ce que cet être sait faire et partage avec le lanceur : ce sont les trois autres formes ; le choix se fait avant de lancer.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You gain the service of a familiar ... (tout le début du sort, puis la fin : Finally, when you cast a spell with a range of touch, your familiar can deliver the spell ...)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur n'a jamais qu'un compagnon à la fois.",
+   "devenir": "non écrite",
+   "regle": "RS-16, RE-22",
+   "jeu": "You can't have more than one familiar at a time (RE-22 l'écrit sur « appel », donc dans les trois formes qui appellent ; cette forme n'a pas ce cercle : aucun être ne vient)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 11,
+   "texte": "Il faut de l'encens et des herbes, pour une pièce de platine avec le charbon ; le sort les détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : 10gp worth of charcoal, incense, and herbs that must be consumed (10 po = 1 pièce de platine, charte NB-61, NB-62)"
+  },
+  {
+   "n": 12,
+   "texte": "Il faut aussi du charbon.",
+   "devenir": "manque",
+   "manque": "mot qui manque : « charbon » n'est pas au lexique (« braise » dit le charbon déjà en feu) ; le jour venu, il irait avec « encens » et « herbe »",
+   "jeu": "charcoal (sa valeur est comptée dans la pièce de platine)"
+  },
+  {
+   "n": 13,
+   "texte": "Ces matières doivent brûler dans un brasero de métal, qui reste au lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "brasero"
+   ],
+   "jeu": "by fire in a brass brazier (« récipient · braise · métal » : « brasero » n'est pas au lexique ; pas de prix dans la source ni dans la liste : 1 cuivre, RC-30)"
+  },
+  {
+   "n": 14,
+   "texte": "Ce brasero est de laiton.",
+   "devenir": "manque",
+   "manque": "mot qui manque : « laiton » n'est pas au lexique ; le jour venu, il prendrait la place de « métal »",
+   "jeu": "a brass brazier"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance en une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 hour"
+  }
+ ]
+}

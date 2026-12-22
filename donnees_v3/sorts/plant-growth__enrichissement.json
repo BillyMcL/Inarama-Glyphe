@@ -1,0 +1,296 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Croissance végétale",
+ "jeu": "5e",
+ "forme": "Enrichissement",
+ "noyau": {
+  "verbe": "amplifier",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "plante"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "mesure": "diamètre",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "hectomètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "nourriture",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "nourriture",
+      "multiplié"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nourriture-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "ans"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "mots": [
+      "incantation"
+     ],
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Plant Growth. Level 3, transmutation. Casting time: 1 action. Range: 150 feet. Components: V, S. Duration: Instantaneous. Concentration: no. This spell channels vitality into plants within a specific area. There are two possible uses for the spell, granting either immediate or long-term benefits. If you cast this spell using 1 action, choose a point within range. All normal plants in a 100-foot radius centered on that point become thick and overgrown. A creature moving through the area must spend 4 feet of movement for every 1 foot it moves. You can exclude one or more areas of any size within the spell's area from being affected. If you cast this spell over 8 hours, you enrich the land. All plants in a half-mile radius centered on a point within range become enriched for 1 year. The plants yield twice the normal amount of food when harvested.",
+ "ressenti": "Celui-là est très long : huit heures à tracer le glyphe et à prononcer la formule, sans aucune matière. Tu choisis un point à quarante-cinq mètres au plus, et une force de vie passe dans tout ce qui pousse autour de lui, à huit cents mètres à la ronde. Le sort agit d'un coup, et tu n'as rien à tenir ensuite ; mais la terre reste riche une année entière. Pendant toute cette année, les plantes qui poussent là donnent à la récolte deux fois plus de nourriture que d'ordinaire. Si tu veux plutôt que les plantes foisonnent sur-le-champ et gênent le passage, c'est un autre glyphe, qu'on lance en deux secondes : tu choisis avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait passer une force de vie dans les plantes d'une zone.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "nourriture"
+   ],
+   "jeu": "This spell channels vitality into plants within a specific area ; you enrich the land (verbe Amplifier)"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort a deux usages, l'un immédiat, l'autre de longue durée. Faire foisonner les plantes sur-le-champ est une autre forme : on choisit avant de lancer.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "There are two possible uses for the spell, granting either immediate or long-term benefits ; If you cast this spell using 1 action … become thick and overgrown. A creature moving through the area must spend 4 feet of movement for every 1 foot it moves"
+  },
+  {
+   "n": 3,
+   "texte": "On peut épargner des endroits de la zone : cela ne vaut que pour l'autre usage.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You can exclude one or more areas of any size within the spell's area from being affected (la phrase suit l'usage en une action et vient avant celui en huit heures ; la version 2024 du même sort la range dans l'usage immédiat)"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort se lance en huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "If you cast this spell over 8 hours"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur choisit un point à 45 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "choose a point within range ; centered on a point within range ; Range: 150 feet"
+  },
+  {
+   "n": 6,
+   "texte": "Toutes les plantes qui sont à 800 m au plus de ce point sont touchées.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "All plants in a half-mile radius (un demi-mile de rayon, 1,6 km de diamètre : 16 hectomètres, 4 × 4)"
+  },
+  {
+   "n": 7,
+   "texte": "Elles donnent deux fois plus de nourriture que d'ordinaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "nourriture"
+   ],
+   "jeu": "become enriched ; The plants yield twice the normal amount of food (un rapport, sur l'anneau : RE-14)"
+  },
+  {
+   "n": 8,
+   "texte": "Cette nourriture se prend à la récolte.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "when harvested"
+  },
+  {
+   "n": 9,
+   "texte": "Cette richesse dure un an, bien après la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "nourriture-duree"
+   ],
+   "jeu": "for 1 year (RN-14, RC-19)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort agit d'un coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  }
+ ]
+}

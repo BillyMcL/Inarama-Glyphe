@@ -47,7 +47,7 @@ NOMS_DES_FORMES = {1: "trait", 2: "croix", 3: "triangle", 4: "carré", 5: "penta
 # ---------------------------------------------------------------- les mots à place fixe
 MOTS_D_ANGLE = {norm(m): m for m in ("fois", "assuré", "imparable", "plafond", "plancher", "ajout")}   # RA-11 à RA-15, RF-10
 MOTS_DE_LIEN = {norm(m): m for m in ("contre", "choix", "hasard")}                                    # RL-08 à RL-10
-MESURES = {norm(m): m for m in ("diamètre", "côté", "longueur", "distance")}                           # RC-13, RC-15, RC-16
+MESURES = {norm(m): m for m in ("diamètre", "côté", "longueur", "distance", "hauteur")}                        # RC-13, RC-15, RC-16
 PLACES_D_INDICATION = ("nord", "sud", "est", "ouest", "diagonales", "agrandir")                        # Q22 (accepté)
 FACES = {norm("lumineux"): "lumineux", norm("ténébreux"): "ténébreux"}                                # RX-05, RX-06
 

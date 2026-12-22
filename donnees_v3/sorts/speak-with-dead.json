@@ -1,0 +1,383 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Communication avec les morts",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "cadavre"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "bouche",
+      "sans",
+      "mortvivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "reponse",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "savoir",
+      "réponse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reponse-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "questions",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "fermeture",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "savoir",
+      "réponse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fermeture-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "unite": "jours"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "encens"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Speak with Dead. Level 3, necromancy. Casting time: 1 action. Range: 10 feet. Components: V, S, M (Burning incense.). Duration: 10 minutes. Concentration: no. You grant the semblance of life and intelligence to a corpse of your choice within range, allowing it to answer the questions you pose. The corpse must still have a mouth and can't be undead. The spell fails if the corpse was the target of this spell within the last 10 days. Until the spell ends, you can ask the corpse up to five questions. The corpse knows only what it knew in life, including the languages it knew. Answers are usually brief, cryptic, or repetitive, and the corpse is under no compulsion to offer a truthful answer if you are hostile to it or it recognizes you as an enemy. This spell doesn't return the creature's soul to its body, only its animating spirit. Thus, the corpse can't learn new information, doesn't comprehend anything that has happened since it died, and can't speculate about future events.",
+ "ressenti": "Il te faut de l'encens qui brûle : cela ne vaut presque rien, et le sort n'en détruit rien. Tu choisis un cadavre, à trois mètres de toi au plus. Il doit avoir encore une bouche, et ce ne doit pas être un mort-vivant. Tu traces le glyphe, tu prononces la formule, et en deux secondes le cadavre retrouve un semblant de vie et de raison, assez pour te répondre. Tu as dix minutes, et cinq questions au plus. Il ne sait que ce qu'il savait de son vivant, et ne parle que les langues qu'il connaissait. Ses réponses sont le plus souvent brèves, obscures, ou toujours les mêmes ; et si tu lui es hostile, ou s'il reconnaît en toi un ennemi, rien ne l'oblige à te dire vrai. Son âme ne revient pas dans son corps, seulement l'esprit qui l'animait : il ne peut donc rien apprendre de neuf, il ne comprend rien de ce qui s'est passé depuis sa mort, et il ne peut pas deviner l'avenir. Ensuite, et pendant dix jours, il reste fermé : si quelqu'un relance le sort sur lui, toi ou un autre, il ne répond plus.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un cadavre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a corpse of your choice (Cible 1 « cadavre », charte C-42)"
+  },
+  {
+   "n": 2,
+   "texte": "Le cadavre est à 3 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 10 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort permet au cadavre de répondre aux questions du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "reponse",
+    "reponse-lanceur"
+   ],
+   "jeu": "allowing it to answer the questions you pose (« savoir · réponse » 5, échelle du savoir, 5.1 ; le cadavre reçoit le sort, le lanceur reçoit la réponse : satellite Cible 1, RL-13)"
+  },
+  {
+   "n": 4,
+   "texte": "Il lui donne un semblant de vie et de raison.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "You grant the semblance of life and intelligence"
+  },
+  {
+   "n": 5,
+   "texte": "Le cadavre doit avoir encore une bouche.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "The corpse must still have a mouth (charte CD-39)"
+  },
+  {
+   "n": 6,
+   "texte": "Le cadavre ne doit pas être un mort-vivant.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "and can't be undead (« sans · mortvivant », charte CD-39)"
+  },
+  {
+   "n": 7,
+   "texte": "Ensuite, pendant dix jours, le sort relancé sur le même cadavre n'en tire plus de réponse.",
+   "devenir": "écrite",
+   "cercles": [
+    "fermeture",
+    "fermeture-duree"
+   ],
+   "jeu": "The spell fails if the corpse was the target of this spell within the last 10 days (un effet qui dure après le sort s'écrit, RN-14 ; ce qui ne passe plus est nommé par son effet, « savoir · réponse », et non « sort », qui fermerait le cadavre à toute magie : RC-34, charte M-46)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut lui poser cinq questions au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "questions"
+   ],
+   "jeu": "you can ask the corpse up to five questions (5, sans « plafond », RN-12)"
+  },
+  {
+   "n": 9,
+   "texte": "Il a pour cela dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Until the spell ends ; Duration: 10 minutes (5 + 5)"
+  },
+  {
+   "n": 10,
+   "texte": "Le cadavre ne sait que ce qu'il savait de son vivant, langues comprises.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The corpse knows only what it knew in life, including the languages it knew (la suite directe : c'est un cadavre qui répond)"
+  },
+  {
+   "n": 11,
+   "texte": "Ses réponses sont le plus souvent brèves, obscures ou répétées.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "Answers are usually brief, cryptic, or repetitive (décision de l'utilisateur, 21 décembre : s'il le faut, des degrés d'obéissance)"
+  },
+  {
+   "n": 12,
+   "texte": "Rien ne l'oblige à dire vrai si le lanceur lui est hostile, ou s'il le prend pour un ennemi.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "the corpse is under no compulsion to offer a truthful answer if you are hostile to it or it recognizes you as an enemy (même décision ; le glyphe ne promet pas le vrai : « réponse », 5, et non « vérité », plein)"
+  },
+  {
+   "n": 13,
+   "texte": "L'âme ne revient pas dans le corps.",
+   "devenir": "non écrite",
+   "regle": "RC-11 bis",
+   "jeu": "This spell doesn't return the creature's soul to its body (la Cible le dit déjà : un « cadavre », 1, et non un esprit, 7)"
+  },
+  {
+   "n": 14,
+   "texte": "Seul y revient l'esprit qui l'animait.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "only its animating spirit (le même semblant de vie, dit autrement)"
+  },
+  {
+   "n": 15,
+   "texte": "Il n'apprend rien de neuf, ne comprend rien de ce qui s'est passé depuis sa mort et ne devine pas l'avenir.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Thus, the corpse can't learn new information, doesn't comprehend anything that has happened since it died, and can't speculate about future events"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut de l'encens ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Burning incense (la source ne dit pas « which the spell consumes », charte CP-04)"
+  },
+  {
+   "n": 19,
+   "texte": "Cet encens brûle.",
+   "devenir": "manque",
+   "manque": "mot qui manque, comme dans Contrôle du climat : « allumage » et « braise » sont au lexique, mais ne le disent pas exactement ; et rien ne dit comment écrire l'état d'une matière sur une Composante",
+   "jeu": "Burning incense"
+  },
+  {
+   "n": 20,
+   "texte": "Ce que vaut l'encens.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ; « Block of incense » est à 0 cp dans la liste d'équipement du SRD 5.1 : valeur de référence, 1 cuivre (RC-30)"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action = 2 secondes (charte NB-54)"
+  }
+ ]
+}

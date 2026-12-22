@@ -1,0 +1,1201 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Contrôle de l'eau",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "eau"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-recipient",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "sauf",
+        "récipient"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "décamètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "décamètres"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "crue",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "élévation"
+     ],
+     "unite": "mètres",
+     "symboles": [
+      {
+       "element": "eau",
+       "maniere": "flot"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "crue-courant",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "sauf",
+        "courant"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "crue-grande-eau",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sauf",
+        "grand",
+        "eau"
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "en-grande-eau",
+       "anneaux": [
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "vague-rythme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "grande-eau",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "grand",
+            "eau"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "vague",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3,
+             3
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "hauteur"
+           ],
+           "unite": "mètres",
+           "symboles": [
+            {
+             "element": "eau",
+             "maniere": "vague"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "traversee",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "traversée"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "renversement",
+           "valeur": {
+            "sorte": "attente",
+            "ancienne": {
+             "sorte": "degre",
+             "forme": 2
+            }
+           },
+           "mots": [
+            "renversement"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "renversement-navire",
+             "critere": "cible",
+             "valeur": {
+              "sorte": "barrieres",
+              "formes": [
+               1
+              ]
+             },
+             "mots": [
+              "navire"
+             ]
+            },
+            {
+             "type": "simple",
+             "id": "renversement-chance",
+             "critere": "condition",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               4
+              ],
+              "operation": "somme"
+             },
+             "mots": [
+              "chance",
+              "fractionné"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "partage",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "partage"
+     ]
+    },
+    {
+     "id": "courant",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "direction"
+     ],
+     "symboles": [
+      {
+       "element": "eau",
+       "maniere": "courant"
+      }
+     ]
+    },
+    {
+     "id": "tourbillon",
+     "etages": [
+      {
+       "critere": "cible",
+       "cercles": [
+        {
+         "id": "tourbillon-cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": "plein"
+         },
+         "mots": [
+          "créature",
+          "objet"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "forme",
+       "cercles": [
+        {
+         "id": "entonnoir",
+         "valeur": {
+          "sorte": "silhouette",
+          "forme": 3
+         },
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "entonnoir-hauteur",
+           "critere": "forme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           }
+          },
+          {
+           "type": "simple",
+           "id": "entonnoir-rayon",
+           "critere": "forme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           }
+          },
+          {
+           "type": "simple",
+           "id": "entonnoir-ampleur",
+           "critere": "ampleur",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             4,
+             4
+            ],
+            "operation": "somme"
+           },
+           "mesure": "longueur",
+           "unite": "mètres"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "forme",
+       "cercles": [
+        {
+         "id": "helice",
+         "valeur": {
+          "sorte": "silhouette",
+          "forme": 1
+         },
+         "mots": [
+          "ajout"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "helice-1",
+           "critere": "forme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           }
+          },
+          {
+           "type": "simple",
+           "id": "helice-tour",
+           "critere": "forme",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "nombre"
+           }
+          },
+          {
+           "type": "simple",
+           "id": "helice-2",
+           "critere": "forme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "traction",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           3
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "traction"
+         ],
+         "unite": "mètres",
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "traction-distance",
+           "critere": "ampleur",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             4,
+             4
+            ],
+            "operation": "somme"
+           },
+           "mesure": "distance",
+           "unite": "mètres"
+          },
+          {
+           "type": "simple",
+           "id": "traction-eau",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "eau"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "choc",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "choc"
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "forme"
+          }
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "choc-rythme",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "cage",
+         "valeur": {
+          "sorte": "attente",
+          "ancienne": {
+           "sorte": "degre",
+           "forme": 5
+          }
+         },
+         "mots": [
+          "cage"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "cage-qui",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": "plein"
+           },
+           "mots": [
+            "créature"
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "cage-fin",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "tantque",
+            "sans",
+            "sursaut"
+           ]
+          },
+          {
+           "type": "complexe",
+           "id": "cage-suite",
+           "anneaux": [
+            {
+             "critere": "cible",
+             "cercles": [
+              {
+               "id": "cage-nage",
+               "valeur": {
+                "sorte": "barrieres",
+                "formes": "plein"
+               },
+               "mots": [
+                "nage"
+               ]
+              }
+             ]
+            },
+            {
+             "critere": "condition",
+             "cercles": [
+              {
+               "id": "cage-tantque",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 1
+                ],
+                "operation": "somme"
+               },
+               "mots": [
+                "tantque"
+               ]
+              }
+             ]
+            },
+            {
+             "critere": "impact",
+             "cercles": [
+              {
+               "id": "cage-faiblesse",
+               "valeur": {
+                "sorte": "attente",
+                "ancienne": {
+                 "sorte": "degre",
+                 "forme": 2
+                }
+               },
+               "mots": [
+                "faiblesse"
+               ],
+               "angles": [
+                {
+                 "mot": "imparable",
+                 "porte": "forme"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "saisie",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "saisie"
+    ],
+    "symboles": [
+     {
+      "element": "eau"
+     }
+    ]
+   }
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "eau",
+      "poussière"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "crue",
+   "vers": "saisie",
+   "mot": "choix"
+  },
+  {
+   "de": "partage",
+   "vers": "saisie",
+   "mot": "choix"
+  },
+  {
+   "de": "courant",
+   "vers": "saisie",
+   "mot": "choix"
+  },
+  {
+   "de": "tourbillon",
+   "vers": "saisie",
+   "mot": "choix"
+  }
+ ],
+ "source": "Control Water. Level 4, transmutation. Casting time: 1 action. Range: 300 feet. Components: V, S, M (A drop of water and a pinch of dust.). Duration: Up to 10 minutes. Concentration: yes. Until the spell ends, you control any freestanding water inside an area you choose that is a cube up to 100 feet on a side. You can choose from any of the following effects when you cast this spell. As an action on your turn, you can repeat the same effect or choose a different one. ***Flood.*** You cause the water level of all standing water in the area to rise by as much as 20 feet. If the area includes a shore, the flooding water spills over onto dry land. If you choose an area in a large body of water, you instead create a 20-foot tall wave that travels from one side of the area to the other and then crashes down. Any Huge or smaller vehicles in the wave's path are carried with it to the other side. Any Huge or smaller vehicles struck by the wave have a 25 percent chance of capsizing. The water level remains elevated until the spell ends or you choose a different effect. If this effect produced a wave, the wave repeats on the start of your next turn while the flood effect lasts. ***Part Water.*** You cause water in the area to move apart and create a trench. The trench extends across the spell's area, and the separated water forms a wall to either side. The trench remains until the spell ends or you choose a different effect. The water then slowly fills in the trench over the course of the next round until the normal water level is restored. ***Redirect Flow.*** You cause flowing water in the area to move in a direction you choose, even if the water has to flow over obstacles, up walls, or in other unlikely directions. The water in the area moves as you direct it, but once it moves beyond the spell's area, it resumes its flow based on the terrain conditions. The water continues to move in the direction you chose until the spell ends or you choose a different effect. ***Whirlpool.*** This effect requires a body of water at least 50 feet square and 25 feet deep. You cause a whirlpool to form in the center of the area. The whirlpool forms a vortex that is 5 feet wide at the base, up to 50 feet wide at the top, and 25 feet tall. Any creature or object in the water and within 25 feet of the vortex is pulled 10 feet toward it. A creature can swim away from the vortex by making a Strength (Athletics) check against your spell save DC. When a creature enters the vortex for the first time on a turn or starts its turn there, it must make a strength saving throw. On a failed save, the creature takes 2d8 bludgeoning damage and is caught in the vortex until the spell ends. On a successful save, the creature takes half damage, and isn't caught in the vortex. A creature caught in the vortex can use its action to try to swim away from the vortex as described above, but has disadvantage on the Strength (Athletics) check to do so. The first time each turn that an object enters the vortex, the object takes 2d8 bludgeoning damage; this damage occurs each round it remains in the vortex.",
+ "ressenti": "Il te faut une goutte d'eau et une pincée de poussière : presque rien, et le sort ne les détruit pas. Tu traces le glyphe, tu prononces la formule, et en deux secondes tu te saisis de l'eau, celle qui est libre et qu'aucun récipient ne tient, dans un cube de trente mètres de côté au plus, à quatre-vingt-dix mètres de toi au plus. Tu la gardes en main dix minutes au plus, tant que tu restes concentré. Elle fait alors pour toi une chose parmi quatre : tu choisis laquelle, et ensuite tu peux la refaire ou passer à une autre. Tu peux la faire monter : l'eau qui dort, jamais un courant, s'élève de six mètres au plus, et s'il y a une rive, elle déborde sur la terre ferme. Mais au milieu d'une grande étendue d'eau, c'est une vague qui se lève à la place, haute de six mètres ; elle traverse toute la zone, s'abat au bout, et recommence d'instant en instant. Elle emporte avec elle les navires qui sont sur son chemin, sauf les plus gros, et une fois sur quatre, celui qu'elle frappe chavire. Tu peux l'ouvrir en deux : elle s'écarte, et une tranchée court d'un bout à l'autre de la zone, entre deux murs d'eau. Quand tu la laisses, l'eau la comble peu à peu et reprend son niveau. Tu peux tourner un courant : l'eau qui coule va où tu veux, même par-dessus un obstacle, même en montant le long d'un mur ; sortie de la zone, elle reprend sa pente. Tu peux enfin creuser un tourbillon au centre de la zone, s'il y a là assez d'eau pour lui, au moins quinze mètres de large et huit de fond : un entonnoir qui tourne, presque pointu en bas, large d'une quinzaine de mètres en haut, haut de huit. Tout ce qui est dans l'eau à huit mètres de lui au plus, être ou objet, est tiré de trois mètres vers lui ; un être peut lui échapper à la nage. Ce qui entre dans le tourbillon y est roué de chocs, à chaque instant qu'il y reste. Une chose les prend tous de plein fouet. L'être qui s'en défend n'en souffre qu'à moitié et n'est pas pris ; l'autre est retenu dedans tant que le tourbillon tourne. Il peut lutter pour s'en arracher, mais là-dedans il nage bien plus mal, et rien ne l'en garde. Chacun de ces effets tient jusqu'à ce que tu en choisisses un autre ou que le sort finisse.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur se saisit de l'eau d'une zone, et en reste maître jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "saisie",
+    "duree"
+   ],
+   "jeu": "Until the spell ends, you control any freestanding water inside an area you choose"
+  },
+  {
+   "n": 2,
+   "texte": "Il s'agit de l'eau libre, pas de l'eau que tient un récipient.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-recipient"
+   ],
+   "jeu": "freestanding water (« libre » manque au lexique ; dit par ce qui est exclu, satellite Cible « sauf », RL-15, charte LX-01)"
+  },
+  {
+   "n": 3,
+   "texte": "La zone est un cube de 30 m de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "a cube up to 100 feet on a side : 30 m = 3 décamètres ; « up to » : viser moins, c'est ne pas tout employer (RN-12)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle est à 90 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 300 feet = 90 m = 9 décamètres"
+  },
+  {
+   "n": 5,
+   "texte": "L'eau peut faire quatre choses, une à la fois, au choix du lanceur ; pendant le sort, il peut refaire la même ou en choisir une autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "saisie",
+    "crue",
+    "partage",
+    "courant",
+    "tourbillon"
+   ],
+   "jeu": "You can choose from any of the following effects when you cast this spell ; you can repeat the same effect or choose a different one (quatre liens « choix », RS-17, RE-07)"
+  },
+  {
+   "n": 6,
+   "texte": "Refaire un effet ou en changer lui prend un moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As an action on your turn"
+  },
+  {
+   "n": 7,
+   "texte": "La crue : le niveau de l'eau monte de six mètres.",
+   "devenir": "écrite",
+   "cercles": [
+    "crue"
+   ],
+   "jeu": "Flood : the water level of all standing water in the area to rise by as much as 20 feet : 6 m sur l'anneau (RE-25) ; « as much as » : RN-12"
+  },
+  {
+   "n": 8,
+   "texte": "La crue ne prend que l'eau dormante, pas l'eau qui coule.",
+   "devenir": "écrite",
+   "cercles": [
+    "crue",
+    "crue-courant"
+   ],
+   "jeu": "all standing water in the area (« dormante » manque au lexique ; dit par ce qui est exclu, satellite Cible « sauf », RL-15, charte LX-01 ; le sort oppose lui-même standing water et flowing water)"
+  },
+  {
+   "n": 9,
+   "texte": "S'il y a une rive, l'eau qui monte déborde sur la terre ferme.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If the area includes a shore, the flooding water spills over onto dry land"
+  },
+  {
+   "n": 10,
+   "texte": "Dans une vaste étendue d'eau, l'eau ne monte pas : une vague de six mètres de haut se lève à la place.",
+   "devenir": "écrite",
+   "cercles": [
+    "crue-grande-eau",
+    "en-grande-eau",
+    "grande-eau",
+    "vague"
+   ],
+   "jeu": "If you choose an area in a large body of water, you instead create a 20-foot tall wave (Impact sous condition, RE-17 ; « instead » : les deux cas « sauf · grand · eau » et « grand · eau », charte FO-13 ; 20 pieds = 6 m sur l'anneau, RE-25)"
+  },
+  {
+   "n": 11,
+   "texte": "La vague traverse la zone d'un bord à l'autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "traversee",
+    "forme",
+    "ampleur"
+   ],
+   "jeu": "travels from one side of the area to the other (« puis », RS-01)"
+  },
+  {
+   "n": 12,
+   "texte": "Au bout, elle s'abat.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "and then crashes down (la suite directe de la traversée)"
+  },
+  {
+   "n": 13,
+   "texte": "Elle emporte de l'autre côté les navires qui sont sur son chemin.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Any Huge or smaller vehicles in the wave's path are carried with it to the other side (la suite directe de la traversée ; non écrit dans l'écriture validée du 20 décembre)"
+  },
+  {
+   "n": 14,
+   "texte": "Une fois sur quatre, le navire qu'elle frappe se renverse.",
+   "devenir": "écrite",
+   "cercles": [
+    "renversement",
+    "renversement-navire",
+    "renversement-chance"
+   ],
+   "jeu": "vehicles struck by the wave have a 25 percent chance of capsizing (Condition 4 « chance · fractionné », RE-10)"
+  },
+  {
+   "n": 15,
+   "texte": "Les plus gros navires ne sont ni emportés ni renversés.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Huge or smaller (une limite de taille de jeu)"
+  },
+  {
+   "n": 16,
+   "texte": "L'eau reste haute jusqu'à la fin du sort, ou jusqu'à ce que le lanceur choisisse un autre effet.",
+   "devenir": "écrite",
+   "cercles": [
+    "crue",
+    "duree",
+    "saisie"
+   ],
+   "jeu": "The water level remains elevated until the spell ends or you choose a different effect"
+  },
+  {
+   "n": 17,
+   "texte": "La vague revient à chaque instant, avec tout ce qu'elle fait, tant que le lanceur garde cet effet.",
+   "devenir": "écrite",
+   "cercles": [
+    "en-grande-eau",
+    "vague-rythme"
+   ],
+   "jeu": "the wave repeats on the start of your next turn while the flood effect lasts (anneau Durée : il parle de tout le satellite complexe, RS-07 bis)"
+  },
+  {
+   "n": 18,
+   "texte": "Le partage : l'eau s'écarte et ouvre une tranchée, d'un bout à l'autre de la zone.",
+   "devenir": "écrite",
+   "cercles": [
+    "partage",
+    "forme",
+    "ampleur"
+   ],
+   "jeu": "Part Water : You cause water in the area to move apart and create a trench. The trench extends across the spell's area"
+  },
+  {
+   "n": 19,
+   "texte": "L'eau écartée forme un mur de chaque côté.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "the separated water forms a wall to either side"
+  },
+  {
+   "n": 20,
+   "texte": "La tranchée reste ouverte jusqu'à la fin du sort, ou jusqu'à ce que le lanceur choisisse un autre effet.",
+   "devenir": "écrite",
+   "cercles": [
+    "partage",
+    "duree",
+    "saisie"
+   ],
+   "jeu": "The trench remains until the spell ends or you choose a different effect"
+  },
+  {
+   "n": 21,
+   "texte": "L'eau comble ensuite la tranchée, lentement, et reprend son niveau.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "The water then slowly fills in the trench over the course of the next round until the normal water level is restored"
+  },
+  {
+   "n": 22,
+   "texte": "Le détournement : l'eau qui coule va dans la direction que le lanceur choisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "courant"
+   ],
+   "jeu": "Redirect Flow : You cause flowing water in the area to move in a direction you choose"
+  },
+  {
+   "n": 23,
+   "texte": "Elle y va même par-dessus un obstacle, même en montant le long d'un mur.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "even if the water has to flow over obstacles, up walls, or in other unlikely directions (la suite directe : elle va où le lanceur veut, donc aussi par là)"
+  },
+  {
+   "n": 24,
+   "texte": "Sortie de la zone, l'eau reprend son cours selon le terrain.",
+   "devenir": "non écrite",
+   "regle": "RN-13",
+   "jeu": "once it moves beyond the spell's area, it resumes its flow based on the terrain conditions"
+  },
+  {
+   "n": 25,
+   "texte": "Elle garde cette direction jusqu'à la fin du sort, ou jusqu'à ce que le lanceur choisisse un autre effet.",
+   "devenir": "écrite",
+   "cercles": [
+    "courant",
+    "duree",
+    "saisie"
+   ],
+   "jeu": "The water continues to move in the direction you chose until the spell ends or you choose a different effect"
+  },
+  {
+   "n": 26,
+   "texte": "Le tourbillon : l'eau se creuse en un entonnoir qui tourne.",
+   "devenir": "écrite",
+   "cercles": [
+    "tourbillon",
+    "entonnoir",
+    "helice",
+    "helice-1",
+    "helice-tour",
+    "helice-2"
+   ],
+   "jeu": "Whirlpool : You cause a whirlpool to form ; a vortex (le cône, puis l'hélice « ajout » : charte F-08)"
+  },
+  {
+   "n": 27,
+   "texte": "Le tourbillon est au centre de la zone.",
+   "devenir": "manque",
+   "manque": "une règle pour placer la Forme d'une orbite dans la zone de la pile (« centre » n'est pas non plus au lexique)",
+   "jeu": "in the center of the area",
+   "_question": "une règle qui manque : où se tient la Forme portée par un cercle d'orbite, quand elle n'a pas de Localisation ?"
+  },
+  {
+   "n": 28,
+   "texte": "Il faut une étendue d'eau d'au moins quinze mètres de côté et huit de fond.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a body of water at least 50 feet square and 25 feet deep"
+  },
+  {
+   "n": 29,
+   "texte": "L'entonnoir a huit mètres de haut, et son ouverture est à peu près deux fois plus large.",
+   "devenir": "écrite",
+   "cercles": [
+    "entonnoir",
+    "entonnoir-hauteur",
+    "entonnoir-rayon",
+    "entonnoir-ampleur"
+   ],
+   "jeu": "up to 50 feet wide at the top, and 25 feet tall : hauteur 25 pieds, rayon 25 pieds, rapports 1 et 1 (RC-12) ; 7,5 m arrondis à 8 (RF-07) ; « up to » : RN-12"
+  },
+  {
+   "n": 30,
+   "texte": "Sa pointe est en bas, et large d'un mètre et demi.",
+   "devenir": "manque",
+   "manque": "une règle pour un cône à la pointe coupée : la Forme du cône n'a que deux rapports, la hauteur et le rayon (RC-12, charte F-01, F-06) ; aucun ne dit la largeur de la pointe, ni de quel côté elle est",
+   "jeu": "5 feet wide at the base",
+   "_question": "une règle qui manque : comment dire la pointe d'un cône, sa largeur et son côté ?"
+  },
+  {
+   "n": 31,
+   "texte": "Tout ce qui est dans l'eau à huit mètres au plus du tourbillon, être ou objet, est tiré de trois mètres vers lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "tourbillon-cible",
+    "traction",
+    "traction-distance",
+    "traction-eau"
+   ],
+   "jeu": "Any creature or object in the water and within 25 feet of the vortex is pulled 10 feet toward it (25 pieds = 7,5 m, arrondis à 8 ; 10 pieds = 3 m, sur l'anneau)"
+  },
+  {
+   "n": 32,
+   "texte": "Un être peut s'en éloigner à la nage.",
+   "devenir": "écrite",
+   "cercles": [
+    "traction"
+   ],
+   "jeu": "A creature can swim away from the vortex (ni « assuré » ni « imparable » : on peut résister, RA-16)"
+  },
+  {
+   "n": 33,
+   "texte": "Pour s'éloigner à la nage, il lui faut réussir une épreuve de force.",
+   "devenir": "non écrite",
+   "regle": "D-30",
+   "jeu": "by making a Strength (Athletics) check against your spell save DC (la tentative de la cible, par une sauvegarde ou par un test, ne s'inscrit pas)"
+  },
+  {
+   "n": 34,
+   "texte": "Pour se défendre des chocs, l'être fait un jet de sauvegarde de Force.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "it must make a strength saving throw"
+  },
+  {
+   "n": 35,
+   "texte": "Ce qui entre dans le tourbillon y reçoit des chocs, à chaque instant qu'il y reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "tourbillon-cible",
+    "choc",
+    "choc-rythme"
+   ],
+   "jeu": "When a creature enters the vortex for the first time on a turn or starts its turn there ; 2d8 bludgeoning damage : 9 en moyenne"
+  },
+  {
+   "n": 36,
+   "texte": "Un être qui s'en défend n'en souffre qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "choc"
+   ],
+   "jeu": "On a successful save, the creature takes half damage (« assuré », RA-12)"
+  },
+  {
+   "n": 37,
+   "texte": "Un objet, qui ne se défend pas, reçoit le choc entier, à chaque instant qu'il y reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "tourbillon-cible",
+    "choc",
+    "choc-rythme"
+   ],
+   "jeu": "The first time each turn that an object enters the vortex, the object takes 2d8 bludgeoning damage ; this damage occurs each round it remains in the vortex"
+  },
+  {
+   "n": 38,
+   "texte": "L'être qui ne s'en défend pas est pris dans le tourbillon ; celui qui s'en défend ne l'est pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "choc",
+    "cage",
+    "cage-qui"
+   ],
+   "jeu": "is caught in the vortex ; On a successful save … isn't caught in the vortex (la cage ne vient que si l'être n'a pas échappé au choc, RS-01 ; elle ne prend que les créatures, pas les objets : satellite Cible, RC-09)"
+  },
+  {
+   "n": 39,
+   "texte": "Il y reste tant qu'il ne s'est pas libéré, au plus jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cage",
+    "cage-fin",
+    "duree"
+   ],
+   "jeu": "caught in the vortex until the spell ends ; A creature caught in the vortex can use its action to try to swim away (« tantque · sans · sursaut » sur l'Impact qui retient, RE-04, charte D-30)"
+  },
+  {
+   "n": 40,
+   "texte": "Tant qu'il est pris, il nage bien plus mal pour s'en arracher, et rien ne l'en garde.",
+   "devenir": "écrite",
+   "cercles": [
+    "cage-suite",
+    "cage-nage",
+    "cage-tantque",
+    "cage-faiblesse"
+   ],
+   "jeu": "but has disadvantage on the Strength (Athletics) check to do so (« faiblesse », RD-17 ; suite de la cage, RE-16 ; aucun jet n'évite cette gêne : « imparable », RA-13, charte EV-07)"
+  },
+  {
+   "n": 41,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur reste concentré.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Up to 10 minutes ; Concentration"
+  },
+  {
+   "n": 42,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 43,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 44,
+   "texte": "Il faut une goutte d'eau et une pincée de poussière, que le sort ne détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M (A drop of water and a pinch of dust.) ; aucun prix : 1 pièce de cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 45,
+   "texte": "Le sort se lance en deux secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (2 secondes)"
+  }
+ ]
+}

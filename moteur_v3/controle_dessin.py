@@ -173,6 +173,8 @@ def controler(geo):
         for p in [q for q in geo if q["t"] == "papier" and q["ordre"] < L["ordre"] and q.get("quoi") in ("satellite", "symbole", "satellite complexe", "Noyau")]:
             if p["forme"] != "disque":
                 continue
+            if L.get("porteur") and p.get("id") == L["porteur"]:
+                continue                       # RL-05 : un lien entre deux satellites d'un même satellite passe droit, par-dessus ce cercle
             d = G.dist_point_poly(p["cx"], p["cy"], poly)
             if p["r"] - d > PENETRATION:
                 ajouter("lien", "RL-04", f"lien « {L.get('mot')} » ({L['de']} → {L['vers']}) : peint au-dessus de {_nom(p)}", L)

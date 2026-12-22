@@ -1,0 +1,309 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Agrandissement/rapetissement",
+ "jeu": "5e",
+ "forme": "Agrandir",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "stature",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "stature",
+      "multiplié"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poudre",
+      "fer"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Enlarge/Reduce. Level 2, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A pinch iron powder.). Duration: Up to 1 minute. Concentration: yes. You cause a creature or an object you can see within range to grow larger or smaller for the duration. Choose either a creature or an object that is neither worn nor carried. If the target is unwilling, it can make a Constitution saving throw. On a success, the spell has no effect. If the target is a creature, everything it is wearing and carrying changes size with it. Any item dropped by an affected creature returns to normal size at once. ***Enlarge.*** The target's size doubles in all dimensions, and its weight is multiplied by eight. This growth increases its size by one category-from Medium to Large, for example. If there isn't enough room for the target to double its size, the creature or object attains the maximum possible size in the space available. Until the spell ends, the target also has advantage on Strength checks and Strength saving throws. The target's weapons also grow to match its new size. While these weapons are enlarged, the target's attacks with them deal 1d4 extra damage. ***Reduce.*** The target's size is halved in all dimensions, and its weight is reduced to one-eighth of normal. This reduction decreases its size by one category-from Medium to Small, for example. Until the spell ends, the target also has disadvantage on Strength checks and Strength saving throws. The target's weapons also shrink to match its new size. While these weapons are reduced, the target's attacks with them deal 1d4 less damage (this can't reduce the damage below 1).",
+ "ressenti": "Il te faut une pincée de poudre de fer : elle ne vaut presque rien, et le sort ne la détruit pas. Il faut aussi que tu voies l'être que tu vises, et qu'il soit à neuf mètres au plus. Tu traces le glyphe, tu prononces la formule, et en deux secondes il devient deux fois plus grand, dans toutes ses dimensions. Tout ce qu'il a sur lui grandit avec lui, ses vêtements comme ses armes ; ce qu'il lâche reprend aussitôt sa taille. Il pèse huit fois plus lourd, il est plus fort, et ses armes agrandies frappent plus dur. S'il n'a pas la place de doubler, il grandit autant que l'endroit le permet. Cela dure une minute au plus, tant que tu restes concentré. Le glyphe que je te décris est celui qu'on lance sur un allié ; on peut aussi l'écrire pour un être qui n'en veut pas, et qui peut alors y résister, ou pour une chose, si personne ne la porte. Pour rapetisser, c'est un autre glyphe : tu choisis avant de lancer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait grandir un être, ici un allié.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "stature"
+   ],
+   "jeu": "You cause a creature ... to grow larger or smaller (« stature » : la taille d'un être, charte M-70)"
+  },
+  {
+   "n": 2,
+   "texte": "Il choisit avant de lancer s'il agrandit ou s'il rapetisse : l'autre choix est une autre forme.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "larger or smaller ; Enlarge ; Reduce"
+  },
+  {
+   "n": 3,
+   "texte": "Il peut aussi viser une chose, si personne ne la porte ni ne la tient, ou un être qui n'est pas de son camp.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "Choose either a creature or an object that is neither worn nor carried"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur doit voir l'être.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "you can see (« vue », RC-25 ; charte CD-39)"
+  },
+  {
+   "n": 5,
+   "texte": "L'être est à 9 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 6,
+   "texte": "Un être qui ne le veut pas peut résister ; le sort n'a alors aucun effet.",
+   "devenir": "non écrite",
+   "regle": "RN-03",
+   "jeu": "If the target is unwilling, it can make a Constitution saving throw. On a success, the spell has no effect."
+  },
+  {
+   "n": 7,
+   "texte": "Tout ce que l'être a sur lui, ses vêtements comme ses armes, grandit avec lui.",
+   "devenir": "manque",
+   "manque": "un mot pour « ce qu'il porte » (annexe B : « port » désigne la charge) ; le jour venu, il ira en satellite Cible sur « stature »",
+   "jeu": "everything it is wearing and carrying changes size with it ; The target's weapons also grow to match its new size"
+  },
+  {
+   "n": 8,
+   "texte": "Ce qu'il lâche reprend aussitôt sa taille.",
+   "devenir": "non écrite",
+   "regle": "RN-05, RN-02",
+   "jeu": "Any item dropped by an affected creature returns to normal size at once (pour la chose lâchée, le sort finit : retour à la normale ; cela découle de la clause précédente)"
+  },
+  {
+   "n": 9,
+   "texte": "L'être devient deux fois plus grand, dans toutes ses dimensions.",
+   "devenir": "écrite",
+   "cercles": [
+    "stature"
+   ],
+   "jeu": "The target's size doubles in all dimensions (le rapport 2 sur l'anneau, RE-14)"
+  },
+  {
+   "n": 10,
+   "texte": "Il pèse huit fois plus lourd.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "its weight is multiplied by eight (2 × 2 × 2 : la suite exacte de la taille)"
+  },
+  {
+   "n": 11,
+   "texte": "Il change d'une catégorie de taille.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "This growth increases its size by one category-from Medium to Large"
+  },
+  {
+   "n": 12,
+   "texte": "S'il n'a pas la place de doubler, il grandit autant que l'endroit le permet.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "If there isn't enough room for the target to double its size, the creature or object attains the maximum possible size in the space available (cela dépend du lieu, ni du glyphe ni du lanceur)"
+  },
+  {
+   "n": 13,
+   "texte": "Il est plus fort.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "advantage on Strength checks and Strength saving throws (RN-02 nomme ce cas : la force suit la taille)"
+  },
+  {
+   "n": 14,
+   "texte": "Ses armes frappent plus dur.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "While these weapons are enlarged, the target's attacks with them deal 1d4 extra damage (suite de la taille des armes et de celui qui les tient)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Up to 1 minute ; concentration ; for the duration ; Until the spell ends"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut une pincée de poudre de fer ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A pinch iron powder (la source ne dit pas que le sort la consomme)"
+  },
+  {
+   "n": 19,
+   "texte": "Ce que vaut la pincée de poudre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ni dans la liste d'équipement du SRD 5.1 : valeur de référence, 1 cuivre (RC-30)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action = 2 secondes (charte NB-54)"
+  }
+ ]
+}

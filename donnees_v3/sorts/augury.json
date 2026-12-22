@@ -1,0 +1,289 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Augure",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "presage",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "savoir",
+      "direction"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "presage-avenir",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         3,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mots": [
+        "avenir"
+       ],
+       "unite": "minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "osselets",
+      "marque"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Augury. Level 2, divination. Casting time: 1 minute. Range: Self. Components: V, S, M (Specially marked sticks, bones, or similar tokens worth at least 25gp.). Duration: Instantaneous. Concentration: no. By casting gem-inlaid sticks, rolling dragon bones, laying out ornate cards, or employing some other divining tool, you receive an omen from an otherworldly entity about the results of a specific course of action that you plan to take within the next 30 minutes. The GM chooses from the following possible omens: - Weal, for good results - Woe, for bad results - Weal and woe, for both good and bad results - Nothing, for results that aren't especially good or bad The spell doesn't take into account any possible circumstances that might change the outcome, such as the casting of additional spells or the loss or gain of a companion. If you cast the spell two or more times before completing your next long rest, there is a cumulative 25 percent chance for each casting after the first that you get a random reading. The GM makes this roll in secret.",
+ "ressenti": "Il te faut des osselets marqués, qui vaillent au moins vingt-cinq pièces d'or ; le sort ne les détruit pas. Pendant une minute, tu traces le glyphe, tu prononces la formule et tu jettes les osselets, avec en tête une chose précise que tu comptes faire dans les trente minutes qui viennent. Puis, d'un coup, la réponse te vient, de l'énergie pure elle-même : c'est un pressentiment, celui de la façon dont cela tournera. Bien, mal, les deux à la fois, ou ni l'un ni l'autre : tu n'en sauras pas plus. Ce n'est qu'un présage : si quelque chose change entre-temps, un autre sort qu'on lance, un compagnon que tu perds ou que tu gagnes, il n'en tient pas compte. Et ne le redemande pas trop vite : tant que tu n'as pas pris une vraie nuit de repos, chaque nouvel essai risque davantage de ne te donner qu'une réponse au hasard, et rien ne te le dira. Le glyphe que je te décris est écrit pour des osselets ; on peut aussi l'écrire pour un autre outil de divination, des bâtonnets sertis de gemmes ou des cartes ornées par exemple.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "D'un coup, le lanceur reçoit un présage.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "duree",
+    "presage"
+   ],
+   "jeu": "you receive an omen ; Range: Self ; Duration: Instantaneous (RC-06, RC-17, RC-20)"
+  },
+  {
+   "n": 2,
+   "texte": "Ce présage vient d'une entité d'un autre monde.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "from an otherworldly entity (un habillage : dans Inarama, la réponse vient de l'énergie pure elle-même)"
+  },
+  {
+   "n": 3,
+   "texte": "Ce présage regarde vers l'avenir, jusqu'à 30 minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "presage",
+    "presage-avenir"
+   ],
+   "jeu": "within the next 30 minutes (jusqu'où le savoir porte dans le temps, RE-02 ; 30 = 5 × 3 × 2)"
+  },
+  {
+   "n": 4,
+   "texte": "Il porte sur les suites d'une action précise, que le lanceur compte mener dans ce temps.",
+   "devenir": "manque",
+   "manque": "mot qui manque : ni « action », ni « entreprise », ni « projet » ne sont au lexique (« but » dit ce qu'on cherche, « tâche » un travail à faire : ni l'un ni l'autre ne dit ce qu'on compte faire) ; le jour venu, le mot irait dans un satellite Cible 1 sur le présage",
+   "jeu": "the results of a specific course of action that you plan to take (quelle action : fixé au lancement, sans signe, charte G-49)"
+  },
+  {
+   "n": 5,
+   "texte": "Il dit seulement si les suites seront bonnes, mauvaises, les deux à la fois, ou ni l'un ni l'autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "presage"
+   ],
+   "jeu": "Weal ; Woe ; Weal and woe ; Nothing (« savoir · direction » 4 : de quel côté iront les choses, sans autre réponse ; échelle 5.1, RC-35)"
+  },
+  {
+   "n": 6,
+   "texte": "Le meneur de jeu choisit le présage parmi ces quatre.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The GM chooses from the following possible omens"
+  },
+  {
+   "n": 7,
+   "texte": "Le présage ne tient pas compte de ce qui peut encore changer les choses, par exemple un autre sort, ou un compagnon perdu ou gagné.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The spell doesn't take into account any possible circumstances that might change the outcome (la nature d'un présage : « direction » n'est pas « vérité »)"
+  },
+  {
+   "n": 8,
+   "texte": "S'il relance le sort avant un long repos, le présage a de plus en plus de chances d'être dû au hasard.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "two or more times before completing your next long rest, there is a cumulative 25 percent chance ... random reading"
+  },
+  {
+   "n": 9,
+   "texte": "Rien ne lui dit alors que le présage est dû au hasard.",
+   "devenir": "non écrite",
+   "regle": "RN-04",
+   "jeu": "The GM makes this roll in secret"
+  },
+  {
+   "n": 10,
+   "texte": "Il faut un outil de divination : ici, des osselets marqués.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Specially marked sticks, bones, or similar tokens ; rolling dragon bones (« osselets · marque » : la composante et ce qui la distingue, comme « tissu · blanc » dans Aide, RC-30)"
+  },
+  {
+   "n": 11,
+   "texte": "Un autre outil de divination peut servir, comme des bâtonnets sertis de gemmes ou des cartes ornées.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "By casting gem-inlaid sticks ... laying out ornate cards, or employing some other divining tool (on écrit l'usage courant)"
+  },
+  {
+   "n": 12,
+   "texte": "Ces osselets valent au moins 25 pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 25gp (le prix de la source, en « or » parce qu'il ne se divise pas par 10, charte NB-62 ; 25 = 5 × 5)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "la source ne dit pas qu'il les consomme : pas de « consommé » (RC-31)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance en une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute"
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Amélioration des facultés",
+ "jeu": "5e",
+ "forme": "Endurance de l'ours",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poil",
+      "plume"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-endurance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "endurance"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vie",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vie-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Enhance Ability. Level 2, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (Fur or a feather from a beast.). Duration: Up to 1 hour. Concentration: yes. You touch a creature and bestow upon it a magical enhancement. Choose one of the following effects; the target gains that effect until the spell ends. ***Bear's Endurance.*** The target has advantage on constitution checks. It also gains 2d6 temporary hit points, which are lost when the spell ends. ***Bull's Strength.*** The target has advantage on strength checks, and his or her carrying capacity doubles. ***Cat's Grace.*** The target has advantage on dexterity checks. It also doesn't take damage from falling 20 feet or less if it isn't incapacitated. ***Eagle's Splendor.*** The target has advantage on Charisma checks. ***Fox's Cunning.*** The target has advantage on intelligence checks. ***Owl's Wisdom.*** The target has advantage on wisdom checks. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd.",
+ "ressenti": "Il te faut un peu de poil ou une plume d'une bête : cela ne vaut presque rien, et le sort ne le détruit pas. Tu traces le glyphe, tu prononces la formule et tu touches un être : en deux secondes, il reçoit l'endurance de l'ours. Tant que tu restes concentré, une heure au plus, il réussit mieux tout ce qui demande de l'endurance. Le sort lui donne aussi un surcroît de vie, qui disparaît quand le sort finit. Le même sort s'écrit aussi pour le taureau, le félin, l'aigle, le renard et le hibou : ce sont cinq autres glyphes, et tu choisis avant de lancer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You touch a creature ; Range: Touch : le contact, 2 m (RF-07) ; un allié, l'usage courant (RC-11)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit l'un des six effets.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Choose one of the following effects"
+  },
+  {
+   "n": 3,
+   "texte": "Endurance de l'ours : l'être est avantagé dans ce qui demande de l'endurance.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-endurance"
+   ],
+   "jeu": "advantage on constitution checks (Constitution : « endurance », charte C-21, LX-23)"
+  },
+  {
+   "n": 4,
+   "texte": "Il reçoit un surcroît de vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie"
+   ],
+   "jeu": "It also gains 2d6 temporary hit points : 7 en moyenne (RF-06) ; « vie », sur son propre Impact (charte I-70)"
+  },
+  {
+   "n": 5,
+   "texte": "Ce surcroît de vie disparaît quand le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie-duree"
+   ],
+   "jeu": "which are lost when the spell ends : satellite Durée plein (charte D-25, I-70)",
+   "_question": "Un satellite Durée plein dit ici « ce que dure le sort » (charte D-25, I-70) ; ailleurs le même tracé dit « pour toujours » (RC-36, charte D-24). Écriture validée gardée en attendant la réponse."
+  },
+  {
+   "n": 6,
+   "texte": "Les cinq autres effets (le taureau, le félin, l'aigle, le renard, le hibou).",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Bull's Strength ; Cat's Grace ; Eagle's Splendor ; Fox's Cunning ; Owl's Wisdom"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "the target gains that effect until the spell ends ; Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 10,
+   "texte": "Il faut un peu de poil ou une plume d'une bête ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Fur or a feather from a beast ; l'un ou l'autre : les deux mots, avec une seule valeur (réponse de l'utilisateur, M9, 22 décembre) ; la source ne dit pas « which the spell consumes » (charte CP-04)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action = 2 secondes (charte NB-54)"
+  },
+  {
+   "n": 12,
+   "texte": "Lancé plus fort, il touche un être de plus.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "At higher levels : you can target one additional creature for each slot level above 2nd"
+  },
+  {
+   "n": 13,
+   "texte": "Ce que vaut le poil ou la plume.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "Fur or a feather from a beast : aucun prix dans la source ni dans la liste d'équipement du SRD 5.1 ; valeur de référence, 1 cuivre (RC-30) ; 1 pièce de cuivre est le prix des plus petits objets de cette liste (chandelle, craie)"
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Esprit impénétrable",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "barriere",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "garde-esprit",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "blessure",
+        "charme"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "garde-esprit-psyche",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           2
+          ]
+         },
+         "mots": [
+          "psyché"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "garde-savoir",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "savoir"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Mind Blank. Level 8, abjuration. Casting time: 1 action. Range: Touch. Components: V, S. Duration: 24 hours. Concentration: no. Until the spell ends, one willing creature you touch is immune to psychic damage, any effect that would sense its emotions or read its thoughts, divination spells, and the charmed condition. The spell even foils wish spells and spells or effects of similar power used to affect the target's mind or to gain information about the target.",
+ "ressenti": "Aucune matière : tu traces le glyphe, tu prononces la formule, tu touches quelqu'un qui le veut bien, et en deux secondes une barrière se referme sur lui, comme une paroi. Rien ne peut plus blesser son esprit, et on ne peut plus le charmer. Aucun pouvoir ne sent plus ce qu'il éprouve ni ne lit ce qu'il pense, et aucune divination n'apprend quoi que ce soit sur lui. Même la magie la plus haute s'y brise, celle qui exauce les souhaits : elle ne peut rien sur son esprit, et elle ne révèle rien de lui. Cela tient un jour entier, sans que tu aies à y penser.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "one ... creature you touch ; Range: Touch (le contact : 2 m, RF-07)"
+  },
+  {
+   "n": 2,
+   "texte": "Cet être doit le vouloir.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "willing creature (Cible 2, un allié)"
+  },
+  {
+   "n": 3,
+   "texte": "Jusqu'à la fin du sort, une barrière l'entoure, et rien de ce qu'elle arrête ne la passe.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "duree"
+   ],
+   "jeu": "Until the spell ends, one ... creature ... is immune to (« barrière » au plein, charte M-52 ; un seul Impact, que deux satellites Impact déclinent : ce qui touche son esprit, ce qui apprend quelque chose sur lui ; RC-38, RE-19. Pas de mot de garde dans les satellites : charte S-48 ; au plein sous une garde entière : S-39)"
+  },
+  {
+   "n": 4,
+   "texte": "Rien ne peut plus blesser son esprit.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "garde-esprit",
+    "garde-esprit-psyche"
+   ],
+   "jeu": "psychic damage (« blessure », et la Cible « psyché » qui dit laquelle, charte C-24)"
+  },
+  {
+   "n": 5,
+   "texte": "Aucun pouvoir ne peut plus sentir ses émotions ni lire ses pensées.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "garde-savoir"
+   ],
+   "jeu": "any effect that would sense its emotions or read its thoughts (« savoir » au plein : tout savoir, échelle 5.1)"
+  },
+  {
+   "n": 6,
+   "texte": "Nulle divination n'apprend plus rien sur lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "garde-savoir"
+   ],
+   "jeu": "divination spells (« savoir » au plein ; sans « psyché » : la divination vise l'être entier, pas son seul esprit)"
+  },
+  {
+   "n": 7,
+   "texte": "On ne peut plus le charmer.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "garde-esprit",
+    "garde-esprit-psyche"
+   ],
+   "jeu": "the charmed condition (« charme »)"
+  },
+  {
+   "n": 8,
+   "texte": "Même la magie la plus haute, celle qui exauce un souhait, ne peut rien sur son esprit.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "garde-esprit",
+    "garde-esprit-psyche"
+   ],
+   "jeu": "The spell even foils wish spells and spells or effects of similar power used to affect the target's mind (le plein : l'absolu, RD-03 ; charte DG-31)"
+  },
+  {
+   "n": 9,
+   "texte": "Même cette magie n'apprend rien sur lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "garde-savoir"
+   ],
+   "jeu": "or to gain information about the target (« savoir » au plein ; charte DG-31)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort dure un jour.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 24 hours"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (2 secondes, charte NB-54)"
+  }
+ ]
+}

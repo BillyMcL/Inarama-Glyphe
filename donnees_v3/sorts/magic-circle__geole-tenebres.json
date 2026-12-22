@@ -1,0 +1,548 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Cercle magique",
+ "jeu": "5e",
+ "forme": "Geôle, ténèbres",
+ "noyau": {
+  "verbe": "ancrer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     },
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 9
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "sol"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "prison",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "prison"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "coups",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "attente",
+        "ancienne": {
+         "sorte": "degre",
+         "forme": 2
+        }
+       },
+       "mots": [
+        "faiblesse"
+       ],
+       "angles": [
+        {
+         "mot": "imparable",
+         "porte": "forme"
+        }
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "coups-attaque",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           9
+          ]
+         },
+         "mots": [
+          "attaque"
+         ]
+        },
+        {
+         "type": "simple",
+         "id": "coups-dehors",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           2
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "emprise",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "peur",
+        "charme",
+        "conduite",
+        "échec"
+       ],
+       "angles": [
+        {
+         "mot": "imparable",
+         "porte": "cercle"
+        }
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "emprise-dehors",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           2
+          ]
+         },
+         "mots": [
+          "contre"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "eau",
+      "bénite",
+      "poudre",
+      "argent",
+      "fer",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "rune",
+      "lueur",
+      "surface"
+     ]
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "coups-attaque",
+   "vers": "coups-dehors",
+   "mot": "contre"
+  }
+ ],
+ "source": "Magic Circle. Level 3, abjuration. Casting time: 1 minute. Range: 10 feet. Components: V, S, M (Holy water or powdered silver and iron worth at least 100 gp, which the spell consumes.). Duration: 1 hour. Concentration: no. You create a 10-foot radius, 20-foot-tall cylinder of magical energy centered on a point on the ground that you can see within range. Glowing runes appear whenever the cylinder intersects with the floor or other surface. Choose one or more of the following types of creatures: celestials, elementals, fey, fiends, or undead. The circle affects a creature of the chosen type in the following ways: - The creature can't willingly enter the cylinder by nonmagical means. If the creature tries to use teleportation or interplanar travel to do so, it must first succeed on a charisma saving throw. - The creature has disadvantage on attack rolls against targets within the cylinder. - Targets within the cylinder can't be charmed, frightened, or possessed by the creature. When you cast this spell, you can elect to cause its magic to operate in the reverse direction, preventing a creature of the specified type from leaving the cylinder and protecting targets outside it. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the duration increases by 1 hour for each slot level above 3rd.",
+ "ressenti": "Il te faut de la poudre d'argent et de fer, ou de l'eau bénite, pour dix pièces de platine au moins : le sort la détruit. Tu regardes un point du sol, à trois mètres de toi au plus, et pendant une minute tu traces le glyphe et tu prononces la formule. Un cylindre d'énergie se dresse alors autour de ce point, large de six mètres et haut d'autant ; des runes luisent partout où il touche le sol ou une autre surface. Il tient une heure, sans que tu aies à y penser. C'est une geôle pour les êtres de plan du côté des ténèbres. Tous ceux qui sont dans le cylindre y sont pris : sans magie, aucun ne peut en sortir de lui-même, il faut qu'un autre l'en tire. S'il essaie de se téléporter, ou de passer sur un autre plan, la geôle lui résiste, et il doit la forcer. Tant qu'il est là, il attaque mal ceux du dehors ; il n'y peut rien. Et il a beau vouloir les effrayer, les charmer ou les posséder, il échoue toujours. À l'endroit, le même sort est un refuge : il empêche ces êtres d'entrer et protège ceux qui sont dedans. Pour enfermer les êtres de plan du côté de la lumière, les élémentaires, les fées ou les morts-vivants, ou plusieurs de ces sortes à la fois, ce sont encore d'autres glyphes. Tu choisis avant de lancer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur dresse un cylindre d'énergie, de 6 m de diamètre et de 6 m de haut.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-largeur",
+    "forme-hauteur",
+    "ampleur",
+    "prison"
+   ],
+   "jeu": "10-foot radius, 20-foot-tall cylinder of magical energy : 3 m de rayon, soit 6 m de diamètre (RC-14) ; 20 pieds = 6 m de haut, autant que le diamètre : rapports 1 et 1 (RC-12)"
+  },
+  {
+   "n": 2,
+   "texte": "Le cylindre est centré sur un point du sol, à 3 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point on the ground ; within range ; Range: 10 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur doit voir ce point.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (Condition « vue », RC-25 ; charte CD-39)"
+  },
+  {
+   "n": 4,
+   "texte": "Des runes luisent partout où le cylindre touche le sol ou une autre surface.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "Glowing runes appear whenever the cylinder intersects with the floor or other surface ; un seul sens, la vue : 1 (charte CS-02)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur choisit la sorte d'êtres que le sort vise : ici, les êtres de plan du côté des ténèbres.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Choose one or more of the following types of creatures ; fiends : symbole ténébreux sur la Cible 9 (RX-06, charte C-09)"
+  },
+  {
+   "n": 6,
+   "texte": "Une autre sorte d'êtres, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "celestials, elementals, fey, fiends, or undead : cinq sortes, cinq formes"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur peut aussi en viser plusieurs sortes à la fois.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "one or more : les dix formes disent chacune une seule sorte, l'usage courant"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort vaut pour tous les êtres de cette sorte qui sont dans le cylindre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-nombre"
+   ],
+   "jeu": "The circle affects a creature of the chosen type ; la Cible est ce qui est dans l'enceinte (RC-08), et tous : Quantité au plein (RC-10)"
+  },
+  {
+   "n": 9,
+   "texte": "Sans magie, un être de plan du côté des ténèbres qui s'y trouve ne peut pas en sortir de lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "prison",
+    "cible"
+   ],
+   "jeu": "operate in the reverse direction, preventing a creature of the specified type from leaving the cylinder ; can't willingly ; by nonmagical means : cette réserve n'est pas sur le glyphe, voir la clause 11 (RN-03) ; degré 7 : l'être agit encore, mais plus selon sa volonté (RD-04)"
+  },
+  {
+   "n": 10,
+   "texte": "Poussé ou porté dehors par un autre, il en sort.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "can't willingly : ce qui arrive contre son gré ne vient ni du glyphe ni du lanceur"
+  },
+  {
+   "n": 11,
+   "texte": "S'il cherche à en sortir par téléportation, ou en passant sur un autre plan, la geôle lui résiste, et il doit la forcer.",
+   "devenir": "non écrite",
+   "regle": "RN-03",
+   "jeu": "tries to use teleportation or interplanar travel : la téléportation forcée hors de Cercle magique"
+  },
+  {
+   "n": 12,
+   "texte": "Pour la forcer, l'être fait un jet de sauvegarde de Charisme.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "it must first succeed on a charisma saving throw"
+  },
+  {
+   "n": 13,
+   "texte": "Enfermé, il attaque mal ceux du dehors.",
+   "devenir": "écrite",
+   "cercles": [
+    "coups",
+    "coups-attaque",
+    "coups-dehors"
+   ],
+   "jeu": "disadvantage on attack rolls ; protecting targets outside it : « faiblesse », l'attaque dans la Cible (RD-17, RC-09) ; l'effet s'écrit sur l'être enfermé (RE-21) ; lien « contre » vers ceux du dehors, que le sort garde : Cible 2 (RE-20, RL-08, RL-17)"
+  },
+  {
+   "n": 14,
+   "texte": "Il ne peut ni charmer, ni effrayer, ni posséder ceux du dehors.",
+   "devenir": "écrite",
+   "cercles": [
+    "emprise",
+    "emprise-dehors"
+   ],
+   "jeu": "can't be charmed, frightened, or possessed by the creature ; protecting targets outside it : l'effet s'écrit sur l'être enfermé (RE-21) ; « … · échec » : ce qu'il tente échoue (charte S-51) ; satellite Cible 2 « contre » : ceux du dehors (RE-20, RL-14) ; possession : « conduite » (charte I-90)"
+  },
+  {
+   "n": 15,
+   "texte": "Rien ne permet à l'être de se défendre de ces deux gênes.",
+   "devenir": "écrite",
+   "cercles": [
+    "coups",
+    "emprise"
+   ],
+   "jeu": "aucun jet dans la source : « imparable » (RA-13, RA-16 ; charte M-31, EV-07)"
+  },
+  {
+   "n": 16,
+   "texte": "À l'endroit, le même sort est un refuge : il empêche ces êtres d'entrer et protège ceux qui sont dedans.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "When you cast this spell, you can elect to ... : un choix fait avant de lancer"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour (sans concentration)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut de la poudre d'argent et de fer, qui vaille au moins 10 pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "powdered silver and iron worth at least 100 gp : 100 po = 10 platine (charte CP-06)"
+  },
+  {
+   "n": 21,
+   "texte": "Ou de l'eau bénite, pour la même valeur.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "Holy water or powdered silver and iron worth at least 100 gp : l'une ou l'autre composante, les deux mots avec une seule valeur (comme « poil · plume » : réponse de l'utilisateur du 22 décembre)"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort détruit cette poudre, ou cette eau.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "which the spell consumes : « consommé » (RC-31)"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort se lance en une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute"
+  },
+  {
+   "n": 24,
+   "texte": "Lancé plus fort, il dure plus longtemps.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "the duration increases by 1 hour for each slot level above 3rd"
+  }
+ ]
+}

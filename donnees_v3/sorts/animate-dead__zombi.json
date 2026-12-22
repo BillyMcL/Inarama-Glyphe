@@ -1,0 +1,451 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Animation des morts",
+ "jeu": "5e",
+ "forme": "Zombi",
+ "noyau": {
+  "verbe": "transformer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "cadavre",
+      "humanoïde"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "durée",
+       "cercles": [
+        {
+         "id": "sejour",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           4
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "puissance",
+          "fractionné",
+          "mortvivant"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "domination",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "domination",
+          "psyché"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "domination-duree",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "unite": "jours"
+          },
+          {
+           "type": "simple",
+           "id": "domination-portee",
+           "critere": "ampleur",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9,
+             9
+            ],
+            "operation": "somme"
+           },
+           "mesure": "distance",
+           "unite": "mètres"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "animation",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "animation"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "sang",
+      "chair",
+      "poussière",
+      "os"
+     ],
+     "unite": "cuivre"
+    },
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Animate Dead. Level 3, necromancy. Casting time: 1 minute. Range: 10 feet. Components: V, S, M (A drop of blood, a piece of flesh, and a pinch of bone dust.). Duration: Instantaneous. Concentration: no. This spell creates an undead servant. Choose a pile of bones or a corpse of a Medium or Small humanoid within range. Your spell imbues the target with a foul mimicry of life, raising it as an undead creature. The target becomes a skeleton if you chose bones or a zombie if you chose a corpse (the GM has the creature's game statistics). On each of your turns, you can use a bonus action to mentally command any creature you made with this spell if the creature is within 60 feet of you (if you control multiple creatures, you can command any or all of them at the same time, issuing the same command to each one). You decide what action the creature will take and where it will move during its next turn, or you can issue a general command, such as to guard a particular chamber or corridor. If you issue no commands, the creature only defends itself against hostile creatures. Once given an order, the creature continues to follow it until its task is complete. The creature is under your control for 24 hours, after which it stops obeying any command you've given it. To maintain control of the creature for another 24 hours, you must cast this spell on the creature again before the current 24-hour period ends. This use of the spell reasserts your control over up to four creatures you have animated with this spell, rather than animating a new one. At higher levels: When you cast this spell using a spell slot of 4th level or higher, you animate or reassert control over two additional undead creatures for each slot level above 3rd. Each of the creatures must come from a different corpse or pile of bones.",
+ "ressenti": "Il te faut une goutte de sang, un morceau de chair et une pincée de poussière d'os : presque rien, et le sort ne les détruit pas. Il te faut aussi un cadavre d'humanoïde, à trois mètres de toi au plus. Pendant une minute, tu traces le glyphe et tu prononces la formule ; puis, d'un coup, le cadavre se relève, pris d'un semblant de vie immonde. C'est maintenant un zombi, un mort-vivant de peu de force, et c'est ton serviteur. Il restera debout sans limite de temps, mais il ne t'obéit qu'un jour. Pendant ce jour, tant qu'il est à dix-huit mètres de toi au plus, tu le commandes par la pensée : tu lui dis quoi faire et où aller, ou tu lui donnes une consigne, comme garder une salle ou un couloir. Il suit ton ordre jusqu'à ce que sa tâche soit finie ; sans ordre, il ne fait que se défendre contre ceux qui lui veulent du mal. Si tu en tiens plusieurs, une même pensée peut s'adresser à un seul, à plusieurs ou à tous à la fois, mais elle ne porte qu'un ordre ; l'instant d'après, tu peux en donner un autre. Le jour passé, il n'écoute plus rien de ce que tu lui dis, et il est toujours là. Il y a deux autres glyphes, et tu choisis avant de lancer : l'un relève un tas d'os, qui devient un squelette ; l'autre ne relève personne : il garde un jour de plus ton emprise sur ceux que tu as déjà relevés, quatre au plus, si tu le lances avant que leur jour ne finisse.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur se fait un serviteur mort-vivant.",
+   "devenir": "écrite",
+   "cercles": [
+    "etre",
+    "animation",
+    "domination"
+   ],
+   "jeu": "This spell creates an undead servant"
+  },
+  {
+   "n": 2,
+   "texte": "Il choisit un cadavre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Choose a corpse (une chose, pas un être : Cible 1 « cadavre », RE-22, charte C-42)"
+  },
+  {
+   "n": 3,
+   "texte": "C'est le cadavre d'un humanoïde.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "of a Medium or Small humanoid (« humanoïde » : mot provisoire, absent du lexique, annexe B)"
+  },
+  {
+   "n": 4,
+   "texte": "L'humanoïde était de taille ordinaire.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a Medium or Small humanoid"
+  },
+  {
+   "n": 5,
+   "texte": "Le cadavre est à 3 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 10 feet ; within range (10 pieds = 3 m)"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort lui donne un semblant de vie, immonde.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "Your spell imbues the target with a foul mimicry of life"
+  },
+  {
+   "n": 7,
+   "texte": "Le cadavre se relève, animé : c'est maintenant un mort-vivant, un zombi.",
+   "devenir": "écrite",
+   "cercles": [
+    "animation",
+    "puissance"
+   ],
+   "jeu": "raising it as an undead creature ; The target becomes a zombie if you chose a corpse (« zombi » n'est pas au lexique : « mortvivant », avec un cadavre en Cible, comme dans Doigt de mort)"
+  },
+  {
+   "n": 8,
+   "texte": "C'est un être de peu de force.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "the GM has the creature's game statistics : zombie, indice 1/4 (bestiaire SRD 5e 2014, challenge_rating 0.25) : « puissance · fractionné » 4 (RE-14)"
+  },
+  {
+   "n": 9,
+   "texte": "Un tas d'os donnerait un squelette : le choix se fait avant de lancer, c'est une autre forme.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Choose a pile of bones ; a skeleton if you chose bones"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort agit d'un coup ; le serviteur, lui, reste debout sans fin de durée.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "sejour"
+   ],
+   "jeu": "Duration: Instantaneous (anneau Durée plein : l'être reste, RC-36)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur commande par la pensée les serviteurs que ce sort lui a donnés.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination"
+   ],
+   "jeu": "mentally command any creature you made / animated with this spell : « domination · psyché » (RE-23) ; au plein : ils suivent les ordres sans faille (charte I-121)"
+  },
+  {
+   "n": 12,
+   "texte": "Ses ordres portent jusqu'à 18 m de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination-portee"
+   ],
+   "jeu": "if the creature is within 60 feet of you (60 pieds = 18 m : 9 + 9)"
+  },
+  {
+   "n": 13,
+   "texte": "Il peut donner un nouvel ordre à chaque instant, sans presque y perdre de temps.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "On each of your turns, you can use a bonus action"
+  },
+  {
+   "n": 14,
+   "texte": "S'il en tient plusieurs, il en commande un seul, quelques-uns ou tous à la fois, du même ordre.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "if you control multiple creatures, you can command any or all of them at the same time, issuing the same command to each one (règlement de jeu : une action, un ordre ; l'instant d'après, un autre serviteur peut recevoir un autre ordre)"
+  },
+  {
+   "n": 15,
+   "texte": "Il décide de ce que fait le serviteur et où il va, ou lui donne une consigne générale, comme garder une salle ou un couloir.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "You decide what action the creature will take and where it will move during its next turn, or you can issue a general command, such as to guard a particular chamber or corridor"
+  },
+  {
+   "n": 16,
+   "texte": "Sans ordre, le serviteur ne fait que se défendre contre ceux qui lui veulent du mal.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "If you issue no commands, the creature only defends itself against hostile creatures"
+  },
+  {
+   "n": 17,
+   "texte": "Un ordre reçu, il le suit jusqu'à ce que sa tâche soit finie.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "Once given an order, the creature continues to follow it until its task is complete"
+  },
+  {
+   "n": 18,
+   "texte": "Son emprise sur le serviteur dure un jour.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination-duree"
+   ],
+   "jeu": "The creature is under your control for 24 hours"
+  },
+  {
+   "n": 19,
+   "texte": "Passé ce jour, le serviteur n'obéit plus à aucun ordre, mais il est toujours là.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination-duree",
+    "sejour"
+   ],
+   "jeu": "after which it stops obeying any command you've given it (l'emprise dure un jour, l'être reste : deux durées)"
+  },
+  {
+   "n": 20,
+   "texte": "Relancé avant la fin du jour, le sort peut garder l'emprise un jour de plus, sur quatre serviteurs au plus, au lieu d'en relever un nouveau : c'est une autre forme.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "To maintain control of the creature for another 24 hours, you must cast this spell on the creature again before the current 24-hour period ends. This use of the spell reasserts your control over up to four creatures you have animated with this spell, rather than animating a new one"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 23,
+   "texte": "Il faut une goutte de sang, un morceau de chair et une pincée de poussière d'os ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : a drop of blood, a piece of flesh, and a pinch of bone dust (la source ne dit pas « which the spell consumes », charte CP-04)"
+  },
+  {
+   "n": 24,
+   "texte": "Ce que valent le sang, la chair et la poussière d'os.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ni dans la liste d'équipement du SRD 5.1 : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 25,
+   "texte": "Le sort se lance en une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute"
+  },
+  {
+   "n": 26,
+   "texte": "Lancé plus fort, le sort relève ou retient deux morts-vivants de plus par cran, chacun tiré d'un autre cadavre ou d'un autre tas d'os.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "At higher levels: two additional undead creatures for each slot level above 3rd ; each must come from a different corpse or pile of bones"
+  }
+ ]
+}

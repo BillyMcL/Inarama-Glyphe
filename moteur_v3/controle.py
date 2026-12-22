@@ -357,7 +357,9 @@ class Controle:
                 sorte in ("vide", "plein") and isinstance(v, dict) and v.get("nature") == "degre")):
             self.add(REFUS, "RC-25", ch, "la valeur de la Condition compte les conditions : c'est un nombre")
         if crit == "ampleur" and sorte in ("nombre", "degre", "bornes") and not d.get("mesure"):
-            self.add(REFUS, "RC-13", ch, "l'Ampleur porte le mot de sa mesure (« diamètre », « côté », « longueur », « distance »)")
+            self.add(REFUS, "RC-13", ch, "l'Ampleur porte le mot de sa mesure (« diamètre », « côté », « longueur », « distance », « hauteur »)")
+        if crit == "ampleur" and dans_la_pile and isinstance(d.get("mesure"), str) and T.norm(d["mesure"]) == T.norm("hauteur"):
+            self.add(AVERT, "RC-12", ch, "« hauteur » en Ampleur : celle d'une zone s'écrit par un rapport, dans le cercle Forme ; en Ampleur, seulement pour un sort sans Forme")
         if "mesure" in d and crit != "ampleur":
             self.add(REFUS, "format 2.3, RC-13", ch, "« mesure » ne se pose que sur l'Ampleur")
         self.une_valeur(v, crit, ch)
@@ -565,7 +567,7 @@ class Controle:
         if "mesure" in d:
             n = self.un_mot(d["mesure"], ch, "mesure")
             if n is not None and n not in T.MESURES:
-                self.add(AVERT, "RC-13", ch, f"mesure « {d['mesure']} » hors de la liste du format (diamètre, côté, longueur, distance) : RC-13 admet « une autre mesure si besoin »")
+                self.add(AVERT, "RC-13", ch, f"mesure « {d['mesure']} » hors de la liste du format (diamètre, côté, longueur, distance, hauteur) : RC-13 admet « une autre mesure si besoin »")
 
     # ------------------------------------------------------------ les symboles (RX-01 à RX-06, charte SY-23)
     def symboles(self, o):

@@ -1,0 +1,412 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Double illusoire",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "scinder"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "invisibilite",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "invisibilité"
+     ]
+    },
+    {
+     "id": "double",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "double"
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "double-lien",
+       "anneaux": [
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "sens",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "lien",
+            "sens"
+           ],
+           "satellites": [
+            {
+             "type": "complexe",
+             "id": "sens-suite",
+             "anneaux": [
+              {
+               "critere": "cible",
+               "cercles": [
+                {
+                 "id": "sens-soi",
+                 "valeur": {
+                  "sorte": "barrieres",
+                  "formes": [
+                   1
+                  ]
+                 }
+                }
+               ]
+              },
+              {
+               "critere": "condition",
+               "cercles": [
+                {
+                 "id": "sens-tantque",
+                 "valeur": {
+                  "sorte": "nombre",
+                  "formes": [
+                   1
+                  ],
+                  "operation": "somme"
+                 },
+                 "mots": [
+                  "tantque"
+                 ]
+                }
+               ]
+              },
+              {
+               "critere": "impact",
+               "cercles": [
+                {
+                 "id": "sens-aveuglement",
+                 "valeur": {
+                  "sorte": "plein",
+                  "nature": "degre"
+                 },
+                 "mots": [
+                  "aveuglement"
+                 ]
+                }
+               ]
+              },
+              {
+               "critere": "impact",
+               "cercles": [
+                {
+                 "id": "sens-surdite",
+                 "valeur": {
+                  "sorte": "plein",
+                  "nature": "degre"
+                 },
+                 "mots": [
+                  "surdité"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "vide",
+       "nature": "degre"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "image",
+      "voix"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Mislead. Level 5, illusion. Casting time: 1 action. Range: Self. Components: S. Duration: Up to 1 hour. Concentration: yes. You become invisible at the same time that an illusory double of you appears where you are standing. The double lasts for the duration, but the invisibility ends if you attack or cast a spell. You can use your action to move your illusory double up to twice your speed and make it gesture, speak, and behave in whatever way you choose. You can see through its eyes and hear through its ears as if you were located where it is. On each of your turns as a bonus action, you can switch from using its senses to using your own, or back again. While you are using its senses, you are blinded and deafened in regard to your own surroundings.",
+ "ressenti": "Aucune matière, aucune parole : tu traces le glyphe, et en deux secondes tu deviens invisible. Au même moment, là où tu te tiens, paraît un double de toi, une illusion qu'on voit et qu'on entend : ton visage, ta voix, tes manières ; il n'y a que le toucher pour la trahir. Ton invisibilité est fragile : dès que tu attaques ou que tu lances un sort, on te revoit. Le double, lui, reste. Tu le mènes comme tu veux : tu le fais marcher, ou courir aussi vite que tu cours toi-même, faire des gestes, parler, se conduire à ta guise. Tu peux aussi voir par ses yeux et entendre par ses oreilles, comme si tu étais à sa place, puis revenir à tes propres sens, autant de fois que tu veux ; tant que tu perçois par lui, tu es aveugle et sourd à ce qui t'entoure. Le sort dure une heure au plus, tant que tu restes concentré.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur lance le sort sur lui-même, là où il est.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: Self (Cible 1 ; Localisation vide, RC-17)"
+  },
+  {
+   "n": 2,
+   "texte": "Il devient invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "invisibilite"
+   ],
+   "jeu": "You become invisible"
+  },
+  {
+   "n": 3,
+   "texte": "Au même moment, un double de lui paraît.",
+   "devenir": "écrite",
+   "cercles": [
+    "invisibilite",
+    "double"
+   ],
+   "jeu": "at the same time that an illusory double of you appears (orbite des Impacts : « en même temps », RS-03 ; degré 7, l'identité précise de quelqu'un, échelle 5.2 ; Cible « soi », charte C-19)"
+  },
+  {
+   "n": 4,
+   "texte": "Ce double paraît là où se tient le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "appears where you are standing"
+  },
+  {
+   "n": 5,
+   "texte": "Ce double n'est qu'une illusion : une image et une voix.",
+   "devenir": "écrite",
+   "cercles": [
+    "double",
+    "cosmetique"
+   ],
+   "jeu": "illusory (7 : le toucher le trahit, échelle 5.2) ; vue et ouïe : 2 sens, charte CS-02 ; « image · voix » dit l'apparence que le sort se donne, RC-41 bis"
+  },
+  {
+   "n": 6,
+   "texte": "Le double reste aussi longtemps que le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "double",
+    "duree"
+   ],
+   "jeu": "The double lasts for the duration"
+  },
+  {
+   "n": 7,
+   "texte": "L'invisibilité cesse dès que le lanceur attaque ou lance un sort ; le double reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "invisibilite",
+    "double"
+   ],
+   "jeu": "but the invisibility ends if you attack or cast a spell (degré 9 : rompue dès qu'on agit, RD-08)"
+  },
+  {
+   "n": 8,
+   "texte": "Le double peut marcher, faire des gestes, parler, se conduire de telle ou telle manière.",
+   "devenir": "écrite",
+   "cercles": [
+    "double",
+    "cosmetique"
+   ],
+   "jeu": "move your illusory double ... make it gesture, speak, and behave (degré 7 : l'identité précise de quelqu'un, échelle 5.2, avec sa voix et ses manières ; « image · voix »)"
+  },
+  {
+   "n": 9,
+   "texte": "C'est le lanceur qui le mène, comme il veut.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "in whatever way you choose (compris dans « double », décision validée le 20 décembre : l'illusion suit celui qui la fait ; elle n'a pas de volonté à plier, « domination » se dit d'un être, charte I-121)"
+  },
+  {
+   "n": 10,
+   "texte": "Mener le double prend une action au lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "You can use your action"
+  },
+  {
+   "n": 11,
+   "texte": "Le double va jusqu'à deux fois l'allure du lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "up to twice your speed (l'action consacrée à se déplacer, c'est-à-dire la course, et non une vitesse doublée : décision de l'utilisateur, 20 décembre)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur peut voir par les yeux du double et entendre par ses oreilles, comme s'il était à sa place.",
+   "devenir": "écrite",
+   "cercles": [
+    "double-lien",
+    "sens"
+   ],
+   "jeu": "You can see through its eyes and hear through its ears as if you were located where it is (le lien précise le double, par qui il passe : satellite complexe centré sur lui, RS-07)"
+  },
+  {
+   "n": 13,
+   "texte": "Il peut passer des sens du double aux siens, et retour.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens",
+    "sens-tantque"
+   ],
+   "jeu": "you can switch from using its senses to using your own, or back again (« tantque » : le lien ne tient que tant qu'il s'en sert)"
+  },
+  {
+   "n": 14,
+   "texte": "Ce passage prend une action bonus, à son tour.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "On each of your turns as a bonus action"
+  },
+  {
+   "n": 15,
+   "texte": "Tant qu'il perçoit par le double, il est aveugle et sourd à ce qui l'entoure lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens-suite",
+    "sens-soi",
+    "sens-tantque",
+    "sens-aveuglement",
+    "sens-surdite"
+   ],
+   "jeu": "While you are using its senses, you are blinded and deafened in regard to your own surroundings (conséquence du lien, RE-16 ; « surdité », RC-41 bis)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Up to 1 hour ; concentration"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "1 action (2 secondes)"
+  }
+ ]
+}

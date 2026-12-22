@@ -4,12 +4,17 @@ montre, ce que le moteur n'a pas su faire, les changements du dernier passage et
 s'ouvre sans outil (styles et dessins dedans), et un fichier SVG par forme à côté.
 
     python -B moteur_v3/planche.py <dossier de sortie> <resultats.json> <glyphe.json>...
+
+Le fichier des résultats est une liste (un sort par entrée : « cle », « changements », « relecture »), ou, pour un lot,
+{"lot": {"titre", "intro"}, "sorts": [{"cle", "montre", "registre", "questions"}]} : la page met alors le détail technique
+dans un volet replié, et donne le texte de la source, les choix délégués (RM-10) et les questions.
 """
 import html
 import json
 import os
 import sys
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tables as T                       # noqa: E402
@@ -224,95 +229,150 @@ a {{ color:#1D2327 }}
 </style></head><body><div class="wrap">"""
 
 
-def page(cle, nom, montre, glyphes, res, sortie):
+CSS_LOT = """.grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px } .carte { background:#F3F5F2; border:1px solid #C3CBC7; padding:10px; text-decoration:none; display:grid; gap:4px; align-content:start }
+.carte img { width:100%; height:230px; object-fit:contain } .formes a { margin-right:12px } summary { cursor:pointer; font-weight:600 }"""
+
+
+def tete(titre, lot):
+    h = TETE.format(titre=E(titre))
+    return h.replace("</style>", CSS_LOT + "\n</style>") if lot else h
+
+
+def fragment(chemin, g, sortie, lot=False):
+    """La partie de la page qui parle d'une forme : (HTML, bilan). Écrit aussi le SVG de la forme."""
+    out, bilan = [], []
+    base = os.path.splitext(os.path.basename(chemin))[0]
+    svg, cs_moteur, ctl, mot = dessiner(g, avec_moteur=True)
+    sans, avec = CD.resume(ctl)
+    open(os.path.join(sortie, base + ".svg"), "w", encoding="utf-8").write(svg)
+    cs_controle = controler(g)
+    objets = parcourir(g)
+    refus = [c for c in cs_controle if c.niveau == REFUS]
+    noyau = g.get("noyau") or {}
+    out.append(f"<h2>Forme « {E(g.get('forme'))} »</h2>")
+    out.append(f"<figure>{svg}<figcaption>Glyphe déclaré. Image seule : <a href='{E(base)}.svg'>{E(base)}.svg</a> · "
+               f"Noyau : {E(noyau.get('verbe'))} · contrôle : {'ACCEPTÉ' if not refus else 'REFUSÉ'}</figcaption></figure>")
+    out.append(f"<p><b>Ressenti :</b> {E(g.get('ressenti'))}</p>")
+    # le tableau d'encodage, un cercle par ligne
+    cites = {}
+    for c in liste(g.get("clauses")):
+        if isinstance(c, dict):
+            for i in liste(c.get("cercles")):
+                cites.setdefault(i, []).append(c.get("n"))
+    lignes = []
+    for o in objets:
+        cl = ", ".join(map(str, cites.get(o.id, []))) or ("— (Interaction en attente)" if o.critere == "interaction" else "—")
+        lignes.append(f"<tr><td><code>{E(o.id)}</code></td><td>{E(place(o))}</td><td>{E(o.critere or o.genre)}</td>"
+                      f"<td>{E(decrire(o.donnees.get('valeur')))}</td><td>{E(annotation(o))}</td><td>{E(accessoires(o, mot.autour))}</td>"
+                      f"<td>{E(cl)}</td></tr>")
+    out.append("<h2>Tableau d'encodage (un cercle par ligne)</h2><table><tr><th>id</th><th>place</th><th>critère</th><th>valeur</th>"
+               "<th>annotation (déclarée)</th><th>symboles, angles</th><th>clauses</th></tr>" + "".join(lignes) + "</table>")
+    if liste(g.get("liens")):
+        ll = "".join(f"<tr><td><code>{E(l.get('de'))}</code></td><td><code>{E(l.get('vers'))}</code></td><td>{E(l.get('mot'))}</td>"
+                     f"<td>{'oui' if l.get('egaux') else ''}</td></tr>" for l in liste(g.get("liens")) if isinstance(l, dict))
+        out.append("<h3>Les liens</h3><table><tr><th>de</th><th>vers</th><th>mot</th><th>égaux</th></tr>" + ll + "</table>")
+    lc = []
+    for c in liste(g.get("clauses")):
+        if not isinstance(c, dict):
+            continue
+        dev = c.get("devenir")
+        quoi = (", ".join(map(str, liste(c.get("cercles")))) if dev == "écrite" else c.get("regle") if dev == "non écrite"
+                else c.get("manque", ""))
+        lc.append(f"<tr><td>{E(c.get('n'))}</td><td>{E(c.get('texte'))}</td><td>{E(dev)}</td><td>{E(quoi)}</td>"
+                  f"<td>{E(c.get('jeu', ''))}</td></tr>")
+    out.append("<h3>Les clauses de la source</h3><table><tr><th>n</th><th>clause</th><th>devenir</th>"
+               "<th>cercles, règle ou manque</th><th>terme de jeu</th></tr>" + "".join(lc) + "</table>")
+    if lot:
+        out.append("<details><summary>Le détail technique : règles montrées, places, tailles, contrôles</summary>")
+    out.append("<h2>Les règles que la planche montre</h2><ul>" + "".join(f"<li>{E(x)}</li>" for x in regles_montrees(g, objets, mot.autour)) + "</ul>")
+    lm = [f"<li><b>[{E(r)}]</b> {E(msg)}</li>" for r, msg in cs_moteur]
+    lk = [f"<li class='{'refus' if c.niveau == REFUS else ''}'><b>{E(c.niveau)} [{E(c.regle)}]</b> {E(c.chemin)} : {E(c.message)}</li>"
+          for c in cs_controle]
+    ind = liste(g.get("indications"))
+    out.append("<h2>Ce que le moteur n'a pas su faire</h2>"
+               + ("<ul>" + "".join(lm) + "</ul>" if lm else "<p>Rien : toutes les places ont été trouvées par les règles.</p>")
+               + f"<p><b>Indications de placement employées :</b> {'aucune' if not ind else E(json.dumps(ind, ensure_ascii=False))}.</p>"
+               + "<h3>Le contrôle du format</h3>" + ("<ul>" + "".join(lk) + "</ul>" if lk else "<p>Aucun constat.</p>"))
+    ld = "".join(f"<li class='refus'><b>[{E(c)} · {E(r)}]</b> {E(msg)}</li>" for c, r, msg, e in sans)
+    le = "".join(f"<li><b>[{E(c)} · {E(r)}]</b> {E(msg)}<br><i>expliqué : {E(e)}</i></li>" for c, r, msg, e in avec)
+    out.append(tableau_bases(mot) + liste_bandeaux(mot) + tableau_tailles(mot))
+    out.append("<h2>Le contrôle du dessin</h2>"
+               f"<p class='ref'>Il mesure le dessin produit (textes traversés ou touchés par un trait, textes hors de leur bande, "
+               f"chevauchements, textes cachés, liens qui ne touchent pas ou qui passent au-dessus d'un satellite, écriture plus petite "
+               f"que {CD.SEUIL_AK} (75 % de celle des anneaux), annotations hors des points cardinaux, mots de cercle vide le long d'une "
+               f"forme, pointes de polygone cachées (RG-24), copies hors de leur base ou non symétriques (RG-21, RG-23)). "
+               f"Planche rendue : {'oui' if not sans else 'NON'}.</p>"
+               + (f"<p><b>Lignes sans explication ({len(sans)}) :</b></p><ul>{ld}</ul>" if sans else "<p>Aucune ligne sans explication.</p>")
+               + (f"<p><b>Lignes expliquées par un conflit réel entre deux règles ({len(avec)}) :</b></p><ul>{le}</ul>" if avec else ""))
+    if lot:
+        out.append("</details>")
+    bilan.append({"fichier": base, "forme": g.get("forme"), "refus": len(refus), "moteur": cs_moteur,
+                  "dessin_sans": [list(x) for x in sans], "dessin_avec": [list(x) for x in avec],
+                  "controle": [(c.niveau, c.regle, c.message) for c in cs_controle],
+                  "bases": [(cid, place, d.base, d.elements, d.raison) for cid, place, d, tr, ri, ro in mot.dispositions],
+                  "tailles": {cid: (round(ri, 1), round(ro, 1), getattr(mot.cercles.get(cid), "tailles", []))
+                              for cid, place, d, tr, ri, ro in mot.dispositions},
+                  "bandeaux": mot.bandeaux_etiquette})
+    return "".join(out), bilan[0]
+
+
+def _fragment(a):
+    return fragment(*a)
+
+
+def page(cle, nom, montre, glyphes, res, sortie, lot=None):
     """glyphes : liste de (chemin du fichier, glyphe). res : changements et relecture du dernier passage."""
-    out = [TETE.format(titre=E(nom))]
+    out = [tete(nom, lot)]
     out.append("<p class='ref'><a href='index.html'>← toutes les planches</a></p>")
     out.append(f"<h1>{E(nom)} <span class='ref'>(5e, {E(cle)})</span></h1>")
     out.append(f"<p><b>Ce que la planche doit montrer :</b> {E(montre)}. <span class='ref'>Écriture déclarée seulement. "
                f"Moteur : <code>moteur_v3/dessin.py</code>. Format : glyphe-essai-2.</span></p>")
     bilan = []
-    for chemin, g in glyphes:
-        base = os.path.splitext(os.path.basename(chemin))[0]
-        svg, cs_moteur, ctl, mot = dessiner(g, avec_moteur=True)
-        sans, avec = CD.resume(ctl)
-        open(os.path.join(sortie, base + ".svg"), "w", encoding="utf-8").write(svg)
-        cs_controle = controler(g)
-        objets = parcourir(g)
-        refus = [c for c in cs_controle if c.niveau == REFUS]
-        noyau = g.get("noyau") or {}
-        out.append(f"<h2>Forme « {E(g.get('forme'))} »</h2>")
-        out.append(f"<figure>{svg}<figcaption>Glyphe déclaré. Image seule : <a href='{E(base)}.svg'>{E(base)}.svg</a> · "
-                   f"Noyau : {E(noyau.get('verbe'))} · contrôle : {'ACCEPTÉ' if not refus else 'REFUSÉ'}</figcaption></figure>")
-        out.append(f"<p><b>Ressenti :</b> {E(g.get('ressenti'))}</p>")
-        # le tableau d'encodage, un cercle par ligne
-        cites = {}
-        for c in liste(g.get("clauses")):
-            if isinstance(c, dict):
-                for i in liste(c.get("cercles")):
-                    cites.setdefault(i, []).append(c.get("n"))
-        lignes = []
-        for o in objets:
-            cl = ", ".join(map(str, cites.get(o.id, []))) or ("— (Interaction en attente)" if o.critere == "interaction" else "—")
-            lignes.append(f"<tr><td><code>{E(o.id)}</code></td><td>{E(place(o))}</td><td>{E(o.critere or o.genre)}</td>"
-                          f"<td>{E(decrire(o.donnees.get('valeur')))}</td><td>{E(annotation(o))}</td><td>{E(accessoires(o, mot.autour))}</td>"
-                          f"<td>{E(cl)}</td></tr>")
-        out.append("<h2>Tableau d'encodage (un cercle par ligne)</h2><table><tr><th>id</th><th>place</th><th>critère</th><th>valeur</th>"
-                   "<th>annotation (déclarée)</th><th>symboles, angles</th><th>clauses</th></tr>" + "".join(lignes) + "</table>")
-        if liste(g.get("liens")):
-            ll = "".join(f"<tr><td><code>{E(l.get('de'))}</code></td><td><code>{E(l.get('vers'))}</code></td><td>{E(l.get('mot'))}</td>"
-                         f"<td>{'oui' if l.get('egaux') else ''}</td></tr>" for l in liste(g.get("liens")) if isinstance(l, dict))
-            out.append("<h3>Les liens</h3><table><tr><th>de</th><th>vers</th><th>mot</th><th>égaux</th></tr>" + ll + "</table>")
-        lc = []
-        for c in liste(g.get("clauses")):
-            if not isinstance(c, dict):
-                continue
-            dev = c.get("devenir")
-            quoi = (", ".join(map(str, liste(c.get("cercles")))) if dev == "écrite" else c.get("regle") if dev == "non écrite"
-                    else c.get("manque", ""))
-            lc.append(f"<tr><td>{E(c.get('n'))}</td><td>{E(c.get('texte'))}</td><td>{E(dev)}</td><td>{E(quoi)}</td>"
-                      f"<td>{E(c.get('jeu', ''))}</td></tr>")
-        out.append("<h3>Les clauses de la source</h3><table><tr><th>n</th><th>clause</th><th>devenir</th>"
-                   "<th>cercles, règle ou manque</th><th>terme de jeu</th></tr>" + "".join(lc) + "</table>")
-        out.append("<h2>Les règles que la planche montre</h2><ul>" + "".join(f"<li>{E(x)}</li>" for x in regles_montrees(g, objets, mot.autour)) + "</ul>")
-        lm = [f"<li><b>[{E(r)}]</b> {E(msg)}</li>" for r, msg in cs_moteur]
-        lk = [f"<li class='{'refus' if c.niveau == REFUS else ''}'><b>{E(c.niveau)} [{E(c.regle)}]</b> {E(c.chemin)} : {E(c.message)}</li>"
-              for c in cs_controle]
-        ind = liste(g.get("indications"))
-        out.append("<h2>Ce que le moteur n'a pas su faire</h2>"
-                   + ("<ul>" + "".join(lm) + "</ul>" if lm else "<p>Rien : toutes les places ont été trouvées par les règles.</p>")
-                   + f"<p><b>Indications de placement employées :</b> {'aucune' if not ind else E(json.dumps(ind, ensure_ascii=False))}.</p>"
-                   + "<h3>Le contrôle du format</h3>" + ("<ul>" + "".join(lk) + "</ul>" if lk else "<p>Aucun constat.</p>"))
-        ld = "".join(f"<li class='refus'><b>[{E(c)} · {E(r)}]</b> {E(msg)}</li>" for c, r, msg, e in sans)
-        le = "".join(f"<li><b>[{E(c)} · {E(r)}]</b> {E(msg)}<br><i>expliqué : {E(e)}</i></li>" for c, r, msg, e in avec)
-        out.append(tableau_bases(mot) + liste_bandeaux(mot) + tableau_tailles(mot))
-        out.append("<h2>Le contrôle du dessin</h2>"
-                   f"<p class='ref'>Il mesure le dessin produit (textes traversés ou touchés par un trait, textes hors de leur bande, "
-                   f"chevauchements, textes cachés, liens qui ne touchent pas ou qui passent au-dessus d'un satellite, écriture plus petite "
-                   f"que {CD.SEUIL_AK} (75 % de celle des anneaux), annotations hors des points cardinaux, mots de cercle vide le long d'une "
-                   f"forme, pointes de polygone cachées (RG-24), copies hors de leur base ou non symétriques (RG-21, RG-23)). "
-                   f"Planche rendue : {'oui' if not sans else 'NON'}.</p>"
-                   + (f"<p><b>Lignes sans explication ({len(sans)}) :</b></p><ul>{ld}</ul>" if sans else "<p>Aucune ligne sans explication.</p>")
-                   + (f"<p><b>Lignes expliquées par un conflit réel entre deux règles ({len(avec)}) :</b></p><ul>{le}</ul>" if avec else ""))
-        bilan.append({"fichier": base, "forme": g.get("forme"), "refus": len(refus), "moteur": cs_moteur,
-                      "dessin_sans": [list(x) for x in sans], "dessin_avec": [list(x) for x in avec],
-                      "controle": [(c.niveau, c.regle, c.message) for c in cs_controle],
-                      "bases": [(cid, place, d.base, d.elements, d.raison) for cid, place, d, tr, ri, ro in mot.dispositions],
-                      "tailles": {cid: (round(ri, 1), round(ro, 1), getattr(mot.cercles.get(cid), "tailles", []))
-                                  for cid, place, d, tr, ri, ro in mot.dispositions},
-                      "bandeaux": mot.bandeaux_etiquette})
+    if lot:
+        if len(glyphes) > 1:
+            out.append("<p class='formes'><b>Les formes :</b> " + " ".join(
+                f"<a href='#{E(os.path.splitext(os.path.basename(c))[0])}'>{E(g.get('forme'))}</a>" for c, g in glyphes) + "</p>")
+        with ProcessPoolExecutor(min(5, len(glyphes))) as ex:
+            morceaux = list(ex.map(_fragment, [(c, g, sortie, True) for c, g in glyphes]))
+    else:
+        morceaux = [fragment(c, g, sortie) for c, g in glyphes]
+    for (chemin, g), (html_, b) in zip(glyphes, morceaux):
+        if lot:
+            out.append(f"<span id='{E(os.path.splitext(os.path.basename(chemin))[0])}'></span>")
+        out.append(html_)
+        bilan.append(b)
     # ce que le dernier passage a changé, la relecture (le fichier des résultats les donne sort par sort)
     r = res or {}
     if r.get("changements"):
         out.append(f"<h2>Ce que le dernier passage a changé ({len(r['changements'])})</h2><table><tr><th>où</th><th>avant</th><th>après</th><th>réponse</th></tr>"
                    + "".join(f"<tr><td>{E(c.get('ou'))}</td><td>{E(c.get('avant'))}</td><td>{E(c.get('apres'))}</td><td>{E(c.get('reponse'))}</td></tr>"
                              for c in r["changements"]) + "</table>")
-    out.append("<h2>La relecture</h2><p class='ref'>Un relecteur indépendant a comparé le glyphe à la source, aux réponses et aux règles.</p>"
-               + ("<ul>" + "".join(f"<li><b>{E(c.get('ou'))}</b> : {E(c.get('probleme'))} <i>Suite : {E(c.get('suite'))}</i></li>"
-                                   for c in r["relecture"]) + "</ul>" if r.get("relecture") else "<p>Aucun constat.</p>"))
+    if lot:
+        q = r.get("questions") or []
+        out.append("<h2>Les questions qui touchent ce sort</h2>" + ("<ul>" + "".join(
+            f"<li><b>Question {E(x.get('n'))} [{E(x.get('regle'))}]</b> {E(x.get('question'))} <i>Écrit en attendant : {E(x.get('ecrit'))}</i></li>" for x in q)
+            + "</ul>" if q else "<p>Aucune.</p>"))
+        reg = r.get("registre") or []
+        out.append("<h2>Les choix délégués (registre)</h2>" + ("<table><tr><th>doute</th><th>choix</th><th>règle</th></tr>" + "".join(
+            f"<tr><td>{E(x.get('doute'))}</td><td>{E(x.get('choix'))}</td><td>{E(x.get('regle'))}</td></tr>" for x in reg) + "</table>" if reg else "<p>Aucun.</p>"))
+        out.append(f"<h2>Le texte de la source</h2><p>{E(glyphes[0][1].get('source'))}</p>")
+    else:
+        out.append("<h2>La relecture</h2><p class='ref'>Un relecteur indépendant a comparé le glyphe à la source, aux réponses et aux règles.</p>"
+                   + ("<ul>" + "".join(f"<li><b>{E(c.get('ou'))}</b> : {E(c.get('probleme'))} <i>Suite : {E(c.get('suite'))}</i></li>"
+                                       for c in r["relecture"]) + "</ul>" if r.get("relecture") else "<p>Aucun constat.</p>"))
     out.append("</div></body></html>")
     open(os.path.join(sortie, cle + ".html"), "w", encoding="utf-8").write("".join(out))
     return bilan
+
+
+def index_lot(sortie, ordre, noms, bilans, res, lot):
+    cartes = []
+    for cle in ordre:
+        b = bilans.get(cle, [])
+        cartes.append(f"<a class='carte' href='{E(cle)}.html'><img src='{E(b[0]['fichier'])}.svg' alt=''><b>{E(noms.get(cle))}</b>"
+                      f"<span class='ref'>{len(b)} forme{'s' if len(b) > 1 else ''} · {E((res.get(cle) or {}).get('montre', ''))}</span></a>")
+    open(os.path.join(sortie, "index.html"), "w", encoding="utf-8").write(
+        tete(lot["titre"], lot) + f"<h1>{E(lot['titre'])}</h1><p>{lot['intro']}</p><div class='grille'>" + "".join(cartes) + "</div></div></body></html>")
 
 
 def index(sortie, ordre, noms, bilans, res):
@@ -334,7 +394,9 @@ def index(sortie, ordre, noms, bilans, res):
 if __name__ == "__main__":
     sortie, resultats = sys.argv[1], sys.argv[2]
     os.makedirs(sortie, exist_ok=True)
-    res = {x["cle"]: x for x in json.load(open(resultats, encoding="utf-8"))}
+    res = json.load(open(resultats, encoding="utf-8"))
+    lot = res["lot"] if isinstance(res, dict) else None
+    res = {x["cle"]: x for x in (res["sorts"] if lot else res)}
     par_cle, bilans, noms, ordre = {}, {}, {}, []
     for f in sys.argv[3:]:
         cle = os.path.basename(f).split("__")[0].replace(".json", "")
@@ -344,8 +406,8 @@ if __name__ == "__main__":
     for cle in ordre:
         gs = [(f, json.load(open(f, encoding="utf-8"))) for f in par_cle[cle]]
         noms[cle] = gs[0][1].get("sort")
-        b = page(cle, noms[cle], MONTRE.get(cle, ""), gs, res.get(cle), sortie)
+        b = page(cle, noms[cle], (res.get(cle) or {}).get("montre") or MONTRE.get(cle, ""), gs, res.get(cle), sortie, lot)
         bilans[cle] = b
         print(cle, len(gs), [(x["fichier"], x["refus"], len(x["moteur"])) for x in b])
-    index(sortie, ordre, noms, bilans, res)
+    index_lot(sortie, ordre, noms, bilans, res, lot) if lot else index(sortie, ordre, noms, bilans, res)
     json.dump(bilans, open(os.path.join(sortie, "_bilan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

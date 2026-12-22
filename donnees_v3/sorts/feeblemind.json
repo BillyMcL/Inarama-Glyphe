@@ -1,0 +1,436 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Débilité",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "réduire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       7
+      ],
+      "operation": "somme"
+     },
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "blessure-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "faiblesse",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "faiblesse-facultes",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "raison",
+        "prestance"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "terre",
+      "cristal",
+      "verre",
+      "minéral"
+     ],
+     "unite": "cuivre",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "matiere-billes",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": "plein"
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "matiere-ronde",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Feeblemind. Level 8, enchantment. Casting time: 1 action. Range: 150 feet. Components: V, S, M (A handful of clay, crystal, glass, or mineral spheres.). Duration: Instantaneous. Concentration: no. You blast the mind of a creature that you can see within range, attempting to shatter its intellect and personality. The target takes 4d6 psychic damage and must make an intelligence saving throw. On a failed save, the creature's Intelligence and Charisma scores become 1. The creature can't cast spells, activate magic items, understand language, or communicate in any intelligible way. The creature can, however, identify its friends, follow them, and even protect them. At the end of every 30 days, the creature can repeat its saving throw against this spell. If it succeeds on its saving throw, the spell ends. The spell can also be ended by greater restoration, heal, or wish.",
+ "ressenti": "Il te faut une poignée de billes, en argile, en cristal, en verre ou dans un minéral : elles ne valent presque rien, et le sort ne les détruit pas. Il faut aussi que tu voies l'être que tu vises, et qu'il soit à quarante-cinq mètres au plus. Tu traces le glyphe, tu prononces la formule, et en deux secondes tu frappes son esprit. Le coup porte toujours : son esprit est blessé, une seule fois, et rien ne l'en protège. Du même coup, tu cherches à briser sa raison et sa prestance ; à cela, il peut résister. S'il n'y parvient pas, elles s'effondrent, et il n'en reste presque rien. Il ne sait plus lancer un sort ni se servir d'un objet enchanté ; il ne comprend plus aucune langue, et personne ne le comprend plus. Il reconnaît pourtant ses amis, il les suit, et il peut même les protéger. Toi, tu n'as rien à tenir : le mal reste sur lui, sans limite de temps, tant qu'il ne s'en est pas arraché. Il peut lutter, mais c'est une lutte lente, qui se compte en mois. Un grand sort de guérison, ou un souhait exaucé, peut aussi l'en délivrer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur frappe l'esprit d'un être, un adversaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "You blast the mind of a creature (Cible « psyché » : elle vaut pour tout le sort, RC-09)"
+  },
+  {
+   "n": 2,
+   "texte": "Il doit voir cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (« vue », RC-25 ; charte CD-39)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est à 45 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 150 feet (9 × 5)"
+  },
+  {
+   "n": 4,
+   "texte": "Son esprit est blessé.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "blessure"
+   ],
+   "jeu": "The target takes 4d6 psychic damage : 14 en moyenne, 7 + 7 (RF-06, RF-04 bis) ; « psyché » dit déjà que c'est l'esprit (RC-11 bis ; charte I-58)"
+  },
+  {
+   "n": 5,
+   "texte": "Rien ne le protège de cette blessure.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "The target always takes the damage : angle complet « imparable » (RA-13)"
+  },
+  {
+   "n": 6,
+   "texte": "Le coup, lui, est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "blessure-duree"
+   ],
+   "jeu": "Duration: Instantaneous (satellite Durée vide, RC-22)"
+  },
+  {
+   "n": 7,
+   "texte": "Du même coup, le sort cherche à briser sa raison et sa prestance.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse",
+    "faiblesse-facultes"
+   ],
+   "jeu": "You blast the mind ..., attempting to shatter its intellect and personality (un seul coup, deux effets : en orbite, RE-18 ; Intelligence : « raison » ; Charisme : « prestance », charte C-21)"
+  },
+  {
+   "n": 8,
+   "texte": "L'être fait un jet de sauvegarde d'Intelligence.",
+   "devenir": "non écrite",
+   "regle": "NE-05, NE-31",
+   "jeu": "must make an intelligence saving throw"
+  },
+  {
+   "n": 9,
+   "texte": "Il peut résister à cette brisure.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse"
+   ],
+   "jeu": "On a failed save (ni « assuré » ni « imparable » : on peut résister, RA-16)"
+  },
+  {
+   "n": 10,
+   "texte": "S'il n'y résiste pas, sa raison et sa prestance s'effondrent ; il n'en reste presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse",
+    "faiblesse-facultes"
+   ],
+   "jeu": "the creature's Intelligence and Charisma scores become 1 (« 1 » est un chiffre de jeu ; « faiblesse » 9 dit ce qui reste à l'être, RD-03, RD-04)"
+  },
+  {
+   "n": 11,
+   "texte": "Il ne peut plus lancer de sort.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The creature can't cast spells (RN-02 nomme ce cas : une raison brisée à 9)"
+  },
+  {
+   "n": 12,
+   "texte": "Il ne peut plus se servir d'un objet enchanté.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "activate magic items"
+  },
+  {
+   "n": 13,
+   "texte": "Il ne comprend plus aucune langue, et ne sait plus se faire comprendre.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "understand language, or communicate in any intelligible way (RN-02 nomme ce cas)"
+  },
+  {
+   "n": 14,
+   "texte": "Il reconnaît pourtant ses amis, les suit, et peut même les protéger.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse",
+    "faiblesse-facultes"
+   ],
+   "jeu": "The creature can, however, identify its friends, follow them, and even protect them (seules la raison et la prestance sont touchées ; et 9 n'est pas le plein, qui dirait un état complet : RD-03, RD-04)"
+  },
+  {
+   "n": 15,
+   "texte": "Le mal n'a pas de terme.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous ne vaut que pour le coup : la source dit plus bas « the spell ends », donc le sort agit encore (RC-19) ; RC-22 nomme Débilité : Durée vide sur le coup, donc pleine sur la pile"
+  },
+  {
+   "n": 16,
+   "texte": "Tous les trente jours, l'être peut de nouveau lutter pour s'en arracher.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "At the end of every 30 days, the creature can repeat its saving throw against this spell (le rythme de la lutte, quelle que soit sa fréquence : RE-04 le retire aussi à la charte D-29)"
+  },
+  {
+   "n": 17,
+   "texte": "S'il s'en arrache, le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "If it succeeds on its saving throw, the spell ends (« tantque · sans · sursaut », sur la Durée de la pile : RE-04, RC-21)"
+  },
+  {
+   "n": 18,
+   "texte": "Quelques autres sorts peuvent aussi y mettre fin.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "The spell can also be ended by greater restoration, heal, or wish"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut une poignée de billes, en argile, en cristal, en verre ou dans un minéral ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-billes",
+    "matiere-ronde"
+   ],
+   "jeu": "M : A handful of clay, crystal, glass, or mineral spheres (l'une ou l'autre matière, comme « poil · plume » ; argile : « terre », charte LX-08 ; les billes : satellite Forme, une sphère, et sa proportion 1, charte F-06, F-07, F-12 ; « a handful » ne donne pas de nombre)"
+  },
+  {
+   "n": 22,
+   "texte": "Ce que vaut la poignée de billes.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ni dans la liste d'équipement du SRD 5.1 (elle n'a que des billes de métal) : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action = 2 secondes (charte NB-54)"
+  }
+ ]
+}

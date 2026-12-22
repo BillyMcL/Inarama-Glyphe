@@ -1,0 +1,264 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Communion avec la nature",
+ "jeu": "5e",
+ "forme": "À 5 kilomètres",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "nature"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "savoir",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "savoir",
+      "lecture",
+      "terrain"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "savoir-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "savoir-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "kilomètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Commune With Nature. Level 5, divination. Casting time: 1 minute. Range: Self. Components: V, S. Duration: Instantaneous. Concentration: no. You briefly become one with nature and gain knowledge of the surrounding territory. In the outdoors, the spell gives you knowledge of the land within 3 miles of you. In caves and other natural underground settings, the radius is limited to 300 feet. The spell doesn't function where nature has been replaced by construction, such as in dungeons and towns. You instantly gain knowledge of up to three facts of your choice about any of the following subjects as they relate to the area: - terrain and bodies of water - prevalent plants, minerals, animals, or peoples - powerful celestials, fey, fiends, elementals, or undead - influence from other planes of existence - buildings For example, you could determine the location of powerful undead in the area, the location of major sources of safe drinking water, and the location of any nearby towns.",
+ "ressenti": "Aucune matière : pendant une minute, tu traces le glyphe et tu prononces la formule. Puis, d'un coup, tu ne fais plus qu'un avec la nature, le temps d'un souffle, et le pays s'ouvre à toi, jusqu'à cinq kilomètres tout autour. Tu y apprends les choses que tu voulais savoir, trois au plus : le terrain et ses eaux ; les plantes, les minéraux, les bêtes ou les peuples qui y dominent ; les êtres puissants qui s'y trouvent, fées, élémentaires, morts-vivants, êtres de plan du côté de la lumière ou du côté des ténèbres ; l'influence qu'un autre plan y fait sentir ; les bâtiments. Tu peux savoir ainsi où se tiennent des morts-vivants puissants, où sont les grandes sources d'eau potable, ou de quel côté se trouvent les villes proches. Mais il faut que la nature soit encore là : dans une ville, dans un souterrain bâti, partout où des constructions ont pris sa place, le sort ne donne rien. Le glyphe que je te décris est celui qui porte loin ; un autre, qui coûte moins, ne porte qu'à quatre-vingt-dix mètres.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Pendant un instant, le lanceur ne fait qu'un avec la nature.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "You briefly become one with nature (une façon de parler)"
+  },
+  {
+   "n": 2,
+   "texte": "D'un coup, le lanceur reçoit un savoir sur le pays qui l'entoure.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "duree",
+    "savoir"
+   ],
+   "jeu": "gain knowledge of the surrounding territory ; You instantly gain knowledge ; Range: Self ; Duration: Instantaneous (RC-06, RC-17, RC-20)"
+  },
+  {
+   "n": 3,
+   "texte": "Ce savoir porte jusqu'à 5 km autour de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir-portee"
+   ],
+   "jeu": "the land within 3 miles of you (3 miles = 4,8 km, soit 5 km, RF-07) ; une portée, « distance » (RC-16, RE-01)"
+  },
+  {
+   "n": 4,
+   "texte": "Cette portée vaut à l'air libre ; dans une grotte ou un autre lieu naturel sous terre, elle tombe à 90 m.",
+   "devenir": "non écrite",
+   "regle": "RS-18",
+   "jeu": "In the outdoors ; In caves and other natural underground settings, the radius is limited to 300 feet (la portée de 90 m est l'autre forme)"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort ne marche pas là où des constructions ont pris la place de la nature, comme dans une ville ou un souterrain bâti.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "The spell doesn't function where nature has been replaced by construction, such as in dungeons and towns (« nature », seconde condition ; sans elle, le sort est annulé, RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Il apprend jusqu'à trois choses.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir",
+    "savoir-nombre"
+   ],
+   "jeu": "up to three facts (Quantité 3, sans « plafond », RN-12) ; « savoir · lecture » 7 (échelle 5.1)"
+  },
+  {
+   "n": 7,
+   "texte": "Il choisit lesquelles en lançant le sort.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "of your choice"
+  },
+  {
+   "n": 8,
+   "texte": "Elles portent sur le terrain et ses eaux.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir"
+   ],
+   "jeu": "as they relate to the area : terrain and bodies of water (« terrain » dit ce qu'on apprend, comme « savoir · raison · émotion » ; charte M-74)"
+  },
+  {
+   "n": 9,
+   "texte": "Elles peuvent aussi porter sur les plantes, les minéraux, les bêtes ou les peuples qui y dominent, sur les êtres puissants qui s'y trouvent, sur l'influence d'autres plans, ou sur les bâtiments.",
+   "devenir": "non écrite",
+   "regle": "RN-01, RC-11",
+   "jeu": "prevalent plants, minerals, animals, or peoples ; powerful celestials, fey, fiends, elementals, or undead ; influence from other planes of existence ; buildings (la liste des sujets : du règlement de jeu, résumé par « terrain », dit l'écriture validée le 20 décembre, RN-01 ; on écrit l'usage courant, RC-11)"
+  },
+  {
+   "n": 10,
+   "texte": "Il peut apprendre ainsi où sont des morts-vivants puissants, de grandes sources d'eau potable ou les villes proches.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "For example, you could determine the location of powerful undead in the area, the location of major sources of safe drinking water, and the location of any nearby towns (des exemples du savoir déjà écrit)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance en une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute"
+  }
+ ]
+}

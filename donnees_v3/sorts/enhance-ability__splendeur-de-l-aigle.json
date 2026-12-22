@@ -1,0 +1,244 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Amélioration des facultés",
+ "jeu": "5e",
+ "forme": "Splendeur de l'aigle",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "mots": [
+      "prestance"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poil",
+      "plume"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Enhance Ability. Level 2, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (Fur or a feather from a beast.). Duration: Up to 1 hour. Concentration: yes. You touch a creature and bestow upon it a magical enhancement. Choose one of the following effects; the target gains that effect until the spell ends. ***Bear's Endurance.*** The target has advantage on constitution checks. It also gains 2d6 temporary hit points, which are lost when the spell ends. ***Bull's Strength.*** The target has advantage on strength checks, and his or her carrying capacity doubles. ***Cat's Grace.*** The target has advantage on dexterity checks. It also doesn't take damage from falling 20 feet or less if it isn't incapacitated. ***Eagle's Splendor.*** The target has advantage on Charisma checks. ***Fox's Cunning.*** The target has advantage on intelligence checks. ***Owl's Wisdom.*** The target has advantage on wisdom checks. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd.",
+ "ressenti": "Il te faut un peu de poil ou une plume d'une bête : cela ne vaut presque rien, et le sort ne le détruit pas. Tu traces le glyphe, tu prononces la formule et tu touches un être : en deux secondes, il reçoit la splendeur de l'aigle. Tant que tu restes concentré, une heure au plus, il réussit mieux tout ce qui demande de la prestance. Le même sort s'écrit aussi pour l'ours, le taureau, le félin, le renard et le hibou : ce sont cinq autres glyphes, et tu choisis avant de lancer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You touch a creature ; Range: Touch : le contact, 2 m (RF-07) ; un allié, l'usage courant (RC-11)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit l'un des six effets.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Choose one of the following effects"
+  },
+  {
+   "n": 3,
+   "texte": "Splendeur de l'aigle : l'être est avantagé dans ce qui demande de la prestance.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "cible"
+   ],
+   "jeu": "advantage on Charisma checks (Charisme : « prestance », charte C-21)"
+  },
+  {
+   "n": 4,
+   "texte": "Les cinq autres effets (l'ours, le taureau, le félin, le renard, le hibou).",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Bear's Endurance ; Bull's Strength ; Cat's Grace ; Fox's Cunning ; Owl's Wisdom"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "the target gains that effect until the spell ends ; Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut un peu de poil ou une plume d'une bête ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Fur or a feather from a beast ; l'un ou l'autre : les deux mots, avec une seule valeur (réponse de l'utilisateur, M9, 22 décembre) ; la source ne dit pas « which the spell consumes » (charte CP-04)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action = 2 secondes (charte NB-54)"
+  },
+  {
+   "n": 10,
+   "texte": "Lancé plus fort, il touche un être de plus.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "At higher levels : you can target one additional creature for each slot level above 2nd"
+  },
+  {
+   "n": 11,
+   "texte": "Ce que vaut le poil ou la plume.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "Fur or a feather from a beast : aucun prix dans la source ni dans la liste d'équipement du SRD 5.1 ; valeur de référence, 1 cuivre (RC-30) ; 1 pièce de cuivre est le prix des plus petits objets de cette liste (chandelle, craie)"
+  }
+ ]
+}

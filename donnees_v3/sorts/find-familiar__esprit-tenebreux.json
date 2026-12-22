@@ -1,0 +1,790 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Appel de familier",
+ "jeu": "5e",
+ "forme": "Esprit ténébreux",
+ "noyau": {
+  "verbe": "invoquer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "encens",
+      "herbe",
+      "consommé"
+     ],
+     "unite": "platine"
+    },
+    {
+     "id": "brasero",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "récipient",
+      "braise",
+      "métal"
+     ],
+     "unite": "cuivre"
+    },
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "durée",
+       "cercles": [
+        {
+         "id": "sejour",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           4,
+           4
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "puissance",
+          "fractionné",
+          "compagnon",
+          "bête"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "sans-attaque",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             2
+            ]
+           },
+           "mots": [
+            "sauf",
+            "attaque"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "injonction",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 7
+         },
+         "mots": [
+          "injonction"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "telepathie",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "lien",
+          "télépathie"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "telepathie-portee",
+           "critere": "ampleur",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3
+            ],
+            "operation": "somme"
+           },
+           "unite": "décamètres",
+           "mesure": "distance"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "sens",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "lien",
+          "sens"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "sens-duree",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3,
+             3
+            ],
+            "operation": "somme"
+           },
+           "unite": "secondes"
+          },
+          {
+           "type": "complexe",
+           "id": "sens-suite",
+           "anneaux": [
+            {
+             "critere": "cible",
+             "cercles": [
+              {
+               "id": "sens-soi",
+               "valeur": {
+                "sorte": "barrieres",
+                "formes": [
+                 1
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "critere": "condition",
+             "cercles": [
+              {
+               "id": "sens-tantque",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 1
+                ],
+                "operation": "somme"
+               },
+               "mots": [
+                "tantque"
+               ]
+              }
+             ]
+            },
+            {
+             "critere": "impact",
+             "cercles": [
+              {
+               "id": "sens-aveuglement",
+               "valeur": {
+                "sorte": "plein",
+                "nature": "degre"
+               },
+               "mots": [
+                "aveuglement"
+               ]
+              }
+             ]
+            },
+            {
+             "critere": "impact",
+             "cercles": [
+              {
+               "id": "sens-surdite",
+               "valeur": {
+                "sorte": "plein",
+                "nature": "degre"
+               },
+               "mots": [
+                "surdité"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "conduit",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "conduit",
+          "sort",
+          "contact"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "conduit-portee",
+           "critere": "ampleur",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3
+            ],
+            "operation": "somme"
+           },
+           "unite": "décamètres",
+           "mesure": "distance"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "rappel",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "rappel"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "rappel-quand",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "tantque",
+            "renvoi"
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "rappel-lieu",
+           "critere": "localisation",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "appel",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "appel"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "un-seul",
+           "critere": "quantité",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "angles": [
+            {
+             "mot": "plafond",
+             "porte": "forme"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Find Familiar. Level 1, conjuration. Casting time: 1 hour. Range: 10 feet. Components: V, S, M (10gp worth of charcoal, incense, and herbs that must be consumed by fire in a brass brazier.). Duration: Instantaneous. Concentration: no. You gain the service of a familiar, a spirit that takes an animal form you choose: bat, cat, crab, frog (toad), hawk, lizard, octopus, owl, poisonous snake, fish (quipper), rat, raven, sea horse, spider, or weasel. Appearing in an unoccupied space within range, the familiar has the statistics of the chosen form, though it is a celestial, fey, or fiend (your choice) instead of a beast. Your familiar acts independently of you, but it always obeys your commands. In combat, it rolls its own initiative and acts on its own turn. A familiar can't attack, but it can take other actions as normal. When the familiar drops to 0 hit points, it disappears, leaving behind no physical form. It reappears after you cast this spell again. While your familiar is within 100 feet of you, you can communicate with it telepathically. Additionally, as an action, you can see through your familiar's eyes and hear what it hears until the start of your next turn, gaining the benefits of any special senses that the familiar has. During this time, you are deaf and blind with regard to your own senses. As an action, you can temporarily dismiss your familiar. It disappears into a pocket dimension where it awaits your summons. Alternatively, you can dismiss it forever. As an action while it is temporarily dismissed, you can cause it to reappear in any unoccupied space within 30 feet of you. You can't have more than one familiar at a time. If you cast this spell while you already have a familiar, you instead cause it to adopt a new form. Choose one of the forms from the above list. Your familiar transforms into the chosen creature. Finally, when you cast a spell with a range of touch, your familiar can deliver the spell as if it had cast the spell. Your familiar must be within 100 feet of you, and it must use its reaction to deliver the spell when you cast it. If the spell requires an attack roll, you use your action modifier for the roll.",
+ "ressenti": "Celui-là te prend une heure entière. Il te faut du charbon, de l'encens et des herbes, pour une pièce de platine en tout, et un brasero de laiton où les faire brûler pendant que tu traces le glyphe et que tu prononces la formule ; le feu les détruit, le brasero te reste. Au bout, un esprit répond à ton appel : un être de plan, du côté des ténèbres. Il paraît à trois mètres de toi au plus, là où il y a la place, sous la forme de la petite bête que tu as choisie : chauve-souris, chat, crabe, grenouille ou crapaud, faucon, lézard, pieuvre, chouette, serpent venimeux, poisson, rat, corbeau, hippocampe, araignée ou belette. Il a la force de cette bête, donc bien peu, sans en être une. C'est maintenant ton compagnon : il agit de lui-même, mais il t'obéit toujours. Il peut tout faire comme d'ordinaire, sauf attaquer. Tant que trente mètres au plus vous séparent, vous vous parlez par la pensée. Tu peux aussi, quelques secondes à la fois, voir par ses yeux et entendre par ses oreilles, avec tous les sens que la bête a et que tu n'as pas ; tant que tu perçois par lui, tu es aveugle et sourd à ce qui t'entoure. Et quand tu lances un sort qui demande de toucher, il peut le porter à ta place, comme s'il le lançait lui-même, s'il est à trente mètres de toi au plus ; mais s'il faut réussir à toucher, c'est ton savoir-faire qui compte, pas le sien. Tu peux le renvoyer pour un temps : il disparaît dans un lieu à part, où il attend ; tant qu'il y est, tu peux le faire reparaître, là où il y a la place, à neuf mètres de toi au plus. Tu peux aussi le renvoyer pour toujours. Le sort, lui, agit d'un coup ; ton compagnon reste, sans limite de temps, jusqu'à ce qu'il tombe ou que tu le renvoies pour de bon. S'il tombe, il disparaît sans laisser de corps, et relancer le sort le fait revenir. Tu n'en auras jamais qu'un à la fois : tant que tu l'as, il ne t'en vient pas un second. Si tu préfères une fée, ou un être de plan du côté de la lumière, ce sont deux autres glyphes ; et si tu veux que le compagnon que tu as déjà prenne la forme d'une autre bête, c'en est encore un autre : tu choisis avant de lancer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur appelle un esprit, qui devient son compagnon.",
+   "devenir": "écrite",
+   "cercles": [
+    "appel",
+    "etre",
+    "cible",
+    "puissance"
+   ],
+   "jeu": "You gain the service of a familiar, a spirit (Cible 2 : un être lié au lanceur, charte C-04 ; « compagnon », son rôle, sur l'Impact, I-120)"
+  },
+  {
+   "n": 2,
+   "texte": "Cet esprit prend la forme d'une bête.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "takes an animal form (« bête »)"
+  },
+  {
+   "n": 3,
+   "texte": "La bête est au choix du lanceur : chauve-souris, chat, crabe, grenouille ou crapaud, faucon, lézard, pieuvre, chouette, serpent venimeux, poisson, rat, corbeau, hippocampe, araignée, belette.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "an animal form you choose: bat, cat, crab, frog (toad), hawk, lizard, octopus, owl, poisonous snake, fish (quipper), rat, raven, sea horse, spider, or weasel"
+  },
+  {
+   "n": 4,
+   "texte": "Il paraît à 3 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 10 feet ; within range"
+  },
+  {
+   "n": 5,
+   "texte": "Il paraît là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in an unoccupied space"
+  },
+  {
+   "n": 6,
+   "texte": "Il a la force de la bête choisie ; ici, celle du serpent venimeux, la plus forte de la liste.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "has the statistics of the chosen form : indice 1/8 (bestiaire SRD 5e 2014, poisonous-snake, challenge_rating 0.125), « puissance · fractionné » 8 = 4 + 4 sur l'anneau (RE-14) ; les autres bêtes de la liste ont l'indice 0"
+  },
+  {
+   "n": 7,
+   "texte": "Mais c'est un être de plan, du côté des ténèbres (fiélon dans le jeu), et non une bête.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "fiend instead of a beast"
+  },
+  {
+   "n": 8,
+   "texte": "La sorte d'esprit se choisit avant de lancer : les deux autres sortes (fée, être de lumière) sont deux autres formes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "a celestial, fey, or fiend (your choice)"
+  },
+  {
+   "n": 9,
+   "texte": "Il agit de lui-même, sans attendre d'ordre.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "acts independently of you (ce que fait l'être sans ordre est compris dans son obéissance ; il garde sa volonté : « injonction », et non « domination » au plein, charte I-121)"
+  },
+  {
+   "n": 10,
+   "texte": "Il obéit toujours aux ordres du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "injonction"
+   ],
+   "jeu": "it always obeys your commands (charte I-121 : 8 devient 7, RD-06)"
+  },
+  {
+   "n": 11,
+   "texte": "Au combat, il agit à son propre moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "In combat, it rolls its own initiative and acts on its own turn"
+  },
+  {
+   "n": 12,
+   "texte": "Il ne peut pas attaquer ; tout le reste, il peut le faire comme d'ordinaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance",
+    "sans-attaque"
+   ],
+   "jeu": "A familiar can't attack, but it can take other actions as normal (une limite réelle du sort, RE-22 ; l'exception : satellite Cible « sauf », RL-15)"
+  },
+  {
+   "n": 13,
+   "texte": "Quand il tombe, il disparaît sans laisser de corps.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "drops to 0 hit points, it disappears, leaving behind no physical form"
+  },
+  {
+   "n": 14,
+   "texte": "Relancer le sort le fait revenir.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "It reappears after you cast this spell again"
+  },
+  {
+   "n": 15,
+   "texte": "Tant qu'il est à 30 m au plus du lanceur, ils se parlent par la pensée.",
+   "devenir": "écrite",
+   "cercles": [
+    "telepathie",
+    "telepathie-portee"
+   ],
+   "jeu": "While your familiar is within 100 feet of you, you can communicate with it telepathically (100 pieds = 30 m = 3 décamètres, comme le côté de Contrôle de l'eau)"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur peut voir par ses yeux et entendre ce qu'il entend.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens"
+   ],
+   "jeu": "Additionally ... you can see through your familiar's eyes and hear what it hears (pas de portée écrite : la source ne redonne pas ici les 100 pieds, alors qu'elle les redonne pour les sorts portés ; charte SO-11, RM-10)"
+  },
+  {
+   "n": 17,
+   "texte": "Il ne le peut que quelques secondes à la fois.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens-duree"
+   ],
+   "jeu": "until the start of your next turn (un tour = 6 secondes, 3 + 3)"
+  },
+  {
+   "n": 18,
+   "texte": "Il a alors aussi les sens particuliers de la bête.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens"
+   ],
+   "jeu": "gaining the benefits of any special senses that the familiar has (le lien porte tous ses sens)"
+  },
+  {
+   "n": 19,
+   "texte": "Pendant ce temps, il est aveugle et sourd à ce qui l'entoure lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens-suite",
+    "sens-soi",
+    "sens-tantque",
+    "sens-aveuglement",
+    "sens-surdite"
+   ],
+   "jeu": "During this time, you are deaf and blind with regard to your own senses (conséquence du lien, RE-16 ; « surdité », RC-41 bis)"
+  },
+  {
+   "n": 20,
+   "texte": "Percevoir par lui, le renvoyer ou le rappeler prend une action au lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "as an action ; As an action"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur peut le renvoyer pour un temps ; il disparaît dans un lieu à part.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "you can temporarily dismiss your familiar. It disappears into a pocket dimension",
+   "_question": "le lore : ce lieu à part (« pocket dimension ») n'est pas dans les notes d'Inarama ; le ressenti dit seulement « un lieu à part »"
+  },
+  {
+   "n": 22,
+   "texte": "Il y attend ; tant qu'il est ainsi renvoyé, le lanceur peut le faire reparaître, à 9 m au plus de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "rappel",
+    "rappel-quand",
+    "rappel-lieu"
+   ],
+   "jeu": "where it awaits your summons ; while it is temporarily dismissed, you can cause it to reappear ... within 30 feet of you (« tantque · renvoi » : satellite Condition sur l'Impact, RC-26, RL-16 ; le lieu où il reparaît : satellite Localisation, comme la Localisation de la pile)"
+  },
+  {
+   "n": 23,
+   "texte": "Il reparaît là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in any unoccupied space"
+  },
+  {
+   "n": 24,
+   "texte": "Le lanceur peut aussi le renvoyer pour toujours.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "Alternatively, you can dismiss it forever"
+  },
+  {
+   "n": 25,
+   "texte": "Le lanceur n'a jamais qu'un compagnon à la fois : relancer le sort n'en appelle pas un second.",
+   "devenir": "écrite",
+   "cercles": [
+    "un-seul",
+    "appel"
+   ],
+   "jeu": "You can't have more than one familiar at a time (Quantité 1 « plafond », RE-22)"
+  },
+  {
+   "n": 26,
+   "texte": "Relancer le sort alors qu'il a déjà son compagnon, pour le changer en une autre bête de la même liste : le choix se fait avant de lancer, c'est une autre forme (« Changer de forme »).",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "If you cast this spell while you already have a familiar, you instead cause it to adopt a new form. Choose one of the forms from the above list. Your familiar transforms into the chosen creature"
+  },
+  {
+   "n": 27,
+   "texte": "Quand le lanceur lance un sort de contact, son compagnon peut le porter à sa place, comme s'il l'avait lancé.",
+   "devenir": "écrite",
+   "cercles": [
+    "conduit"
+   ],
+   "jeu": "when you cast a spell with a range of touch, your familiar can deliver the spell as if it had cast the spell (« conduit · sort · contact »)"
+  },
+  {
+   "n": 28,
+   "texte": "Il doit pour cela être à 30 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "conduit-portee"
+   ],
+   "jeu": "Your familiar must be within 100 feet of you"
+  },
+  {
+   "n": 29,
+   "texte": "Il y emploie sa réaction.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "it must use its reaction to deliver the spell when you cast it"
+  },
+  {
+   "n": 30,
+   "texte": "Si le sort demande de réussir à toucher, c'est le savoir-faire du lanceur qui compte, non celui du compagnon.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If the spell requires an attack roll, you use your action modifier for the roll (un jet d'attaque ; c'est l'affaire du sort porté, non de celui-ci)"
+  },
+  {
+   "n": 31,
+   "texte": "Le sort agit d'un coup ; le compagnon reste ensuite, sans fin de durée.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "sejour"
+   ],
+   "jeu": "Duration: Instantaneous"
+  },
+  {
+   "n": 32,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 33,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 34,
+   "texte": "Il faut de l'encens et des herbes, pour une pièce de platine avec le charbon ; le sort les détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : 10gp worth of charcoal, incense, and herbs that must be consumed (10 po = 1 pièce de platine, charte NB-61, NB-62)"
+  },
+  {
+   "n": 35,
+   "texte": "Il faut aussi du charbon.",
+   "devenir": "manque",
+   "manque": "mot qui manque : « charbon » n'est pas au lexique (« braise » dit le charbon déjà en feu) ; le jour venu, il irait avec « encens » et « herbe »",
+   "jeu": "charcoal (sa valeur est comptée dans la pièce de platine)"
+  },
+  {
+   "n": 36,
+   "texte": "Ces matières doivent brûler dans un brasero de métal, qui reste au lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "brasero"
+   ],
+   "jeu": "by fire in a brass brazier (« récipient · braise · métal » : « brasero » n'est pas au lexique ; pas de prix dans la source ni dans la liste : 1 cuivre, RC-30)"
+  },
+  {
+   "n": 37,
+   "texte": "Ce brasero est de laiton.",
+   "devenir": "manque",
+   "manque": "mot qui manque : « laiton » n'est pas au lexique ; le jour venu, il prendrait la place de « métal »",
+   "jeu": "a brass brazier"
+  },
+  {
+   "n": 38,
+   "texte": "Le sort se lance en une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 hour"
+  }
+ ]
+}

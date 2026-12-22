@@ -1,0 +1,448 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Création de mort-vivant",
+ "jeu": "5e",
+ "forme": "Reprendre l'emprise",
+ "noyau": {
+  "verbe": "lier",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       7
+      ]
+     },
+     "mots": [
+      "goule"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "nuit",
+      "domination"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "domination",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "domination",
+      "psyché"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "domination-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "jours"
+      },
+      {
+       "type": "simple",
+       "id": "domination-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         4
+        ],
+        "operation": "produit"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "récipient",
+      "terre",
+      "tombe",
+      "eau",
+      "sel",
+      "onyx",
+      "noir"
+     ],
+     "unite": "platine",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "matiere-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    },
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Create Undead. Level 6, necromancy. Casting time: 1 minute. Range: 10 feet. Components: V, S, M (One clay pot filled with grave dirt, one clay pot filled with brackish water, and one 150 gp black onyx stone for each corpse.). Duration: Instantaneous. Concentration: no. You can cast this spell only at night. Choose up to three corpses of Medium or Small humanoids within range. Each corpse becomes a ghoul under your control. (The GM has game statistics for these creatures.) As a bonus action on each of your turns, you can mentally command any creature you animated with this spell if the creature is within 120 feet of you (if you control multiple creatures, you can command any or all of them at the same time, issuing the same command to each one). You decide what action the creature will take and where it will move during its next turn, or you can issue a general command, such as to guard a particular chamber or corridor. If you issue no commands, the creature only defends itself against hostile creatures. Once given an order, the creature continues to follow it until its task is complete. The creature is under your control for 24 hours, after which it stops obeying any command you have given it. To maintain control of the creature for another 24 hours, you must cast this spell on the creature before the current 24-hour period ends. This use of the spell reasserts your control over up to three creatures you have animated with this spell, rather than animating new ones. At higher levels: When you cast this spell using a 7th-level spell slot, you can animate or reassert control over four ghouls. When you cast this spell using an 8th-level spell slot, you can animate or reassert control over five ghouls or two ghasts or wights. When you cast this spell using a 9th-level spell slot, you can animate or reassert control over six ghouls, three ghasts or wights, or two mummies.",
+ "ressenti": "Celui-ci ne relève personne : il garde celles que tu as déjà. C'est un sort de nuit : de jour, il ne se lance pas. Il demande aussi des matières chères : pour chaque goule, il te faut un pot d'argile plein de terre prise à une tombe, un pot d'argile plein d'eau saumâtre, et une pierre d'onyx noir de quinze pièces de platine. Pour trois, cela fait trois pierres, quarante-cinq pièces de platine en tout ; le sort ne les détruit pas. Tu le lances sur les goules que ce même sort t'a données, trois au plus, à trois mètres de toi au plus. Il faut qu'elles soient encore sous ton emprise : une fois leur jour passé, elles ne t'écoutent plus, et il est trop tard. Pendant une minute, tu traces le glyphe et tu prononces la formule ; puis, d'un coup, tu les reprends en main, et elles t'obéissent un jour de plus. Tant qu'elles sont à trente-six mètres de toi au plus, tu les commandes par la pensée : tu leur dis quoi faire et où aller, ou tu leur donnes une consigne, comme garder une salle ou un couloir. Elles suivent ton ordre jusqu'à ce que leur tâche soit finie ; sans ordre, elles ne font que se défendre contre ceux qui leur veulent du mal. Une même pensée peut s'adresser à une seule, à plusieurs ou à toutes à la fois, mais elle ne porte qu'un ordre ; l'instant d'après, tu peux en donner un autre. Si tu veux de nouvelles goules, c'est un autre glyphe, et tu choisis avant de lancer : il relève des cadavres d'humanoïdes, trois au plus.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort ne se lance que la nuit.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "You can cast this spell only at night"
+  },
+  {
+   "n": 2,
+   "texte": "Au lieu de relever de nouvelles goules, le lanceur reprend son emprise sur celles qu'il a déjà.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination",
+    "cible",
+    "condition"
+   ],
+   "jeu": "This use of the spell reasserts your control ..., rather than animating new ones (« lier » : l'emprise est renouée)"
+  },
+  {
+   "n": 3,
+   "texte": "Ce sont des goules, des morts-vivants.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "creatures you have animated with this spell (Cible 7, un mort : charte C-04)"
+  },
+  {
+   "n": 4,
+   "texte": "Il en reprend trois au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible-nombre"
+   ],
+   "jeu": "over up to three creatures (sans « plafond » : RN-12)"
+  },
+  {
+   "n": 5,
+   "texte": "Ce sont des êtres que ce même sort lui a soumis.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "condition"
+   ],
+   "jeu": "creatures you have animated with this spell : « domination » en Condition, l'être est déjà sous son emprise ; « par ce sort » ne s'écrit pas davantage que dans « tuée par ce sort » (RS-11)"
+  },
+  {
+   "n": 6,
+   "texte": "Il doit le faire tant que son emprise dure encore : passé le jour, il est trop tard.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "you must cast this spell on the creature before the current 24-hour period ends (Condition « domination » : RC-25, charte CD-39)"
+  },
+  {
+   "n": 7,
+   "texte": "Elles sont à 3 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 10 feet ; within range (10 pieds = 3 m)"
+  },
+  {
+   "n": 8,
+   "texte": "L'emprise dure alors un jour de plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination-duree"
+   ],
+   "jeu": "To maintain control of the creature for another 24 hours ; under your control for 24 hours"
+  },
+  {
+   "n": 9,
+   "texte": "Passé ce jour, elles n'obéissent plus à aucun ordre.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination-duree"
+   ],
+   "jeu": "after which it stops obeying any command you have given it"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort agit d'un coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur commande par la pensée les serviteurs que ce sort lui a donnés.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination"
+   ],
+   "jeu": "mentally command any creature you made / animated with this spell : « domination · psyché » (RE-23) ; au plein : ils suivent les ordres sans faille (charte I-121)"
+  },
+  {
+   "n": 12,
+   "texte": "Ses ordres portent jusqu'à 36 m de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination-portee"
+   ],
+   "jeu": "if the creature is within 120 feet of you (120 pieds = 36 m : 9 × 4)"
+  },
+  {
+   "n": 13,
+   "texte": "Il peut donner un nouvel ordre à chaque instant, sans presque y perdre de temps.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As a bonus action on each of your turns"
+  },
+  {
+   "n": 14,
+   "texte": "S'il en tient plusieurs, il en commande un seul, quelques-uns ou tous à la fois, du même ordre.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "if you control multiple creatures, you can command any or all of them at the same time, issuing the same command to each one (règlement de jeu : une action, un ordre ; l'instant d'après, un autre serviteur peut recevoir un autre ordre)"
+  },
+  {
+   "n": 15,
+   "texte": "Il décide de ce que fait le serviteur et où il va, ou lui donne une consigne générale, comme garder une salle ou un couloir.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "You decide what action the creature will take and where it will move during its next turn, or you can issue a general command, such as to guard a particular chamber or corridor"
+  },
+  {
+   "n": 16,
+   "texte": "Sans ordre, le serviteur ne fait que se défendre contre ceux qui lui veulent du mal.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "If you issue no commands, the creature only defends itself against hostile creatures"
+  },
+  {
+   "n": 17,
+   "texte": "Un ordre reçu, il le suit jusqu'à ce que sa tâche soit finie.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "Once given an order, the creature continues to follow it until its task is complete"
+  },
+  {
+   "n": 18,
+   "texte": "Relever des cadavres d'humanoïdes, trois au plus, qui deviennent des goules : le choix se fait avant de lancer, c'est une autre forme.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Choose up to three corpses of Medium or Small humanoids within range. Each corpse becomes a ghoul under your control. (The GM has game statistics for these creatures.)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut un pot plein de terre prise à une tombe.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : One clay pot filled with grave dirt (« récipient · terre · tombe » : « récipient », dit une fois, vaut pour les deux pots, comme pour la coupe de Festin des héros : RC-30, charte LX-08 ; les pots se nomment même sans valeur marchande : écriture validée du 20 décembre)"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut un pot plein d'eau.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : one clay pot filled with brackish water (« récipient · eau » : de même)"
+  },
+  {
+   "n": 23,
+   "texte": "Cette eau est saumâtre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "brackish water (« eau · sel », de l'eau salée : « saumâtre » n'est pas au lexique, le mot qui le dit à peu près, charte LX-08)"
+  },
+  {
+   "n": 24,
+   "texte": "Les deux pots sont en argile.",
+   "devenir": "manque",
+   "manque": "mot qui manque : « argile » n'est pas au lexique ; « terre », qui la dit à peu près (charte LX-08, comme dans Débilité), nomme déjà ici ce que contient le premier pot, et un tracé n'a qu'un usage (RP-07)",
+   "jeu": "clay pot"
+  },
+  {
+   "n": 25,
+   "texte": "Il faut une pierre d'onyx noir, qui vaut quinze pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : one 150 gp black onyx stone (10 po = 1 platine : 15 platine la pierre ; « onyx · noir », comme « tissu · blanc » dans Aide : RC-30)"
+  },
+  {
+   "n": 26,
+   "texte": "Il en faut autant pour chaque goule : pour trois, trois pierres, soit quarante-cinq pièces de platine en tout ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-nombre"
+   ],
+   "jeu": "for each corpse (chaque goule est un cadavre relevé) : 3 × 150 po = 450 po = 45 platine (9 × 5), prix de toute la composante (charte CP-10) ; satellite Quantité 3 ; la source ne dit pas que le sort les détruit (charte CP-04)"
+  },
+  {
+   "n": 27,
+   "texte": "Le sort se lance en une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute"
+  },
+  {
+   "n": 28,
+   "texte": "Lancé plus fort, le sort relève ou retient plus de goules, ou des morts-vivants plus forts.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "At higher levels: 7th, four ghouls ; 8th, five ghouls or two ghasts or wights ; 9th, six ghouls, three ghasts or wights, or two mummies"
+  }
+ ]
+}

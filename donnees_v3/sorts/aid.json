@@ -1,0 +1,299 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Aide",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-soutien",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "endurance",
+        "volonté"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vie",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vie",
+      "espérance"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "tissu",
+      "blanc"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Aid. Level 2, abjuration. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A tiny strip of white cloth.). Duration: 8 hours. Concentration: no. Your spell bolsters your allies with toughness and resolve. Choose up to three creatures within range. Each target's hit point maximum and current hit points increase by 5 for the duration. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, a target's hit points increase by an additional 5 for each slot level above 2nd.",
+ "ressenti": "Il te faut une toute petite bande de tissu blanc : elle ne vaut presque rien, et le sort ne la détruit pas. Tu choisis jusqu'à trois de tes alliés, à neuf mètres de toi au plus. Tu traces le glyphe, tu prononces la formule, et en deux secondes tu les raffermis : chacun devient plus endurant et plus résolu. En même temps, sa force vitale grandit : il peut en porter davantage, et ce surplus lui vient aussitôt. Tout cela tient huit heures, sans que tu aies à y penser, puis s'en va avec le sort.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort raffermit des alliés du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "vigueur"
+   ],
+   "jeu": "Your spell bolsters your allies (« vigueur » 2, provisoire, en attente du barème, annexe C)"
+  },
+  {
+   "n": 2,
+   "texte": "Il leur donne de l'endurance et de la résolution.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-soutien"
+   ],
+   "jeu": "with toughness and resolve (satellite Cible de cet Impact seul, RC-09 ; « volonté » tient lieu de « résolution », absent du lexique, annexe B)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur choisit trois êtres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "Choose up to three creatures (3, sans « plafond », RN-12)"
+  },
+  {
+   "n": 4,
+   "texte": "Ils sont à 9 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 5,
+   "texte": "La force vitale de chacun grandit, et il en gagne d'autant aussitôt.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie"
+   ],
+   "jeu": "Each target's hit point maximum and current hit points increase by 5 (« vie · espérance » 5, comme le banquet de Festin des héros)"
+  },
+  {
+   "n": 6,
+   "texte": "Tout cela dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "for the duration ; Duration: 8 hours (4 + 4)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 9,
+   "texte": "Il faut une toute petite bande de tissu blanc ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A tiny strip of white cloth (« bande » n'est pas au lexique ; il ne dirait que la taille du bout de tissu, et « tissu · blanc » nomme déjà la matière ; « tissu » : mot provisoire, absent du lexique, annexe B ; la source ne dit pas « which the spell consumes », charte CP-04)"
+  },
+  {
+   "n": 10,
+   "texte": "Ce que vaut la bande de tissu.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ni dans la liste d'équipement du SRD 5.1 : valeur de référence, 1 cuivre (RC-30)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action = 2 secondes (charte NB-54)"
+  },
+  {
+   "n": 12,
+   "texte": "Lancé plus fort, il donne plus de force vitale.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "At higher levels : an additional 5 for each slot level above 2nd"
+  }
+ ]
+}

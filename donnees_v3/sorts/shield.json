@@ -1,0 +1,244 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Bouclier",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "stabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "garde"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "déclencheur",
+      "coup"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "protection",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "protection"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Shield. Level 1, abjuration. Casting time: 1 reaction. Range: Self. Components: V, S. Duration: 1 round. Concentration: no. An invisible barrier of magical force appears and protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from magic missile.",
+ "ressenti": "Celui-là, tu le lances quand un coup part vers toi : c'est le coup qui le déclenche. Aucune matière : en une seconde, tu traces le glyphe et tu prononces la formule, et une barrière de force magique paraît et te protège, toi seul. Elle est invisible. Les coups ont nettement plus de mal à t'atteindre, à commencer par celui qui t'a fait lancer le sort. Elle tient six secondes, puis elle disparaît.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une barrière de force magique paraît et protège le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "protection"
+   ],
+   "jeu": "A barrier of magical force appears and protects you (« protection » ; « barrière » ne se dit que de ce qui arrête tout, charte M-46)"
+  },
+  {
+   "n": 2,
+   "texte": "Cette barrière est invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "An invisible barrier (Cosmétique vide, RC-39)"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort reste sur le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: Self"
+  },
+  {
+   "n": 4,
+   "texte": "Les coups l'atteignent plus difficilement.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "protection"
+   ],
+   "jeu": "you have a +5 bonus to AC : moitié de 5 arrondie au-dessus, 3 (charte DG-11), en attente du barème ; la défense, « garde », est dans la Cible (RC-09)"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort se lance en réponse à un coup porté au lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "Casting time: 1 reaction ; the triggering attack (« déclencheur · coup » : une seule condition)"
+  },
+  {
+   "n": 6,
+   "texte": "La protection vaut déjà contre ce coup-là.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "protection"
+   ],
+   "jeu": "including against the triggering attack (le coup déclenche le sort, et rien ne l'excepte de la protection)"
+  },
+  {
+   "n": 7,
+   "texte": "Elle dure six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Until the start of your next turn ; Duration: 1 round = 6 secondes (3 + 3)"
+  },
+  {
+   "n": 8,
+   "texte": "Projectile magique ne blesse pas le lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-07",
+   "jeu": "and you take no damage from magic missile"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une réaction.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 reaction = 1 seconde (charte NB-54)"
+  }
+ ]
+}

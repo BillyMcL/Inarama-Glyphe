@@ -1,0 +1,612 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Aura sacrée",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "stabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-resistance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "faiblesse",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "faiblesse-assaillant",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "attaque"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "faiblesse-protege",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "riposte",
+     "etages": [
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "riposte-condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "riposte",
+          "contact"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "aveuglement",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "aveuglement"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "aveugle-mortvivant",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             7
+            ]
+           },
+           "mots": [
+            "mortvivant"
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "aveugle-tenebres",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             9
+            ]
+           },
+           "symboles": [
+            {
+             "face": "ténébreux"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "eclat",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "éclat"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "talisman"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "lueur-sphere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur"
+     ]
+    },
+    {
+     "id": "lueur-proteges",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-qui",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "lueur-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "faiblesse-assaillant",
+   "vers": "faiblesse-protege",
+   "mot": "contre"
+  }
+ ],
+ "source": "Holy Aura. Level 8, abjuration. Casting time: 1 action. Range: Self. Components: V, S, M (A tiny reliquary worth at least 1,000gp containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text.). Duration: Up to 1 minute. Concentration: yes. Divine light washes out from you and coalesces in a soft radiance in a 30-foot radius around you. Creatures of your choice in that radius when you cast this spell shed dim light in a 5-foot radius and have advantage on all saving throws, and other creatures have disadvantage on attack rolls against them until the spell ends. In addition, when a fiend or an undead hits an affected creature with a melee attack, the aura flashes with brilliant light. The attacker must succeed on a constitution saving throw or be blinded until the spell ends.",
+ "ressenti": "Il te faut un tout petit reliquaire, qui vaille au moins cent pièces de platine, avec une relique sacrée dedans, par exemple un bout de la robe d'un saint ou un morceau d'un texte religieux ; le sort ne le détruit pas. Tu traces le glyphe, tu prononces la formule, et en deux secondes une lumière divine déferle de toi et se pose en une lueur douce tout autour, dans une boule de dix-huit mètres de large. Parmi ceux qui s'y trouvent à cet instant, tu choisis qui tu protèges, autant d'êtres que tu veux. Chacun d'eux luit alors faiblement, d'une lueur qui porte à un mètre cinquante autour de lui. Ils résistent mieux à tout ce qu'on cherche à leur infliger, et quiconque les attaque est gêné, sans pouvoir s'y soustraire. Si un être de plan du côté des ténèbres, ou un mort-vivant, frappe l'un d'eux de près, l'aura jette à cet instant un vif éclat qui l'aveugle ; il peut y résister, mais s'il n'y parvient pas, il ne revoit qu'à la fin du sort. Tout cela tient une minute au plus, tant que tu restes concentré.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une lumière déferle du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "lueur-sphere"
+   ],
+   "jeu": "light washes out from you ; Range: Self (l'apparence que le sort se donne, RC-41 bis)"
+  },
+  {
+   "n": 2,
+   "texte": "Cette lumière est divine.",
+   "devenir": "non écrite",
+   "regle": "SY-18",
+   "jeu": "Divine light (elle ne blesse personne : c'est de la lumière qu'on voit, sans symbole de face)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle se pose en une lueur douce tout autour de lui, dans une sphère de 9 m de rayon, soit 18 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur",
+    "lueur-sphere"
+   ],
+   "jeu": "and coalesces in a soft radiance in a 30-foot radius around you (« lueur », sans satellite : elle emplit la zone du sort)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur protège les êtres de son choix qui s'y trouvent, autant qu'il en veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-nombre"
+   ],
+   "jeu": "Creatures of your choice in that radius (satellite Quantité plein : « tous ceux que je choisis », charte Q-14, NB-59)"
+  },
+  {
+   "n": 5,
+   "texte": "Il les choisit au moment où il lance le sort.",
+   "devenir": "non écrite",
+   "regle": "G-49, RF-09",
+   "jeu": "when you cast this spell"
+  },
+  {
+   "n": 6,
+   "texte": "Chacun d'eux répand une lueur faible, à 1,5 m autour de lui, soit 3 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur-proteges",
+    "lueur-qui",
+    "lueur-etendue"
+   ],
+   "jeu": "shed dim light in a 5-foot radius (une seconde lueur, à part de la première : deux cercles du même critère sont en orbite, « en même temps », RS-03, charte G-15 ; qui luit : satellite Cible 2 ; 10 pieds de diamètre = 3 m, RC-14)"
+  },
+  {
+   "n": 7,
+   "texte": "Ils résistent mieux à tout ce qu'on cherche à leur infliger.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-resistance"
+   ],
+   "jeu": "have advantage on all saving throws (« vigueur », RD-17 ; ce qui en profite va dans la Cible, RC-09 : « résistance », charte C-21 ; « sauvegarde » n'y va pas, charte M-76)"
+  },
+  {
+   "n": 8,
+   "texte": "Tout autre être qui les attaque est gêné.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse",
+    "faiblesse-assaillant",
+    "faiblesse-protege"
+   ],
+   "jeu": "other creatures have disadvantage on attack rolls against them (« faiblesse », RD-17 ; lien « contre » de l'assaillant vers l'allié, RL-05, RL-08)"
+  },
+  {
+   "n": 9,
+   "texte": "Il ne peut pas se soustraire à cette gêne.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse"
+   ],
+   "jeu": "la source ne donne aucune défense : « imparable » (RA-13, RA-16 ; charte I-29)"
+  },
+  {
+   "n": 10,
+   "texte": "Quand un être de plan du côté des ténèbres, ou un mort-vivant, frappe l'un d'eux de près, il est aveuglé.",
+   "devenir": "écrite",
+   "cercles": [
+    "riposte",
+    "riposte-condition",
+    "aveuglement",
+    "aveugle-tenebres",
+    "aveugle-mortvivant"
+   ],
+   "jeu": "when a fiend or an undead hits an affected creature with a melee attack ... be blinded (deux sortes d'êtres, deux satellites Cible, comme dans Cercle magique : « fiend », Cible 9 et symbole ténébreux, RX-06, charte C-09 ; « undead », Cible 7 « mortvivant », charte C-04 ; « riposte », charte CD-11 ; « contact » : de près)"
+  },
+  {
+   "n": 11,
+   "texte": "À ce moment, l'aura jette un vif éclat.",
+   "devenir": "écrite",
+   "cercles": [
+    "riposte",
+    "riposte-condition",
+    "eclat"
+   ],
+   "jeu": "the aura flashes with brilliant light (« éclat », dans la petite pile de l'aveuglement : la Condition vaut pour les deux, RS-09, RC-25 ; le sort est fait de lumière, RC-41)"
+  },
+  {
+   "n": 12,
+   "texte": "L'assaillant fait un jet de sauvegarde de Constitution.",
+   "devenir": "non écrite",
+   "regle": "NE-05, NE-31",
+   "jeu": "The attacker must succeed on a constitution saving throw"
+  },
+  {
+   "n": 13,
+   "texte": "Il peut résister à cet aveuglement.",
+   "devenir": "écrite",
+   "cercles": [
+    "aveuglement"
+   ],
+   "jeu": "must succeed ... or be blinded (ni « assuré » ni « imparable » : on peut résister, RA-16)"
+  },
+  {
+   "n": 14,
+   "texte": "S'il n'y résiste pas, il reste aveugle jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "aveuglement",
+    "duree"
+   ],
+   "jeu": "be blinded until the spell ends (la durée de la pile vaut pour lui aussi)"
+  },
+  {
+   "n": 15,
+   "texte": "Tout cela dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "until the spell ends ; Up to 1 minute ; concentration"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut un tout petit reliquaire, que le sort ne détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A tiny reliquary (« talisman » : charte LX-08 nomme ce cas ; la source ne dit pas que le sort le consomme)"
+  },
+  {
+   "n": 19,
+   "texte": "Ce reliquaire vaut au moins cent pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 1,000gp (1 000 po = 100 pp, 5 × 5 × 4 ; charte NB-61, NB-62)"
+  },
+  {
+   "n": 20,
+   "texte": "Il renferme une relique sacrée, par exemple un bout de la robe d'un saint ou un morceau d'un texte religieux.",
+   "devenir": "manque",
+   "manque": "le mot « relique », absent du lexique ; le jour venu, il s'ajoutera à « talisman »",
+   "jeu": "containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action = 2 secondes (charte NB-54)"
+  }
+ ]
+}

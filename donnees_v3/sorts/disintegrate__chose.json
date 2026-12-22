@@ -1,0 +1,421 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Désintégration",
+ "jeu": "5e",
+ "forme": "Chose",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "epargne",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf",
+        "talisman"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "aimant",
+      "poussière"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "destruction",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "destruction"
+     ],
+     "symboles": [
+      {
+       "element": "Poussière"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "bloc",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "côté",
+       "unite": "mètres",
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "bloc-forme",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 4
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "bloc-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vert"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rayon",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 1
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "rayon-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Disintegrate. Level 6, transmutation. Casting time: 1 action. Range: 60 feet. Components: V, S, M (A lodestone and a pinch of dust.). Duration: Instantaneous. Concentration: no. A thin green ray springs from your pointing finger to a target that you can see within range. The target can be a creature, an object, or a creation of magical force, such as the wall created by wall of force. A creature targeted by this spell must make a dexterity saving throw. On a failed save, the target takes 10d6 + 40 force damage. If this damage reduces the target to 0 hit points, it is disintegrated. A disintegrated creature and everything it is wearing and carrying, except magic items, are reduced to a pile of fine gray dust. The creature can be restored to life only by means of a true resurrection or a wish spell. This spell automatically disintegrates a Large or smaller nonmagical object or a creation of magical force. If the target is a Huge or larger object or creation of force, this spell disintegrates a 10-foot-cube portion of it. A magic item is unaffected by this spell. At higher levels: When you cast this spell using a spell slot of 7th level or higher, the damage increases by 3d6 for each slot level above 6th.",
+ "ressenti": "Il te faut une pierre d'aimant et une pincée de poussière : cela ne vaut presque rien, et le sort ne les détruit pas. Tu vises une chose que tu vois, à dix-huit mètres au plus. Tu traces le glyphe, tu prononces la formule et tu pointes le doigt : en deux secondes, un mince rayon vert en jaillit et file droit sur elle. Une chose ne se défend pas : elle tombe en poussière d'un seul coup. Même ce qui est fait de pure force magique, un mur de force par exemple, y passe ; seuls les objets enchantés n'en souffrent pas. Le rayon a sa limite : il défait au plus un cube de trois mètres de côté. Ce qui y tient disparaît en entier ; dans une chose plus grande, il ne creuse qu'un vide de cette taille. Le glyphe que je te décris est celui qu'on lance sur une chose ; il s'écrit aussi, autrement, pour un être.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un mince rayon vert jaillit du lanceur et file droit sur ce qu'il vise.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "rayon",
+    "rayon-proportion"
+   ],
+   "jeu": "A thin green ray springs ... to a target (vue : 1 sens ; une ligne : satellite Forme 1, proportion 1 ; charte CS-02, F-05 à F-07)"
+  },
+  {
+   "n": 2,
+   "texte": "Le rayon part du doigt que le lanceur pointe.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "from your pointing finger"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort vise une chose.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "The target can be ... an object"
+  },
+  {
+   "n": 4,
+   "texte": "Ce peut être aussi une chose faite de force magique, comme un mur de force.",
+   "devenir": "manque",
+   "manque": "une façon de viser une chose qu'un sort a faite : « objet » ne la distingue pas ; « force » ne dit que la faculté du corps (charte M-88) ; « sort » en Cible vide viserait toute la magie en cours (charte C-18, C-19)",
+   "jeu": "or a creation of magical force, such as the wall created by wall of force",
+   "_question": "une règle qui manque (RO-05) : comment viser une chose qu'un sort a faite, comme un mur de force ? Proposition : une troisième forme (RS-16), Cible vide « sort · mur »"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur doit voir la chose qu'il vise.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a target that you can see (Condition « vue », RC-25 ; charte CD-39)"
+  },
+  {
+   "n": 6,
+   "texte": "La portée est de 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 60 feet ; within range"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort peut aussi viser un être : il le blesse, et le réduit en poussière si la blessure l'abat.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "a creature (l'autre forme, « Créature »)"
+  },
+  {
+   "n": 8,
+   "texte": "La chose visée est réduite en poussière.",
+   "devenir": "écrite",
+   "cercles": [
+    "destruction"
+   ],
+   "jeu": "This spell ... disintegrates (la poussière : la source la dit de l'être et des choses qu'il porte, sous le même mot, disintegrated ; symbole de la Poussière, sans le mot, RX-02)"
+  },
+  {
+   "n": 9,
+   "texte": "La chose ne peut pas y échapper.",
+   "devenir": "non écrite",
+   "regle": "EV-07",
+   "jeu": "automatically (ni jet ni attaque ; « imparable » ne s'écrit pas sur un objet)"
+  },
+  {
+   "n": 10,
+   "texte": "Si elle tient dans un cube de 3 m, elle est détruite en entier.",
+   "devenir": "écrite",
+   "cercles": [
+    "destruction",
+    "bloc",
+    "bloc-forme",
+    "bloc-proportion"
+   ],
+   "jeu": "a Large or smaller ... object or a creation of magical force (« Large » : 10 pieds de côté, 3 m)"
+  },
+  {
+   "n": 11,
+   "texte": "Si elle est plus grande, le sort n'en détruit qu'un cube de 3 m de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "bloc",
+    "bloc-forme",
+    "bloc-proportion"
+   ],
+   "jeu": "a Huge or larger object or creation of force : a 10-foot-cube portion of it (« plafond », RA-14 ; Forme 4, le cube)"
+  },
+  {
+   "n": 12,
+   "texte": "Un objet enchanté n'est pas touché.",
+   "devenir": "écrite",
+   "cercles": [
+    "epargne"
+   ],
+   "jeu": "nonmagical object ; A magic item is unaffected by this spell (« talisman » dit l'objet magique ; RL-15)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous ; Concentration: no"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut une pierre d'aimant et une pincée de poussière ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A lodestone and a pinch of dust (pas de « consommé » : la source ne le dit pas, charte CP-04)"
+  },
+  {
+   "n": 17,
+   "texte": "Ce que valent l'aimant et la poussière.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ni dans la liste d'équipement du SRD 5.1 : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "1 action = 2 secondes (charte NB-54)"
+  },
+  {
+   "n": 19,
+   "texte": "Lancé plus fort, le sort blesse davantage les êtres ; sur une chose, rien ne change.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "the damage increases by 3d6"
+  }
+ ]
+}

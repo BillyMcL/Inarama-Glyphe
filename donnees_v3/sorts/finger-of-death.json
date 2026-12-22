@@ -217,7 +217,8 @@
                },
                "mots": [
                 "puissance",
-                "fractionné"
+                "fractionné",
+                "mortvivant"
                ]
               }
              ]
@@ -419,14 +420,16 @@
     "zombi",
     "zombi-puissance"
    ],
-   "jeu": "zombie : FP 1/4 (bestiaire SRD 5e 2014, 01_donnees\\bestiaires\\5e_2014\\5e-SRD-Monsters.json, challenge_rating 0.25) ; « puissance · fractionné » 4 sur l'anneau (RE-14)"
+   "jeu": "zombie : FP 1/4 (bestiaire SRD 5e 2014, 01_donnees\\bestiaires\\5e_2014\\5e-SRD-Monsters.json, challenge_rating 0.25) ; « puissance · fractionné · mortvivant » 4 sur l'anneau (RE-14)"
   },
   {
    "n": 18,
-   "texte": "C'est un zombi, un mort-vivant.",
-   "devenir": "manque",
-   "manque": "« zombi » n'est pas au lexique, « mortvivant » y est mais n'est sur aucun cercle ; prop. : « puissance · fractionné · mortvivant » 4, comme la monture du destrier (charte C-04, I-120)",
-   "jeu": "rises as a zombie"
+   "texte": "C'est un mort-vivant.",
+   "devenir": "écrite",
+   "cercles": [
+    "zombi-puissance"
+   ],
+   "jeu": "rises as a zombie : « mortvivant » dit sa sorte (charte C-04) ; « zombi » n'est pas au lexique"
   },
   {
    "n": 19,

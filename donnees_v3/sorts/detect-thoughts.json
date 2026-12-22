@@ -191,21 +191,6 @@
       },
       {
        "type": "simple",
-       "id": "lecture-vue",
-       "critere": "condition",
-       "valeur": {
-        "sorte": "nombre",
-        "formes": [
-         1
-        ],
-        "operation": "somme"
-       },
-       "mots": [
-        "vue"
-       ]
-      },
-      {
-       "type": "simple",
        "id": "sondage",
        "critere": "impact",
        "valeur": {
@@ -214,6 +199,7 @@
        },
        "mots": [
         "savoir",
+        "raison",
         "émotion"
        ]
       }
@@ -316,11 +302,9 @@
   {
    "n": 4,
    "texte": "Le lanceur doit voir cet être.",
-   "devenir": "écrite",
-   "cercles": [
-    "lecture-vue"
-   ],
-   "jeu": "any one creature that you can see (Condition « vue », RC-25, charte CD-39 ; posée sur la lecture : elle n'arrête qu'elle)"
+   "devenir": "non écrite",
+   "regle": "RC-25",
+   "jeu": "any one creature that you can see (« vue » ne s'écrit pas quand le sort trouve lui-même l'être qu'il touche)"
   },
   {
    "n": 5,
@@ -387,14 +371,16 @@
    "cercles": [
     "sondage"
    ],
-   "jeu": "insight into its emotional state, and something that looms large in its mind (such as something it worries over, loves, or hates) : « savoir · émotion » 9 (charte M-74, échelle 5.1)"
+   "jeu": "insight into its emotional state, and something that looms large in its mind (such as something it worries over, loves, or hates) : « savoir · raison · émotion » 9 (charte M-74, échelle 5.1)"
   },
   {
    "n": 13,
    "texte": "Il saisit aussi comment l'être raisonne.",
-   "devenir": "manque",
-   "manque": "« savoir · émotion » (D12) ne dit que l'humeur, et la source met le raisonnement sur le même plan ; prop. : « savoir · raison · émotion » (« raison » est au lexique)",
-   "jeu": "insight into its reasoning (if any)"
+   "devenir": "écrite",
+   "cercles": [
+    "sondage"
+   ],
+   "jeu": "insight into its reasoning (if any) : « savoir · raison · émotion » 9"
   },
   {
    "n": 14,
@@ -485,8 +471,8 @@
    "n": 24,
    "texte": "Il le peut alors même sans le voir.",
    "devenir": "non écrite",
-   "regle": "RC-11",
-   "jeu": "even if you can't see it (D12 ; mais la Condition « vue » de la lecture dit maintenant le contraire : doute signalé)"
+   "regle": "RC-25",
+   "jeu": "even if you can't see it (le glyphe ne demande pas de voir l'être)"
   },
   {
    "n": 25,

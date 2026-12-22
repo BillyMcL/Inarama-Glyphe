@@ -57,6 +57,7 @@ CARDINAUX = (90, 270, 0, 180)   # nord, sud, est, ouest (RG-12)
 DIAGONALES = (45, 135, 225, 315)
 PROFONDEUR_ARC = 0.42    # un arc d'angle ne descend pas plus loin que 0,42 rayon dans sa forme (RA-05) : ses formes restent visibles
 PROFONDEUR_ARC_SAT = 0.60    # RA-05 (22 décembre, 20 h 11) : dans un satellite, un arc peut occuper jusqu'à 60 % du rayon
+SEUIL_AUTOUR = 3.0       # RA-06 : au-delà, l'annotation d'un satellite passe des angles au tour de son cercle (critère de Claude Code)
 RAYON_PETIT_SAT = 40.0   # RA-05 : un satellite est « petit » sous ce rayon intérieur : son mot s'y répète deux fois au plus, pas quatre
                          # (critère de Claude Code : les petits satellites font 13 à 28, les grands 76 et plus)
 
@@ -602,6 +603,7 @@ class Moteur:
         self.raccords = {}            # id d'un satellite → bouts de liens qui le touchent (rejoints après son liseré)
         self.boite = [0, 0, 0, 0]
         self.mots_ecrits = []
+        self.autour = {}                            # RA-06 : les annotations d'angle passées autour de leur cercle
 
     def dire(self, regle, message):
         if (regle, message) not in self.constats:
@@ -776,6 +778,27 @@ class Moteur:
                         v0 = max(v0, dedans)
                     else:
                         v1 = min(v1, L - dedans)
+                x = bout.get("orbite_obj") if bout.get("genre") == "orbite" else None
+                if isinstance(x, Pile):
+                    couvre = max(0.0, x.bord_trait(angle_de(pt_[0] - x.ox, pt_[1] - x.oy)) - bout["r"])
+                    if sens == 1:
+                        v0 = max(v0, couvre)
+                    else:
+                        v1 = min(v1, L - couvre)
+                elif isinstance(x, Cercle):
+                    # RL-04 : un satellite du cercle d'orbite est posé sur le lien qui arrive ; le mot se centre sur ce qui se voit
+                    vers = -1 if sens == 1 else 1
+                    ux_, uy_ = vers * (p[0] - q[0]) / L, vers * (p[1] - q[1]) / L        # du bout vers le reste du lien
+                    couvre = 0.0
+                    for a_s, r_s in zip(x.angles_sat, x.rayons_sat):
+                        sx, sy = G.pt_math(x.cx, x.cy, x.r_formes + x.r_bande / 2, a_s)
+                        le_long, perp = (sx - pt_[0]) * ux_ + (sy - pt_[1]) * uy_, abs(-(sx - pt_[0]) * uy_ + (sy - pt_[1]) * ux_)
+                        if perp < r_s:
+                            couvre = max(couvre, le_long + math.sqrt(r_s * r_s - perp * perp))
+                    if sens == 1:
+                        v0 = max(v0, couvre)
+                    else:
+                        v1 = min(v1, L - couvre)
             info["visible"] = (v0, v1)
             w = largeur(u, ak)
             # RG-27 : un trait d'orbite ou un côté qui passe sous le lien coupe sa partie visible ; le mot se centre dans la plus
@@ -880,6 +903,31 @@ class Cercle:
         self.en_bandeau = False                     # RG-25 : une étiquette passée en cercle double (ses formes ne lui laissent pas de place)
         self.disp = None                            # la disposition peinte (RG-21 à RG-23) : base, angles complets, copies
         self.tailles = []                           # RG-26 : (rayon, ce qui l'a fixé), dans l'ordre où la taille a grandi
+        self.passer_autour(len(mots) - bool(d.get("mesure")) - bool(d.get("unite")))
+
+    def passer_autour(self, place):
+        """RA-06 (réponse du 22 décembre, 20 h 57) : une annotation qui vaut pour toutes les formes s'écrit de préférence dans les
+        angles ; si elle pose problème, elle passe autour du cercle, comme un mot de l'anneau (à l'indice « place », avant la mesure
+        et l'unité). Critère de Claude Code : dans un satellite, ses arcs ou ses bandeaux le rendraient plus de SEUIL_AUTOUR fois
+        plus grand que ses formes ne le demandent. L'arc d'une exception et ceux de deux bornes ne qualifient qu'une forme : ils
+        restent dans les angles (RA-17, RA-19)."""
+        v = self.val
+        if self.place != "satellite" or v.exception or not v.formes or not (v.arcs or v.complets):
+            return
+        if len({i for i, _ in v.arcs}) > 1 or any(mot == "plancher" for _, mot in v.arcs):       # deux bornes, même « en attente »
+            return
+        besoin = max(self.rayon_formes_lisible("satellite"), self.rayon_etoile())
+        voulu = self.rayon_angles()
+        if voulu <= SEUIL_AUTOUR * besoin:
+            return
+        passes = list(dict.fromkeys([mot for _, mot in v.arcs] + v.complets))
+        self.mots[place:place] = passes
+        self.m.autour[self.id] = passes
+        self.m.mots_ecrits += passes
+        v.arcs, v.complets = [], []
+        self.etiquette = False
+        self.m.dire("RA-06", f"« {self.id} » : « {' · '.join(passes)} » passe des angles au tour du cercle ; dans les angles, il ferait un "
+                             f"rayon de {voulu:.0f}, quand ses formes en demandent {besoin:.0f}")
 
     # ---- tailles
     @property
@@ -887,12 +935,13 @@ class Cercle:
         return AK_SAT if self.place == "satellite" else AK_ANNEAU
 
     def retrait(self):
-        """Le blanc entre la forme d'un satellite et son cercle. Un trait ou une croix qui porte des arcs va jusqu'au cercle : ses
-        arcs s'appuient sur le trait ET sur le cercle, ils doivent toucher les deux (RA-01, RA-03, RA-04)."""
+        """Le blanc entre les formes d'un satellite et son cercle. Le trait du 1 et la croix du 2 vont jusqu'au cercle (RG-15,
+        réponses du 22 décembre, 20 h 11 et 20 h 57), et de même un trait ou une croix qui porte des arcs : ses arcs s'appuient sur
+        lui ET sur le cercle (RA-01, RA-03, RA-04)."""
         if self.place != "satellite":
             return 0.0
-        if len(self.val.spec) == 1 and self.val.spec[0][0] == "line":
-            return 0.0                  # RG-15 (22 décembre, 20 h 11) : le trait du 1 va jusqu'à son cercle, même dans un petit satellite
+        if len(self.val.spec) == 1 and self.val.spec[0][0] in ("line", "cross"):
+            return 0.0
         return 0.0 if any(self.val.spec[i][0] in ("line", "cross") for i, _ in self.val.arcs if i < len(self.val.spec)) else 2.5
 
     def bande(self):

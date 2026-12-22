@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """La planche d'essai d'un sort : le glyphe déclaré dessiné, le tableau d'encodage tiré des clauses, ce que la planche
-montre, ce que le moteur n'a pas su faire, les changements de la reprise, les doutes nouveaux et la relecture. Une page HTML qui
+montre, ce que le moteur n'a pas su faire, les changements du dernier passage et la relecture. Une page HTML qui
 s'ouvre sans outil (styles et dessins dedans), et un fichier SVG par forme à côté.
 
     python -B moteur_v3/planche.py <dossier de sortie> <resultats.json> <glyphe.json>...
@@ -25,7 +25,7 @@ def E(x):
     return html.escape(str(x), quote=False)
 
 
-MONTRE = {   # la consigne de l'étape 3 : une mécanique par sort (à jour des réponses du 22 décembre, 20 h 11)
+MONTRE = {   # la consigne de l'étape 3 : une mécanique par sort (à jour des réponses du 22 décembre, 20 h 57)
     "inflict-wounds": "la pile seule",
     "fireball": "une zone, un symbole d'élément, « assuré »",
     "mage-armor": "un sort sur soi, deux conditions",
@@ -89,7 +89,8 @@ def annotation(o):
     return " · ".join(str(m) for m in mots)
 
 
-def accessoires(o):
+def accessoires(o, autour=()):
+    """autour : les identifiants des cercles dont l'annotation d'angle est passée autour du cercle (RA-06)."""
     d = o.donnees
     out = []
     syms = [f"symbole {s.get('element') or s.get('face')}" for s in liste(d.get("symboles")) if isinstance(s, dict)]
@@ -97,7 +98,7 @@ def accessoires(o):
         out.append(", ".join(syms))
     for a in liste(d.get("angles")):
         if isinstance(a, dict):
-            out.append(f"« {a.get('mot')} » ({'angle complet' if a.get('porte') == 'cercle' else 'arcs'})")
+            out.append(f"« {a.get('mot')} » ({'passé autour du cercle, RA-06' if o.id in autour else 'angle complet' if a.get('porte') == 'cercle' else 'arcs'})")
     v = d.get("valeur") if isinstance(d.get("valeur"), dict) else {}
     if v.get("sorte") == "nombre" and v.get("operation") == "produit":
         out.append("« fois » (posé par le moteur)")
@@ -111,8 +112,8 @@ def place(o):
             "anneau_complexe": "anneau d'un satellite complexe", "dehors": "dehors"}.get(o.place, o.place)
 
 
-def regles_montrees(g, objets):
-    """Les règles que la planche fait voir, tirées de ce que porte le glyphe."""
+def regles_montrees(g, objets, autour=()):
+    """Les règles que la planche fait voir, tirées de ce que porte le glyphe (autour : comme pour accessoires)."""
     r = ["RS-01, RS-02, RS-02 bis (la pile en couches)", "RT-02, RT-03, RT-09 (cercles annotés, étiquettes, écriture déclarée)",
          "RG-16 bis (l'Alde, transcription provisoire)"]
     vals = [o.donnees.get("valeur") for o in objets if isinstance(o.donnees.get("valeur"), dict)]
@@ -126,8 +127,10 @@ def regles_montrees(g, objets):
         r.append("RA-11 (« fois » posé par le moteur)")
     if any(v.get("sorte") == "nombre" and isinstance(v.get("exception"), dict) for v in vals):
         r.append("RA-17, RA-18 (la forme qui fait exception)")
-    if any(liste(o.donnees.get("angles")) for o in objets):
+    if any(liste(o.donnees.get("angles")) and o.id not in autour for o in objets):
         r.append("RA-01 à RA-10 (arcs et angles complets)")
+    if autour:
+        r.append("RA-06 (une annotation d'angle passée autour du cercle)")
     if sortes.get("bornes"):
         r.append("RA-19 (deux bornes, plancher et plafond)")
     if sortes.get("attente"):
@@ -222,7 +225,7 @@ a {{ color:#1D2327 }}
 
 
 def page(cle, nom, montre, glyphes, res, sortie):
-    """glyphes : liste de (chemin du fichier, glyphe). res : changements, doutes et relecture de la reprise."""
+    """glyphes : liste de (chemin du fichier, glyphe). res : changements et relecture du dernier passage."""
     out = [TETE.format(titre=E(nom))]
     out.append("<p class='ref'><a href='index.html'>← toutes les planches</a></p>")
     out.append(f"<h1>{E(nom)} <span class='ref'>(5e, {E(cle)})</span></h1>")
@@ -252,7 +255,7 @@ def page(cle, nom, montre, glyphes, res, sortie):
         for o in objets:
             cl = ", ".join(map(str, cites.get(o.id, []))) or ("— (Interaction en attente)" if o.critere == "interaction" else "—")
             lignes.append(f"<tr><td><code>{E(o.id)}</code></td><td>{E(place(o))}</td><td>{E(o.critere or o.genre)}</td>"
-                          f"<td>{E(decrire(o.donnees.get('valeur')))}</td><td>{E(annotation(o))}</td><td>{E(accessoires(o))}</td>"
+                          f"<td>{E(decrire(o.donnees.get('valeur')))}</td><td>{E(annotation(o))}</td><td>{E(accessoires(o, mot.autour))}</td>"
                           f"<td>{E(cl)}</td></tr>")
         out.append("<h2>Tableau d'encodage (un cercle par ligne)</h2><table><tr><th>id</th><th>place</th><th>critère</th><th>valeur</th>"
                    "<th>annotation (déclarée)</th><th>symboles, angles</th><th>clauses</th></tr>" + "".join(lignes) + "</table>")
@@ -271,7 +274,7 @@ def page(cle, nom, montre, glyphes, res, sortie):
                       f"<td>{E(c.get('jeu', ''))}</td></tr>")
         out.append("<h3>Les clauses de la source</h3><table><tr><th>n</th><th>clause</th><th>devenir</th>"
                    "<th>cercles, règle ou manque</th><th>terme de jeu</th></tr>" + "".join(lc) + "</table>")
-        out.append("<h2>Les règles que la planche montre</h2><ul>" + "".join(f"<li>{E(x)}</li>" for x in regles_montrees(g, objets)) + "</ul>")
+        out.append("<h2>Les règles que la planche montre</h2><ul>" + "".join(f"<li>{E(x)}</li>" for x in regles_montrees(g, objets, mot.autour)) + "</ul>")
         lm = [f"<li><b>[{E(r)}]</b> {E(msg)}</li>" for r, msg in cs_moteur]
         lk = [f"<li class='{'refus' if c.niveau == REFUS else ''}'><b>{E(c.niveau)} [{E(c.regle)}]</b> {E(c.chemin)} : {E(c.message)}</li>"
               for c in cs_controle]
@@ -298,15 +301,12 @@ def page(cle, nom, montre, glyphes, res, sortie):
                       "tailles": {cid: (round(ri, 1), round(ro, 1), getattr(mot.cercles.get(cid), "tailles", []))
                                   for cid, place, d, tr, ri, ro in mot.dispositions},
                       "bandeaux": mot.bandeaux_etiquette})
-    # ce que la reprise a changé, les doutes nouveaux, la relecture (le fichier des résultats les donne sort par sort)
+    # ce que le dernier passage a changé, la relecture (le fichier des résultats les donne sort par sort)
     r = res or {}
     if r.get("changements"):
-        out.append(f"<h2>Ce que la reprise a changé ({len(r['changements'])})</h2><table><tr><th>où</th><th>avant</th><th>après</th><th>réponse</th></tr>"
+        out.append(f"<h2>Ce que le dernier passage a changé ({len(r['changements'])})</h2><table><tr><th>où</th><th>avant</th><th>après</th><th>réponse</th></tr>"
                    + "".join(f"<tr><td>{E(c.get('ou'))}</td><td>{E(c.get('avant'))}</td><td>{E(c.get('apres'))}</td><td>{E(c.get('reponse'))}</td></tr>"
                              for c in r["changements"]) + "</table>")
-    out.append("<h2>Les doutes nouveaux</h2>" + ("<ul>" + "".join(
-        f"<li><b>{E(d.get('sujet'))}</b> : {E(d.get('explication'))} <i>Proposition : {E(d.get('proposition'))}</i></li>" for d in r["doutes"]) + "</ul>"
-        if r.get("doutes") else "<p>Aucun.</p>"))
     out.append("<h2>La relecture</h2><p class='ref'>Un relecteur indépendant a comparé le glyphe à la source, aux réponses et aux règles.</p>"
                + ("<ul>" + "".join(f"<li><b>{E(c.get('ou'))}</b> : {E(c.get('probleme'))} <i>Suite : {E(c.get('suite'))}</i></li>"
                                    for c in r["relecture"]) + "</ul>" if r.get("relecture") else "<p>Aucun constat.</p>"))
@@ -321,14 +321,13 @@ def index(sortie, ordre, noms, bilans, res):
         b = bilans.get(cle, [])
         lignes.append(f"<tr><td><a href='{E(cle)}.html'>{E(noms.get(cle))}</a></td><td>{E(MONTRE.get(cle))}</td><td>{len(b)}</td>"
                       f"<td>{'oui' if b and all(x['refus'] == 0 for x in b) else 'non'}</td><td>{sum(len(x['moteur']) for x in b)}</td>"
-                      f"<td>{sum(len(x['dessin_sans']) for x in b)} / {sum(len(x['dessin_avec']) for x in b)}</td>"
-                      f"<td>{len((res.get(cle) or {}).get('doutes', []))}</td></tr>")
+                      f"<td>{sum(len(x['dessin_sans']) for x in b)} / {sum(len(x['dessin_avec']) for x in b)}</td></tr>")
     html_ = (TETE.format(titre="Refonte du moteur : les planches des dix sorts")
              + "<h1>Refonte du moteur : les planches des dix sorts</h1><p>Écriture déclarée, nouveau moteur. Les dix sorts sont repris selon les "
-               "réponses de l'utilisateur du 22 décembre (20 h 11). À lire en premier : <code>refonte_moteur\\encodage_dix_sorts_2.md</code>. "
+               "réponses de l'utilisateur du 22 décembre (20 h 57). À lire en premier : <code>refonte_moteur\\encodage_dix_sorts_3.md</code>. "
                "Cette page et ses liens s'ouvrent en double-cliquant le fichier, sans serveur.</p><table><tr><th>sort</th><th>ce qu'il montre</th>"
                "<th>formes</th><th>dessiné</th><th>constats du moteur</th><th>contrôle du dessin (sans explication / expliquées)</th>"
-               "<th>doutes nouveaux</th></tr>" + "".join(lignes) + "</table></div></body></html>")
+               "</tr>" + "".join(lignes) + "</table></div></body></html>")
     open(os.path.join(sortie, "index.html"), "w", encoding="utf-8").write(html_)
 
 

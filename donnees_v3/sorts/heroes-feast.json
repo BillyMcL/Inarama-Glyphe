@@ -524,15 +524,6 @@
   },
   {
    "n": 21,
-   "texte": "C'est un sort de sixième niveau : il se voit comme tel.",
-   "devenir": "écrite",
-   "cercles": [
-    "interaction"
-   ],
-   "jeu": "Level 6 (Interaction en attente du barème, RC-45)"
-  },
-  {
-   "n": 22,
    "texte": "L'école d'invocation et les classes qui l'apprennent (clerc, druide).",
    "devenir": "non écrite",
    "regle": "RN-01",

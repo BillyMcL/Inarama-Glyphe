@@ -598,15 +598,6 @@
   },
   {
    "n": 23,
-   "texte": "C'est un sort de huitième niveau.",
-   "devenir": "écrite",
-   "cercles": [
-    "interaction"
-   ],
-   "jeu": "Level 8 (Interaction d'aujourd'hui : 9, en attente du barème, RC-45)"
-  },
-  {
-   "n": 24,
    "texte": "Les prêtres, les druides et les magiciens l'apprennent.",
    "devenir": "non écrite",
    "regle": "RN-01",

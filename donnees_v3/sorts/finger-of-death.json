@@ -3,82 +3,445 @@
  "sort": "Doigt de mort",
  "jeu": "5e",
  "forme": "Forme arcane",
- "noyau": {"verbe": "détruire"},
+ "noyau": {
+  "verbe": "détruire"
+ },
  "etages": [
-  {"critere": "cible", "cercles": [
-   {"id": "cible", "valeur": {"sorte": "barrieres", "formes": [3]}}
-  ]},
-  {"critere": "localisation", "cercles": [
-   {"id": "localisation", "valeur": {"sorte": "nombre", "formes": [9, 9], "operation": "somme"}, "unite": "mètres"}
-  ]},
-  {"critere": "durée", "cercles": [
-   {"id": "duree", "valeur": {"sorte": "vide", "nature": "nombre"}}
-  ]},
-  {"critere": "condition", "cercles": [
-   {"id": "condition", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["parole"]}
-  ]},
-  {"critere": "composante", "cercles": [
-   {"id": "incantation", "valeur": {"sorte": "nombre", "formes": [2], "operation": "somme"}, "mots": ["incantation"], "unite": "secondes"}
-  ]},
-  {"critere": "impact", "cercles": [
-   {"id": "blessure",
-    "valeur": {"sorte": "nombre", "formes": [5, 4, 3, 2], "operation": "produit", "exception": {"forme": 2, "mot": "ajout"}},
-    "angles": [{"mot": "assuré", "porte": "cercle"}]},
-   {"id": "relever",
-    "noyau": {"verbe": "transformer"},
-    "etages": [
-     {"critere": "condition", "cercles": [
-      {"id": "mort", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["mort"]}
-     ]},
-     {"critere": "impact", "cercles": [
-      {"id": "animation", "valeur": {"sorte": "plein", "nature": "degre"}, "mots": ["animation"],
-       "satellites": [
-        {"type": "simple", "id": "humanoide", "critere": "cible", "valeur": {"sorte": "barrieres", "formes": [3]}, "mots": ["humanoïde"]},
-        {"type": "simple", "id": "delai", "critere": "durée", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["délai"], "unite": "instants"},
-        {"type": "complexe", "id": "zombi", "anneaux": [
-         {"critere": "impact", "cercles": [
-          {"id": "zombi-puissance", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["puissance"],
-           "satellites": [
-            {"type": "simple", "id": "zombi-part", "critere": "quantité", "valeur": {"sorte": "nombre", "formes": [4], "operation": "somme"}, "mots": ["fractionné"]}
-           ]}
-         ]},
-         {"critere": "durée", "cercles": [
-          {"id": "zombi-duree", "valeur": {"sorte": "plein", "nature": "nombre"}}
-         ]},
-         {"critere": "impact", "cercles": [
-          {"id": "zombi-domination", "valeur": {"sorte": "plein", "nature": "degre"}, "mots": ["domination", "parole"]}
-         ]}
-        ]}
-       ]}
-     ]}
-    ]}
-  ]},
-  {"critere": "interaction", "cercles": [
-   {"id": "interaction", "valeur": {"sorte": "attente", "ancienne": {"sorte": "nombre", "formes": [4, 4], "operation": "somme"}}}
-  ]}
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       4,
+       3,
+       2
+      ],
+      "operation": "produit",
+      "exception": {
+       "forme": 2,
+       "mot": "ajout"
+      }
+     },
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    },
+    {
+     "id": "relever",
+     "noyau": {
+      "verbe": "transformer"
+     },
+     "etages": [
+      {
+       "critere": "durée",
+       "cercles": [
+        {
+         "id": "relever-duree",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      },
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "mort",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "mort"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "animation",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "animation"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "cadavre",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             1
+            ]
+           },
+           "mots": [
+            "cadavre",
+            "humanoïde"
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "delai",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "délai"
+           ],
+           "unite": "instants"
+          },
+          {
+           "type": "complexe",
+           "id": "zombi",
+           "anneaux": [
+            {
+             "critere": "impact",
+             "cercles": [
+              {
+               "id": "zombi-puissance",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 4
+                ],
+                "operation": "somme"
+               },
+               "mots": [
+                "puissance",
+                "fractionné"
+               ]
+              }
+             ]
+            },
+            {
+             "critere": "impact",
+             "cercles": [
+              {
+               "id": "zombi-domination",
+               "valeur": {
+                "sorte": "plein",
+                "nature": "degre"
+               },
+               "mots": [
+                "domination",
+                "parole"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
  ],
  "source": "Finger of Death. Level 7, necromancy. Casting time: 1 action. Range: 60 feet. Components: V, S. Duration: Instantaneous. You send negative energy coursing through a creature that you can see within range, causing it searing pain. The target must make a constitution saving throw. It takes 7d8 + 30 necrotic damage on a failed save, or half as much damage on a successful one. A humanoid killed by this spell rises at the start of your next turn as a zombie that is permanently under your command, following your verbal orders to the best of its ability.",
- "ressenti": "Le lanceur fait passer à travers un être qu'il voit une force qui le ronge et le brûle de douleur ; même s'il tient bon, il en sort durement blessé. Si cet être est un humanoïde et qu'il en meurt, son corps se relève un instant plus tard : un mort-vivant de peu de force, qui obéit pour toujours à la voix du lanceur.",
+ "ressenti": "Le lanceur fait passer à travers un être qu'il voit une énergie ténébreuse, une force de mort qui le brûle de douleur ; même s'il tient bon, il en sort durement blessé. Si cet être est un humanoïde et qu'il en meurt, son corps se relève un instant plus tard : un mort-vivant de peu de force, qui obéit pour toujours à la voix du lanceur.",
  "clauses": [
-  {"n": 1, "texte": "Le sort vise un être.", "devenir": "écrite", "cercles": ["cible"], "jeu": "a creature"},
-  {"n": 2, "texte": "L'être est à portée, à 18 m au plus du lanceur.", "devenir": "écrite", "cercles": ["localisation"], "jeu": "Range: 60 feet ; within range"},
-  {"n": 3, "texte": "Le lanceur doit voir l'être qu'il vise.", "devenir": "non écrite", "regle": "RN-01", "jeu": "that you can see"},
-  {"n": 4, "texte": "Le lanceur fait passer une énergie négative à travers l'être.", "devenir": "non écrite", "regle": "RX-05", "jeu": "negative energy ; necrotic"},
-  {"n": 5, "texte": "Cette énergie lui cause une douleur brûlante.", "devenir": "non écrite", "regle": "RN-02", "jeu": "causing it searing pain"},
-  {"n": 6, "texte": "L'être fait un jet de sauvegarde de Constitution.", "devenir": "non écrite", "regle": "NE-05", "jeu": "constitution saving throw"},
-  {"n": 7, "texte": "L'être est blessé.", "devenir": "écrite", "cercles": ["blessure"], "jeu": "7d8 + 30 (61,5 en moyenne, soit 62 : 5 × 4 × 3 + 2)"},
-  {"n": 8, "texte": "S'il tient bon, il est quand même blessé, de moitié.", "devenir": "écrite", "cercles": ["blessure"], "jeu": "half as much damage on a successful one : angle complet « assuré »"},
-  {"n": 9, "texte": "Le coup est instantané.", "devenir": "écrite", "cercles": ["duree"], "jeu": "Instantaneous"},
-  {"n": 10, "texte": "Le lanceur prononce des paroles.", "devenir": "écrite", "cercles": ["condition"], "jeu": "V"},
-  {"n": 11, "texte": "Le lanceur fait un geste.", "devenir": "non écrite", "regle": "NE-01", "jeu": "S"},
-  {"n": 12, "texte": "Le sort se lance le temps d'une action.", "devenir": "écrite", "cercles": ["incantation"], "jeu": "1 action"},
-  {"n": 13, "texte": "Si l'être meurt de ce sort, un second effet, sous un autre verbe, le relève.", "devenir": "écrite", "cercles": ["relever", "mort"], "jeu": "killed by this spell (RS-11 : « tuée par ce sort » s'écrit seulement « si elle meurt »)"},
-  {"n": 14, "texte": "Cela ne vaut que pour un humanoïde.", "devenir": "écrite", "cercles": ["humanoide"], "jeu": "A humanoid"},
-  {"n": 15, "texte": "Le corps de l'être se relève, animé.", "devenir": "écrite", "cercles": ["animation"], "jeu": "rises"},
-  {"n": 16, "texte": "Il se relève un instant plus tard.", "devenir": "écrite", "cercles": ["delai"], "jeu": "at the start of your next turn (charte D-42)"},
-  {"n": 17, "texte": "Il devient un zombi, un mort-vivant de peu de force.", "devenir": "écrite", "cercles": ["zombi", "zombi-puissance", "zombi-part"], "jeu": "zombie : FP 1/4 (bestiaire SRD 5e 2014, 01_donnees\\bestiaires\\5e_2014\\5e-SRD-Monsters.json, challenge_rating 0.25) ; puissance 1 « fractionné » 4 (charte Q-19, Q-20)"},
-  {"n": 18, "texte": "Il le reste pour toujours.", "devenir": "écrite", "cercles": ["zombi-duree"], "jeu": "permanently"},
-  {"n": 19, "texte": "Il est sous le commandement du lanceur et suit les ordres qu'il lui donne de vive voix.", "devenir": "écrite", "cercles": ["zombi-domination"], "jeu": "under your command, following your verbal orders"},
-  {"n": 20, "texte": "Il obéit du mieux qu'il peut.", "devenir": "non écrite", "regle": "RE-24", "jeu": "to the best of its ability"}
+  {
+   "n": 1,
+   "texte": "Le sort vise un être, un adversaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a creature"
+  },
+  {
+   "n": 2,
+   "texte": "L'être est à portée, à 18 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 60 feet ; within range"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur doit voir l'être qu'il vise.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that you can see"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur fait passer une énergie négative à travers l'être.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "negative energy ; necrotic : symbole ténébreux (RX-05)"
+  },
+  {
+   "n": 5,
+   "texte": "Cette énergie lui cause une douleur brûlante.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "causing it searing pain"
+  },
+  {
+   "n": 6,
+   "texte": "L'être fait un jet de sauvegarde de Constitution.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "constitution saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "L'être est blessé.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "7d8 + 30 (61,5 en moyenne, soit 62 : 5 × 4 × 3 + 2)"
+  },
+  {
+   "n": 8,
+   "texte": "S'il tient bon, il est quand même blessé, de moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "half as much damage on a successful one : angle complet « assuré »"
+  },
+  {
+   "n": 9,
+   "texte": "Le coup est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Instantaneous"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "1 action"
+  },
+  {
+   "n": 13,
+   "texte": "Si l'être meurt de ce sort, un second effet, sous un autre verbe, le relève.",
+   "devenir": "écrite",
+   "cercles": [
+    "relever",
+    "mort"
+   ],
+   "jeu": "killed by this spell (RS-11 : « tuée par ce sort » s'écrit seulement « si elle meurt »)"
+  },
+  {
+   "n": 14,
+   "texte": "Cela ne vaut que pour un humanoïde.",
+   "devenir": "écrite",
+   "cercles": [
+    "cadavre"
+   ],
+   "jeu": "A humanoid (« humanoïde » : mot provisoire, absent du lexique, annexe B)"
+  },
+  {
+   "n": 15,
+   "texte": "Le corps de l'être se relève, animé.",
+   "devenir": "écrite",
+   "cercles": [
+    "animation",
+    "cadavre"
+   ],
+   "jeu": "rises ; le corps est un cadavre : Cible 1 (charte C-42)"
+  },
+  {
+   "n": 16,
+   "texte": "Il se relève un instant plus tard.",
+   "devenir": "écrite",
+   "cercles": [
+    "delai"
+   ],
+   "jeu": "at the start of your next turn (charte D-42)"
+  },
+  {
+   "n": 17,
+   "texte": "Il devient un zombi, un mort-vivant de peu de force.",
+   "devenir": "écrite",
+   "cercles": [
+    "zombi",
+    "zombi-puissance"
+   ],
+   "jeu": "zombie : FP 1/4 (bestiaire SRD 5e 2014, 01_donnees\\bestiaires\\5e_2014\\5e-SRD-Monsters.json, challenge_rating 0.25) ; « puissance · fractionné » 4 sur l'anneau (RE-14)"
+  },
+  {
+   "n": 18,
+   "texte": "Il le reste pour toujours.",
+   "devenir": "écrite",
+   "cercles": [
+    "relever-duree"
+   ],
+   "jeu": "permanently : anneau Durée plein du médaillon (RS-10, RC-36)"
+  },
+  {
+   "n": 19,
+   "texte": "Il est sous le commandement du lanceur et suit les ordres qu'il lui donne de vive voix.",
+   "devenir": "écrite",
+   "cercles": [
+    "zombi-domination"
+   ],
+   "jeu": "under your command, following your verbal orders"
+  },
+  {
+   "n": 20,
+   "texte": "Il obéit du mieux qu'il peut.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "to the best of its ability"
+  }
  ]
 }

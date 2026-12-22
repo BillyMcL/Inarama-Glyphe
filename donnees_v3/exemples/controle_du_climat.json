@@ -92,25 +92,7 @@
       ],
       "operation": "somme"
      },
-     "unite": "heures",
-     "satellites": [
-      {
-       "type": "simple",
-       "id": "duree-fin",
-       "critere": "condition",
-       "valeur": {
-        "sorte": "nombre",
-        "formes": [
-         1
-        ],
-        "operation": "somme"
-       },
-       "mots": [
-        "tantque",
-        "ciel"
-       ]
-      }
-     ]
+     "unite": "heures"
     }
    ]
   },
@@ -155,14 +137,19 @@
     {
      "id": "matiere",
      "valeur": {
-      "sorte": "attente"
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
      },
      "mots": [
       "encens",
       "terre",
       "bois",
       "eau"
-     ]
+     ],
+     "unite": "cuivre"
     }
    ]
   },
@@ -406,7 +393,7 @@
   }
  ],
  "source": "Control Weather. Level 8, transmutation. Casting time: 10 minutes. Range: Self. Components: V, S, M (Burning incense and bits of earth and wood mixed in water.). Duration: Up to 8 hours. Concentration: yes. You take control of the weather within 5 miles of you for the duration. You must be outdoors to cast this spell. Moving to a place where you don't have a clear path to the sky ends the spell early. When you cast the spell, you change the current weather conditions, which are determined by the GM based on the climate and season. You can change precipitation, temperature, and wind. It takes 1d4 x 10 minutes for the new conditions to take effect. Once they do so, you can change the conditions again. When the spell ends, the weather gradually returns to normal. When you change the weather conditions, find a current condition on the following tables and change its stage by one, up or down. When changing the wind, you can change its direction. Precipitation: 1 Clear; 2 Light clouds; 3 Overcast or ground fog; 4 Rain, hail, or snow; 5 Torrential rain, driving hail, or blizzard. Temperature: 1 Unbearable heat; 2 Hot; 3 Warm; 4 Cool; 5 Cold; 6 Arctic cold. Wind: 1 Calm; 2 Moderate wind; 3 Strong wind; 4 Gale; 5 Storm.",
- "ressenti": "Le lanceur, à ciel ouvert, se saisit du ciel tout autour de lui. Pas à pas, il fait monter ou retomber le vent et ce qui tombe du ciel, et tourne le vent où il veut ; s'il perd le ciel de vue, le sort se défait.",
+ "ressenti": "Le lanceur, à ciel ouvert, se saisit du ciel tout autour de lui. Pas à pas, il fait monter ou retomber le vent, ce qui tombe du ciel et la chaleur de l'air, et tourne le vent où il veut ; s'il quitte le ciel ouvert, le sort se défait.",
  "clauses": [
   {
    "n": 1,
@@ -433,10 +420,10 @@
   },
   {
    "n": 3,
-   "texte": "S'il va là où il ne voit plus le ciel, le sort prend fin.",
+   "texte": "S'il va là où il n'est plus à ciel ouvert, le sort prend fin.",
    "devenir": "écrite",
    "cercles": [
-    "duree-fin"
+    "condition"
    ],
    "jeu": "clear path to the sky"
   },
@@ -523,7 +510,7 @@
   },
   {
    "n": 13,
-   "texte": "Le sort dure huit heures, tant que le lanceur se concentre.",
+   "texte": "Le sort dure huit heures au plus, tant que le lanceur se concentre.",
    "devenir": "écrite",
    "cercles": [
     "duree",
@@ -549,7 +536,7 @@
   },
   {
    "n": 16,
-   "texte": "Il faut de l'encens qui brûle, de la terre et du bois mêlés à de l'eau.",
+   "texte": "Il faut de l'encens, de la terre, du bois et de l'eau.",
    "devenir": "écrite",
    "cercles": [
     "matiere"
@@ -575,8 +562,17 @@
   {
    "n": 19,
    "texte": "Ce que valent l'encens, la terre, le bois et l'eau.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "Burning incense and bits of earth and wood mixed in water ; aucun prix dans la liste d'équipement du SRD 5.1 (« Block of incense » y est à 0 cp) : valeur de référence de 1 pièce de cuivre pour toute la composante (RC-30) ; 1 pièce de cuivre est le prix des plus petits objets de cette liste (chandelle, craie)"
+  },
+  {
+   "n": 20,
+   "texte": "L'encens brûle ; la terre et le bois sont mêlés à l'eau.",
    "devenir": "manque",
-   "manque": "prix à chercher : la liste d'équipement du SRD 5.1 (dnd5eapi.co, lue le 21 décembre 2026) ne donne que « Block of incense » à 0 cp, et n'a ni terre, ni bois, ni eau (RC-30)",
+   "manque": "mot qui manque : le lexique n'a aucun mot pour « mêlé à » ; pour l'encens qui brûle, « allumage » et « braise » y sont, mais ne le disent pas exactement ; et rien ne dit comment écrire l'état d'une matière sur une Composante",
    "jeu": "Burning incense and bits of earth and wood mixed in water"
   }
  ]

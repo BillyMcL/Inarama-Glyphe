@@ -28,6 +28,9 @@
       "sorte": "silhouette",
       "forme": "plein"
      },
+     "mots": [
+      "explosion"
+     ],
      "satellites": [
       {
        "type": "simple",
@@ -53,10 +56,10 @@
      "valeur": {
       "sorte": "nombre",
       "formes": [
-       4,
+       9,
        3
       ],
-      "operation": "produit"
+      "operation": "somme"
      },
      "mesure": "diamètre",
      "unite": "mètres"
@@ -195,7 +198,7 @@
   }
  ],
  "source": "Fireball. Level 3, evocation. Casting time: 1 action. Range: 150 feet. Components: V, S, M (A tiny ball of bat guano and sulfur.). Duration: Instantaneous. A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an explosion of flame. Each creature in a 20-foot-radius sphere centered on that point must make a dexterity saving throw. A target takes 8d6 fire damage on a failed save, or half as much damage on a successful one. The fire spreads around corners. It ignites flammable objects in the area that aren't being worn or carried. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd.",
- "ressenti": "Un trait de lumière vive file du doigt du lanceur jusqu'au point qu'il désigne, puis s'ouvre dans un grondement sourd en une boule de flammes de 12 m de large. Le feu emplit toute la sphère, jusque derrière les obstacles : il brûle tous ceux qui s'y trouvent (qui s'en garde n'en reçoit que la moitié) et embrase ce qui peut prendre feu alentour. Puis il n'en reste rien que ce qui brûle encore.",
+ "ressenti": "Un trait de lumière vive file du doigt du lanceur jusqu'au point qu'il désigne, puis s'ouvre dans un grondement sourd en une explosion de flammes, une boule de 12 m de large. Le feu emplit toute la sphère, jusque derrière les obstacles : il brûle tous ceux qui s'y trouvent (qui s'en garde n'en reçoit que la moitié) et embrase ce qui peut y prendre feu. Puis il n'en reste rien que ce qui brûle encore.",
  "clauses": [
   {
    "n": 1,
@@ -333,18 +336,11 @@
    "n": 16,
    "texte": "Il faut une petite boule de guano de chauve-souris et de soufre.",
    "devenir": "manque",
-   "manque": "mots à trouver : « guano » et « soufre » ne sont pas au lexique fermé (RP-04 ; « chauvesouris » y est, mais ne nomme pas la matière). Sans mot qui nomme l'objet, pas de composante (charte CP-01) : le cercle de matière n'est pas tracé, et l'incantation reste seule dans la pile (RC-29).",
+   "manque": "noms absents du lexique : ni « guano » ni « soufre » n'y sont (RP-04) ; « chauvesouris » y est, mais ne nomme pas la matière. Sans mot qui la nomme, pas de composante (charte CP-01) : elle reste en manque jusqu'à la refonte du lexique, et l'incantation reste seule dans la pile (RC-29). Sa valeur, elle, est réglée : 1 « cuivre » pour toute la composante, qui n'a pas de prix dans la liste d'équipement (RC-30).",
    "jeu": "M : A tiny ball of bat guano and sulfur"
   },
   {
    "n": 17,
-   "texte": "Ce que vaut la boule de guano et de soufre.",
-   "devenir": "manque",
-   "manque": "prix à chercher : la liste d'équipement du SRD 5.1 (dnd5eapi.co, lue le 21 décembre 2026) n'a ni « bat guano » ni « sulfur » (RC-30)",
-   "jeu": "A tiny ball of bat guano and sulfur"
-  },
-  {
-   "n": 18,
    "texte": "Le sort se lance le temps d'une action.",
    "devenir": "écrite",
    "cercles": [
@@ -353,7 +349,7 @@
    "jeu": "1 action"
   },
   {
-   "n": 19,
+   "n": 18,
    "texte": "Lancé plus fort, le sort brûle davantage.",
    "devenir": "non écrite",
    "regle": "RN-09",

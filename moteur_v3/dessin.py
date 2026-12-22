@@ -872,6 +872,13 @@ class Cercle:
     def ak(self):
         return AK_SAT if self.place == "satellite" else AK_ANNEAU
 
+    def retrait(self):
+        """Le blanc entre la forme d'un satellite et son cercle. Un trait ou une croix qui porte des arcs va jusqu'au cercle : ses
+        arcs s'appuient sur le trait ET sur le cercle, ils doivent toucher les deux (RA-01, RA-03, RA-04)."""
+        if self.place != "satellite":
+            return 0.0
+        return 0.0 if any(self.val.spec[i][0] in ("line", "cross") for i, _ in self.val.arcs if i < len(self.val.spec)) else 2.5
+
     def bande(self):
         """La bande double paroi (RT-02) ; 0 pour l'étiquette et le cercle vide, qui n'en ont pas."""
         if self.etiquette or self.vide:
@@ -1322,6 +1329,8 @@ class Pile:
             rin = g(c, rin, c.rayon_formes_lisible("orbite"), "RS-06 : ses formes se lisent (creux d'un polygone, formes distinctes)")
             rin = g(c, rin, c.rayon_etoile(), "RG-28 : les pointes de son étoile se lisent (un rond de 4 dans chaque pointe)")
             rin = g(c, rin, c.rayon_angles(), "RA-05 : ses arcs et ses bandeaux d'angle complet descendent au plus à 0,42 du rayon")
+            if c.satellites:                       # un satellite plus grand que le cercle central le cachait à moitié (rayon indigo)
+                rin = g(c, rin, smax, "RS-06 : le cercle grandit avec son satellite, qui sinon couvrirait son centre")
         else:
             if c.vide:                             # RG-01, RG-03 : ni trait ni forme, rien à loger entre lui et le cercle intérieur
                 rin = g(c, 0.0, prec + 8.0, "cercle vide : 8 au-dessus du cercle intérieur (ni trait ni forme à loger, RG-01, RG-03)")
@@ -1560,9 +1569,9 @@ class Pile:
             etait = s.etiquette
             garde = list(s.tailles) if (not etait and s.en_bandeau) else []
             s.tailles = []
-            r = self.grandir(s, 0.0, s.rayon_formes_lisible("satellite") + 2.5, "RS-06 : ses formes se lisent (taille de référence d'un satellite)")
-            r = self.grandir(s, r, s.rayon_etoile() + 2.5, "RG-28 : les pointes de son étoile se lisent (un rond de 4 dans chaque pointe)")
-            r = self.grandir(s, r, s.rayon_angles() + 2.5, "RA-05 : ses arcs et bandeaux descendent au plus à 0,42 du rayon")
+            r = self.grandir(s, 0.0, s.rayon_formes_lisible("satellite") + s.retrait(), "RS-06 : ses formes se lisent (taille de référence d'un satellite)")
+            r = self.grandir(s, r, s.rayon_etoile() + s.retrait(), "RG-28 : les pointes de son étoile se lisent (un rond de 4 dans chaque pointe)")
+            r = self.grandir(s, r, s.rayon_angles() + s.retrait(), "RA-05 : ses arcs et bandeaux descendent au plus à 0,42 du rayon")
             r = self.rayon_lisible(s, "satellite", r)
             s.tailles = [x for x in garde if x[1].startswith("RG-25")] + s.tailles
             if not (etait and not s.etiquette):
@@ -1680,7 +1689,7 @@ class Pile:
         cle = (id(c), round(r, 2), sorte, c.etiquette)
         if cle in self.m._cache_eval:
             return self.m._cache_eval[cle]
-        rf = r - 2.5 if sorte == "satellite" else r
+        rf = r - c.retrait() if sorte == "satellite" else r
         band = c.bande()
         sats = self.sats_mesure(c, r)
         r_lo, r_hi = self.anneau_texte(c, r, r + band)
@@ -1779,7 +1788,7 @@ class Pile:
         g = self.grandir
         band = c.bande()
         r = g(c, depart, self.rmid_min(c) - band / 2, "RG-07 : ses satellites tiennent sans se toucher")
-        r = g(c, r, self.rayon_couvert(c) + (2.5 if sorte == "satellite" else 0.0), "RS-06 : ses satellites ne couvrent pas le centre de ses formes")
+        r = g(c, r, self.rayon_couvert(c) + (c.retrait() if sorte == "satellite" else 0.0), "RS-06 : ses satellites ne couvrent pas le centre de ses formes")
         r = g(c, r, self.rayon_pour_texte(c, r), "RG-12 : son annotation ne s'enroule pas (24° par syllabe au plus)")
         if self.m.extra.get(c.id) and not c.vide:
             r = g(c, r, r + self.m.extra[c.id], "agrandi au dessin : son annotation ne trouvait pas de place")
@@ -1921,6 +1930,10 @@ class Pile:
         e0 = min(r[1] for r in bons)
         # la base la plus simple dont les copies sont centrées à ECART_CENTRE près de ce que permet la meilleure
         choisi = min([r for r in bons if r[1] <= e0 + ECART_CENTRE], key=lambda r: (r[2], -len(r[3].copies)))
+        if not c.etiquette and choisi[2] >= len(ordre) and choisi[1] > ECART_CENTRE >= e0:
+            # on a déjà quitté les bases simples pour centrer les copies : autant prendre la première base qui les centre à 5° près
+            # (RG-27, critère validé). Une étiquette, elle, se place entre les sommets de sa forme (RG-12, RG-25)
+            choisi = min([r for r in bons if r[1] <= ECART_CENTRE], key=lambda r: (r[2], -len(r[3].copies)))
         d = choisi[3]
         # la base a été prise pour centrer les copies : une base plus simple, aussi bonne par ailleurs, les centrait moins bien
         d.centrage = bool(d.copies) and any(r[2] < choisi[2] for r in bons)
@@ -1959,7 +1972,8 @@ class Pile:
             cardinal = lambda p: any(ecart(p[0], x) < 1 for x in (0.0, 90.0, 180.0, 270.0))
             valides = [ens for ens in ensembles if all(all(gg in permis for gg in occ[B.accrocher(e, b)[0]]) for p in ens for e in p)]
             if valides:
-                pris_ = lambda e: bool(occ[B.accrocher(e, b)[0]])
+                # RG-22 : un trait ou un lien qui touche le cercle sans le traverser n'y prend pas de place
+                pris_ = lambda e: any(not gg.endswith("au bord") for gg in occ[B.accrocher(e, b)[0]])
 
                 # RG-11 (réponse du 22 décembre, 13 h 15 ; les petits rayons d'Embruns) : quatre symboles aux points cardinaux laissent
                 # la place des angles complets sous eux, à leur taille d'origine, comme sur le rayon rouge ; la paire dont les deux
@@ -2390,6 +2404,10 @@ class Pile:
         tout = list(o["r_tout"])
         if n == 1:
             cands = [[90], [270], [0], [180], [135], [45], [225], [315]]
+            if self.arrivee is not None:
+                # une orbite dans une pile elle-même en orbite (l'exil d'Embruns prismatiques) : sur l'axe vertical (RG-08), du
+                # côté opposé à l'arrivée de son propre trait, donc vers le dehors : vers le dedans, elle couvrirait la pile
+                cands = sorted(cands[:2], key=lambda c_: -ecart(c_[0], self.arrivee)) + cands[2:]
         elif n == 2:
             # RG-09 et Q2 : une orbite chargée au nord et au sud, une simple à l'est et à l'ouest ; sinon les diagonales,
             # en gardant la symétrie verticale (une paire : nord-ouest et nord-est), puis les autres places de la base 3
@@ -2419,7 +2437,8 @@ class Pile:
             bs = B.bases_possibles(deja + list(c))
             return B.ORDRE_BASES.index(bs[0]) if bs else 99
         rangs_ = {tuple(c_): i for i, c_ in enumerate(cands)}
-        cands = sorted(cands, key=lambda c_: (n >= 3 and rangs_[tuple(c_)] >= sym_par_taille, rang_base(c_)))
+        if not (n == 1 and self.arrivee is not None):
+            cands = sorted(cands, key=lambda c_: (n >= 3 and rangs_[tuple(c_)] >= sym_par_taille, rang_base(c_)))
         mots = [self.mot_du_trait(x, o) for x in o["membres"]]
 
         def sur_axe(a):
@@ -3083,12 +3102,14 @@ class Pile:
         m = self.m
         r_in, r_out = s.r_base, s.r_out
         papier = r_out + 2.5                    # le liseré autour du cercle visible (une étiquette a ses pièces sous le texte)
+        if s.vide:                              # un cercle vide n'a que ses mots : la bande qui le porte s'interrompt autour d'eux (RT-03 bis)
+            papier = max(papier, s.r_texte)
         m.emit(f'<circle cx="{s.cx:.2f}" cy="{s.cy:.2f}" r="{papier:.2f}" class="paper-f"/>',
                {"t": "papier", "forme": "disque", "cx": s.cx, "cy": s.cy, "r": papier, "quoi": "satellite", "id": s.id})
-        d = self.disposition_peinte(s, s.cx, s.cy, r_in, r_out, r_in - 2.5)
+        d = self.disposition_peinte(s, s.cx, s.cy, r_in, r_out, r_in - s.retrait())
         if s.val.spec:
-            self.emettre_formes(s, s.cx, s.cy, r_in - 2.5)
-        s.peindre_angles(s.cx, s.cy, r_in - 2.5, d)
+            self.emettre_formes(s, s.cx, s.cy, r_in - s.retrait())
+        s.peindre_angles(s.cx, s.cy, r_in - s.retrait(), d)
         self.annotation(s, s.cx, s.cy, r_in, r_out, d)
         m.etendre(s.cx, s.cy, papier)
         # le liseré de papier du satellite a couvert le bout des liens qui le touchent : on rejoint leurs deux bords à son cercle

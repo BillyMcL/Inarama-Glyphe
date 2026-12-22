@@ -79,6 +79,20 @@ def est_petite_pile(c):
     return isinstance(c, dict) and "etages" in c and "noyau" not in c
 
 
+def est_etre_appele(c):
+    """RE-22 (exception du 22 décembre) : la petite pile dont l'être est décrit à l'intérieur du cercle « appel » (ou
+    « animation »). Elle est en orbite même quand elle est seule à son étage : ses anneaux ne sont pas ceux de la pile."""
+    if not est_petite_pile(c):
+        return False
+    for e in liste(c.get("etages")):
+        cs = [x for x in liste(e.get("cercles")) if isinstance(x, dict)] if isinstance(e, dict) else []
+        if len(cs) == 1 and nom_critere(e.get("critere")) == "impact":
+            mots = [T.norm(m) for m in liste(cs[0].get("mots")) if isinstance(m, str)]
+            if mots and mots[0] in ("APPEL", "ANIMATION"):
+                return True
+    return False
+
+
 def verbe_de(n):
     return T.verbe(n.get("verbe")) if isinstance(n, dict) and isinstance(n.get("verbe"), str) else None
 
@@ -118,7 +132,8 @@ def _etages(etages, out, chemin, verbe, parents, sg, complexe=False, porteur=Non
         ch = f"{chemin} › {'anneau' if complexe else 'étage'} {k + 1} ({crit})"
         cercles = [c for c in liste(e.get("cercles")) if isinstance(c, dict)]
         anc = e.get("ancrage")
-        orbite = len(cercles) > 1 or isinstance(anc, dict)
+        orbite = len(cercles) > 1 or isinstance(anc, dict) or (
+            not complexe and len(cercles) == 1 and (est_etre_appele(cercles[0]) or est_medaillon(cercles[0])))      # RE-22 ; RS-09
         if isinstance(anc, dict):
             _cercle(anc, out, f"{ch} › ancrage {_libelle(anc, '')}".rstrip(), crit, "ancrage", verbe, parents, sg, None, id(e))
         for j, c in enumerate(cercles):

@@ -404,6 +404,37 @@
      "id": "rayon-indigo",
      "etages": [
       {
+       "critere": "durée",
+       "cercles": [
+        {
+         "id": "indigo-duree",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         },
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "indigo-fin",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "tantque",
+            "sans",
+            "sursaut"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
        "critere": "impact",
        "cercles": [
         {
@@ -414,24 +445,6 @@
          },
          "mots": [
           "entrave"
-         ],
-         "satellites": [
-          {
-           "type": "simple",
-           "id": "indigo-lutte",
-           "critere": "durée",
-           "valeur": {
-            "sorte": "nombre",
-            "formes": [
-             1
-            ],
-            "operation": "somme"
-           },
-           "mots": [
-            "chaque"
-           ],
-           "unite": "instants"
-          }
          ]
         }
        ]
@@ -465,6 +478,15 @@
             "délai"
            ],
            "unite": "instants"
+          },
+          {
+           "type": "simple",
+           "id": "indigo-pierre",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "nombre"
+           }
           }
          ]
         }
@@ -499,8 +521,8 @@
         {
          "id": "violet-aveuglement",
          "valeur": {
-          "sorte": "degre",
-          "forme": 9
+          "sorte": "plein",
+          "nature": "degre"
          },
          "mots": [
           "aveuglement"
@@ -528,31 +550,44 @@
        "critere": "impact",
        "cercles": [
         {
-         "id": "violet-exil",
-         "valeur": {
-          "sorte": "plein",
-          "nature": "degre"
+         "id": "exil",
+         "noyau": {
+          "verbe": "bannir"
          },
-         "mots": [
-          "exil",
-          "plan"
-         ],
-         "satellites": [
+         "etages": [
           {
-           "type": "simple",
-           "id": "violet-delai",
-           "critere": "durée",
-           "valeur": {
-            "sorte": "nombre",
-            "formes": [
-             1
-            ],
-            "operation": "somme"
-           },
-           "mots": [
-            "délai"
-           ],
-           "unite": "instants"
+           "critere": "impact",
+           "cercles": [
+            {
+             "id": "violet-exil",
+             "valeur": {
+              "sorte": "plein",
+              "nature": "degre"
+             },
+             "mots": [
+              "exil",
+              "plan"
+             ],
+             "satellites": [
+              {
+               "type": "simple",
+               "id": "violet-delai",
+               "critere": "durée",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 1
+                ],
+                "operation": "somme"
+               },
+               "mots": [
+                "délai"
+               ],
+               "unite": "instants"
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -638,7 +673,7 @@
   }
  ],
  "source": "Prismatic Spray. Level 7, evocation. Casting time: 1 action. Range: Self. Components: V, S. Duration: Instantaneous. Concentration: no. Eight multicolored rays of light flash from your hand. Each ray is a different color and has a different power and purpose. Each creature in a 60-foot cone must make a dexterity saving throw. For each target, roll a d8 to determine which color ray affects it. 1. Red. The target takes 10d6 fire damage on a failed save, or half as much damage on a successful one. 2. Orange. The target takes 10d6 acid damage on a failed save, or half as much damage on a successful one. 3. Yellow. The target takes 10d6 lightning damage on a failed save, or half as much damage on a successful one. 4. Green. The target takes 10d6 poison damage on a failed save, or half as much damage on a successful one. 5. Blue. The target takes 10d6 cold damage on a failed save, or half as much damage on a successful one. 6. Indigo. On a failed save, the target is restrained. It must then make a constitution saving throw at the end of each of its turns. If it successfully saves three times, the spell ends. If it fails its save three times, it permanently turns to stone and is subjected to the petrified condition. The successes and failures don't need to be consecutive; keep track of both until the target collects three of a kind. 7. Violet. On a failed save, the target is blinded. It must then make a wisdom saving throw at the start of your next turn. A successful save ends the blindness. If it fails that save, the creature is transported to another plane of existence of the GM's choosing and is no longer blinded. (Typically, a creature that is on a plane that isn't its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes.) 8. Special. The target is struck by two rays. Roll twice more, rerolling any 8.",
- "ressenti": "De la main du lanceur jaillit un éventail de rayons de lumière de toutes les couleurs, sur dix-huit mètres devant lui. Chaque être pris dans le cône est frappé par un rayon, sans que personne choisisse lequel : le rouge le brûle, l'orange le ronge, le jaune le foudroie, le vert l'empoisonne, le bleu le glace, et il en garde au moins la moitié même s'il s'en défend ; l'indigo l'entrave, et s'il ne parvient pas à s'en arracher, le change en pierre pour toujours ; le violet l'aveugle un instant, puis le jette hors de ce monde, sur un autre plan.",
+ "ressenti": "De la main du lanceur jaillit un éventail de rayons de lumière de toutes les couleurs, sur dix-huit mètres devant lui. Chaque être pris dans le cône est frappé par un rayon, sans que personne choisisse lequel : le rouge le brûle, l'orange le ronge, le jaune le foudroie, le vert l'empoisonne, le bleu le glace, et il en garde au moins la moitié même s'il s'en défend ; l'indigo l'entrave tant qu'il ne s'en est pas arraché et, s'il n'y parvient pas, le change en pierre pour toujours ; le violet l'aveugle un instant puis, s'il n'y résiste pas, le jette hors de ce monde, sur un autre plan.",
  "clauses": [
   {
    "n": 1,
@@ -778,6 +813,7 @@
    "cercles": [
     "rayon-indigo",
     "indigo-entrave",
+    "indigo-duree",
     "indigo-cosmetique"
    ],
    "jeu": "restrained"
@@ -785,28 +821,29 @@
   {
    "n": 13,
    "texte": "À chaque instant, l'être entravé lutte contre l'entrave.",
-   "devenir": "écrite",
-   "cercles": [
-    "indigo-lutte"
-   ],
+   "devenir": "non écrite",
+   "regle": "RE-04",
    "jeu": "constitution saving throw at the end of each of its turns"
   },
   {
    "n": 14,
-   "texte": "S'il l'emporte trois fois, il est délivré et le sort prend fin.",
-   "devenir": "non écrite",
-   "regle": "RE-06",
-   "jeu": "If it successfully saves three times, the spell ends"
+   "texte": "S'il s'en arrache, il est délivré et le sort prend fin pour lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "indigo-fin"
+   ],
+   "jeu": "If it successfully saves three times, the spell ends (le compte de trois est du règlement de jeu : clause 16)"
   },
   {
    "n": 15,
-   "texte": "S'il cède trois fois, il est changé en pierre, pour toujours ; cela ne peut venir qu'au bout de trois instants au moins.",
+   "texte": "S'il n'y parvient pas, il est changé en pierre, pour toujours ; cela vient trois instants plus tard.",
    "devenir": "écrite",
    "cercles": [
     "indigo-petrification",
-    "indigo-delai"
+    "indigo-delai",
+    "indigo-pierre"
    ],
-   "jeu": "If it fails its save three times, it permanently turns to stone (petrified)"
+   "jeu": "If it fails its save three times, it permanently turns to stone (petrified) (trois échecs : trois instants au plus tôt ; le glyphe écrit le délai le plus court)"
   },
   {
    "n": 16,
@@ -829,16 +866,17 @@
   },
   {
    "n": 18,
-   "texte": "L'être aveuglé fait alors un jet de sauvegarde de Sagesse ; s'il le réussit, il recouvre la vue.",
+   "texte": "L'être aveuglé peut encore se défendre d'être jeté hors de ce monde (jet de sauvegarde de Sagesse).",
    "devenir": "non écrite",
    "regle": "NE-31",
-   "jeu": "wisdom saving throw ; a successful save ends the blindness"
+   "jeu": "wisdom saving throw ; a successful save ends the blindness (la fin de l'aveuglement est écrite : sa Durée)"
   },
   {
    "n": 19,
-   "texte": "S'il échoue, il est jeté sur un autre plan, un instant plus tard, et n'est plus aveugle.",
+   "texte": "S'il n'y résiste pas, il est jeté sur un autre plan, un instant plus tard, et n'est plus aveugle.",
    "devenir": "écrite",
    "cercles": [
+    "exil",
     "violet-exil",
     "violet-delai",
     "violet-aveuglement-duree"

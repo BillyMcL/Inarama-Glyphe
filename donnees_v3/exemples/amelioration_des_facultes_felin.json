@@ -95,12 +95,17 @@
     {
      "id": "matiere",
      "valeur": {
-      "sorte": "attente"
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
      },
      "mots": [
       "poil",
       "plume"
-     ]
+     ],
+     "unite": "cuivre"
     }
    ]
   },
@@ -123,8 +128,7 @@
     {
      "id": "felin",
      "noyau": {
-      "verbe": "stabiliser",
-      "a_trier": true
+      "verbe": "stabiliser"
      },
      "etages": [
       {
@@ -180,7 +184,7 @@
   }
  ],
  "source": "Enhance Ability. Level 2, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (Fur or a feather from a beast.). Duration: Up to 1 hour. Concentration: yes. You touch a creature and bestow upon it a magical enhancement. Choose one of the following effects; the target gains that effect until the spell ends. Bear's Endurance. The target has advantage on constitution checks. It also gains 2d6 temporary hit points, which are lost when the spell ends. Bull's Strength. The target has advantage on strength checks, and his or her carrying capacity doubles. Cat's Grace. The target has advantage on dexterity checks. It also doesn't take damage from falling 20 feet or less if it isn't incapacitated. Eagle's Splendor. The target has advantage on Charisma checks. Fox's Cunning. The target has advantage on intelligence checks. Owl's Wisdom. The target has advantage on wisdom checks. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd.",
- "ressenti": "Le lanceur touche un allié et l'emplit de la souplesse du félin : ses gestes deviennent plus sûrs, et une chute qui l'aurait blessé ne lui fait plus de mal.",
+ "ressenti": "Le lanceur touche un allié et l'emplit, pour une heure au plus, de la souplesse du félin : ses gestes deviennent plus sûrs, et une chute de six mètres ou moins ne lui fait plus de mal.",
  "clauses": [
   {
    "n": 1,
@@ -194,7 +198,7 @@
   },
   {
    "n": 2,
-   "texte": "Il choisit l'un des six effets ; l'être le garde jusqu'à la fin du sort.",
+   "texte": "Le lanceur choisit l'un des six effets.",
    "devenir": "non écrite",
    "regle": "RS-16"
   },
@@ -234,7 +238,7 @@
   },
   {
    "n": 7,
-   "texte": "Le sort dure une heure, tant que le lanceur se concentre.",
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
    "devenir": "écrite",
    "cercles": [
     "duree",
@@ -285,9 +289,11 @@
   {
    "n": 13,
    "texte": "Ce que vaut le poil ou la plume.",
-   "devenir": "manque",
-   "manque": "prix à chercher : la liste d'équipement du SRD 5.1 (dnd5eapi.co, lue le 21 décembre 2026) n'a ni « fur » ni « feather » (RC-30)",
-   "jeu": "Fur or a feather from a beast"
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "Fur or a feather from a beast : aucun prix dans la source ni dans la liste d'équipement du SRD 5.1 ; valeur de référence, 1 cuivre (RC-30) ; 1 pièce de cuivre est le prix des plus petits objets de cette liste (chandelle, craie)"
   }
  ]
 }

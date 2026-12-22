@@ -2,7 +2,7 @@
  "format": "glyphe-essai-2",
  "sort": "Armure de mage",
  "jeu": "5e",
- "forme": "Forme arcane",
+ "forme": "Sur soi",
  "noyau": {
   "verbe": "créer"
  },
@@ -15,7 +15,7 @@
      "valeur": {
       "sorte": "barrieres",
       "formes": [
-       2
+       1
       ]
      },
      "mots": [
@@ -30,13 +30,9 @@
     {
      "id": "localisation",
      "valeur": {
-      "sorte": "nombre",
-      "formes": [
-       2
-      ],
-      "operation": "somme"
-     },
-     "unite": "mètres"
+      "sorte": "vide",
+      "nature": "nombre"
+     }
     }
    ]
   },
@@ -53,26 +49,7 @@
       ],
       "operation": "somme"
      },
-     "unite": "heures",
-     "satellites": [
-      {
-       "type": "simple",
-       "id": "fin",
-       "critere": "condition",
-       "valeur": {
-        "sorte": "nombre",
-        "formes": [
-         1
-        ],
-        "operation": "somme"
-       },
-       "mots": [
-        "tantque",
-        "sans",
-        "armure"
-       ]
-      }
-     ]
+     "unite": "heures"
     }
    ]
   },
@@ -116,11 +93,16 @@
     {
      "id": "matiere",
      "valeur": {
-      "sorte": "attente"
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
      },
      "mots": [
       "cuir"
-     ]
+     ],
+     "unite": "cuivre"
     }
    ]
   },
@@ -130,8 +112,11 @@
     {
      "id": "seuil",
      "valeur": {
-      "sorte": "degre",
-      "forme": 2
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
      },
      "mots": [
       "seuil"
@@ -156,24 +141,26 @@
   }
  ],
  "source": "Mage Armor. Level 1, abjuration. Casting time: 1 action. Range: Touch. Components: V, S, M (A piece of cured leather.). Duration: 8 hours. You touch a willing creature who isn't wearing armor, and a protective magical force surrounds it until the spell ends. The target's base AC becomes 13 + its Dexterity modifier. The spell ends if the target dons armor or if you dismiss the spell as an action.",
- "ressenti": "Le lanceur touche un allié qui ne porte pas d'armure. Une force magique l'enveloppe et détourne les coups mieux que sa seule peau, sans gêner son agilité, qui continue de le défendre. Elle tient huit heures, et se défait dès qu'il revêt une armure.",
+ "ressenti": "Le lanceur, qui ne porte pas d'armure, s'entoure d'une force magique. Elle l'enveloppe et détourne les coups mieux que sa seule peau, sans gêner son agilité, qui continue de le défendre. Elle tient huit heures, et se défait dès qu'il revêt une armure.",
  "clauses": [
   {
    "n": 1,
-   "texte": "Le lanceur touche un être.",
+   "texte": "Le lanceur touche un être : ici, lui-même.",
    "devenir": "écrite",
    "cercles": [
     "cible",
     "localisation"
    ],
-   "jeu": "Touch"
+   "jeu": "Touch ; sur soi, le sort reste sur le lanceur (RC-17)"
   },
   {
    "n": 2,
    "texte": "L'être doit le vouloir.",
-   "devenir": "non écrite",
-   "regle": "RN-03",
-   "jeu": "willing creature"
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "willing creature ; sur soi, la Cible 1 le dit déjà : le lanceur veut son propre sort (RC-11 bis)"
   },
   {
    "n": 3,
@@ -190,9 +177,10 @@
    "devenir": "écrite",
    "cercles": [
     "cible",
-    "seuil"
+    "seuil",
+    "duree"
    ],
-   "jeu": "base AC becomes 13 (10 + 3) ; seuil 2 = moitié de 3 arrondie au-dessus (charte DG-11, DG-28, DG-29)"
+   "jeu": "base AC becomes 13 (10 + 3) ; seuil 2 = moitié de 3 arrondie au-dessus (charte DG-11, DG-28, DG-29), en attente du barème"
   },
   {
    "n": 5,
@@ -217,15 +205,15 @@
    "texte": "Le sort prend fin si l'être revêt une armure.",
    "devenir": "écrite",
    "cercles": [
-    "fin"
+    "condition"
    ],
-   "jeu": "The spell ends if the target dons armor"
+   "jeu": "The spell ends if the target dons armor ; une condition non respectée annule le sort (RC-25)"
   },
   {
    "n": 8,
    "texte": "Le lanceur peut aussi y mettre fin quand il le veut.",
-   "devenir": "manque",
-   "manque": "aucune règle ne dit si la fin du sort au gré du lanceur s'écrit (RE-04 ne parle que de la résistance) ; si elle s'écrit, aucun mot n'est choisi pour elle",
+   "devenir": "non écrite",
+   "regle": "RE-04",
    "jeu": "or if you dismiss the spell as an action"
   },
   {
@@ -256,9 +244,11 @@
   {
    "n": 12,
    "texte": "Ce que vaut le morceau de cuir.",
-   "devenir": "manque",
-   "manque": "prix à chercher : la liste d'équipement du SRD 5.1 (dnd5eapi.co, lue le 21 décembre 2026) n'a pas de « cured leather » (RC-30)",
-   "jeu": "A piece of cured leather"
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "A piece of cured leather : aucun prix dans la source ni dans la liste d'équipement du SRD 5.1 ; valeur de référence, 1 cuivre (RC-30) ; 1 pièce de cuivre est le prix des plus petits objets de cette liste (chandelle, craie)"
   },
   {
    "n": 13,
@@ -268,6 +258,13 @@
     "incantation"
    ],
    "jeu": "1 action = 2 secondes (charte NB-54)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur peut aussi poser le sort sur un autre être.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "You touch a willing creature"
   }
  ]
 }

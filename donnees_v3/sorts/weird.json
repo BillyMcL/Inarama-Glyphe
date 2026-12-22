@@ -211,8 +211,8 @@
       "ancienne": {
        "sorte": "nombre",
        "formes": [
-        9,
-        1
+        5,
+        5
        ],
        "operation": "somme"
       }
@@ -238,6 +238,7 @@
    "texte": "Sont touchés tous les êtres d'une sphère de 9 m de rayon, soit 18 m de diamètre.",
    "devenir": "écrite",
    "cercles": [
+    "cible",
     "forme",
     "forme-proportion",
     "ampleur"
@@ -265,7 +266,8 @@
    "texte": "S'il échoue, il est saisi d'effroi pendant toute la durée du sort : ses pires cauchemars lui apparaissent comme une menace implacable.",
    "devenir": "écrite",
    "cercles": [
-    "effroi"
+    "effroi",
+    "duree"
    ],
    "jeu": "On a failed save, a creature becomes frightened for the duration. The illusion calls on the creature's deepest fears, manifesting its worst nightmares as an implacable threat."
   },
@@ -282,6 +284,13 @@
   },
   {
    "n": 7,
+   "texte": "À chacun de ses tours, il peut de nouveau lutter pour s'en défendre.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "At the start of each of the frightened creature's turns, it must succeed on a wisdom saving throw"
+  },
+  {
+   "n": 8,
    "texte": "S'il s'en défend, le sort prend fin pour lui.",
    "devenir": "écrite",
    "cercles": [
@@ -290,7 +299,7 @@
    "jeu": "On a successful save, the spell ends for that creature"
   },
   {
-   "n": 8,
+   "n": 9,
    "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
    "devenir": "écrite",
    "cercles": [
@@ -300,7 +309,7 @@
    "jeu": "Duration: Up to 1 minute ; Concentration: yes"
   },
   {
-   "n": 9,
+   "n": 10,
    "texte": "Le lanceur prononce des paroles.",
    "devenir": "écrite",
    "cercles": [
@@ -309,14 +318,14 @@
    "jeu": "Components: V"
   },
   {
-   "n": 10,
+   "n": 11,
    "texte": "Le lanceur fait un geste.",
    "devenir": "non écrite",
    "regle": "NE-01",
    "jeu": "Components: S"
   },
   {
-   "n": 11,
+   "n": 12,
    "texte": "Le sort se lance le temps d'une action.",
    "devenir": "écrite",
    "cercles": [

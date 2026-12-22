@@ -26,17 +26,17 @@ def E(x):
     return html.escape(str(x), quote=False)
 
 
-MONTRE = {   # la consigne de l'étape 3 : une mécanique par sort
+MONTRE = {   # la consigne de l'étape 3 : une mécanique par sort (à jour des réponses du 22 décembre, 16 h 35)
     "inflict-wounds": "la pile seule",
     "fireball": "une zone, un symbole d'élément, « assuré »",
-    "mage-armor": "la fin du sort sur la Durée",
-    "weird": "une orbite, des satellites",
+    "mage-armor": "un sort sur soi, deux conditions",
+    "weird": "une orbite, des satellites, la fin du sort sur la Durée",
     "detect-thoughts": "l'ancrage et le lien « choix »",
-    "find-steed": "le satellite complexe",
-    "finger-of-death": "le médaillon avec son Noyau",
+    "find-steed": "l'être décrit à l'intérieur du cercle « appel »",
+    "finger-of-death": "le médaillon avec son Noyau, le satellite complexe",
     "heroes-feast": "le sous-glyphe",
     "control-weather": "le pas, les bornes",
-    "prismatic-spray": "le lien « hasard », sept orbites",
+    "prismatic-spray": "le lien « hasard », sept orbites, un rayon sous un autre verbe",
 }
 
 
@@ -64,7 +64,7 @@ def decrire(v):
         return f"de {decrire(v.get('plancher'))} (plancher) à {decrire(v.get('plafond'))} (plafond)"
     if s == "attente":
         return (f"en attente (aujourd'hui : {decrire(v['ancienne'])})" if isinstance(v.get("ancienne"), dict)
-                else "en attente, sans valeur (prix à chercher)")
+                else "en attente du barème, sans valeur d'aujourd'hui (aucune forme tracée)")
     if s == "barrieres":
         f = v.get("formes")
         return f if isinstance(f, str) else " + ".join(map(str, f)) if isinstance(f, list) else "?"
@@ -304,19 +304,36 @@ def page(cle, nom, montre, glyphes, res, sortie):
     par = {}
     for d in e.get("doutes", []):
         par.setdefault(d.get("sorte"), []).append(d)
+    if e.get("changements"):
+        out.append(f"<h2>Ce que la reprise a changé ({len(e['changements'])})</h2><table><tr><th>où</th><th>avant</th><th>après</th><th>décision</th></tr>"
+                   + "".join(f"<tr><td>{E(c.get('ou'))}</td><td>{E(c.get('avant'))}</td><td>{E(c.get('apres'))}</td><td>{E(c.get('decision'))}</td></tr>"
+                             for c in e["changements"]) + "</table>")
+    if e.get("contradictions"):
+        out.append(f"<h2>Une décision contre une règle ou la source ({len(e['contradictions'])})</h2><ul>" + "".join(
+            f"<li><b>{E(c.get('decision'))}</b> contre <b>{E(c.get('contredit'))}</b> : {E(c.get('texte'))} <i>Proposition : {E(c.get('proposition'))}</i></li>"
+            for c in e["contradictions"]) + "</ul>")
     out.append(f"<h2>Les doutes de l'écrivain ({len(e.get('doutes', []))})</h2>")
     for sorte, ds in par.items():
         out.append(f"<h3>{E(sorte)} ({len(ds)})</h3><ul>" + "".join(
-            f"<li><b>clause {E(d.get('clause'))} :</b> {E(d.get('texte'))}</li>" for d in ds) + "</ul>")
-    out.append(f"<h2>Le relecteur ({len(r.get('doutes', []))} points classés)</h2>"
+            f"<li><b>clause {E(d.get('clause'))} :</b> {E(d.get('texte'))}"
+            + (f" <i>Proposition : {E(d['proposition'])}</i>" if d.get("proposition") else "") + "</li>" for d in ds) + "</ul>")
+    corriges = [d for d in r.get("doutes", []) if d.get("suite")]
+    out.append(f"<h2>Le relecteur ({len(r.get('doutes', []))} points classés, dont {len(corriges)} corrigés depuis)</h2>"
                "<p class='ref'>Il n'a reçu que la source et le glyphe, sans le raisonnement de l'écrivain. Il ne corrige rien.</p>")
+    if corriges:
+        out.append(f"<h3>Corrigés depuis ({len(corriges)})</h3><ul>" + "".join(
+            f"<li><b>{E(d.get('ou'))}</b> : {E(d.get('texte'))} <i>Correction : {E(d['suite'])}</i></li>" for d in corriges) + "</ul>")
     for cl in ("erreur certaine", "erreur possible", "manque", QUESTION):
-        ds = [d for d in r.get("doutes", []) if d.get("classe") == cl]
+        ds = [d for d in r.get("doutes", []) if d.get("classe") == cl and not d.get("suite")]
         if ds:
             out.append(f"<h3>{E(cl)} ({len(ds)})</h3><ul>" + "".join(
                 f"<li><b>{E(d.get('ou'))}</b> — <i>{E(d.get('faute_connue'))}</i> : {E(d.get('texte'))}</li>" for d in ds) + "</ul>")
     out.append("<details><summary>Ce que dit le glyphe, lu à rebours</summary><div style='white-space:pre-wrap'>"
                + E(r.get("lecture_a_rebours", "")) + "</div></details>")
+    if r.get("decisions"):
+        out.append("<details><summary>Les décisions de l'utilisateur, relues dans le glyphe</summary><table><tr><th>décision</th><th>respectée</th>"
+                   "<th>remarque</th></tr>" + "".join(f"<tr><td>{E(c.get('decision'))}</td><td>{E(c.get('respectee'))}</td><td>{E(c.get('texte'))}</td></tr>"
+                                                      for c in r["decisions"]) + "</table></details>")
     comp = "".join(f"<tr><td>{E(c.get('source'))}</td><td>{E(c.get('glyphe'))}</td><td>{E(c.get('accord'))}</td></tr>"
                    for c in r.get("comparaison", []))
     out.append("<details><summary>Comparaison avec la source, clause par clause</summary><table><tr><th>source</th>"
@@ -330,18 +347,18 @@ def index(sortie, ordre, noms, bilans, res):
     lignes = []
     for cle in ordre:
         e, r = (res.get(cle) or {}).get("ecrivain") or {}, (res.get(cle) or {}).get("relecteur") or {}
-        cnt = Counter(d.get("classe") for d in r.get("doutes", []))
+        cnt = Counter(d.get("classe") for d in r.get("doutes", []) if not d.get("suite"))
         b = bilans.get(cle, [])
         lignes.append(f"<tr><td><a href='{E(cle)}.html'>{E(noms.get(cle))}</a></td><td>{E(MONTRE.get(cle))}</td><td>{len(b)}</td>"
                       f"<td>{'oui' if b and all(x['refus'] == 0 for x in b) else 'non'}</td><td>{sum(len(x['moteur']) for x in b)}</td>"
                       f"<td>{sum(len(x['dessin_sans']) for x in b)} / {sum(len(x['dessin_avec']) for x in b)}</td>"
                       f"<td>{len(e.get('doutes', []))}</td><td>{cnt.get('erreur certaine', 0)}</td><td>{cnt.get('erreur possible', 0)}</td>"
                       f"<td>{cnt.get('manque', 0)}</td><td>{cnt.get(QUESTION, 0)}</td></tr>")
-    html_ = (TETE.format(titre="Refonte du moteur : les planches de l'étape 3")
-             + "<h1>Refonte du moteur : les planches de l'étape 3</h1><p>Écriture déclarée, nouveau moteur, quatrième tour de correction du "
-               "dessin (22 décembre). À lire en premier : <code>refonte_moteur\\correction_dessin_4.md</code> ; les questions d'encodage "
-               "attendent dans <code>refonte_moteur\\rapport.md</code>.</p><table><tr><th>sort</th><th>ce qu'il montre</th><th>formes</th><th>dessiné</th>"
-               "<th>constats du moteur</th><th>contrôle du dessin (sans explication / expliquées)</th><th>doutes de l'écrivain</th><th>erreurs certaines</th><th>erreurs possibles</th><th>manques</th>"
+    html_ = (TETE.format(titre="Refonte du moteur : les planches des dix sorts")
+             + "<h1>Refonte du moteur : les planches des dix sorts</h1><p>Écriture déclarée, nouveau moteur. Les dix sorts sont repris selon les "
+               "réponses de l'utilisateur du 22 décembre (16 h 35). À lire en premier : <code>refonte_moteur\\encodage_dix_sorts.md</code>.</p><table><tr><th>sort</th><th>ce qu'il montre</th><th>formes</th><th>dessiné</th>"
+               "<th>constats du moteur</th><th>contrôle du dessin (sans explication / expliquées)</th><th>doutes de l'écrivain</th>"
+               "<th>erreurs certaines qui restent</th><th>erreurs possibles qui restent</th><th>manques qui restent</th>"
                "<th>questions</th></tr>" + "".join(lignes) + "</table></div></body></html>")
     open(os.path.join(sortie, "index.html"), "w", encoding="utf-8").write(html_)
 

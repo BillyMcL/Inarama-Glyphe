@@ -3,29 +3,216 @@
  "sort": "Blessure",
  "jeu": "5e",
  "forme": "Forme arcane",
- "_forme": "Une seule forme d'Arcane : les formes ténébreuse et lumineuse d'aujourd'hui ne diffèrent que par le symbole de face, retiré sur ce sort par choix de Baptiste (RX-05 ; archive § 26, 21 décembre, 0 h 15).",
- "noyau": {"verbe": "détruire"},
+ "_forme": "Une seule forme d'Arcane, celle de la source : le symbole de face ténébreux est revenu sur l'Impact (RX-05, correction du 22 décembre). La forme lumineuse d'aujourd'hui n'en diffère que par le symbole de face ; elle n'a pas d'appui dans la source, qui ne dit que « necrotic » : elle n'est pas reprise, et reste en doute (charte SY-16).",
+ "noyau": {
+  "verbe": "détruire"
+ },
  "etages": [
-  {"critere": "cible", "cercles": [{"id": "cible", "valeur": {"sorte": "barrieres", "formes": [3]}}]},
-  {"critere": "localisation", "cercles": [{"id": "localisation", "valeur": {"sorte": "nombre", "formes": [2], "operation": "somme"}, "unite": "mètres"}]},
-  {"critere": "durée", "cercles": [{"id": "duree", "valeur": {"sorte": "vide", "nature": "nombre"}}]},
-  {"critere": "condition", "cercles": [{"id": "condition", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["parole"]}]},
-  {"critere": "composante", "cercles": [{"id": "incantation", "valeur": {"sorte": "nombre", "formes": [2], "operation": "somme"}, "mots": ["incantation"], "unite": "secondes"}]},
-  {"critere": "impact", "cercles": [{"id": "impact", "valeur": {"sorte": "nombre", "formes": [9, 5, 3], "operation": "somme"}}]},
-  {"critere": "interaction", "cercles": [{"id": "interaction", "valeur": {"sorte": "attente", "ancienne": {"sorte": "degre", "forme": 2}}}]}
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "impact",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5,
+       3
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
  ],
  "source": "Inflict Wounds. Level 1, necromancy. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Instantaneous. Make a melee spell attack against a creature you can reach. On a hit, the target takes 3d10 necrotic damage. At Higher Levels: When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d10 for each slot level above 1st.",
- "ressenti": "Le lanceur prononce quelques mots et tend la main vers un être qui se tient tout près de lui. S'il le touche, la force même du sort ouvre aussitôt une plaie dans son corps, sans flamme, sans froid, sans autre nature que la destruction. L'être peut esquiver ou écarter la main ; alors il n'arrive rien.",
+ "ressenti": "Le lanceur prononce quelques mots et tend la main vers un être qui se tient tout près de lui. S'il le touche, une force de mort passe aussitôt dans son corps et le blesse. L'être peut esquiver ou écarter la main ; alors il n'arrive rien.",
  "clauses": [
-  {"n": 1, "texte": "Le sort vise un être qui n'est pas le lanceur, un adversaire.", "devenir": "écrite", "cercles": ["cible"], "jeu": "a creature (Cible 3 : un ennemi, charte C-01)"},
-  {"n": 2, "texte": "L'être doit être à portée de main : le lanceur le touche.", "devenir": "écrite", "cercles": ["localisation"], "jeu": "Range: Touch ; a creature you can reach (2 m : le contact, charte L-02, RF-07)"},
-  {"n": 3, "texte": "L'être peut esquiver ou écarter la main ; s'il le fait, il n'est pas blessé.", "devenir": "non écrite", "regle": "I-39", "jeu": "melee spell attack ; on a hit (une attaque est ce qui évite l'effet : pas d'« imparable », RA-16)"},
-  {"n": 4, "texte": "L'être touché est blessé, par la force même du sort.", "devenir": "écrite", "cercles": ["impact"], "jeu": "3d10 : moyenne 16,5, arrondie à 17 (charte NB-17, NB-18) ; tracé 9 + 5 + 3 ; blessure sans mot (RC-37)"},
-  {"n": 5, "texte": "La blessure est nécrotique.", "devenir": "non écrite", "regle": "RX-05", "jeu": "necrotic (le symbole de face ténébreux est retiré sur ce sort par choix de Baptiste)"},
-  {"n": 6, "texte": "Le coup est instantané.", "devenir": "écrite", "cercles": ["duree"], "jeu": "Duration: Instantaneous (Durée vide, RC-20)"},
-  {"n": 7, "texte": "Le lanceur prononce des paroles.", "devenir": "écrite", "cercles": ["condition"], "jeu": "V (Condition 1 « parole », RC-25)"},
-  {"n": 8, "texte": "Le lanceur fait un geste.", "devenir": "non écrite", "regle": "NE-01", "jeu": "S (le glyphe tracé est le geste)"},
-  {"n": 9, "texte": "Le sort se lance le temps d'une action.", "devenir": "écrite", "cercles": ["incantation"], "jeu": "Casting time: 1 action = 2 secondes (charte NB-54 ; Composante « incantation », RC-28)"},
-  {"n": 10, "texte": "Lancé plus fort, le sort blesse davantage.", "devenir": "non écrite", "regle": "RN-09", "jeu": "At Higher Levels : +1d10 par niveau d'emplacement"}
+  {
+   "n": 1,
+   "texte": "Le sort vise un être qui n'est pas le lanceur, un adversaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a creature (Cible 3 : un ennemi, charte C-01)"
+  },
+  {
+   "n": 2,
+   "texte": "L'être doit être à portée de main : le lanceur le touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Touch ; a creature you can reach (2 m : le contact, charte L-02, RF-07)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être peut esquiver ou écarter la main ; s'il le fait, il n'est pas blessé.",
+   "devenir": "écrite",
+   "cercles": [
+    "impact"
+   ],
+   "jeu": "melee spell attack ; on a hit (l'Impact ne porte ni « assuré » ni « imparable » : on peut résister à l'effet, RA-16 ; une attaque est ce qui évite l'effet, charte I-39)"
+  },
+  {
+   "n": 4,
+   "texte": "L'être touché est blessé.",
+   "devenir": "écrite",
+   "cercles": [
+    "impact"
+   ],
+   "jeu": "3d10 : moyenne 16,5, arrondie à 17 (charte NB-17, NB-18) ; tracé 9 + 5 + 3 ; pas de mot : la nature de la blessure est dite par le symbole (clause 5)"
+  },
+  {
+   "n": 5,
+   "texte": "La blessure est nécrotique.",
+   "devenir": "écrite",
+   "cercles": [
+    "impact"
+   ],
+   "jeu": "necrotic (symbole de face ténébreux sur l'Impact, RX-05 ; charte I-55, I-57)"
+  },
+  {
+   "n": 6,
+   "texte": "Le coup est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition 1 « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action = 2 secondes (charte NB-54 ; Composante « incantation », RC-28)"
+  },
+  {
+   "n": 10,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "At Higher Levels : +1d10 par niveau d'emplacement"
+  }
  ]
 }

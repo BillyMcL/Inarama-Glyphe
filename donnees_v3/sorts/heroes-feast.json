@@ -3,86 +3,537 @@
  "sort": "Festin des héros",
  "jeu": "5e",
  "forme": "Forme arcane",
- "noyau": {"verbe": "créer"},
+ "noyau": {
+  "verbe": "créer"
+ },
  "etages": [
-  {"critere": "localisation", "cercles": [
-   {"id": "localisation", "valeur": {"sorte": "nombre", "formes": [9], "operation": "somme"}, "unite": "mètres"}
-  ]},
-  {"critere": "durée", "cercles": [
-   {"id": "duree", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "unite": "heures"}
-  ]},
-  {"critere": "condition", "cercles": [
-   {"id": "condition", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["parole"]}
-  ]},
-  {"critere": "impact", "cercles": [
-   {"id": "creation", "valeur": {"sorte": "plein", "nature": "degre"}, "mots": ["création", "festin"]}
-  ]},
-  {"critere": "composante", "cercles": [
-   {"id": "matiere", "valeur": {"sorte": "nombre", "formes": [5, 5, 4], "operation": "produit"}, "mots": ["gemme", "consommé"], "unite": "platine"},
-   {"id": "incantation", "valeur": {"sorte": "nombre", "formes": [5, 5], "operation": "somme"}, "mots": ["incantation"], "unite": "minutes"}
-  ]},
-  {"critere": "interaction", "cercles": [
-   {"id": "interaction", "valeur": {"sorte": "attente", "ancienne": {"sorte": "degre", "forme": 7}}}
-  ]},
-  {"critere": "cosmétique", "cercles": [
-   {"id": "cosmetique", "valeur": {"sorte": "nombre", "formes": [3], "operation": "somme"}, "mots": ["festin"]}
-  ]}
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "creation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "festin"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "festin-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "heures"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "gemme",
+      "consommé"
+     ],
+     "unite": "platine"
+    },
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "festin"
+     ]
+    }
+   ]
+  }
  ],
  "sous_glyphes": [
-  {"id": "bienfaits", "lien": {"de": "creation", "mot": "réserve"}, "glyphe": {
-   "noyau": {"verbe": "amplifier", "a_trier": true},
-   "etages": [
-    {"critere": "cible", "cercles": [
-     {"id": "convives", "valeur": {"sorte": "barrieres", "formes": [2]}, "satellites": [
-      {"type": "simple", "id": "convives-nombre", "critere": "quantité", "valeur": {"sorte": "nombre", "formes": [9, 4], "operation": "somme"}}
-     ]}
-    ]},
-    {"critere": "durée", "cercles": [
-     {"id": "duree-bienfaits", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "unite": "jours"}
-    ]},
-    {"critere": "condition", "cercles": [
-     {"id": "declencheur", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "mots": ["déclencheur", "festin"], "satellites": [
-      {"type": "simple", "id": "declencheur-repas", "critere": "durée", "valeur": {"sorte": "nombre", "formes": [1], "operation": "somme"}, "unite": "heures"}
-     ]}
-    ]},
-    {"critere": "impact", "cercles": [
-     {"id": "vigueur", "valeur": {"sorte": "attente", "ancienne": {"sorte": "degre", "forme": 2}}, "mots": ["vigueur"], "satellites": [
-      {"type": "simple", "id": "vigueur-volonte", "critere": "cible", "valeur": {"sorte": "barrieres", "formes": [2]}, "mots": ["volonté"]}
-     ]},
-     {"id": "vie", "valeur": {"sorte": "nombre", "formes": [9, 2], "operation": "somme"}, "mots": ["vie", "espérance"]},
-     {"id": "immunite", "valeur": {"sorte": "plein", "nature": "degre"}, "mots": ["immunité", "poison", "peur"]},
-     {"id": "purification", "noyau": {"verbe": "purifier"}, "etages": [
-      {"critere": "durée", "cercles": [
-       {"id": "purification-duree", "valeur": {"sorte": "vide", "nature": "nombre"}}
-      ]},
-      {"critere": "impact", "cercles": [
-       {"id": "guerison", "valeur": {"sorte": "plein", "nature": "degre"}, "mots": ["maladie", "poison"]}
-      ]}
-     ]}
-    ]}
-   ]
-  }}
+  {
+   "id": "bienfaits",
+   "lien": {
+    "de": "creation",
+    "mot": "réserve"
+   },
+   "glyphe": {
+    "noyau": {
+     "verbe": "amplifier"
+    },
+    "etages": [
+     {
+      "critere": "cible",
+      "cercles": [
+       {
+        "id": "convives",
+        "valeur": {
+         "sorte": "barrieres",
+         "formes": [
+          2
+         ]
+        },
+        "satellites": [
+         {
+          "type": "simple",
+          "id": "convives-nombre",
+          "critere": "quantité",
+          "valeur": {
+           "sorte": "nombre",
+           "formes": [
+            9,
+            4
+           ],
+           "operation": "somme"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "critere": "durée",
+      "cercles": [
+       {
+        "id": "duree-bienfaits",
+        "valeur": {
+         "sorte": "nombre",
+         "formes": [
+          1
+         ],
+         "operation": "somme"
+        },
+        "unite": "jours"
+       }
+      ]
+     },
+     {
+      "critere": "condition",
+      "cercles": [
+       {
+        "id": "declencheur",
+        "valeur": {
+         "sorte": "nombre",
+         "formes": [
+          1
+         ],
+         "operation": "somme"
+        },
+        "mots": [
+         "déclencheur",
+         "festin"
+        ],
+        "satellites": [
+         {
+          "type": "simple",
+          "id": "declencheur-repas",
+          "critere": "durée",
+          "valeur": {
+           "sorte": "nombre",
+           "formes": [
+            1
+           ],
+           "operation": "somme"
+          },
+          "mots": [
+           "délai"
+          ],
+          "unite": "heures"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "critere": "impact",
+      "cercles": [
+       {
+        "id": "vigueur",
+        "valeur": {
+         "sorte": "attente",
+         "ancienne": {
+          "sorte": "degre",
+          "forme": 2
+         }
+        },
+        "mots": [
+         "vigueur"
+        ],
+        "satellites": [
+         {
+          "type": "simple",
+          "id": "vigueur-volonte",
+          "critere": "cible",
+          "valeur": {
+           "sorte": "barrieres",
+           "formes": [
+            2
+           ]
+          },
+          "mots": [
+           "volonté"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "vie",
+        "valeur": {
+         "sorte": "nombre",
+         "formes": [
+          9,
+          2
+         ],
+         "operation": "somme"
+        },
+        "mots": [
+         "vie",
+         "espérance"
+        ]
+       },
+       {
+        "id": "immunite",
+        "valeur": {
+         "sorte": "plein",
+         "nature": "degre"
+        },
+        "mots": [
+         "immunité",
+         "poison",
+         "peur"
+        ]
+       },
+       {
+        "id": "guerison",
+        "valeur": {
+         "sorte": "plein",
+         "nature": "degre"
+        },
+        "mots": [
+         "maladie",
+         "poison",
+         "délivrance"
+        ],
+        "satellites": [
+         {
+          "type": "simple",
+          "id": "guerison-duree",
+          "critere": "durée",
+          "valeur": {
+           "sorte": "vide",
+           "nature": "nombre"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
  ],
  "source": "Heroes' Feast. Level 6, conjuration. Casting time: 10 minutes. Range: 30 feet. Components: V, S, M (A gem-encrusted bowl worth at least 1,000gp, which the spell consumes.). Duration: Instantaneous. Concentration: no. You bring forth a great feast, including magnificent food and drink. The feast takes 1 hour to consume and disappears at the end of that time, and the beneficial effects don't set in until this hour is over. Up to twelve other creatures can partake of the feast. A creature that partakes of the feast gains several benefits. The creature is cured of all diseases and poison, becomes immune to poison and being frightened, and makes all wisdom saving throws with advantage. Its hit point maximum also increases by 2d10, and it gains the same number of hit points. These benefits last for 24 hours.",
- "ressenti": "Le lanceur fait paraître, à quelques pas de lui, un grand festin aux mets et aux boissons magnifiques, beau à voir, à sentir et à goûter. Le lanceur et jusqu'à douze convives le partagent pendant une heure, puis il s'efface. Le repas fini, ceux qui en ont mangé sont guéris de leurs maladies et de leurs poisons ; pour un jour, ni poison ni peur n'a de prise sur eux, leur volonté tient mieux, et leurs forces vitales sont plus grandes.",
+ "ressenti": "Le lanceur fait paraître, à quelques pas de lui, un festin aux mets et aux boissons magnifiques, beau à voir, à sentir et à goûter. Le lanceur et jusqu'à douze convives le partagent pendant une heure, puis il s'efface. Le repas fini, ceux qui en ont mangé sont guéris de leurs maladies et de leurs poisons ; pour un jour, ni poison ni peur n'a de prise sur eux, leur volonté tient mieux, et leurs forces vitales sont plus grandes.",
  "clauses": [
-  {"n": 1, "texte": "Le lanceur fait paraître un grand festin.", "devenir": "écrite", "cercles": ["creation"], "jeu": "You bring forth a great feast"},
-  {"n": 2, "texte": "Les mets et les boissons sont magnifiques : beaux à voir, à sentir, à goûter.", "devenir": "écrite", "cercles": ["cosmetique"], "jeu": "including magnificent food and drink"},
-  {"n": 3, "texte": "Le festin paraît à 9 m au plus du lanceur.", "devenir": "écrite", "cercles": ["localisation"], "jeu": "Range: 30 feet"},
-  {"n": 4, "texte": "Le repas dure une heure ; au bout de cette heure, le festin disparaît.", "devenir": "écrite", "cercles": ["duree"], "jeu": "takes 1 hour to consume and disappears at the end of that time ; Duration: Instantaneous"},
-  {"n": 5, "texte": "Le festin tient ses bienfaits en réserve : ils passent à ceux qui en mangent.", "devenir": "écrite", "cercles": ["creation", "bienfaits"], "jeu": "A creature that partakes of the feast gains several benefits"},
-  {"n": 6, "texte": "Les bienfaits ne prennent qu'une fois l'heure du repas passée.", "devenir": "écrite", "cercles": ["declencheur", "declencheur-repas"], "jeu": "the beneficial effects don't set in until this hour is over"},
-  {"n": 7, "texte": "Le lanceur et douze autres êtres au plus peuvent prendre part au festin.", "devenir": "écrite", "cercles": ["convives", "convives-nombre"], "jeu": "Up to twelve other creatures (12 + le lanceur = 13)"},
-  {"n": 8, "texte": "Celui qui en a mangé est guéri de toute maladie et de tout poison, d'un coup.", "devenir": "écrite", "cercles": ["purification", "purification-duree", "guerison"], "jeu": "cured of all diseases and poison"},
-  {"n": 9, "texte": "Il ne peut plus être empoisonné ni effrayé.", "devenir": "écrite", "cercles": ["immunite"], "jeu": "immune to poison and being frightened"},
-  {"n": 10, "texte": "Il est avantagé quand il résiste par sa volonté.", "devenir": "écrite", "cercles": ["vigueur", "vigueur-volonte"], "jeu": "all wisdom saving throws with advantage"},
-  {"n": 11, "texte": "Ses forces vitales grandissent, et il gagne d'autant de vie.", "devenir": "écrite", "cercles": ["vie"], "jeu": "hit point maximum increases by 2d10 (moyenne 11), and it gains the same number of hit points"},
-  {"n": 12, "texte": "Ces bienfaits durent un jour.", "devenir": "écrite", "cercles": ["duree-bienfaits"], "jeu": "24 hours"},
-  {"n": 13, "texte": "Le lanceur prononce des paroles.", "devenir": "écrite", "cercles": ["condition"], "jeu": "V"},
-  {"n": 14, "texte": "Le lanceur fait un geste.", "devenir": "non écrite", "regle": "NE-01", "jeu": "S"},
-  {"n": 15, "texte": "Il faut une coupe incrustée de gemmes, qui vaut au moins 100 pièces de platine ; le sort la détruit.", "devenir": "écrite", "cercles": ["matiere"], "jeu": "M : A gem-encrusted bowl worth at least 1,000gp, which the spell consumes (1 000 po = 100 pp, charte NB-61, NB-62)"},
-  {"n": 16, "texte": "Le sort se lance en dix minutes.", "devenir": "écrite", "cercles": ["incantation"], "jeu": "10 minutes"},
-  {"n": 17, "texte": "C'est un sort de sixième niveau : il se voit comme tel.", "devenir": "écrite", "cercles": ["interaction"], "jeu": "Level 6 (Interaction en attente du barème, RC-45)"},
-  {"n": 18, "texte": "L'école d'invocation et les classes qui l'apprennent (clerc, druide).", "devenir": "non écrite", "regle": "RN-01", "jeu": "conjuration ; cleric, druid"}
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître un festin.",
+   "devenir": "écrite",
+   "cercles": [
+    "creation"
+   ],
+   "jeu": "You bring forth a great feast"
+  },
+  {
+   "n": 2,
+   "texte": "Le festin est grand.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "a great feast"
+  },
+  {
+   "n": 3,
+   "texte": "Le festin se voit, se sent et se goûte.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "including magnificent food and drink (la source ne nomme aucun sens ; vue, odorat et goût sont déduits : 3, charte CS-02)"
+  },
+  {
+   "n": 4,
+   "texte": "Les mets et les boissons sont magnifiques.",
+   "devenir": "manque",
+   "manque": "mot qui manque : ni « splendeur », ni « magnificence », ni « faste » ne sont au lexique ; le jour venu, le mot irait sur la Cosmétique, à la place de « festin »",
+   "jeu": "magnificent food and drink"
+  },
+  {
+   "n": 5,
+   "texte": "Le festin paraît à 9 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 30 feet"
+  },
+  {
+   "n": 6,
+   "texte": "Le repas dure une heure ; au bout de cette heure, le festin disparaît.",
+   "devenir": "écrite",
+   "cercles": [
+    "festin-duree"
+   ],
+   "jeu": "takes 1 hour to consume and disappears at the end of that time"
+  },
+  {
+   "n": 7,
+   "texte": "Le festin tient ses bienfaits en réserve : ils passent à ceux qui en mangent.",
+   "devenir": "écrite",
+   "cercles": [
+    "creation",
+    "bienfaits",
+    "declencheur",
+    "convives"
+   ],
+   "jeu": "A creature that partakes of the feast gains several benefits"
+  },
+  {
+   "n": 8,
+   "texte": "Les bienfaits ne prennent qu'une fois l'heure du repas passée.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur",
+    "declencheur-repas"
+   ],
+   "jeu": "the beneficial effects don't set in until this hour is over"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur et douze autres êtres au plus peuvent prendre part au festin.",
+   "devenir": "écrite",
+   "cercles": [
+    "convives",
+    "convives-nombre"
+   ],
+   "jeu": "Up to twelve other creatures (12 + le lanceur = 13)"
+  },
+  {
+   "n": 10,
+   "texte": "Celui qui en a mangé est guéri de toute maladie et de tout poison, d'un coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "guerison",
+    "guerison-duree"
+   ],
+   "jeu": "cured of all diseases and poison"
+  },
+  {
+   "n": 11,
+   "texte": "Il ne peut plus être empoisonné ni effrayé.",
+   "devenir": "écrite",
+   "cercles": [
+    "immunite"
+   ],
+   "jeu": "immune to poison and being frightened"
+  },
+  {
+   "n": 12,
+   "texte": "Il est avantagé quand il résiste par sa volonté.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-volonte"
+   ],
+   "jeu": "all wisdom saving throws with advantage"
+  },
+  {
+   "n": 13,
+   "texte": "Ses forces vitales grandissent, et il gagne d'autant de vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie"
+   ],
+   "jeu": "hit point maximum increases by 2d10 (moyenne 11), and it gains the same number of hit points"
+  },
+  {
+   "n": 14,
+   "texte": "Ces bienfaits durent un jour.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree-bienfaits"
+   ],
+   "jeu": "24 hours"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S"
+  },
+  {
+   "n": 17,
+   "texte": "Il faut un objet incrusté de gemmes, qui vaut en tout au moins 100 pièces de platine ; le sort le détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A gem-encrusted bowl worth at least 1,000gp, which the spell consumes (1 000 po = 100 pp, charte NB-61, NB-62)"
+  },
+  {
+   "n": 18,
+   "texte": "Cet objet est une coupe.",
+   "devenir": "manque",
+   "manque": "nom absent du lexique : ni « coupe » ni « bol » n'y sont ; « récipient » y est. Proposition, pas encore tranchée par l'utilisateur : « récipient · gemme · consommé », à la même valeur (RC-30)",
+   "jeu": "A gem-encrusted bowl"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort se lance en dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "10 minutes"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort agit d'un coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous"
+  },
+  {
+   "n": 21,
+   "texte": "C'est un sort de sixième niveau : il se voit comme tel.",
+   "devenir": "écrite",
+   "cercles": [
+    "interaction"
+   ],
+   "jeu": "Level 6 (Interaction en attente du barème, RC-45)"
+  },
+  {
+   "n": 22,
+   "texte": "L'école d'invocation et les classes qui l'apprennent (clerc, druide).",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "conjuration ; cleric, druid"
+  }
  ]
 }

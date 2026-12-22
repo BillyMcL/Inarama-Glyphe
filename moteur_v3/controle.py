@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tables as T                                        # noqa: E402
 import alde_v3                                            # noqa: E402
 from glyphe import (FORMAT, parcourir, formes_tracees, valeur_d_un_nombre, exception_valide,   # noqa: E402
-                    nom_critere, est_medaillon, est_petite_pile, est_complexe, liste, repere_sous_glyphe)
+                    nom_critere, est_medaillon, est_petite_pile, est_etre_appele, est_complexe, liste, repere_sous_glyphe)
 
 REFUS, AVERT, PROV, INDIC = "REFUS", "AVERTISSEMENT", "PROVISOIRE", "INDICATION"
 DEVENIRS = ("écrite", "non écrite", "manque")
@@ -269,6 +269,12 @@ class Controle:
                     self.add(REFUS, "RE-07", ch, "seul un étage d'Impact a un ancrage (« un Impact d'ancrage dans la pile »)")
                 if not isinstance(e["ancrage"], dict) or est_medaillon(e["ancrage"]) or est_petite_pile(e["ancrage"]):
                     self.add(REFUS, "RE-07", ch, "l'ancrage est un cercle simple")
+            if not complexe and "ancrage" not in e and len(liste(e.get("cercles"))) == 1 and est_etre_appele(e["cercles"][0]):
+                self.add(PROV, "RE-22, RS-03", ch, "l'être appelé est seul à son étage : sa petite pile reste en orbite (l'exception de RE-22 le "
+                                                   "permet) ; RS-03 mettrait un cercle seul dans la pile, où RE-22 demande un satellite complexe")
+            if not complexe and "ancrage" not in e and len(liste(e.get("cercles"))) == 1 and est_medaillon(e["cercles"][0]):
+                self.add(PROV, "RS-09, RS-03", ch, "le médaillon est seul à son étage : il reste en orbite (RS-09 : un effet sous un autre verbe est "
+                                                   "un médaillon d'orbite) ; son étage garde sa place dans la suite (« puis », RS-01)")
             if complexe and (len(liste(e.get("cercles"))) > 1 or "ancrage" in e):
                 self.add(REFUS, "format, réponse 2", ch, "pas d'orbite dans un satellite complexe : un cercle par anneau")
             if crit == "composante" and not complexe:
@@ -488,6 +494,9 @@ class Controle:
             self.add(REFUS, "RF-03", ch, f"{dans} : 8 se trace 4 + 4, toujours (trouvé : {self._ecrit(formes, op, exc)})")
         if total in T.FORMES_PREMIERES and len(formes) > 1:
             self.add(AVERT, "RF-04 bis", ch, f"{dans} : {self._ecrit(formes, op, exc)} vaut {total}, qu'une seule forme écrit (« le moins de formes possible »)")
+        for t_, voulu in ((10, [5, 5]), (12, [3, 9])):
+            if total == t_ and not (sorted(formes) == voulu and op == "somme" and exc is None):
+                self.add(AVERT, "RF-04 bis", ch, f"{dans} : {t_} s'écrit {' + '.join(map(str, sorted(voulu, reverse=True)))} (trouvé : {self._ecrit(formes, op, exc)})")
         if op == "produit" and 1 in formes and (exc is None or exc["forme"] != 1):
             self.add(AVERT, "RF-04 bis", ch, f"{dans} : un trait (1) dans un produit ne multiplie rien")
 

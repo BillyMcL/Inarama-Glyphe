@@ -100,7 +100,12 @@
        3
       ],
       "operation": "somme"
-     }
+     },
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ]
     }
    ]
   },
@@ -121,11 +126,11 @@
   }
  ],
  "source": "Inflict Wounds. Level 1, necromancy. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Instantaneous. Make a melee spell attack against a creature you can reach. On a hit, the target takes 3d10 necrotic damage. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d10 for each slot level above 1st.",
- "ressenti": "Le lanceur touche un être, et la force du sort le blesse aussitôt.",
+ "ressenti": "Le lanceur touche un être, et une force de mort le blesse aussitôt. L'être peut esquiver ; alors il n'arrive rien.",
  "clauses": [
   {
    "n": 1,
-   "texte": "Le lanceur doit toucher un être à sa portée.",
+   "texte": "Le lanceur doit toucher un être à sa portée, un adversaire.",
    "devenir": "écrite",
    "cercles": [
     "cible",
@@ -135,19 +140,21 @@
   },
   {
    "n": 2,
-   "texte": "L'être touché est blessé.",
+   "texte": "L'être touché est blessé ; il peut esquiver, et alors il n'est pas blessé.",
    "devenir": "écrite",
    "cercles": [
     "impact"
    ],
-   "jeu": "3d10"
+   "jeu": "on a hit ; 3d10 (l'Impact ne porte ni « assuré » ni « imparable » : on peut résister à l'effet, RA-16)"
   },
   {
    "n": 3,
    "texte": "La blessure est nécrotique.",
-   "devenir": "non écrite",
-   "regle": "RX-05",
-   "jeu": "necrotic"
+   "devenir": "écrite",
+   "cercles": [
+    "impact"
+   ],
+   "jeu": "necrotic (symbole de face ténébreux sur l'Impact, RX-05)"
   },
   {
    "n": 5,

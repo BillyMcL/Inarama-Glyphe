@@ -338,8 +338,8 @@ def index(sortie, ordre, noms, bilans, res):
                       f"<td>{len(e.get('doutes', []))}</td><td>{cnt.get('erreur certaine', 0)}</td><td>{cnt.get('erreur possible', 0)}</td>"
                       f"<td>{cnt.get('manque', 0)}</td><td>{cnt.get(QUESTION, 0)}</td></tr>")
     html_ = (TETE.format(titre="Refonte du moteur : les planches de l'étape 3")
-             + "<h1>Refonte du moteur : les planches de l'étape 3</h1><p>Écriture déclarée, nouveau moteur, troisième tour de correction du "
-               "dessin (22 décembre). À lire en premier : <code>refonte_moteur\\correction_dessin_3.md</code> ; les questions d'encodage "
+             + "<h1>Refonte du moteur : les planches de l'étape 3</h1><p>Écriture déclarée, nouveau moteur, quatrième tour de correction du "
+               "dessin (22 décembre). À lire en premier : <code>refonte_moteur\\correction_dessin_4.md</code> ; les questions d'encodage "
                "attendent dans <code>refonte_moteur\\rapport.md</code>.</p><table><tr><th>sort</th><th>ce qu'il montre</th><th>formes</th><th>dessiné</th>"
                "<th>constats du moteur</th><th>contrôle du dessin (sans explication / expliquées)</th><th>doutes de l'écrivain</th><th>erreurs certaines</th><th>erreurs possibles</th><th>manques</th>"
                "<th>questions</th></tr>" + "".join(lignes) + "</table></div></body></html>")

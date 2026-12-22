@@ -15,8 +15,9 @@ Pour chaque glyphe, il liste :
   9. toutes formes trop serrées dans leur cercle (une tache noire) (RS-06) ; et tout trait d'orbite peint sur un satellite ;
  10. toute forme cachée en partie sous la pièce de papier d'une étiquette de son propre cercle (RT-03 bis) ;
  11. toute pointe de polygone cachée : ses deux côtés ne se voient pas sur 8 unités depuis le sommet (RG-24, demandé par
-     l'utilisateur le 22 décembre : « tout sommet de forme caché par un satellite ») ; elle est expliquée quand la forme se
-     reconnaît encore (au moins la moitié de ses pointes se voient, RG-24 précisée) ou quand un angle complet la recouvre (RA-08) ;
+     l'utilisateur le 22 décembre : « tout sommet de forme caché par un satellite ») ; elle est expliquée quand elle se devine
+     (ses deux côtés se voient, sur la moitié au moins de leur longueur), quand la forme se reconnaît encore (la moitié au moins
+     de ses pointes se voient ou se devinent, RG-24 précisée) ou quand un angle complet la recouvre (RA-08) ;
  12. toute copie d'annotation hors des emplacements de sa base (RG-21), et tout groupe de copies qui n'est pas symétrique
      par rapport à l'axe vertical (RG-23).
 Un objet du dessin peut porter une explication pour un contrôle (« expl ») : c'est un conflit réel entre deux règles, que le
@@ -35,6 +36,7 @@ CELLULE = 8.0
 TOL_TOUCHE = 0.3       # un trait à moins de 0,3 unité (au-delà de sa demi-épaisseur) d'une zone de texte la touche
 TOL_LIEN = 1.0         # un lien « touche » son cercle si son bout est à moins d'une unité du bord
 PENETRATION = 1.0      # un lien est « au-dessus » d'un satellite s'il entre de plus d'une unité dans son disque
+PART_COTE = 0.5        # RG-24 : un côté de forme se voit quand la moitié au moins de sa longueur se voit (lecture de Claude)
 DENSITE_MAX = 0.25     # formes : au plus 0,25 unité de trait par unité de surface (un nonagone seul de rayon 20 : 0,10)
 
 
@@ -58,9 +60,9 @@ class Visibilite:
             for c in _cellules(*bb):
                 self.grille[c].append(p)
 
-    def recouvert_par(self, x, y, ordre, marge=0.2):
+    def recouvert_par(self, x, y, ordre, marge=0.2, sauf=None):
         for p in self.grille.get((int(math.floor(x / CELLULE)), int(math.floor(y / CELLULE))), ()):
-            if p["ordre"] > ordre and G.couvre(p, x, y, marge):
+            if p["ordre"] > ordre and p.get("quoi") != sauf and G.couvre(p, x, y, marge):
                 return p
         return None
 
@@ -205,12 +207,16 @@ def controler(geo):
                 break
 
     # 11 : RG-24 : la pointe d'un polygone se voit (ses deux côtés, sur 8 unités depuis le sommet) ; RG-24 précisée : une pointe
-    # cachée est expliquée tant que sa forme se reconnaît (au moins la moitié de ses pointes se voient) ; RA-08 : un angle complet
-    # peut recouvrir des sommets
+    # cachée se devine quand ses deux côtés se voient ; elle est expliquée tant que sa forme se reconnaît (la moitié au moins de ses
+    # pointes se voient ou se devinent) ; RA-08 : un angle complet peut recouvrir des sommets
     for s in [it for it in geo if it["t"] == "sommets"]:
         formes = s.get("formes") or [(0, len(s["pts"]))] * len(s["pts"])
         constats = []
-        for (a, vx, vy, d1, d2), (fi, fn) in zip(s["pts"], formes):
+
+        def cote_se_voit(vx, vy, wx, wy):       # comme le moteur : un angle complet peut recouvrir un côté, c'est voulu (RA-08)
+            pts_ = [(vx + (wx - vx) * (j + 0.5) / 24, vy + (wy - vy) * (j + 0.5) / 24) for j in range(24)]
+            return sum(1 for x, y in pts_ if vis.recouvert_par(x, y, s["ordre"], marge=0.0, sauf="bandeau d'angle complet") is None) >= PART_COTE * 24
+        for (a, vx, vy, d1, d2), (fi, fn), cotes in zip(s["pts"], formes, s.get("cotes") or [()] * len(s["pts"])):
             couv, caches = None, 0
             for dx, dy in (d1, d2):
                 vu = 0
@@ -227,25 +233,35 @@ def controler(geo):
             if p0 is not None:                       # le sommet lui-même est couvert : la pointe ne se lit plus
                 caches, couv = 2, p0
             if caches == 2 and couv is not None:
-                constats.append((a, fi, fn, couv))
-        # par forme : les pointes cachées par autre chose qu'un angle complet
-        cachees = defaultdict(int)
-        for a, fi, fn, couv in constats:
+                devine = bool(cotes) and all(cote_se_voit(vx, vy, wx, wy) for wx, wy in cotes)
+                constats.append((a, fi, fn, couv, (len(cotes) if devine else 0)))       # un trait ou une croix n'a qu'une branche
+        # par forme : les pointes cachées par autre chose qu'un angle complet, et celles qui se devinent par leurs côtés
+        cachees, devinees, sous_bandeau = defaultdict(int), defaultdict(int), defaultdict(int)
+        for a, fi, fn, couv, devine in constats:
             if couv.get("quoi") != "bandeau d'angle complet":
                 cachees[fi] += 1
-        for a, fi, fn, couv in constats:
+                devinees[fi] += 1 if devine else 0
+            else:
+                sous_bandeau[fi] += 1
+        for a, fi, fn, couv, devine in constats:
             q = couv.get("quoi")
             expl = None
             vues = fn - cachees[fi]
+            n_vues = vues - sous_bandeau[fi]
+            compte = (f"{n_vues} pointe{'s' if n_vues > 1 else ''} sur {fn} se voi{'en' if n_vues > 1 else ''}t"
+                      + (f", {sous_bandeau[fi]} sous un angle complet, ce qui est voulu (RA-08)" if sous_bandeau[fi] else "")
+                      + (f", {devinees[fi]} de plus se devine{'nt' if devinees[fi] > 1 else ''}" if devinees[fi] else ""))
             if q == "bandeau d'angle complet":
                 expl = ("RA-08 : un angle complet peut recouvrir les sommets des formes, c'est voulu ; RA-06 : les formes s'arrêtent "
                         "au bord de son bandeau")
             elif q == "lien":
                 expl = ("RL-04, RS-02 bis : le lien passe par-dessus les étages plus bas que le sien ; il tient son axe (RG-08) et la "
                         "forme ne tourne pas (RG-15)")
-            elif vues >= (fn + 1) // 2:
+            elif devine:
+                expl = f"RG-24 précisée : {'ses deux côtés se voient' if devine > 1 else 'sa branche se voit'}, on la devine ({compte})"
+            elif vues + devinees[fi] >= (fn + 1) // 2:
                 expl = (f"RG-24 précisée : un satellite cache toujours plus ou moins un sommet ; la forme se reconnaît encore "
-                        f"({vues} pointes sur {fn} se voient)")
+                        f"({compte})")
             elif any(abs((a - x + 180) % 360 - 180) < 1.0 for x in s.get("inevitables", ())):
                 expl = s.get("raison_inevitables")
             ajouter("sommet", "RG-24", f"la pointe à {a:.0f}° de « {s['id']} » est cachée par {_nom(couv)}",

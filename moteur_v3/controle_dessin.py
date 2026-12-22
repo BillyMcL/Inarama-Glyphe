@@ -15,7 +15,8 @@ Pour chaque glyphe, il liste :
   9. toutes formes trop serrées dans leur cercle (une tache noire) (RS-06) ; et tout trait d'orbite peint sur un satellite ;
  10. toute forme cachée en partie sous la pièce de papier d'une étiquette de son propre cercle (RT-03 bis) ;
  11. toute pointe de polygone cachée : ses deux côtés ne se voient pas sur 8 unités depuis le sommet (RG-24, demandé par
-     l'utilisateur le 22 décembre : « tout sommet de forme caché par un satellite ») ;
+     l'utilisateur le 22 décembre : « tout sommet de forme caché par un satellite ») ; elle est expliquée quand la forme se
+     reconnaît encore (au moins la moitié de ses pointes se voient, RG-24 précisée) ou quand un angle complet la recouvre (RA-08) ;
  12. toute copie d'annotation hors des emplacements de sa base (RG-21), et tout groupe de copies qui n'est pas symétrique
      par rapport à l'axe vertical (RG-23).
 Un objet du dessin peut porter une explication pour un contrôle (« expl ») : c'est un conflit réel entre deux règles, que le
@@ -203,9 +204,13 @@ def controler(geo):
                         f"{quoi} de « {p.get('id')} » cache une partie de ses formes", p)
                 break
 
-    # 11 : RG-24 : la pointe d'un polygone se voit (ses deux côtés, sur 8 unités depuis le sommet)
+    # 11 : RG-24 : la pointe d'un polygone se voit (ses deux côtés, sur 8 unités depuis le sommet) ; RG-24 précisée : une pointe
+    # cachée est expliquée tant que sa forme se reconnaît (au moins la moitié de ses pointes se voient) ; RA-08 : un angle complet
+    # peut recouvrir des sommets
     for s in [it for it in geo if it["t"] == "sommets"]:
-        for a, vx, vy, d1, d2 in s["pts"]:
+        formes = s.get("formes") or [(0, len(s["pts"]))] * len(s["pts"])
+        constats = []
+        for (a, vx, vy, d1, d2), (fi, fn) in zip(s["pts"], formes):
             couv, caches = None, 0
             for dx, dy in (d1, d2):
                 vu = 0
@@ -222,17 +227,29 @@ def controler(geo):
             if p0 is not None:                       # le sommet lui-même est couvert : la pointe ne se lit plus
                 caches, couv = 2, p0
             if caches == 2 and couv is not None:
-                q = couv.get("quoi")
-                expl = None
-                if q == "bandeau d'angle complet":
-                    expl = "RA-06 : l'angle complet s'écrit en bandeau et les formes s'arrêtent à son bord"
-                elif q == "lien":
-                    expl = ("RL-04, RS-02 bis : le lien passe par-dessus les étages plus bas que le sien ; il tient son axe (RG-08) et la "
-                            "forme ne tourne pas (RG-15)")
-                elif any(abs((a - x + 180) % 360 - 180) < 1.0 for x in s.get("inevitables", ())):
-                    expl = s.get("raison_inevitables")
-                ajouter("sommet", "RG-24", f"la pointe à {a:.0f}° de « {s['id']} » est cachée par {_nom(couv)}",
-                        {"expl": {"sommet": expl}} if expl else None)
+                constats.append((a, fi, fn, couv))
+        # par forme : les pointes cachées par autre chose qu'un angle complet
+        cachees = defaultdict(int)
+        for a, fi, fn, couv in constats:
+            if couv.get("quoi") != "bandeau d'angle complet":
+                cachees[fi] += 1
+        for a, fi, fn, couv in constats:
+            q = couv.get("quoi")
+            expl = None
+            vues = fn - cachees[fi]
+            if q == "bandeau d'angle complet":
+                expl = ("RA-08 : un angle complet peut recouvrir les sommets des formes, c'est voulu ; RA-06 : les formes s'arrêtent "
+                        "au bord de son bandeau")
+            elif q == "lien":
+                expl = ("RL-04, RS-02 bis : le lien passe par-dessus les étages plus bas que le sien ; il tient son axe (RG-08) et la "
+                        "forme ne tourne pas (RG-15)")
+            elif vues >= (fn + 1) // 2:
+                expl = (f"RG-24 précisée : un satellite cache toujours plus ou moins un sommet ; la forme se reconnaît encore "
+                        f"({vues} pointes sur {fn} se voient)")
+            elif any(abs((a - x + 180) % 360 - 180) < 1.0 for x in s.get("inevitables", ())):
+                expl = s.get("raison_inevitables")
+            ajouter("sommet", "RG-24", f"la pointe à {a:.0f}° de « {s['id']} » est cachée par {_nom(couv)}",
+                    {"expl": {"sommet": expl}} if expl else None)
 
     # 12 : RG-21, RG-23 : chaque copie sur un emplacement de sa base ; les copies d'un groupe symétriques par rapport à l'axe vertical
     groupes = defaultdict(list)

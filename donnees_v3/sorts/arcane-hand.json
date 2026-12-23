@@ -1,0 +1,1040 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Main magique",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "coquilles",
+      "gant",
+      "peau",
+      "serpent"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "coquilles"
+       ],
+       "exact": "œuf",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "poing",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "poing-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "poing-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "poussee",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "recul"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "poussee-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "poussee-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "poussee-distance",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "prise",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "entrave"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "prise-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "prise-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "prise-fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "serre",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "serre-tenu",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "tantque"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "etreinte",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             5,
+             5
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "choc"
+           ],
+           "angles": [
+            {
+             "mot": "imparable",
+             "porte": "cercle"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "interposition",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "barrière"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "interposition-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "contre"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "abri",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "attente",
+        "mot": "protection",
+        "ancienne": {
+         "sorte": "degre",
+         "forme": 1
+        }
+       },
+       "mots": [
+        "protection"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "abri-soi",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           1
+          ]
+         },
+         "mots": [
+          "garde",
+          "adresse"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "passage",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "passage-plus-fort",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "sauf",
+            "seuil"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "force-main",
+             "critere": "impact",
+             "valeur": {
+              "sorte": "attente",
+              "mot": "force",
+              "ancienne": {
+               "sorte": "degre",
+               "forme": 4
+              }
+             },
+             "mots": [
+              "force"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "passage-lent",
+           "valeur": {
+            "sorte": "degre",
+            "forme": 5
+           },
+           "mots": [
+            "lenteur",
+            "traversée"
+           ],
+           "angles": [
+            {
+             "mot": "imparable",
+             "porte": "forme"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "main",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "création",
+     "main"
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "rythme",
+      "critere": "durée",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        1
+       ],
+       "operation": "somme"
+      },
+      "mots": [
+       "chaque"
+      ],
+      "unite": "instants"
+     },
+     {
+      "type": "simple",
+      "id": "garde",
+      "critere": "impact",
+      "valeur": {
+       "sorte": "attente",
+       "mot": "seuil",
+       "ancienne": {
+        "sorte": "degre",
+        "forme": 5
+       }
+      },
+      "mots": [
+       "seuil"
+      ],
+      "satellites": [
+       {
+        "type": "simple",
+        "id": "garde-main",
+        "critere": "cible",
+        "valeur": {
+         "sorte": "barrieres",
+         "formes": [
+          1
+         ]
+        },
+        "mots": [
+         "garde"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "simple",
+      "id": "reserve",
+      "critere": "impact",
+      "valeur": {
+       "sorte": "plein",
+       "nature": "degre"
+      },
+      "mots": [
+       "réserve",
+       "mesure"
+      ]
+     },
+     {
+      "type": "complexe",
+      "id": "pas",
+      "anneaux": [
+       {
+        "critere": "localisation",
+        "cercles": [
+         {
+          "id": "pas-distance",
+          "valeur": {
+           "sorte": "nombre",
+           "formes": [
+            9,
+            9
+           ],
+           "operation": "somme"
+          },
+          "unite": "mètres"
+         }
+        ]
+       },
+       {
+        "critere": "impact",
+        "cercles": [
+         {
+          "id": "pas-allure",
+          "valeur": {
+           "sorte": "plein",
+           "nature": "degre"
+          },
+          "mots": [
+           "allure"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "chatoiement",
+      "transparence"
+     ]
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "poing",
+   "vers": "main",
+   "mot": "choix"
+  },
+  {
+   "de": "poussee",
+   "vers": "main",
+   "mot": "choix"
+  },
+  {
+   "de": "prise",
+   "vers": "main",
+   "mot": "choix"
+  },
+  {
+   "de": "interposition",
+   "vers": "main",
+   "mot": "choix"
+  }
+ ],
+ "source": "Arcane Hand. Level 5, evocation. Casting time: 1 action. Range: 120 feet. Components: V, S, M (An eggshell and a snakeskin glove.). Duration: Up to 1 minute. Concentration: yes. You create a Large hand of shimmering, translucent force in an unoccupied space that you can see within range. The hand lasts for the spell's duration, and it moves at your command, mimicking the movements of your own hand. The hand is an object that has AC 20 and hit points equal to your hit point maximum. If it drops to 0 hit points, the spell ends. It has a Strength of 26 (+8) and a Dexterity of 10 (+0). The hand doesn't fill its space. When you cast the spell and as a bonus action on your subsequent turns, you can move the hand up to 60 feet and then cause one of the following effects with it. ***Clenched Fist.*** The hand strikes one creature or object within 5 feet of it. Make a melee spell attack for the hand using your game statistics. On a hit, the target takes 4d8 force damage. ***Forceful Hand.*** The hand attempts to push a creature within 5 feet of it in a direction you choose. Make a check with the hand's Strength contested by the Strength (Athletics) check of the target. If the target is Medium or smaller, you have advantage on the check. If you succeed, the hand pushes the target up to 5 feet plus a number of feet equal to five times your spellcasting ability modifier. The hand moves with the target to remain within 5 feet of it. ***Grasping Hand.*** The hand attempts to grapple a Huge or smaller creature within 5 feet of it. You use the hand's Strength score to resolve the grapple. If the target is Medium or smaller, you have advantage on the check. While the hand is grappling the target, you can use a bonus action to have the hand crush it. When you do so, the target takes bludgeoning damage equal to 2d6 + your spellcasting ability modifier. ***Interposing Hand.*** The hand interposes itself between you and a creature you choose until you give the hand a different command. The hand moves to stay between you and the target, providing you with half cover against the target. The target can't move through the hand's space if its Strength score is less than or equal to the hand's Strength score. If its Strength score is higher than the hand's Strength score, the target can move toward you through the hand's space, but that space is difficult terrain for the target. At higher levels: When you cast this spell using a spell slot of 6th level or higher, the damage from the clenched fist option increases by 2d8 and the damage from the grasping hand increases by 2d6 for each slot level above 5th.",
+ "ressenti": "Il te faut une coquille d'œuf et un gant en peau de serpent ; ils ne valent presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, les yeux sur une place libre, à trente-six mètres au plus. Une main de force magique y paraît, bien plus grande qu'une vraie, translucide et chatoyante. Elle suit les mouvements de la tienne. Elle a la force d'un géant, avec une adresse ordinaire, et elle n'occupe pas toute la place où elle se tient. Elle est difficile à entamer et supporte autant de blessures que toi en pleine santé ; si on la détruit, le sort finit. Dès qu'elle paraît, puis à chaque instant, tu peux la mener dix-huit mètres plus loin et lui faire faire une chose parmi quatre. Tu peux fermer le poing : elle frappe un être ou un objet à deux mètres d'elle au plus et le blesse durement, sauf s'il esquive. Tu peux pousser : elle repousse un être tout proche du côté que tu veux, de six mètres au plus, et elle avance avec lui ; il lutte de toute sa force, et il tient moins bien s'il n'est pas plus grand qu'un homme ; s'il tient bon, il ne bouge pas. Tu peux saisir : elle empoigne un être tout proche, à moins qu'il ne soit vraiment colossal ; il s'en défend de la même façon, et, une fois pris, il est retenu tant qu'il ne s'est pas dégagé ; pendant qu'elle le tient, tu peux la faire serrer, et elle le broie sans qu'il puisse s'en garder. Tu peux enfin la mettre entre toi et un être de ton choix : elle reste devant lui où qu'il aille, elle t'abrite à moitié de ses coups, et il ne la franchit pas, sauf s'il est plus fort qu'elle ; il passe alors à la moitié de son allure. Elle garde cette place jusqu'à ce que tu lui demandes autre chose. Le sort dure une minute au plus, tant que tu restes concentré. Quand il finit, la main disparaît, et il ne reste que les blessures.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître une main faite de force magique.",
+   "devenir": "écrite",
+   "cercles": [
+    "main"
+   ],
+   "jeu": "You create a … hand of … force (le sort crée une chose : pas de Cible, RC-07 ; X86, X89)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle est translucide, et elle chatoie.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "shimmering, translucent (la vue seule : 1, CS-02 ; « main » est déjà sur la création, A12)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle est bien plus grande qu'une vraie main.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a Large hand (les catégories de taille sont sans échelle : A13, M43, C-12)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle paraît à trente-six mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 120 feet = 36 m"
+  },
+  {
+   "n": 5,
+   "texte": "Il doit voir l'endroit où elle paraît.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (« vue » ne vaut qu'au lancement : RC-25, A7)"
+  },
+  {
+   "n": 6,
+   "texte": "Il faut que la place soit libre.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in an unoccupied space"
+  },
+  {
+   "n": 7,
+   "texte": "La main dure autant que le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "main",
+    "duree"
+   ],
+   "jeu": "The hand lasts for the spell's duration"
+  },
+  {
+   "n": 8,
+   "texte": "Elle bouge comme le lanceur le veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "main",
+    "pas",
+    "pas-allure"
+   ],
+   "jeu": "it moves at your command (la main que l'on mène : A14 ; pas de « domination » : A16)"
+  },
+  {
+   "n": 9,
+   "texte": "Elle imite les mouvements de la main du lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "mimicking the movements of your own hand (ce que fait une main que l'on mène : X91)"
+  },
+  {
+   "n": 10,
+   "texte": "La main est une chose, difficile à entamer.",
+   "devenir": "écrite",
+   "cercles": [
+    "main",
+    "garde",
+    "garde-main"
+   ],
+   "jeu": "The hand is an object that has AC 20 (10 au-dessus de 10, la moitié : 5 ; X83, DG-29, DG-11)"
+  },
+  {
+   "n": 11,
+   "texte": "Elle supporte autant de blessures que le lanceur en pleine santé.",
+   "devenir": "écrite",
+   "cercles": [
+    "main",
+    "reserve"
+   ],
+   "jeu": "and hit points equal to your hit point maximum (« réserve · mesure » plein : X84)"
+  },
+  {
+   "n": 12,
+   "texte": "Si on la détruit, le sort finit.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "If it drops to 0 hit points, the spell ends (A19 : sa réserve le dit)"
+  },
+  {
+   "n": 13,
+   "texte": "Elle a une force de géant et une adresse ordinaire.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "It has a Strength of 26 (+8) and a Dexterity of 10 (+0) (X82 ; sa force s'écrit là où elle compte, dans l'interposition)"
+  },
+  {
+   "n": 14,
+   "texte": "Elle n'occupe pas toute la place où elle se tient.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The hand doesn't fill its space"
+  },
+  {
+   "n": 15,
+   "texte": "En lançant le sort, puis à chaque instant, le lanceur peut la mener dix-huit mètres plus loin au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "main",
+    "rythme",
+    "pas",
+    "pas-distance",
+    "pas-allure"
+   ],
+   "jeu": "When you cast the spell and … on your subsequent turns, you can move the hand up to 60 feet (60 feet = 18 m ; un tour = un instant ; M84, A14 ; le rythme est sur l'ancrage, RE-12)"
+  },
+  {
+   "n": 16,
+   "texte": "La mener ainsi lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "as a bonus action"
+  },
+  {
+   "n": 17,
+   "texte": "Il lui fait faire ensuite une chose parmi quatre, à son choix ; à l'instant d'après, il peut en choisir une autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "main",
+    "rythme",
+    "poing",
+    "poussee",
+    "prise",
+    "interposition"
+   ],
+   "jeu": "and then cause one of the following effects with it (quatre liens « choix » vers l'ancrage : RS-17, RE-07, X89)"
+  },
+  {
+   "n": 18,
+   "texte": "Le poing : la main frappe un être à deux mètres d'elle au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "poing",
+    "poing-cible",
+    "poing-portee"
+   ],
+   "jeu": "Clenched Fist. The hand strikes one creature … within 5 feet of it (la portée d'un effet est une Ampleur, RC-16)"
+  },
+  {
+   "n": 19,
+   "texte": "Elle peut aussi frapper un objet.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or object (la cible courante seule : M36)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut que le coup porte.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "Make a melee spell attack for the hand using your game statistics"
+  },
+  {
+   "n": 21,
+   "texte": "Si le poing touche, sa force magique blesse durement ; celui qui l'esquive n'a rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "poing"
+   ],
+   "jeu": "On a hit, the target takes 4d8 force damage (moyenne 18 ; force : ni mot ni symbole, RC-37 ; ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 22,
+   "texte": "La poussée : la main repousse un être qui est à deux mètres d'elle au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "poussee",
+    "poussee-cible",
+    "poussee-portee"
+   ],
+   "jeu": "Forceful Hand. The hand attempts to push a creature within 5 feet of it (Z15, RC-36)"
+  },
+  {
+   "n": 23,
+   "texte": "Elle le pousse du côté que le lanceur choisit.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "in a direction you choose (U11)"
+  },
+  {
+   "n": 24,
+   "texte": "L'être peut tenir bon, de toute sa force.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "Make a check with the hand's Strength contested by the Strength (Athletics) check of the target (un jet : aucun angle, I-39)"
+  },
+  {
+   "n": 25,
+   "texte": "Un être de taille humaine, ou plus petit, tient moins bien.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If the target is Medium or smaller, you have advantage on the check (les catégories de taille sont sans échelle : M43, C-12)"
+  },
+  {
+   "n": 26,
+   "texte": "S'il cède, il recule de six mètres au plus ; s'il tient bon, il ne bouge pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "poussee",
+    "poussee-distance"
+   ],
+   "jeu": "If you succeed, the hand pushes the target up to 5 feet plus a number of feet equal to five times your spellcasting ability modifier (1,5 m + 3 × 1,5 m = 6 m ; modificateur +3, NB-21 ; S-60 ; aucun angle : RA-16)"
+  },
+  {
+   "n": 27,
+   "texte": "La main avance avec lui et reste tout près.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The hand moves with the target to remain within 5 feet of it (la suite directe de la poussée)"
+  },
+  {
+   "n": 28,
+   "texte": "La prise : la main empoigne un être qui est à deux mètres d'elle au plus, et le retient sur place.",
+   "devenir": "écrite",
+   "cercles": [
+    "prise",
+    "prise-cible",
+    "prise-portee"
+   ],
+   "jeu": "Grasping Hand. The hand attempts to grapple a … creature within 5 feet of it (agrippé : entrave 7, E26, DG-41)"
+  },
+  {
+   "n": 29,
+   "texte": "Un être vraiment colossal est trop grand pour cette prise.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a Huge or smaller creature (M43, C-12)"
+  },
+  {
+   "n": 30,
+   "texte": "Il peut échapper à la prise ; alors la main ne le tient pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "prise"
+   ],
+   "jeu": "attempts to grapple (ni « assuré » ni « imparable » : RA-16, I-39)"
+  },
+  {
+   "n": 31,
+   "texte": "C'est de toute sa force que l'être s'en défend, contre celle de la main.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "You use the hand's Strength score to resolve the grapple"
+  },
+  {
+   "n": 32,
+   "texte": "Un être de taille humaine, ou plus petit, s'en défend moins bien.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If the target is Medium or smaller, you have advantage on the check (M43, C-12)"
+  },
+  {
+   "n": 33,
+   "texte": "L'être est tenu tant qu'il ne s'est pas dégagé.",
+   "devenir": "écrite",
+   "cercles": [
+    "prise",
+    "prise-fin"
+   ],
+   "jeu": "to grapple (l'évasion de celui qui est agrippé : « tantque · sans · sursaut » sur l'Impact, lui seul cesse ; E26, RE-04)"
+  },
+  {
+   "n": 34,
+   "texte": "Tant qu'elle le tient, le lanceur peut la faire serrer : elle le broie et le meurtrit, et il ne peut rien contre cette étreinte.",
+   "devenir": "écrite",
+   "cercles": [
+    "serre",
+    "serre-tenu",
+    "etreinte",
+    "rythme"
+   ],
+   "jeu": "While the hand is grappling the target, you can … have the hand crush it. When you do so, the target takes bludgeoning damage equal to 2d6 + your spellcasting ability modifier (7 + 3 = 10, NB-21 ; « choc » ; aucun jet : « imparable » ; RE-16)"
+  },
+  {
+   "n": 35,
+   "texte": "Lui faire serrer sa prise prend au lanceur un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "you can use a bonus action"
+  },
+  {
+   "n": 36,
+   "texte": "L'interposition : la main se met entre le lanceur et un être qu'il choisit, et elle y reste quoi que fasse cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "interposition",
+    "interposition-contre"
+   ],
+   "jeu": "Interposing Hand. The hand interposes itself between you and a creature you choose ; The hand moves to stay between you and the target (« barrière », Cible « contre » : RL-14 ; aucun jet : « imparable », I-36)"
+  },
+  {
+   "n": 37,
+   "texte": "Elle y reste jusqu'à ce qu'il lui donne un autre ordre.",
+   "devenir": "écrite",
+   "cercles": [
+    "interposition",
+    "main",
+    "rythme",
+    "duree"
+   ],
+   "jeu": "until you give the hand a different command (le choix se refait sur l'ancrage, comme Contrôle de l'eau)"
+  },
+  {
+   "n": 38,
+   "texte": "Elle abrite à moitié le lanceur des coups de cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "interposition",
+    "interposition-contre",
+    "abri",
+    "abri-soi"
+   ],
+   "jeu": "providing you with half cover against the target (+2 à la garde et à l'adresse : 1, DG-11, DG-12 ; E60, U16)"
+  },
+  {
+   "n": 39,
+   "texte": "L'être ne peut pas franchir la main s'il n'est pas plus fort qu'elle.",
+   "devenir": "écrite",
+   "cercles": [
+    "interposition",
+    "interposition-contre",
+    "force-main"
+   ],
+   "jeu": "The target can't move through the hand's space if its Strength score is less than or equal to the hand's Strength score (« barrière » 9 : il reste une échappatoire, RD-04)"
+  },
+  {
+   "n": 40,
+   "texte": "S'il est plus fort qu'elle, il passe, mais à la moitié de son allure.",
+   "devenir": "écrite",
+   "cercles": [
+    "passage",
+    "passage-plus-fort",
+    "force-main",
+    "passage-lent"
+   ],
+   "jeu": "If its Strength score is higher than the hand's Strength score, the target can move toward you through the hand's space, but that space is difficult terrain for the target (Impact sous condition, RE-17 ; « sauf · seuil » : au-dessus du seuil ; Force 26 : bonus 8, la moitié : 4, DG-11 ; terrain difficile : lenteur 5 « imparable », DG-39)"
+  },
+  {
+   "n": 41,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 42,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 43,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 44,
+   "texte": "Il faut une coquille d'œuf et un gant en peau de serpent ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : An eggshell and a snakeskin glove (« œuf » manque au lexique : « coquilles », LX-08)"
+  },
+  {
+   "n": 45,
+   "texte": "La coquille et le gant ne valent presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 46,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 47,
+   "texte": "Lancé plus fort, le sort donne un poing et une étreinte qui blessent davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 6th level or higher, the damage from the clenched fist option increases by 2d8 and the damage from the grasping hand increases by 2d6 for each slot level"
+  }
+ ]
+}

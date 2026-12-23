@@ -1,0 +1,416 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Image silencieuse",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "complexe",
+       "id": "pas",
+       "anneaux": [
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "pas-duree",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "pas-impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "allure"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poil"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "poil"
+       ],
+       "exact": "laine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "image",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "image",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "image"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "image"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Silent Image. Level 1, illusion. Casting time: 1 action. Range: 60 feet. Components: V, S, M (A bit of fleece.). Duration: Up to 10 minutes. Concentration: yes. You create the image of an object, a creature, or some other visible phenomenon that is no larger than a 15-foot cube. The image appears at a spot within range and lasts for the duration. The image is purely visual; it isn't accompanied by sound, smell, or other sensory effects. You can use your action to cause the image to move to any spot within range. As the image changes location, you can alter its appearance so that its movements appear natural for the image. For example, if you create an image of a creature and move it, you can alter the image so that it appears to be walking. Physical interaction with the image reveals it to be an illusion, because things can pass through it. A creature that uses its action to examine the image can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the creature can see through the image.",
+ "ressenti": "Il te faut un peu de laine de toison, que le sort n'use pas. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule. Une image paraît à l'endroit que tu as choisi, à dix-huit mètres de toi au plus : un objet, un être, ou n'importe quelle autre chose qui se voit, pourvu qu'elle tienne dans un cube de cinq mètres de côté. Elle n'est faite que pour l'œil : elle n'a ni bruit, ni odeur, ni rien pour les autres sens. Quand tu t'y appliques, tu la mènes où tu veux, sans dépasser ces dix-huit mètres, et tu changes son aspect à mesure pour que ses mouvements semblent naturels : si c'est un être, il a l'air de marcher. Mais tout passe au travers, et qui la touche comprend aussitôt. Celui qui prend le temps de bien la regarder peut comprendre aussi. Dès qu'on a compris, on voit au travers. L'image reste dix minutes au plus, tant que tu gardes ta concentration ; quand le sort finit, elle n'est plus là.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître une image.",
+   "devenir": "écrite",
+   "cercles": [
+    "image"
+   ],
+   "jeu": "You create the image (X58 : vue seule et mobile, 2 en attente du barème ; pas de Cible, RC-07)"
+  },
+  {
+   "n": 2,
+   "texte": "C'est l'image d'un objet, d'un être ou de toute autre chose qui se voit, comme il le veut.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "of an object, a creature, or some other visible phenomenon (I5)"
+  },
+  {
+   "n": 3,
+   "texte": "L'image tient dans un cube de 5 m de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "that is no larger than a 15-foot cube = 5 m (I3 ; sans « plafond », RN-12)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur peut la faire plus petite.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "no larger than (I3)"
+  },
+  {
+   "n": 5,
+   "texte": "Elle paraît à l'endroit qu'il choisit, à 18 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "The image appears at a spot within range ; Range: 60 feet = 18 m"
+  },
+  {
+   "n": 6,
+   "texte": "Elle reste là tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "and lasts for the duration"
+  },
+  {
+   "n": 7,
+   "texte": "L'image ne trompe que la vue.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "The image is purely visual (I7 ; un seul sens = 1, CS-02)"
+  },
+  {
+   "n": 8,
+   "texte": "Elle n'a ni bruit, ni odeur, ni rien pour les autres sens.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "it isn't accompanied by sound, smell, or other sensory effects (I7)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur peut mener l'image où il veut, sans dépasser 18 m de distance.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-duree",
+    "pas-impact",
+    "localisation"
+   ],
+   "jeu": "cause the image to move to any spot within range (X67, I9 : la portée du sort est la borne)"
+  },
+  {
+   "n": 10,
+   "texte": "La déplacer occupe le lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "You can use your action to"
+  },
+  {
+   "n": 11,
+   "texte": "Quand elle bouge, il en change l'aspect pour que ses mouvements semblent naturels ; un être, par exemple, a l'air de marcher.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "As the image changes location, you can alter its appearance so that its movements appear natural for the image. For example… it appears to be walking (X67)"
+  },
+  {
+   "n": 12,
+   "texte": "On passe au travers de l'image ; qui la touche comprend que c'est une illusion.",
+   "devenir": "écrite",
+   "cercles": [
+    "image",
+    "cosmetique"
+   ],
+   "jeu": "Physical interaction with the image reveals it to be an illusion, because things can pass through it (X60 : le degré le dit, et le toucher n'est pas dans la Cosmétique)"
+  },
+  {
+   "n": 13,
+   "texte": "Qui prend le temps de l'examiner peut comprendre que c'est une illusion.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "A creature that uses its action to examine the image can determine that it is an illusion with a successful Intelligence (Investigation) check (X61)"
+  },
+  {
+   "n": 14,
+   "texte": "Qui a compris la tromperie voit au travers de l'image.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If a creature discerns the illusion for what it is, the creature can see through the image (X62)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut un peu de laine de toison ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of fleece."
+  },
+  {
+   "n": 19,
+   "texte": "Cette laine ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,541 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Animation des objets",
+ "jeu": "5e",
+ "forme": "Cinq objets moyens",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet",
+      "ordinaire"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "anime",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "domination",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "domination",
+          "psyché"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "portee-ordres",
+           "critere": "ampleur",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             5,
+             5,
+             3,
+             2
+            ],
+            "operation": "produit"
+           },
+           "mesure": "distance",
+           "unite": "mètres"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "animation",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "animation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "frappe",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "choc"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "frappe-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "frappe-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "frappe-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Animate Objects. Level 5, transmutation. Casting time: 1 action. Range: 120 feet. Components: V, S. Duration: Up to 1 minute. Concentration: yes. Objects come to life at your command. Choose up to ten nonmagical objects within range that are not being worn or carried. Medium targets count as two objects, Large targets count as four objects, Huge targets count as eight objects. You can't animate any object larger than Huge. Each target animates and becomes a creature under your control until the spell ends or until reduced to 0 hit points. As a bonus action, you can mentally command any creature you made with this spell if the creature is within 500 feet of you (if you control multiple creatures, you can command any or all of them at the same time, issuing the same command to each one). You decide what action the creature will take and where it will move during its next turn, or you can issue a general command, such as to guard a particular chamber or corridor. If you issue no commands, the creature only defends itself against hostile creatures. Once given an order, the creature continues to follow it until its task is complete. ##### Animated Object Statistics | Size | HP | AC | Attack | Str | Dex | |---|---|---|---|---|---| | Tiny | 20 | 18 | +8 to hit, 1d4 + 4 damage | 4 | 18 | | Small | 25 | 16 | +6 to hit, 1d8 + 2 damage | 6 | 14 | | Medium | 40 | 13 | +5 to hit, 2d6 + 1 damage | 10 | 12 | | Large | 50 | 10 | +6 to hit, 2d10 + 2 damage | 14 | 10 | | Huge | 80 | 10 | +8 to hit, 2d12 + 4 damage | 18 | 6 | An animated object is a construct with AC, hit points, attacks, Strength, and Dexterity determined by its size. Its Constitution is 10 and its Intelligence and Wisdom are 3, and its Charisma is 1. Its speed is 30 feet; if the object lacks legs or other appendages it can use for locomotion, it instead has a flying speed of 30 feet and can hover. If the object is securely attached to a surface or a larger object, such as a chain bolted to a wall, its speed is 0. It has blindsight with a radius of 30 feet and is blind beyond that distance. When the animated object drops to 0 hit points, it reverts to its original object form, and any remaining damage carries over to its original object form. If you command an object to attack, it can make a single melee attack against a creature within 5 feet of it. It makes a slam attack with an attack bonus and bludgeoning damage determined by its size. The GM might rule that a specific object inflicts slashing or piercing damage based on its form. At higher levels: If you cast this spell using a spell slot of 6th level or higher, you can animate two additional objects for each slot level above 5th.",
+ "ressenti": "Aucune matière à prévoir, mais il te faut des objets ordinaires, sans magie, que personne ne porte ni ne tient. Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule, et tu choisis jusqu'à cinq objets de taille moyenne, à trente-six mètres de toi au plus. Ils s'animent tous et ils t'obéissent en tout. Tu les commandes en pensée, tant qu'ils sont à cent cinquante mètres de toi au plus : à un seul, à plusieurs, ou à tous à la fois si l'ordre est le même. Tu décides de ce qu'ils font et de l'endroit où ils vont, ou tu leur donnes une consigne, comme garder un couloir, et ils la suivent jusqu'au bout. Si tu ne leur dis rien, ils se défendent, et c'est tout. Ils avancent de neuf mètres au plus toutes les six secondes : ils marchent s'ils ont de quoi marcher ; sinon, ils volent, et savent rester en l'air. Celui qui est fixé au mur reste où il est. Ils perçoivent sans yeux ce qui est à neuf mètres d'eux au plus, et rien au-delà. Dis-leur d'attaquer, et chacun cogne, toutes les six secondes, un être à deux mètres de lui au plus, un peu plus fort que ne le ferait un petit objet ; on peut esquiver le coup. Selon sa forme, un objet peut trancher ou percer au lieu de cogner. Reste concentré : cela dure une minute au plus. Un objet que l'on abat redevient une simple chose, abîmée si le coup était trop fort ; quand le sort finit, les autres redeviennent de même ce qu'ils étaient. D'autres tracés animent dix petits objets, deux grands objets ou un très grand objet.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort vise des objets ordinaires, sans magie.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "nonmagical objects (Cible 1 « objet · ordinaire », M40, M46)"
+  },
+  {
+   "n": 2,
+   "texte": "Les objets sont à 36 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range (120 feet : 36 m)"
+  },
+  {
+   "n": 3,
+   "texte": "Personne ne porte ni ne tient ces objets.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that are not being worn or carried (M49)"
+  },
+  {
+   "n": 4,
+   "texte": "Un objet plus grand qu'un très grand ne s'anime pas.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "You can't animate any object larger than Huge (les tailles restent sans échelle : M43, C-12)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur peut mêler des objets de tailles différentes, tant que le compte y est.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "Choose up to ten ... Medium targets count as two objects, Large targets count as four objects, Huge targets count as eight objects"
+  },
+  {
+   "n": 6,
+   "texte": "Chaque objet visé s'anime et agit comme un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "anime",
+    "animation"
+   ],
+   "jeu": "Objects come to life at your command ; Each target animates and becomes a creature (« animation » plein, X78 ; RC-36)"
+  },
+  {
+   "n": 7,
+   "texte": "Il obéit en tout au lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination"
+   ],
+   "jeu": "under your control (« domination » plein, M20, A16)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur lui donne ses ordres en pensée.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination"
+   ],
+   "jeu": "you can mentally command any creature you made with this spell (« domination · psyché », M20)"
+  },
+  {
+   "n": 9,
+   "texte": "L'ordre porte jusqu'à 150 m du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "portee-ordres"
+   ],
+   "jeu": "if the creature is within 500 feet of you (500 feet : 150 m)"
+  },
+  {
+   "n": 10,
+   "texte": "Donner un ordre prend un court moment au lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As a bonus action"
+  },
+  {
+   "n": 11,
+   "texte": "S'il mène plusieurs objets, il en commande un seul, quelques-uns ou tous à la fois, du même ordre.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "if you control multiple creatures, you can command any or all of them at the same time, issuing the same command to each one (comme Animation des morts)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur décide de ce que l'objet fait et de l'endroit où il va, ou lui donne une consigne générale, comme garder une salle ou un couloir.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "You decide what action the creature will take and where it will move during its next turn, or you can issue a general command, such as to guard a particular chamber or corridor"
+  },
+  {
+   "n": 13,
+   "texte": "Sans ordre, l'objet se défend contre ceux qui lui sont hostiles, et ne fait rien d'autre.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "If you issue no commands, the creature only defends itself against hostile creatures (M21)"
+  },
+  {
+   "n": 14,
+   "texte": "Un ordre reçu, il le suit jusqu'à ce que la tâche soit faite.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "Once given an order, the creature continues to follow it until its task is complete"
+  },
+  {
+   "n": 15,
+   "texte": "Quand on lui dit d'attaquer, l'objet frappe un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "frappe",
+    "frappe-cible"
+   ],
+   "jeu": "If you command an object to attack, it can make a single melee attack against a creature (X88, A17)"
+  },
+  {
+   "n": 16,
+   "texte": "Il frappe un être qui est à 2 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "frappe-portee"
+   ],
+   "jeu": "within 5 feet of it (5 feet : 2 m)"
+  },
+  {
+   "n": 17,
+   "texte": "Il frappe une fois par instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "frappe-rythme"
+   ],
+   "jeu": "a single melee attack (à chacun de ses tours ; X88)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut que le coup porte.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "+8, +6, +5 to hit ; with an attack bonus ... determined by its size"
+  },
+  {
+   "n": 19,
+   "texte": "L'être peut esquiver ou écarter le coup ; alors il n'a rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "frappe"
+   ],
+   "jeu": "a single melee attack (ni « assuré » ni « imparable » : RA-16, A17)"
+  },
+  {
+   "n": 20,
+   "texte": "Selon sa forme, un objet peut trancher ou percer au lieu de cogner : cela se décide au cas par cas.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The GM might rule that a specific object inflicts slashing or piercing damage based on its form (X131)"
+  },
+  {
+   "n": 21,
+   "texte": "La solidité de l'objet, sa force et son adresse dépendent de sa taille ; il n'a presque pas d'esprit.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "Tiny 20 HP, AC 18, Str 4, Dex 18 ; Small 25, 16, 6, 14 ; Medium 40, 13, 10, 12 ; Large 50, 10, 14, 10 ; Huge 80, 10, 18, 6 ; a construct ; Constitution 10, Intelligence and Wisdom 3, Charisma 1"
+  },
+  {
+   "n": 22,
+   "texte": "Il avance de 9 m par instant ; s'il n'a rien pour marcher, il vole à la même allure et sait rester en l'air.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "Its speed is 30 feet ; if the object lacks legs or other appendages it can use for locomotion, it instead has a flying speed of 30 feet and can hover (A14)"
+  },
+  {
+   "n": 23,
+   "texte": "Un objet fixé solidement à un mur ou à une chose plus grande s'anime sans pouvoir se déplacer.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "If the object is securely attached to a surface or a larger object, such as a chain bolted to a wall, its speed is 0 (l'allure propre de l'être animé : A14)"
+  },
+  {
+   "n": 24,
+   "texte": "Il perçoit sans yeux ce qui est à moins de 9 m de lui, et rien au-delà.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "It has blindsight with a radius of 30 feet and is blind beyond that distance"
+  },
+  {
+   "n": 25,
+   "texte": "L'objet que l'on abat cesse d'être animé.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "until reduced to 0 hit points"
+  },
+  {
+   "n": 26,
+   "texte": "Il redevient alors l'objet qu'il était, comme à la fin du sort.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "until the spell ends ; When the animated object drops to 0 hit points, it reverts to its original object form"
+  },
+  {
+   "n": 27,
+   "texte": "Ce qui restait du coup qui l'a abattu abîme l'objet lui-même.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "any remaining damage carries over to its original object form (E92)"
+  },
+  {
+   "n": 28,
+   "texte": "Le lanceur anime cinq objets.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "Choose up to ten nonmagical objects ; Medium targets count as two objects (10 / 2 = 5 ; « up to » : RN-12)"
+  },
+  {
+   "n": 29,
+   "texte": "Ce sont des objets de taille moyenne ; chacun compte pour deux.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Medium targets count as two objects (les tailles sont sans échelle : M43, C-12)"
+  },
+  {
+   "n": 30,
+   "texte": "Le coup d'un objet cogne et blesse, un peu plus fort que celui d'un petit.",
+   "devenir": "écrite",
+   "cercles": [
+    "frappe"
+   ],
+   "jeu": "a slam attack ... bludgeoning damage : Medium 2d6 + 1, moyenne 8, soit 8"
+  },
+  {
+   "n": 31,
+   "texte": "Plus petits, les objets sont plus nombreux ; plus grands, ils le sont moins et frappent plus fort : ce sont les autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "up to ten nonmagical objects ; Large targets count as four objects, Huge targets count as eight objects"
+  },
+  {
+   "n": 32,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 33,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 34,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 35,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 36,
+   "texte": "Lancé plus fort, le sort anime davantage d'objets.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "If you cast this spell using a spell slot of 6th level or higher, you can animate two additional objects for each slot level above 5th."
+  }
+ ]
+}

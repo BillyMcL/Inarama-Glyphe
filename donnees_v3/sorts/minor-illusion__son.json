@@ -1,0 +1,262 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Illusion mineure",
+ "jeu": "5e",
+ "forme": "Son",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poil"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "poil"
+       ],
+       "exact": "laine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "image",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "image",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     },
+     "mots": [
+      "image",
+      "son"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "voix"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Minor Illusion. Level 0, illusion. Casting time: 1 action. Range: 30 feet. Components: S, M (A bit of fleece.). Duration: 1 minute. Concentration: no. You create a sound or an image of an object within range that lasts for the duration. The illusion also ends if you dismiss it as an action or cast this spell again. If you create a sound, its volume can range from a whisper to a scream. It can be your voice, someone else's voice, a lion's roar, a beating of drums, or any other sound you choose. The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends. If you create an image of an object--such as a chair, muddy footprints, or a small chest--it must be no larger than a 5-foot cube. The image can't create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, because things can pass through it. If a creature uses its action to examine the sound or image, the creature can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the illusion becomes faint to the creature.",
+ "ressenti": "Il te faut un peu de laine de toison, que le sort n'use pas. Tu ne dis rien : tu traces le glyphe, cela te prend deux secondes. Un son naît à neuf mètres de toi au plus. Ce n'est qu'une illusion, et c'est le son que tu veux : ta voix, celle d'un autre, le rugissement d'un lion, un roulement de tambours ou tout autre bruit, du murmure au cri. Tu le laisses continuer sans faiblir jusqu'au bout, ou tu fais entendre plusieurs sons, chacun à son moment. Celui qui prend le temps de bien écouter peut comprendre qu'on le trompe, et pour lui le son devient faible. Cela dure une minute, sans que tu aies à te concentrer. Tu peux le faire cesser avant, et si tu lances le sort de nouveau, la première illusion cesse. Le sort a une autre forme, Image, qui trompe l'œil au lieu de l'oreille ; tu choisis avant de tracer le glyphe.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "L'illusion reste tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "that lasts for the duration"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur peut la faire cesser quand il le veut.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "The illusion also ends if you dismiss it as an action (E82 : un lanceur peut toujours rompre son sort)"
+  },
+  {
+   "n": 3,
+   "texte": "S'il lance le sort de nouveau, la première illusion cesse.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "or cast this spell again (X120, qui nomme ce sort ; comme Flamme produite : encore une fin qui vient du lanceur)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur fait naître un son, qui n'est qu'une illusion.",
+   "devenir": "écrite",
+   "cercles": [
+    "image",
+    "cosmetique"
+   ],
+   "jeu": "You create a sound (I8 ; un son seul, 1 en attente du barème ; l'ouïe seule = 1, CS-02 ; pas de Cible, RC-07 ; « a sound or an image », choisi avant de lancer : une forme, RS-16)"
+  },
+  {
+   "n": 5,
+   "texte": "Le son naît à 9 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet = 9 m"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur en choisit la force, du murmure au cri.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "its volume can range from a whisper to a scream (I8)"
+  },
+  {
+   "n": 7,
+   "texte": "Il choisit le son : sa voix, celle d'un autre, le rugissement d'un lion, un roulement de tambours, ou tout autre bruit.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "It can be your voice, someone else's voice, a lion's roar, a beating of drums, or any other sound you choose (I5)"
+  },
+  {
+   "n": 8,
+   "texte": "Le son continue sans faiblir jusqu'au bout, ou le lanceur en fait entendre plusieurs, à des moments différents.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends"
+  },
+  {
+   "n": 9,
+   "texte": "Qui prend le temps d'écouter avec soin peut comprendre que c'est une illusion.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "If a creature uses its action to examine the sound …, the creature can determine that it is an illusion with a successful Intelligence (Investigation) check (X61)"
+  },
+  {
+   "n": 10,
+   "texte": "Pour qui a compris la tromperie, le son devient faible.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If a creature discerns the illusion for what it is, the illusion becomes faint to the creature (X62)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut un peu de laine de toison ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of fleece."
+  },
+  {
+   "n": 14,
+   "texte": "Cette laine ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,810 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Scrutation",
+ "jeu": "5e",
+ "forme": "Un être",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "cristal"
+     ],
+     "unite": "platine",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "matiere-sphere",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": "plein"
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "matiere-sphere-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "ouidire",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "renfort",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "renfort"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ouidire-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "ouidire-condition",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sans",
+        "vu"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "familier",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "familier-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "familier-condition",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "connu"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "portrait",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "portrait-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "portrait-condition",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "portrait"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vetement",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vetement-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vetement-condition",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "vêtement"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cheveu",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cheveu-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "cheveu-condition",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chair",
+        "cheveu"
+       ],
+       "approches": [
+        {
+         "mots": [
+          "chair"
+         ],
+         "exact": "ongle",
+         "reste": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "abri",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "scrutation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "abri-qui",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "abri-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "contre"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "abri-condition",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "sursaut"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "abri-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "jours"
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "capteur",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "capteur",
+     "vue",
+     "ouïe"
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "portee",
+      "critere": "ampleur",
+      "valeur": {
+       "sorte": "plein",
+       "nature": "nombre"
+      },
+      "mesure": "distance"
+     },
+     {
+      "type": "simple",
+      "id": "suivi",
+      "critere": "cible",
+      "valeur": {
+       "sorte": "barrieres",
+       "formes": [
+        3
+       ]
+      },
+      "satellites": [
+       {
+        "type": "simple",
+        "id": "suivi-distance",
+        "critere": "ampleur",
+        "valeur": {
+         "sorte": "nombre",
+         "formes": [
+          3
+         ],
+         "operation": "somme"
+        },
+        "mesure": "distance",
+        "unite": "mètres"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Scrying. Level 5, divination. Casting time: 10 minutes. Range: Self. Components: V, S, M (A focus worth at least 1,000 gp, such as a crystal ball, a silver mirror, or a font filled with holy water.). Duration: Up to 10 minutes. Concentration: yes. You can see and hear a particular creature you choose that is on the same plane of existence as you. The target must make a wisdom saving throw, which is modified by how well you know the target and the sort of physical connection you have to it. If a target knows you're casting this spell, it can fail the saving throw voluntarily if it wants to be observed. | Knowledge | Save Modifier | |---|---| | Secondhand (you have heard of the target) | +5 | | Firsthand (you have met the target) | +0 | | Familiar (you know the target well) | -5 |  | Connection | Save Modifier | |---|---| | Likeness or picture | -2 | | Possession or garment | -4 | | Body part, lock of hair, bit of nail, or the like | -10 | On a successful save, the target isn't affected, and you can't use this spell against it again for 24 hours. On a failed save, the spell creates an invisible sensor within 10 feet of the target. You can see and hear through the sensor as if you were there. The sensor moves with the target, remaining within 10 feet of it for the duration. A creature that can see invisible objects sees the sensor as a luminous orb about the size of your fist. Instead of targeting a creature, you can choose a location you have seen before as the target of this spell. When you do, the sensor appears at that location and doesn't move.",
+ "ressenti": "Il te faut un objet de prix, qui vaut au moins cent pièces de platine : par exemple une boule de cristal, un miroir d'argent, ou une vasque pleine d'eau bénite. Le sort ne l'use pas. Compte dix minutes pour tracer le glyphe et prononcer la formule. Choisis un être précis ; peu importe la distance, pourvu qu'il soit sur le même plan que toi. Il peut s'en garder, et cela dépend d'abord de ce que tu sais de lui. Si tu en as seulement entendu parler, il s'en garde bien mieux ; si tu l'as déjà rencontré, cela ne change rien ; si tu le connais bien, il s'en garde bien moins. À cela s'ajoute ce que tu as de lui : une image t'aide un peu, un vêtement ou un objet à lui t'aide davantage, et le mieux est un morceau de son corps, une mèche de cheveux ou un bout d'ongle. S'il sait ce que tu fais et qu'il veut bien être observé, il peut te laisser faire. Quand le sort prend, un capteur invisible paraît à trois mètres de lui au plus et le suit où qu'il aille. Tu vois et tu entends par ce capteur comme si tu étais là-bas. Méfie-toi seulement de ceux qui voient l'invisible : ils voient un globe lumineux, gros comme ton poing. Cela dure dix minutes au plus, tant que tu restes concentré ; quand le sort finit, le capteur disparaît. Si l'être s'en est gardé, il ne lui arrive rien, et toi, tu ne peux plus tenter ce sort sur lui avant un jour entier. Pour observer un lieu plutôt qu'un être, c'est un autre glyphe : tu choisis avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur voit et entend un être précis, qu'il choisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "capteur",
+    "suivi"
+   ],
+   "jeu": "You can see and hear a particular creature you choose (V1, RC-06 : c'est le lanceur qui reçoit ; l'être observé est la Cible du capteur, V16)"
+  },
+  {
+   "n": 2,
+   "texte": "L'être peut se trouver à n'importe quelle distance, pourvu qu'il soit sur le même plan que le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "portee"
+   ],
+   "jeu": "that is on the same plane of existence as you (M69, A-13 : sans « plan », elle ne sort pas du plan)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être peut s'en garder ; le sort n'a alors aucune prise sur lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "capteur",
+    "suivi"
+   ],
+   "jeu": "The target must make a … saving throw ; On a successful save, the target isn't affected (Cible 3, ni « assuré » ni « imparable » sur le capteur : EV-07)"
+  },
+  {
+   "n": 4,
+   "texte": "C'est par la force de son esprit qu'il s'en garde.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "a wisdom saving throw"
+  },
+  {
+   "n": 5,
+   "texte": "Il s'en garde plus ou moins bien selon ce que le lanceur sait de lui et ce qu'il possède de lui ; les deux s'ajoutent.",
+   "devenir": "écrite",
+   "cercles": [
+    "ouidire",
+    "familier",
+    "portrait",
+    "vetement",
+    "cheveu"
+   ],
+   "jeu": "which is modified by how well you know the target and the sort of physical connection you have to it (V17 ; en orbite : « en même temps »)"
+  },
+  {
+   "n": 6,
+   "texte": "S'il sait que le lanceur lance ce sort et qu'il veut bien être observé, il peut ne pas s'en garder.",
+   "devenir": "non écrite",
+   "regle": "RN-03",
+   "jeu": "If a target knows you're casting this spell, it can fail the saving throw voluntarily if it wants to be observed"
+  },
+  {
+   "n": 7,
+   "texte": "Si le lanceur a seulement entendu parler de l'être, celui-ci s'en garde nettement mieux.",
+   "devenir": "écrite",
+   "cercles": [
+    "ouidire",
+    "ouidire-cible",
+    "ouidire-condition"
+   ],
+   "jeu": "Secondhand (you have heard of the target) : +5, soit 3 (DG-11)"
+  },
+  {
+   "n": 8,
+   "texte": "Si le lanceur l'a déjà rencontré, sans plus, l'être s'en garde comme à l'ordinaire.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "Firsthand (you have met the target) : +0"
+  },
+  {
+   "n": 9,
+   "texte": "Si le lanceur le connaît bien, l'être s'en garde nettement moins bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "familier",
+    "familier-cible",
+    "familier-condition"
+   ],
+   "jeu": "Familiar (you know the target well) : -5, soit 3 (DG-11)"
+  },
+  {
+   "n": 10,
+   "texte": "Si le lanceur a une image de lui, l'être s'en garde un peu moins bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "portrait",
+    "portrait-cible",
+    "portrait-condition"
+   ],
+   "jeu": "Likeness or picture : -2, soit 1 (DG-11)"
+  },
+  {
+   "n": 11,
+   "texte": "Si le lanceur a un vêtement de lui, l'être s'en garde moins bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "vetement",
+    "vetement-cible",
+    "vetement-condition"
+   ],
+   "jeu": "… garment : -4, soit 2 (DG-11)"
+  },
+  {
+   "n": 12,
+   "texte": "Si le lanceur a un morceau de son corps, une mèche de ses cheveux ou un bout de ses ongles, l'être s'en garde beaucoup moins bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "cheveu",
+    "cheveu-cible",
+    "cheveu-condition"
+   ],
+   "jeu": "… lock of hair, bit of nail, … : -10, soit 5 (DG-11) ; « ongle » n'est pas au lexique (LX-08)"
+  },
+  {
+   "n": 13,
+   "texte": "Un autre objet qui lui appartient vaut un vêtement ; un autre morceau de son corps vaut une mèche de cheveux.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "Possession … (-4) ; Body part, … or the like (-10) : l'usage courant est écrit, « vêtement » et « cheveu » (V17)"
+  },
+  {
+   "n": 14,
+   "texte": "Un être qui s'en est gardé est à l'abri de ce sort pendant un jour, mais seulement contre ce lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "abri",
+    "abri-qui",
+    "abri-contre",
+    "abri-condition",
+    "abri-duree"
+   ],
+   "jeu": "and you can't use this spell against it again for 24 hours (E83 ; « contre » 1 : le lanceur, RL-14)"
+  },
+  {
+   "n": 15,
+   "texte": "S'il ne s'en garde pas, un capteur paraît à 3 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "capteur",
+    "suivi",
+    "suivi-distance"
+   ],
+   "jeu": "On a failed save, the spell creates an … sensor within 10 feet of the target (M100, V16)"
+  },
+  {
+   "n": 16,
+   "texte": "Le capteur est invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "invisible (E11, M102, RC-39)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur voit et entend par le capteur comme s'il était là-bas.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "capteur"
+   ],
+   "jeu": "You can see and hear through the sensor as if you were there (« vue · ouïe »)"
+  },
+  {
+   "n": 18,
+   "texte": "Le capteur suit l'être et reste à 3 m de lui au plus aussi longtemps que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "suivi",
+    "suivi-distance",
+    "duree"
+   ],
+   "jeu": "The sensor moves with the target, remaining within 10 feet of it for the duration (V16)"
+  },
+  {
+   "n": 19,
+   "texte": "Un être qui voit l'invisible voit à sa place un globe lumineux, gros comme le poing.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "A creature that can see invisible objects sees the sensor as a luminous orb about the size of your fist (M102)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur peut viser un lieu au lieu d'un être : c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Instead of targeting a creature, you can choose a location you have seen before as the target of this spell"
+  },
+  {
+   "n": 21,
+   "texte": "Un miroir d'argent ou une vasque pleine d'eau bénite, du même prix, conviennent aussi.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "such as …, a silver mirror, or a font filled with holy water (V24)"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 23,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 24,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 25,
+   "texte": "Il faut une boule de cristal, que le sort ne détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-sphere",
+    "matiere-sphere-proportion"
+   ],
+   "jeu": "M : A focus …, such as a crystal ball (la forme de l'objet : satellite Forme, comme Sphère glacée)"
+  },
+  {
+   "n": 26,
+   "texte": "Elle vaut au moins 100 pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "1000 po = 100 = 5 × 5 × 4 platine (charte NB-61)"
+  },
+  {
+   "n": 27,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  }
+ ]
+}

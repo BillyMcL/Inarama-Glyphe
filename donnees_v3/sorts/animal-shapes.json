@@ -1,0 +1,400 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Formes animales",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "mourant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "forme",
+      "bête"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "force",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "puissance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "rechange",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Animal Shapes. Level 8, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: Up to 24 hours. Concentration: yes. Your magic turns others into beasts. Choose any number of willing creatures that you can see within range. You transform each target into the form of a Large or smaller beast with a challenge rating of 4 or lower. On subsequent turns, you can use your action to transform affected creatures into new forms. The transformation lasts for the duration for each target, or until the target drops to 0 hit points or dies. You can choose a different form for each target. A target's game statistics are replaced by the statistics of the chosen beast, though the target retains its alignment and Intelligence, Wisdom, and Charisma scores. The target assumes the hit points of its new form, and when it reverts to its normal form, it returns to the number of hit points it had before it transformed. If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form. As long as the excess damage doesn't reduce the creature's normal form to 0 hit points, it isn't knocked unconscious. The creature is limited in the actions it can perform by the nature of its new form, and it can't speak or cast spells. The target's gear melds into the new form. The target can't activate, wield, or otherwise benefit from any of its equipment.",
+ "ressenti": "Aucune matière à prévoir. Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule, et tu choisis autour de toi autant d'êtres que tu veux, pourvu qu'ils soient d'accord, que tu les voies et qu'ils se tiennent à neuf mètres au plus. Toi, tu ne changes pas. Chacun d'eux devient une bête, la même pour tous ou une différente pour chacun, comme il te plaît. Elle peut être grande, mais pas énorme, et sa force a une limite. Ils ont le corps et la force de la bête, mais ils gardent leur esprit entier, leurs valeurs et leur présence : ils réfléchissent comme avant. Ils ne peuvent plus parler ni lancer de sort, ils ne font que ce que ce corps permet, et tout ce qu'ils portaient s'est fondu en lui, hors d'usage. Ensuite, à chaque instant, tu peux t'y consacrer et leur donner une autre forme. Tu restes concentré, vingt-quatre heures au plus. Si l'une des bêtes meurt, le sort finit pour elle. Si l'un d'eux est seulement abattu, il redevient lui-même, et ce que le coup avait de trop le blesse ; il reste conscient, sauf si cela suffit à l'abattre à son tour. Les autres restent changés. Quand le sort finit, chacun retrouve son corps, ses affaires et la santé qu'il avait avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort change d'autres êtres que le lanceur en bêtes.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme"
+   ],
+   "jeu": "Your magic turns others into beasts ; You transform each target into the form of a … beast ; X94."
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur en change autant qu'il veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "nombre"
+   ],
+   "jeu": "Choose any number of … creatures ; M30."
+  },
+  {
+   "n": 3,
+   "texte": "Tous acceptent de changer.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "willing creatures ; Y4, Cible 2."
+  },
+  {
+   "n": 4,
+   "texte": "Ils sont à neuf mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range (30 feet)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur doit les voir au moment où il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see"
+  },
+  {
+   "n": 6,
+   "texte": "La force de la bête a une limite.",
+   "devenir": "écrite",
+   "cercles": [
+    "force"
+   ],
+   "jeu": "with a challenge rating of 4 or lower ; X95, sans « plafond » (RN-12)."
+  },
+  {
+   "n": 7,
+   "texte": "La bête peut être grande, mais pas énorme.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a Large or smaller beast"
+  },
+  {
+   "n": 8,
+   "texte": "Ensuite, à chaque instant, le lanceur peut donner une nouvelle forme à ceux qu'il a changés.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "rechange"
+   ],
+   "jeu": "On subsequent turns, you can use your action to transform affected creatures into new forms ; Y10, X99."
+  },
+  {
+   "n": 9,
+   "texte": "Changer leur forme lui demande un geste de plus.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "you can use your action"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort finit plus tôt pour celui qui est abattu ou qui meurt ; les autres restent changés.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "The transformation lasts for the duration for each target, or until the target drops to 0 hit points or dies ; E81, Y5."
+  },
+  {
+   "n": 11,
+   "texte": "Chacun peut recevoir une bête différente, au choix du lanceur.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "You can choose a different form for each target ; Y10."
+  },
+  {
+   "n": 12,
+   "texte": "Son corps et sa force deviennent ceux de la bête.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "force"
+   ],
+   "jeu": "A target's game statistics are replaced by the statistics of the chosen beast ; Y1."
+  },
+  {
+   "n": 13,
+   "texte": "Il garde ses valeurs, son intelligence, son bon sens et sa présence.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme"
+   ],
+   "jeu": "though the target retains its alignment and Intelligence, Wisdom, and Charisma scores ; Y1 : le 9 dit qu'il garde son esprit."
+  },
+  {
+   "n": 14,
+   "texte": "Il a la vitalité de la bête tant qu'il en a le corps.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The target assumes the hit points of its new form ; Y14."
+  },
+  {
+   "n": 15,
+   "texte": "Redevenu lui-même, il retrouve la santé qu'il avait avant de changer.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "when it reverts to its normal form, it returns to the number of hit points it had before it transformed."
+  },
+  {
+   "n": 16,
+   "texte": "Si la bête est abattue, ce que le coup avait de trop blesse l'être redevenu lui-même.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form ; Y14."
+  },
+  {
+   "n": 17,
+   "texte": "Tant que ce reste du coup ne l'abat pas lui aussi, il garde connaissance.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As long as the excess damage doesn't reduce the creature's normal form to 0 hit points, it isn't knocked unconscious."
+  },
+  {
+   "n": 18,
+   "texte": "Il ne peut faire que ce que permet le corps de la bête.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The creature is limited in the actions it can perform by the nature of its new form ; Y13."
+  },
+  {
+   "n": 19,
+   "texte": "Il ne peut ni parler ni lancer de sort.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "it can't speak or cast spells ; Y13, X98."
+  },
+  {
+   "n": 20,
+   "texte": "Tout ce qu'il porte se fond dans son nouveau corps, et il ne peut plus s'en servir.",
+   "devenir": "manque",
+   "manque": "aucun mot du lexique ne dit « ce qu'il porte »",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "The target's gear melds into the new form. The target can't activate, wield, or otherwise benefit from any of its equipment ; Y12, M50."
+  },
+  {
+   "n": 21,
+   "texte": "Le sort dure vingt-quatre heures au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 24 hours ; Concentration: yes"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 23,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 24,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Invisibilité supérieure",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "invisibilite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "invisibilité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Greater Invisibility. Level 4, illusion. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Up to 1 minute. Concentration: yes. You or a creature you touch becomes invisible until the spell ends. Anything the target is wearing or carrying is invisible as long as it is on the target's person.",
+ "ressenti": "Aucune matière à prévoir. Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule et tu touches un être, ou tu gardes le sort pour toi. Celui qui le reçoit devient invisible, et avec lui ses vêtements, ses armes, tout ce qu'il porte ou tient, tant qu'il le garde sur lui. Il peut frapper, lancer des sorts : on ne le voit toujours pas. Cela dure une minute au plus, et seulement tant que tu restes concentré ; quand le sort finit, on le revoit.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un être que le lanceur touche devient invisible, et le reste quoi qu'il fasse jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "invisibilite"
+   ],
+   "jeu": "« a creature you touch becomes invisible until the spell ends. » Aucune rupture dans la source : plein (RD-04), là où Invisibilité s'arrête à 9."
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur peut aussi se rendre invisible lui-même.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "« You or a creature you touch »."
+  },
+  {
+   "n": 3,
+   "texte": "Ce que l'être porte ou tient devient invisible avec lui, tant qu'il le garde sur lui.",
+   "devenir": "manque",
+   "manque": "un mot : aucun ne nomme ce qu'un être porte sur lui",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "« Anything the target is wearing or carrying is invisible as long as it is on the target's person. »"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

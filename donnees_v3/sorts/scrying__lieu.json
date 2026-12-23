@@ -1,0 +1,333 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Scrutation",
+ "jeu": "5e",
+ "forme": "Un lieu",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "lieuconnu"
+     ],
+     "au_lancement": [
+      "lieuconnu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "cristal"
+     ],
+     "unite": "platine",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "matiere-sphere",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": "plein"
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "matiere-sphere-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "capteur",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "capteur",
+      "vue",
+      "ouïe"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mesure": "distance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Scrying. Level 5, divination. Casting time: 10 minutes. Range: Self. Components: V, S, M (A focus worth at least 1,000 gp, such as a crystal ball, a silver mirror, or a font filled with holy water.). Duration: Up to 10 minutes. Concentration: yes. You can see and hear a particular creature you choose that is on the same plane of existence as you. The target must make a wisdom saving throw, which is modified by how well you know the target and the sort of physical connection you have to it. If a target knows you're casting this spell, it can fail the saving throw voluntarily if it wants to be observed. | Knowledge | Save Modifier | |---|---| | Secondhand (you have heard of the target) | +5 | | Firsthand (you have met the target) | +0 | | Familiar (you know the target well) | -5 |  | Connection | Save Modifier | |---|---| | Likeness or picture | -2 | | Possession or garment | -4 | | Body part, lock of hair, bit of nail, or the like | -10 | On a successful save, the target isn't affected, and you can't use this spell against it again for 24 hours. On a failed save, the spell creates an invisible sensor within 10 feet of the target. You can see and hear through the sensor as if you were there. The sensor moves with the target, remaining within 10 feet of it for the duration. A creature that can see invisible objects sees the sensor as a luminous orb about the size of your fist. Instead of targeting a creature, you can choose a location you have seen before as the target of this spell. When you do, the sensor appears at that location and doesn't move.",
+ "ressenti": "Il te faut un objet de prix, qui vaut au moins cent pièces de platine : par exemple une boule de cristal, un miroir d'argent, ou une vasque pleine d'eau bénite. Le sort ne l'use pas. Compte dix minutes pour tracer le glyphe et prononcer la formule. Choisis un lieu que tu as déjà vu ; peu importe la distance, pourvu qu'il soit sur le même plan que toi. Un capteur invisible paraît là-bas et n'en bouge plus. Tu vois et tu entends par lui comme si tu y étais. Méfie-toi seulement de ceux qui voient l'invisible : à cet endroit, ils voient un globe lumineux, gros comme ton poing. Cela dure dix minutes au plus, tant que tu restes concentré ; quand le sort finit, le capteur disparaît. Pour observer un être et le suivre où qu'il aille, c'est un autre glyphe : tu choisis avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur vise un lieu qu'il a déjà vu.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "Instead of targeting a creature, you can choose a location you have seen before as the target of this spell (M39, CD-39)"
+  },
+  {
+   "n": 2,
+   "texte": "Un capteur paraît dans ce lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "capteur"
+   ],
+   "jeu": "the sensor appears at that location (M100)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lieu peut être à n'importe quelle distance, sur le même plan que le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "portee"
+   ],
+   "jeu": "on the same plane of existence as you (M69, A-13)"
+  },
+  {
+   "n": 4,
+   "texte": "Le capteur ne bouge pas.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "and doesn't move ; rien ne dit qu'il bouge"
+  },
+  {
+   "n": 5,
+   "texte": "Le capteur est invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "an invisible sensor (E11, M102, RC-39)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur voit et entend par le capteur comme s'il était là-bas.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "capteur"
+   ],
+   "jeu": "You can see and hear through the sensor as if you were there (V1, RC-06 ; « vue · ouïe »)"
+  },
+  {
+   "n": 7,
+   "texte": "Un être qui voit l'invisible voit à sa place un globe lumineux, gros comme le poing.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "A creature that can see invisible objects sees the sensor as a luminous orb about the size of your fist (M102)"
+  },
+  {
+   "n": 8,
+   "texte": "Viser un être, qui peut s'en garder et que le capteur suit, est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You can see and hear a particular creature you choose … ; The target must make a wisdom saving throw … (les deux tables, les 24 heures, le capteur qui suit : forme « Un être »)"
+  },
+  {
+   "n": 9,
+   "texte": "Un miroir d'argent ou une vasque pleine d'eau bénite, du même prix, conviennent aussi.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "such as …, a silver mirror, or a font filled with holy water (V24)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut une boule de cristal, que le sort ne détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-sphere",
+    "matiere-sphere-proportion"
+   ],
+   "jeu": "M : A focus …, such as a crystal ball (la forme de l'objet : satellite Forme, comme Sphère glacée)"
+  },
+  {
+   "n": 14,
+   "texte": "Elle vaut au moins 100 pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "1000 po = 100 = 5 × 5 × 4 platine (charte NB-61)"
+  },
+  {
+   "n": 15,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  }
+ ]
+}

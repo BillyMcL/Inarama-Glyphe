@@ -1,0 +1,537 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Changement de forme",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "mourant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "diadème",
+      "jade"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "forme",
+      "créature"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "force",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "puissance",
+        "mesure"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "sorte",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "vivant",
+        "vu"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "rechange",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "acquis",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "conservation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "acquis-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "aptitude"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Shapechange. Level 9, transmutation. Casting time: 1 action. Range: Self. Components: V, S, M (A jade circlet worth at least 1,500 gp, which you must place on your head before you cast the spell.). Duration: Up to 1 hour. Concentration: yes. You assume the form of a different creature for the duration. The new form can be of any creature with a challenge rating equal to your level or lower. The creature can't be a construct or an undead, and you must have seen the sort of creature at least once. You transform into an average example of that creature, one without any class levels or the Spellcasting trait. Your game statistics are replaced by the statistics of the chosen creature, though you retain your alignment and Intelligence, Wisdom, and Charisma scores. You also retain all of your skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as you and the bonus listed in its statistics is higher than yours, use the creature's bonus in place of yours. You can't use any legendary actions or lair actions of the new form. You assume the hit points and Hit Dice of the new form. When you revert to your normal form, you return to the number of hit points you had before you transformed. If you revert as a result of dropping to 0 hit points, any excess damage carries over to your normal form. As long as the excess damage doesn't reduce your normal form to 0 hit points, you aren't knocked unconscious. You retain the benefit of any features from your class, race, or other source and can use them, provided that your new form is physically capable of doing so. You can't use any special senses you have (for example, darkvision) unless your new form also has that sense. You can only speak if the creature can normally speak. When you transform, you choose whether your equipment falls to the ground, merges into the new form, or is worn by it. Worn equipment functions as normal. The GM determines whether it is practical for the new form to wear a piece of equipment, based on the creature's shape and size. Your equipment doesn't change shape or size to match the new form, and any equipment that the new form can't wear must either fall to the ground or merge into your new form. Equipment that merges has no effect in that state. During this spell's duration, you can use your action to assume a different form following the same restrictions and rules for the original form, with one exception: if your new form has more hit points than your current one, your hit points remain at their current value.",
+ "ressenti": "Il te faut un diadème de jade, qui vaille au moins cent cinquante pièces de platine. Pose-le sur ta tête avant de commencer ; le sort ne le détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule, et ton corps devient celui d'une autre créature. Prends celle que tu veux, pourvu que tu en aies déjà vu une de cette sorte et qu'elle ne soit pas plus puissante que toi. Tu ne peux devenir ni un mort-vivant ni un être fabriqué. Tu as le corps, la force et la vitalité d'une créature ordinaire de cette espèce, et ce qu'elle sait faire ; mais tu n'as ni les sorts qu'elle pourrait connaître, ni les pouvoirs qu'une créature de légende tire de son rang ou de son antre. Ton esprit reste le tien : tu réfléchis comme avant, avec tes valeurs et ta présence. Tu gardes tes savoir-faire, et tes dons aussi, quand ce corps te permet de t'en servir. Tu n'as plus que les sens de la créature, et tu ne parles que si elle parle. À chaque changement, tu décides de tes affaires : elles tombent à terre, elles se fondent en toi et ne servent plus, ou tu les gardes sur toi si elles te vont encore, car elles ne changent pas de taille. Ensuite, à chaque instant, tu peux prendre une autre forme, aux mêmes conditions ; tes blessures ne s'effacent pas pour autant. Cela dure une heure au plus, tant que tu te concentres. Si la créature que tu es devenu est abattue, tu redeviens toi-même plus tôt, et ce que le coup avait de trop te blesse ; si ce reste ne t'abat pas à ton tour, tu gardes connaissance. Quand le sort finit, tu retrouves ton corps et la santé que tu avais avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur change son propre corps.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: Self ; You ; Y4, RC-17."
+  },
+  {
+   "n": 2,
+   "texte": "Il prend la forme d'une autre créature.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme"
+   ],
+   "jeu": "You assume the form of a different creature for the duration ; any creature ; X94, Y1."
+  },
+  {
+   "n": 3,
+   "texte": "La créature n'est pas plus puissante que lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "force"
+   ],
+   "jeu": "with a challenge rating equal to your level or lower ; X95, S-41, sans « plafond » (RN-12)."
+  },
+  {
+   "n": 4,
+   "texte": "Ce ne peut être ni un mort-vivant ni un être fabriqué.",
+   "devenir": "écrite",
+   "cercles": [
+    "sorte"
+   ],
+   "jeu": "The creature can't be a construct or an undead ; Y11."
+  },
+  {
+   "n": 5,
+   "texte": "Il faut qu'il ait déjà vu, au moins une fois, une créature de cette sorte.",
+   "devenir": "écrite",
+   "cercles": [
+    "sorte"
+   ],
+   "jeu": "you must have seen the sort of creature at least once ; Y11."
+  },
+  {
+   "n": 6,
+   "texte": "La créature est au choix du lanceur.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "The new form can be of any creature"
+  },
+  {
+   "n": 7,
+   "texte": "C'est une créature ordinaire de son espèce, sans métier appris ni sorts à elle.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "an average example of that creature, one without any class levels or the Spellcasting trait ; Y14."
+  },
+  {
+   "n": 8,
+   "texte": "Son corps et sa force deviennent ceux de la créature.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "force"
+   ],
+   "jeu": "Your game statistics are replaced by the statistics of the chosen creature ; Y1."
+  },
+  {
+   "n": 9,
+   "texte": "Il garde ses valeurs, son intelligence, son bon sens et sa présence.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme"
+   ],
+   "jeu": "though you retain your alignment and Intelligence, Wisdom, and Charisma scores ; Y1 : le 9 dit qu'il garde son esprit."
+  },
+  {
+   "n": 10,
+   "texte": "Il garde tout ce qu'il sait faire.",
+   "devenir": "écrite",
+   "cercles": [
+    "acquis",
+    "acquis-cible"
+   ],
+   "jeu": "You also retain all of your skill and saving throw proficiencies ; Y3."
+  },
+  {
+   "n": 11,
+   "texte": "Il y ajoute ce que la créature sait faire.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "in addition to gaining those of the creature : la suite de la forme prise."
+  },
+  {
+   "n": 12,
+   "texte": "Si tous deux savent faire la même chose, c'est le plus habile des deux qui compte.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If the creature has the same proficiency as you and the bonus listed in its statistics is higher than yours, use the creature's bonus ; Y14."
+  },
+  {
+   "n": 13,
+   "texte": "Les pouvoirs qu'une créature de légende tire de son rang ou de son antre ne lui viennent pas.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "You can't use any legendary actions or lair actions of the new form ; Y14."
+  },
+  {
+   "n": 14,
+   "texte": "Il a la vitalité de la créature tant qu'il en a le corps.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "You assume the hit points and Hit Dice of the new form ; Y14."
+  },
+  {
+   "n": 15,
+   "texte": "Redevenu lui-même, il retrouve la santé qu'il avait avant de changer.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "When you revert to your normal form, you return to the number of hit points you had before you transformed ; X97."
+  },
+  {
+   "n": 16,
+   "texte": "Le sort finit plus tôt si la créature qu'il est devenu est abattue.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "If you revert as a result of dropping to 0 hit points ; Y5, E81."
+  },
+  {
+   "n": 17,
+   "texte": "Ce que le coup avait de trop le blesse alors dans son vrai corps.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "any excess damage carries over to your normal form ; Y14."
+  },
+  {
+   "n": 18,
+   "texte": "Tant que ce reste du coup ne l'abat pas lui aussi, il garde connaissance.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As long as the excess damage doesn't reduce your normal form to 0 hit points, you aren't knocked unconscious ; Y14."
+  },
+  {
+   "n": 19,
+   "texte": "Il garde aussi les dons qu'il tient de son métier, de son espèce ou d'ailleurs.",
+   "devenir": "écrite",
+   "cercles": [
+    "acquis",
+    "acquis-cible"
+   ],
+   "jeu": "You retain the benefit of any features from your class, race, or other source and can use them ; Y3."
+  },
+  {
+   "n": 20,
+   "texte": "Il ne peut s'en servir que si son nouveau corps s'y prête.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "provided that your new form is physically capable of doing so ; Y13."
+  },
+  {
+   "n": 21,
+   "texte": "Il perd ses sens particuliers, comme la vue dans le noir, sauf si la créature les a aussi.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "You can't use any special senses you have (for example, darkvision) unless your new form also has that sense ; Y13."
+  },
+  {
+   "n": 22,
+   "texte": "Il ne peut parler que si la créature parle.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "You can only speak if the creature can normally speak ; Y13, X98."
+  },
+  {
+   "n": 23,
+   "texte": "À chaque changement, il choisit : ce qu'il porte tombe à terre, reste sur lui, ou se fond en lui et ne sert plus.",
+   "devenir": "manque",
+   "manque": "aucun mot du lexique ne dit « ce qu'il porte »",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "When you transform, you choose whether your equipment falls to the ground, merges into the new form, or is worn by it ; Equipment that merges has no effect in that state ; Y12, X98."
+  },
+  {
+   "n": 24,
+   "texte": "Ce qui reste sur lui sert comme d'habitude.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "Worn equipment functions as normal"
+  },
+  {
+   "n": 25,
+   "texte": "Ses affaires ne changent ni de forme ni de taille.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "Your equipment doesn't change shape or size to match the new form"
+  },
+  {
+   "n": 26,
+   "texte": "Il faut que la taille et l'allure de la créature lui permettent de les porter.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The GM determines whether it is practical for the new form to wear a piece of equipment, based on the creature's shape and size ; X131."
+  },
+  {
+   "n": 27,
+   "texte": "Ce que son nouveau corps ne peut pas porter tombe ou se fond en lui.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "any equipment that the new form can't wear must either fall to the ground or merge into your new form ; Y13 : le nouveau corps le dit."
+  },
+  {
+   "n": 28,
+   "texte": "Ensuite, à chaque instant, il peut prendre une autre forme, aux mêmes conditions.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "rechange",
+    "sorte",
+    "force"
+   ],
+   "jeu": "During this spell's duration, you can use your action to assume a different form following the same restrictions and rules for the original form ; Y10, X99, Y11."
+  },
+  {
+   "n": 29,
+   "texte": "Changer encore lui demande un geste de plus.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "you can use your action"
+  },
+  {
+   "n": 30,
+   "texte": "Changer encore ne lui rend pas de vitalité, même si la nouvelle créature en a davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "if your new form has more hit points than your current one, your hit points remain at their current value ; Y14."
+  },
+  {
+   "n": 31,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 32,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 33,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 34,
+   "texte": "Il faut un diadème de jade, que le lanceur pose sur sa tête avant de lancer le sort ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "A jade circlet … which you must place on your head before you cast the spell"
+  },
+  {
+   "n": 35,
+   "texte": "Le diadème vaut au moins cent cinquante pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 1,500 gp ; 1500 po = 150 = 5 × 5 × 3 × 2 platine (NB-61)."
+  },
+  {
+   "n": 36,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

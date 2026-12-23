@@ -1,0 +1,427 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Métamorphose suprême",
+ "jeu": "5e",
+ "forme": "Créature en objet",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sauf-metamorphe",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "sauf",
+        "métamorphose"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "mourant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "mercure",
+      "sève",
+      "fumée"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "sève"
+       ],
+       "exact": "gomme arabique"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "métamorphose",
+      "objet"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "toujours",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "tenue",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "concentration"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "oubli",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "oubli"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "au-retour",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "oubli-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "True Polymorph. Level 9, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A drop of mercury, a dollop of gum arabic, and a wisp of smoke.). Duration: Up to 1 hour. Concentration: yes. Choose one creature or nonmagical object that you can see within range. You transform the creature into a different creature, the creature into an object, or the object into a creature (the object must be neither worn nor carried by another creature). The transformation lasts for the duration, or until the target drops to 0 hit points or dies. If you concentrate on this spell for the full duration, the transformation becomes permanent. Shapechangers aren't affected by this spell. An unwilling creature can make a wisdom saving throw, and if it succeeds, it isn't affected by this spell. ***Creature into Creature.*** If you turn a creature into another kind of creature, the new form can be any kind you choose whose challenge rating is equal to or less than the target's (or its level, if the target doesn't have a challenge rating). The target's game statistics, including mental ability scores, are replaced by the statistics of the new form. It retains its alignment and personality. The target assumes the hit points of its new form, and when it reverts to its normal form, the creature returns to the number of hit points it had before it transformed. If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form. As long as the excess damage doesn't reduce the creature's normal form to 0 hit points, it isn't knocked unconscious. The creature is limited in the actions it can perform by the nature of its new form, and it can't speak, cast spells, or take any other action that requires hands or speech unless its new form is capable of such actions. The target's gear melds into the new form. The creature can't activate, use, wield, or otherwise benefit from any of its equipment. ***Object into Creature.*** You can turn an object into any kind of creature, as long as the creature's size is no larger than the object's size and the creature's challenge rating is 9 or lower. The creature is friendly to you and your companions. It acts on each of your turns. You decide what action it takes and how it moves. The GM has the creature's statistics and resolves all of its actions and movement. If the spell becomes permanent, you no longer control the creature. It might remain friendly to you, depending on how you have treated it. ***Creature into Object.*** If you turn a creature into an object, it transforms along with whatever it is wearing and carrying into that form. The creature's statistics become those of the object, and the creature has no memory of time spent in this form, after the spell ends and it returns to its normal form.",
+ "ressenti": "Tu prends une goutte de mercure, une noisette de gomme arabique et un filet de fumée : cela ne vaut presque rien, et le sort ne les détruit pas. Choisis un être que tu vois, à neuf mètres de toi au plus, et l'objet que tu veux faire de lui. En deux secondes, tu traces le glyphe et tu prononces la formule. S'il ne veut pas et que son esprit tient bon, il ne lui arrive rien ; et le sort ne prend pas sur ceux qui changent de forme par nature. Sinon, tu le vois devenir l'objet, avec tout ce qu'il porte et tout ce qu'il tient ; il n'est plus rien d'autre. Reste concentré. Si ta concentration se rompt, ou si l'objet est détruit, l'être retrouve son corps, et il n'a aucun souvenir du temps passé sous cette forme. Si tu tiens l'heure entière, il reste un objet pour toujours. Le même sort, tracé autrement, change une créature en une autre, ou un objet en créature.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort finit avant l'heure si la cible, sous sa nouvelle forme, tombe mourante ou meurt.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "The transformation lasts for the duration, or until the target drops to 0 hit points or dies (« tantque · sans · mourant » sur la Durée, E81, RE-04)"
+  },
+  {
+   "n": 2,
+   "texte": "Si le lanceur reste concentré l'heure entière, la nouvelle forme reste pour toujours.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "toujours",
+    "tenue"
+   ],
+   "jeu": "If you concentrate on this spell for the full duration, the transformation becomes permanent (Durée plein à condition de la concentration, sur la forme seule : X122, Y6)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur vise un être qu'il voit, à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "condition"
+   ],
+   "jeu": "Choose one creature … that you can see within range ; Range: 30 feet (voir est exigé pour lancer : « vue », au lancement seulement, RC-25)"
+  },
+  {
+   "n": 4,
+   "texte": "Il peut aussi viser un allié qui le veut bien.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "« An unwilling creature can make… » : l'être consentant est l'autre usage ; la Cible écrit l'usage courant"
+  },
+  {
+   "n": 5,
+   "texte": "Un être qui change de forme par nature n'est pas touché.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "sauf-metamorphe"
+   ],
+   "jeu": "Shapechangers aren't affected by this spell (E90, RL-15)"
+  },
+  {
+   "n": 6,
+   "texte": "L'être peut résister ; s'il y parvient, il ne lui arrive rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "oubli"
+   ],
+   "jeu": "An unwilling creature can make a wisdom saving throw, and if it succeeds, it isn't affected by this spell (Impacts sans angle : on peut s'en garder tout à fait, RA-16)"
+  },
+  {
+   "n": 7,
+   "texte": "C'est par la force de son esprit que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "wisdom saving throw"
+  },
+  {
+   "n": 8,
+   "texte": "L'être devient un objet, et n'est plus rien d'autre que cet objet.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme"
+   ],
+   "jeu": "You transform … the creature into an object ; The creature's statistics become those of the object (Y9, Y1)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur choisit librement l'objet.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "If you turn a creature into an object (la source ne borne pas le choix)"
+  },
+  {
+   "n": 10,
+   "texte": "Ce que l'être porte et tient se change avec lui, dans le même objet.",
+   "devenir": "manque",
+   "manque": "un mot : aucun ne nomme ce qu'un être porte sur lui",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "it transforms along with whatever it is wearing and carrying into that form (Y12, M50)"
+  },
+  {
+   "n": 11,
+   "texte": "Quand le sort finit, l'être retrouve son corps.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "after the spell ends and it returns to its normal form"
+  },
+  {
+   "n": 12,
+   "texte": "Revenu à lui, il n'a aucun souvenir du temps où il était un objet, et ce souvenir ne lui revient jamais.",
+   "devenir": "écrite",
+   "cercles": [
+    "oubli",
+    "au-retour",
+    "oubli-duree"
+   ],
+   "jeu": "the creature has no memory of time spent in this form, after the spell ends and it returns to its normal form (Y9, X27)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut une goutte de mercure, une noisette de gomme arabique et un filet de fumée ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A drop of mercury, a dollop of gum arabic, and a wisp of smoke (« gomme arabique » manque au lexique : le cercle dit « sève », LX-08 ; pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 17,
+   "texte": "Tout cela ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

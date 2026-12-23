@@ -1,0 +1,333 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mirage",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "terrain",
+      "édifice"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mesure": "côté",
+     "unite": "hectomètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "apparence",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "apparence",
+      "terrain",
+      "édifice"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "image",
+      "son",
+      "odeur",
+      "toucher"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Mirage Arcane. Level 7, illusion. Casting time: 10 minutes. Range: Sight. Components: V, S. Duration: 10 days. Concentration: no. You make terrain in an area up to 1 mile square look, sound, smell, and even feel like some other sort of terrain. The terrain's general shape remains the same, however. Open fields or a road could be made to resemble a swamp, hill, crevasse, or some other difficult or impassable terrain. A pond can be made to seem like a grassy meadow, a precipice like a gentle slope, or a rock-strewn gully like a wide and smooth road. Similarly, you can alter the appearance of structures, or add them where none are present. The spell doesn't disguise, conceal, or add creatures. The illusion includes audible, visual, tactile, and olfactory elements, so it can turn clear ground into difficult terrain (or vice versa) or otherwise impede movement through the area. Any piece of the illusory terrain (such as a rock or stick) that is removed from the spell's area disappears immediately. Creatures with truesight can see through the illusion to the terrain's true form; however, all other elements of the illusion remain, so while the creature is aware of the illusion's presence, the creature can still physically interact with the illusion.",
+ "ressenti": "Aucune matière à prévoir. Il te faut dix minutes : tu traces le glyphe et tu prononces la formule, et tu choisis le lieu qui va paraître. Alors, aussi loin que porte ta vue, un carré de pays qui peut faire 1,6 kilomètre de côté semble être un autre lieu. Le relief général reste le même, mais d'un champ ou d'une route tu fais un marais, une colline, une crevasse ou un autre endroit difficile ou impossible à franchir ; d'un étang, une prairie ; d'un précipice, une pente douce ; d'un ravin plein de rochers, une route large et lisse. Tu peux aussi changer l'allure des bâtisses, ou en faire paraître là où il n'y en a pas. On voit ce faux lieu, on l'entend, on en sent l'odeur, et la main le touche : un sol dégagé peut devenir dur à passer, un sol difficile se traverser sans peine, et le faux lieu peut encore gêner la marche d'autres façons. Les êtres, eux, ne sont ni déguisés ni cachés, et tu ne peux pas en ajouter. Qui ramasse une pierre ou un bâton du faux terrain et l'emporte hors de la zone le perd aussitôt. Un être dont la vue perce les illusions voit le vrai lieu à travers celle-ci ; il sait qu'elle est là, mais il bute sur elle comme les autres. Tout cela tient dix jours ; quand le sort finit, le lieu se montre de nouveau tel qu'il est.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort agit sur tout le terrain d'une zone.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "« You make terrain in an area » ; RC-06 : la Cible est ce qui prend la fausse allure"
+  },
+  {
+   "n": 2,
+   "texte": "Cette zone est un carré de 1,6 kilomètre de côté au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "« up to 1 mile square » : 16 = 4 × 4 hectomètres ; un carré s'écrit comme un cube de même côté (A-09) ; « up to » : RN-12"
+  },
+  {
+   "n": 3,
+   "texte": "Elle peut être aussi loin que porte la vue du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "« Range: Sight » (L-04)"
+  },
+  {
+   "n": 4,
+   "texte": "Ce terrain semble être un terrain d'une autre sorte, et il tient même quand on le touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "apparence"
+   ],
+   "jeu": "« and even feel like some other sort of terrain » ; RD-06, échelle 5.2 : 9"
+  },
+  {
+   "n": 5,
+   "texte": "Le faux lieu trompe la vue, l'ouïe, l'odorat et le toucher.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "« audible, visual, tactile, and olfactory elements » : quatre sens (CS-02)"
+  },
+  {
+   "n": 6,
+   "texte": "Le relief général du lieu ne change pas.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« The terrain's general shape remains the same »"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur choisit ce terrain : un champ ou une route passe pour un marais, une colline, une crevasse ou un autre endroit difficile ou impossible à franchir ; un étang, pour une prairie ; un précipice, pour une pente douce ; un ravin plein de rochers, pour une route large et lisse.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« Open fields or a road could be made to resemble a swamp, hill, crevasse… »"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut aussi changer l'allure des bâtisses, ou en faire paraître là où il n'y en a pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "apparence"
+   ],
+   "jeu": "« you can alter the appearance of structures, or add them where none are present » : « édifice » sur la Cible, ce qui change ; sur l'Impact, ce qui paraît"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort ne déguise aucun être, n'en cache aucun et n'en ajoute aucun.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« The spell doesn't disguise, conceal, or add creatures »"
+  },
+  {
+   "n": 10,
+   "texte": "Un sol dégagé peut devenir dur à passer, ou l'inverse, et le faux lieu peut gêner la marche d'autres façons.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« it can turn clear ground into difficult terrain (or vice versa) or otherwise impede movement » : la suite d'un lieu qu'on touche"
+  },
+  {
+   "n": 11,
+   "texte": "Un morceau du faux terrain, une pierre ou un bâton, disparaît aussitôt qu'on l'emporte hors de la zone.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« Any piece of the illusory terrain … that is removed from the spell's area disappears immediately » : hors de la zone, pas d'illusion"
+  },
+  {
+   "n": 12,
+   "texte": "Un être dont la vue perce les illusions voit le vrai lieu à travers celle-ci ; il la touche pourtant encore, comme tout le monde.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "« Creatures with truesight can see through the illusion… the creature can still physically interact with the illusion »"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort dure dix jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 10 days"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  }
+ ]
+}

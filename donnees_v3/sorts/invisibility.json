@@ -1,0 +1,249 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Invisibilité",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poil",
+      "sève"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "poil"
+       ],
+       "exact": "cil"
+      },
+      {
+       "mots": [
+        "sève"
+       ],
+       "exact": "gomme arabique"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "invisibilite",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "invisibilité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Invisibility. Level 2, illusion. Casting time: 1 action. Range: Touch. Components: V, S, M (An eyelash encased in gum arabic.). Duration: Up to 1 hour. Concentration: yes. A creature you touch becomes invisible until the spell ends. Anything the target is wearing or carrying is invisible as long as it is on the target's person. The spell ends for a target that attacks or casts a spell. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd.",
+ "ressenti": "Tu tiens un cil pris dans une goutte de gomme arabique ; le sort ne l'abîme pas, tu pourras t'en resservir. Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule et tu touches l'être que tu veux cacher. Il devient invisible, et avec lui ses vêtements, ses armes, tout ce qu'il porte ou tient, tant qu'il le garde sur lui. Reste concentré : il demeure ainsi une heure au plus, et si ton attention lâche, on le revoit. Préviens-le aussi : s'il attaque ou lance un sort, il redevient visible sur-le-champ, et le sort est fini pour lui.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un être que le lanceur touche devient invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "invisibilite"
+   ],
+   "jeu": "« A creature you touch becomes invisible until the spell ends. » Un bienfait : Cible 2, sans angle ; le contact est la Localisation 2 mètres."
+  },
+  {
+   "n": 2,
+   "texte": "Ce qu'il porte ou tient devient invisible avec lui, tant qu'il le garde sur lui.",
+   "devenir": "manque",
+   "manque": "un mot : aucun ne nomme ce qu'un être porte sur lui",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "« Anything the target is wearing or carrying is invisible as long as it is on the target's person. »"
+  },
+  {
+   "n": 3,
+   "texte": "S'il attaque ou lance un sort, il redevient visible et le sort finit pour lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "invisibilite"
+   ],
+   "jeu": "« The spell ends for a target that attacks or casts a spell. » Le degré 9 dit cette échappatoire (RD-08, RD-04)."
+  },
+  {
+   "n": 4,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 7,
+   "texte": "Il faut un cil pris dans de la gomme arabique ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : An eyelash encased in gum arabic. Mots approchés : poil (cil), sève (gomme arabique), LX-08."
+  },
+  {
+   "n": 8,
+   "texte": "Le tout vaut une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "Aucun prix dans la source : 1 cuivre pour toute la composante (RC-30)."
+  },
+  {
+   "n": 9,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 10,
+   "texte": "Lancé plus fort, le sort rend d'autres êtres invisibles.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd."
+  }
+ ]
+}

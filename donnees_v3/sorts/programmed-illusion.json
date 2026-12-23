@@ -1,0 +1,479 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Illusion programmée",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "poil",
+      "poussière",
+      "jade"
+     ],
+     "unite": "or",
+     "approches": [
+      {
+       "mots": [
+        "poil"
+       ],
+       "exact": "laine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "image",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "image",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "image",
+      "scénario"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "choix",
+        "vue",
+        "ouïe"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "declencheur-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        },
+        {
+         "type": "simple",
+         "id": "repos",
+         "critere": "durée",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           5
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "chaque"
+         ],
+         "unite": "minutes"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "scene-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "image",
+      "voix"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Programmed Illusion. Level 6, illusion. Casting time: 1 action. Range: 120 feet. Components: V, S, M (A bit of fleece and jade dust worth at least 25 gp.). Duration: Until dispelled. Concentration: no. You create an illusion of an object, a creature, or some other visible phenomenon within range that activates when a specific condition occurs. The illusion is imperceptible until then. It must be no larger than a 30-foot cube, and you decide when you cast the spell how the illusion behaves and what sounds it makes. This scripted performance can last up to 5 minutes. When the condition you specify occurs, the illusion springs into existence and performs in the manner you described. Once the illusion finishes performing, it disappears and remains dormant for 10 minutes. After this time, the illusion can be activated again. The triggering condition can be as general or as detailed as you like, though it must be based on visual or audible conditions that occur within 30 feet of the area. For example, you could create an illusion of yourself to appear and warn off others who attempt to open a trapped door, or you could set the illusion to trigger only when a creature says the correct word or phrase. Physical interaction with the image reveals it to be an illusion, because things can pass through it. A creature that uses its action to examine the image can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the creature can see through the image, and any noise it makes sounds hollow to the creature.",
+ "ressenti": "Il te faut un peu de laine et de la poussière de jade, pour vingt-cinq pièces d'or au moins ; le sort ne les détruit pas. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule, en visant un endroit à trente-six mètres de toi au plus. Tout se décide à ce moment-là. Tu choisis ce que l'on verra, un objet, un être ou autre chose, dans un cube de neuf mètres de côté au plus. Tu règles la scène d'avance : ce que fera l'image, et les bruits que l'on entendra. Et tu fixes l'événement qui la fera paraître. Il peut être vague ou très précis, mais il doit se voir ou s'entendre à neuf mètres au plus de l'endroit : une porte piégée que l'on veut ouvrir, un mot que l'on prononce. Jusque-là, personne ne perçoit rien. Quand l'événement arrive, l'image surgit et joue sa scène, cinq minutes au plus, puis elle disparaît. Elle dort dix minutes ; après cela, le même événement peut la faire revenir, et cela recommence pour toujours, tant que rien ne met fin au sort. Ce n'est qu'une image et des bruits : on passe au travers, et qui la touche comprend aussitôt. Qui l'examine avec soin peut la percer à jour ; il voit alors au travers, et ses bruits lui sonnent creux.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur prépare une illusion, à 36 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "image",
+    "localisation"
+   ],
+   "jeu": "You create an illusion ... within range (120 feet : 36 m ; pas de Cible, le sort fait une image, RC-07)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle montre ce qu'il veut : un objet, un être, ou autre chose qui se voit.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "of an object, a creature, or some other visible phenomenon"
+  },
+  {
+   "n": 3,
+   "texte": "L'illusion attend, et ne paraît que lorsqu'arrive un événement fixé d'avance par le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "image",
+    "declencheur"
+   ],
+   "jeu": "that activates when a specific condition occurs ; When the condition you specify occurs, the illusion springs into existence (« déclencheur choix », RC-26)"
+  },
+  {
+   "n": 4,
+   "texte": "Jusque-là, personne ne peut la percevoir.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur"
+   ],
+   "jeu": "The illusion is imperceptible until then (avant l'événement, il n'y a pas d'image)"
+  },
+  {
+   "n": 5,
+   "texte": "Elle tient dans un cube de 9 m de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "It must be no larger than a 30-foot cube (9 m de côté, RN-12)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur peut la faire plus petite.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "no larger than"
+  },
+  {
+   "n": 7,
+   "texte": "Elle joue une scène réglée d'avance, avec les gestes et les bruits que le lanceur a voulus.",
+   "devenir": "écrite",
+   "cercles": [
+    "image",
+    "cosmetique"
+   ],
+   "jeu": "you decide when you cast the spell how the illusion behaves and what sounds it makes ; performs in the manner you described (« scénario » ; la vue et l'ouïe, 2 sens, CS-02)"
+  },
+  {
+   "n": 8,
+   "texte": "Ce qui se passe dans la scène est à son choix.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "how the illusion behaves and what sounds it makes"
+  },
+  {
+   "n": 9,
+   "texte": "La scène dure cinq minutes au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "scene-duree"
+   ],
+   "jeu": "This scripted performance can last up to 5 minutes (un satellite Durée sur l'image, RC-22, RN-12)"
+  },
+  {
+   "n": 10,
+   "texte": "La scène finie, l'illusion disparaît et dort pendant dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "scene-duree",
+    "repos"
+   ],
+   "jeu": "Once the illusion finishes performing, it disappears and remains dormant for 10 minutes (un délai imposé s'écrit, RE-04)"
+  },
+  {
+   "n": 11,
+   "texte": "Ensuite, le même événement peut la faire revenir, autant de fois qu'il se produit.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur",
+    "repos",
+    "duree"
+   ],
+   "jeu": "After this time, the illusion can be activated again (elle peut recommencer : pas d'« usage », X112)"
+  },
+  {
+   "n": 12,
+   "texte": "L'événement doit se voir ou s'entendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur"
+   ],
+   "jeu": "it must be based on visual or audible conditions (« vue ouïe »)"
+  },
+  {
+   "n": 13,
+   "texte": "Il doit se produire à 9 m au plus de l'endroit choisi.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur-distance"
+   ],
+   "jeu": "that occur within 30 feet of the area (9 m ; une portée d'effet, RC-16)"
+  },
+  {
+   "n": 14,
+   "texte": "Il peut être aussi vague ou aussi précis que le lanceur le veut.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "The triggering condition can be as general or as detailed as you like"
+  },
+  {
+   "n": 15,
+   "texte": "Ce peut être un double du lanceur qui paraît pour éloigner ceux qui veulent ouvrir une porte piégée, ou une image qui attend le bon mot ou la bonne phrase.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "For example, you could create an illusion of yourself to appear and warn off others ... or ... only when a creature says the correct word or phrase"
+  },
+  {
+   "n": 16,
+   "texte": "On passe au travers de l'image : qui la touche comprend que c'est une illusion.",
+   "devenir": "écrite",
+   "cercles": [
+    "image",
+    "cosmetique"
+   ],
+   "jeu": "Physical interaction with the image reveals it to be an illusion, because things can pass through it (le toucher n'est pas dans la Cosmétique, X60)"
+  },
+  {
+   "n": 17,
+   "texte": "Un examen attentif peut aussi la percer à jour.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "A creature that uses its action to examine the image can determine that it is an illusion with a successful Intelligence (Investigation) check"
+  },
+  {
+   "n": 18,
+   "texte": "Qui l'a percée à jour voit au travers, et ses bruits lui sonnent creux.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If a creature discerns the illusion for what it is, the creature can see through the image, and any noise it makes sounds hollow"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort tient pour toujours, tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut un peu de laine et de la poussière de jade ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of fleece and jade dust (« poil » dit la toison à peu près, LX-08)"
+  },
+  {
+   "n": 23,
+   "texte": "La poussière de jade vaut au moins 25 pièces d'or ; la laine ne compte presque pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 25 gp (charte NB-61)"
+  },
+  {
+   "n": 24,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

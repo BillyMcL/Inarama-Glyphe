@@ -1,0 +1,477 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Clone",
+ "jeu": "5e",
+ "forme": "Double du même âge",
+ "noyau": {
+  "verbe": "scinder"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    },
+    {
+     "id": "diamant",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "diamant",
+      "chair",
+      "consommé"
+     ],
+     "unite": "platine"
+    },
+    {
+     "id": "vase",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "récipient"
+     ],
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "récipient"
+       ],
+       "exact": "scellé",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "double",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "double",
+      "corps"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "double-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "double-condition",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "trouble"
+       ],
+       "approches": [
+        {
+         "mots": [
+          "trouble"
+         ],
+         "exact": "dérangement"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "croissance",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "croissance"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "croissance-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4,
+         3,
+         2
+        ],
+        "operation": "produit"
+       },
+       "unite": "jours"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "retour",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "retour"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "retour-condition",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "mort",
+        "âme"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Clone. Level 8, necromancy. Casting time: 1 hour. Range: Touch. Components: V, S, M (A diamond worth at least 1,000 gp and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel worth at least 2,000 gp that has a sealable lid and is large enough to hold a Medium creature, such as a huge urn, coffin, mud-filled cyst in the ground, or crystal container filled with salt water.). Duration: Instantaneous. Concentration: no. This spell grows an inert duplicate of a living creature as a safeguard against death. This clone forms inside a sealed vessel and grows to full size and maturity after 120 days; you can also choose to have the clone be a younger version of the same creature. It remains inert and endures indefinitely, as long as its vessel remains undisturbed. At any time after the clone matures, if the original creature dies, its soul transfers to the clone, provided that the soul is free and willing to return. The clone is physically identical to the original and has the same personality, memories, and abilities, but none of the original's equipment. The original creature's physical remains, if they still exist, become inert and can't thereafter be restored to life, since the creature's soul is elsewhere.",
+ "ressenti": "Prépare d'abord un diamant qui vaut au moins cent pièces de platine, un petit morceau de chair de l'être que tu veux doubler, et un récipient dont le couvercle se scelle. Il doit être assez grand pour contenir un corps : une grande urne, un cercueil, une poche de boue dans le sol, une cuve de cristal pleine d'eau salée. Compte au moins deux cents pièces de platine pour lui seul. L'être doit être vivant, et assez proche pour que tu le touches. Le lancement te prend une heure : tu traces le glyphe et tu prononces la formule. Le sort détruit le diamant et la chair ; le récipient, lui, te reste. Dans ce récipient bien fermé, un double de cet être se forme et grandit. Au bout de cent vingt jours, il a sa pleine taille et il est mûr. Ce n'est encore qu'un corps inerte, une précaution contre la mort. Il se garde sans fin, tant que rien ne dérange le récipient. À partir de là, le jour où l'original meurt, son âme passe dans le double, pourvu qu'elle soit libre et qu'elle veuille revenir. C'est le même être : le même corps, le même caractère, les mêmes souvenirs, les mêmes capacités. Il n'a rien de ce qu'il portait. Son vieux corps, s'il en reste quelque chose, est inerte, et personne ne peut plus le ramener à la vie, puisque l'âme est ailleurs. Le glyphe a une autre forme, le double plus jeune.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche l'être.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Touch ; charte L-02 : 2 mètres"
+  },
+  {
+   "n": 2,
+   "texte": "L'être à doubler doit être vivant.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "condition"
+   ],
+   "jeu": "a living creature ; CD-39 : une nature exigée est une Condition"
+  },
+  {
+   "n": 3,
+   "texte": "Le double n'est qu'un corps inerte, et il le reste tant qu'aucune âme n'y vient.",
+   "devenir": "écrite",
+   "cercles": [
+    "double"
+   ],
+   "jeu": "an inert duplicate ; It remains inert : « double · corps », sans vie"
+  },
+  {
+   "n": 4,
+   "texte": "Il se forme dans un récipient fermé.",
+   "devenir": "écrite",
+   "cercles": [
+    "double",
+    "vase"
+   ],
+   "jeu": "This clone forms inside a sealed vessel"
+  },
+  {
+   "n": 5,
+   "texte": "Le récipient doit être assez grand pour contenir un corps.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "large enough to hold a Medium creature"
+  },
+  {
+   "n": 6,
+   "texte": "Ce peut être une grande urne, un cercueil, une poche de boue dans le sol ou une cuve de cristal pleine d'eau salée.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "such as a huge urn, coffin, mud-filled cyst in the ground, or crystal container filled with salt water : des exemples"
+  },
+  {
+   "n": 7,
+   "texte": "Le double se garde sans fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "double",
+    "double-duree"
+   ],
+   "jeu": "endures indefinitely ; RC-19 : une chose créée pour de bon par un sort instantané"
+  },
+  {
+   "n": 8,
+   "texte": "Il ne se garde qu'aussi longtemps que rien ne dérange son récipient.",
+   "devenir": "écrite",
+   "cercles": [
+    "double",
+    "double-condition"
+   ],
+   "jeu": "as long as its vessel remains undisturbed ; RE-04"
+  },
+  {
+   "n": 9,
+   "texte": "Une fois le double mûr, et aussi tard que ce soit, si l'original meurt, son âme passe dans le double.",
+   "devenir": "écrite",
+   "cercles": [
+    "croissance",
+    "retour",
+    "retour-condition"
+   ],
+   "jeu": "At any time after the clone matures, if the original creature dies, its soul transfers to the clone ; as a safeguard against death ; RS-01 : le retour vient après la croissance"
+  },
+  {
+   "n": 10,
+   "texte": "Il faut que cette âme soit libre.",
+   "devenir": "écrite",
+   "cercles": [
+    "retour-condition"
+   ],
+   "jeu": "provided that the soul is free"
+  },
+  {
+   "n": 11,
+   "texte": "Il faut aussi qu'elle veuille revenir.",
+   "devenir": "non écrite",
+   "regle": "RN-03",
+   "jeu": "and willing to return"
+  },
+  {
+   "n": 12,
+   "texte": "Le double a le même caractère, les mêmes souvenirs et les mêmes capacités que l'original.",
+   "devenir": "écrite",
+   "cercles": [
+    "double"
+   ],
+   "jeu": "has the same personality, memories, and abilities : le plein, un double entier"
+  },
+  {
+   "n": 13,
+   "texte": "Il n'a rien de ce que l'original portait.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "but none of the original's equipment"
+  },
+  {
+   "n": 14,
+   "texte": "Le vieux corps, s'il en reste quelque chose, est inerte et ne peut plus être ramené à la vie, puisque son âme est ailleurs.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The original creature's physical remains, if they still exist, become inert and can't thereafter be restored to life, since the creature's soul is elsewhere"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort fait pousser un double d'un être, au corps identique.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "double"
+   ],
+   "jeu": "This spell grows an inert duplicate of a living creature ; The clone is physically identical to the original"
+  },
+  {
+   "n": 16,
+   "texte": "Le double atteint sa pleine taille et sa maturité au bout de 120 jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "croissance",
+    "croissance-duree"
+   ],
+   "jeu": "grows to full size and maturity after 120 days"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur peut préférer un double plus jeune que l'original : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "you can also choose to have the clone be a younger version of the same creature (l'autre forme, « Double plus jeune »)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut un diamant, un petit morceau de chair de l'être à doubler, et un récipient dont le couvercle peut être scellé ; le sort détruit le diamant et la chair, pas le récipient.",
+   "devenir": "écrite",
+   "cercles": [
+    "diamant",
+    "vase"
+   ],
+   "jeu": "A diamond and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel that has a sealable lid ; « récipient » dit le vase, « scellé » manque au lexique"
+  },
+  {
+   "n": 22,
+   "texte": "Le diamant vaut au moins 100 pièces de platine, et le récipient au moins 200.",
+   "devenir": "écrite",
+   "cercles": [
+    "diamant",
+    "vase"
+   ],
+   "jeu": "worth at least 1,000 gp ; worth at least 2,000 gp : 1 000 po = 100 = 5 × 5 × 4 platine, 2 000 po = 200 platine ; un cercle par matière"
+  },
+  {
+   "n": 23,
+   "texte": "Il faut une heure pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 hour (charte NB-54 ; RC-28)"
+  }
+ ]
+}

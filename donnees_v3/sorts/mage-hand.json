@@ -1,0 +1,425 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Main de mage",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "proche",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "proximité"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "proche-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "creation",
+     "noyau": {
+      "verbe": "créer"
+     },
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "main",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "création",
+          "main"
+         ],
+         "satellites": [
+          {
+           "type": "complexe",
+           "id": "pas",
+           "anneaux": [
+            {
+             "critere": "localisation",
+             "cercles": [
+              {
+               "id": "pas-localisation",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 9
+                ],
+                "operation": "somme"
+               },
+               "unite": "mètres"
+              }
+             ]
+            },
+            {
+             "critere": "durée",
+             "cercles": [
+              {
+               "id": "pas-duree",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 1
+                ],
+                "operation": "somme"
+               },
+               "mots": [
+                "chaque"
+               ],
+               "unite": "instants"
+              }
+             ]
+            },
+            {
+             "critere": "impact",
+             "cercles": [
+              {
+               "id": "pas-impact",
+               "valeur": {
+                "sorte": "plein",
+                "nature": "degre"
+               },
+               "mots": [
+                "vol"
+               ],
+               "satellites": [
+                {
+                 "type": "simple",
+                 "id": "charge",
+                 "critere": "condition",
+                 "valeur": {
+                  "sorte": "nombre",
+                  "formes": [
+                   5
+                  ],
+                  "operation": "somme"
+                 },
+                 "mots": [
+                  "seuil",
+                  "kilo"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "spectre"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Mage Hand. Level 0, conjuration. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: 1 minute. Concentration: no. A spectral, floating hand appears at a point you choose within range. The hand lasts for the duration or until you dismiss it as an action. The hand vanishes if it is ever more than 30 feet away from you or if you cast this spell again. You can use your action to control the hand. You can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial. You can move the hand up to 30 feet each time you use it. The hand can't attack, activate magic items, or carry more than 10 pounds.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe, tu prononces la formule, et une main spectrale paraît là où tu la veux, à neuf mètres de toi au plus. Elle flotte en l'air. Quand tu t'y appliques, tu la fais voler où tu veux, de neuf mètres au plus toutes les six secondes, et elle fait ce que ferait une main : manier un objet, ouvrir une porte ou un récipient qui n'est pas verrouillé, ranger une chose dans un récipient ouvert ou l'y prendre, vider une fiole. Elle ne porte pas plus de cinq kilos. Elle ne peut pas attaquer, ni éveiller le pouvoir d'un objet magique. Garde-la près de toi : si elle se trouve à plus de neuf mètres, elle disparaît. Elle reste une minute ; tu peux la renvoyer plus tôt, et si tu relances le sort, la première main disparaît. Quand le sort finit, il ne reste rien de la main.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une main paraît à l'endroit que choisit le lanceur, à 9 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "creation",
+    "main",
+    "localisation"
+   ],
+   "jeu": "A … hand appears at a point you choose within range (30 feet = 9 m) ; un médaillon sous Créer : le verbe du sort est Déplacer (RS-09)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle a l'air d'un spectre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "spectral (vue seule = 1, CS-02 ; « main » est déjà sur la création, A12)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle flotte en l'air.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-impact"
+   ],
+   "jeu": "floating ; « vol » le dit (A14)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle reste tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "main"
+   ],
+   "jeu": "The hand lasts for the duration"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur peut la faire disparaître plus tôt.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "or until you dismiss it as an action (un lanceur peut toujours rompre son sort)"
+  },
+  {
+   "n": 6,
+   "texte": "Elle disparaît si elle se trouve à plus de 9 m du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "proche",
+    "proche-distance"
+   ],
+   "jeu": "The hand vanishes if it is ever more than 30 feet away from you (« tantque proximité » sur la Durée, RE-04, M89)"
+  },
+  {
+   "n": 7,
+   "texte": "Si le lanceur lance le sort de nouveau, la première main disparaît.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "or if you cast this spell again (X120, qui nomme ce sort ; comme Flammes : encore une fin qui vient du lanceur)"
+  },
+  {
+   "n": 8,
+   "texte": "Diriger la main occupe le lanceur un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "You can use your action to control the hand"
+  },
+  {
+   "n": 9,
+   "texte": "La main peut manier un objet, ouvrir une porte ou un récipient qui n'est pas verrouillé, ranger une chose dans un récipient ouvert ou l'y prendre, vider une fiole.",
+   "devenir": "écrite",
+   "jeu": "You can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial (Déplacer, verbe d'aujourd'hui : l'objet est ce que le sort déplace)",
+   "cercles": [
+    "cible",
+    "creation",
+    "main"
+   ]
+  },
+  {
+   "n": 10,
+   "texte": "À chaque instant, le lanceur peut la déplacer de 9 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-localisation",
+    "pas-duree",
+    "pas-impact"
+   ],
+   "jeu": "You can move the hand up to 30 feet each time you use it (M84, A14 ; un instant = un tour)"
+  },
+  {
+   "n": 11,
+   "texte": "Elle ne peut pas attaquer.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "The hand can't attack (X81 : aucun Impact ne blesse)"
+  },
+  {
+   "n": 12,
+   "texte": "Elle ne peut pas éveiller le pouvoir d'un objet magique.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "activate magic items"
+  },
+  {
+   "n": 13,
+   "texte": "Elle porte 5 kilos au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "charge"
+   ],
+   "jeu": "or carry more than 10 pounds (« seuil · kilo » 5, sur le vol de la main : A15, M45, S-44)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

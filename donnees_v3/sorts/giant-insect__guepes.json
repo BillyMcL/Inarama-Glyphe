@@ -1,0 +1,352 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Insecte géant",
+ "jeu": "5e",
+ "forme": "Cinq guêpes",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "mourant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "guêpe"
+     ],
+     "au_lancement": [
+      "guêpe"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "stature",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "stature",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     },
+     "mots": [
+      "stature",
+      "géant"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "puissance",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "puissance",
+        "fractionné"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "injonction",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "injonction"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Giant Insect. Level 4, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: Up to 10 minutes. Concentration: yes. You transform up to ten centipedes, three spiders, five wasps, or one scorpion within range into giant versions of their natural forms for the duration. A centipede becomes a giant centipede, a spider becomes a giant spider, a wasp becomes a giant wasp, and a scorpion becomes a giant scorpion. Each creature obeys your verbal commands, and in combat, they act on your turn each round. The GM has the statistics for these creatures and resolves their actions and movement. A creature remains in its giant size for the duration, until it drops to 0 hit points, or until you use an action to dismiss the effect on it. The GM might allow you to choose different targets. For example, if you transform a bee, its giant version might have the same statistics as a giant wasp.",
+ "ressenti": "Aucune matière à prévoir, mais il te faut des guêpes : cinq au plus, à neuf mètres de toi au plus. Tu traces le glyphe, tu prononces la formule, et en deux secondes chacune devient une guêpe géante, plus redoutable qu'un mille-pattes géant, moins qu'une araignée géante. Tu leur parles, et elles font ce que tu leur dis ; au combat, elles agissent en même temps que toi. Pour le reste, elles bougent et se battent comme le font les guêpes géantes. Cela dure dix minutes au plus, tant que tu restes concentré. Celle qui tombe reprend aussitôt sa taille, et tu peux aussi la rendre toi-même à l'une d'elles quand tu le veux. Quand le sort finit, il ne te reste que des guêpes ordinaires. Un glyphe tout proche agirait peut-être aussi sur d'autres petites bêtes du même genre : une abeille te donnerait à peu près la même chose qu'une guêpe. Ce sort a trois autres formes : dix mille-pattes, trois araignées, un scorpion.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit avant de lancer ce qu'il fait grandir : des mille-pattes, des araignées, des guêpes ou un scorpion.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "up to ten centipedes, three spiders, five wasps, or one scorpion (une forme par sorte de bête)"
+  },
+  {
+   "n": 2,
+   "texte": "Chaque bête est à 9 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Chaque bête reste géante tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "stature",
+    "duree"
+   ],
+   "jeu": "for the duration ; A creature remains in its giant size for the duration"
+  },
+  {
+   "n": 4,
+   "texte": "Chaque bête obéit aux ordres que le lanceur lui donne à voix haute.",
+   "devenir": "écrite",
+   "cercles": [
+    "injonction"
+   ],
+   "jeu": "Each creature obeys your verbal commands (degré 7 : M19, I-121, RD-06)"
+  },
+  {
+   "n": 5,
+   "texte": "Au combat, chaque bête agit en même temps que le lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in combat, they act on your turn each round"
+  },
+  {
+   "n": 6,
+   "texte": "Ce que la bête sait faire, ses gestes et ses déplacements sont ceux des bêtes géantes de sa sorte.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "The GM has the statistics for these creatures and resolves their actions and movement"
+  },
+  {
+   "n": 7,
+   "texte": "Une bête qui tombe reprend aussitôt sa taille.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "until it drops to 0 hit points (E81 ; RE-04 : une fin qui vaut pour chaque créature prise une par une s'écrit de même sur la Durée de la pile)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut aussi rendre plus tôt sa taille à une bête.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "or until you use an action to dismiss the effect on it (E82)"
+  },
+  {
+   "n": 9,
+   "texte": "D'autres bêtes proches de celles-là pourraient convenir.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The GM might allow you to choose different targets (X131)"
+  },
+  {
+   "n": 10,
+   "texte": "Une abeille, par exemple, donnerait à peu près une guêpe géante.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "if you transform a bee, its giant version might have the same statistics as a giant wasp"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur change jusqu'à cinq bêtes à la fois.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "You transform up to … five (le nombre s'écrit, sans « plafond », RN-12)"
+  },
+  {
+   "n": 12,
+   "texte": "Ce sont des guêpes.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "wasps (la nature exigée est une condition, qui ne vaut qu'au lancement : CD-39, RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Chaque guêpe devient une guêpe géante.",
+   "devenir": "écrite",
+   "cercles": [
+    "stature"
+   ],
+   "jeu": "into giant versions of their natural forms ; a wasp becomes a giant wasp (« stature » : la taille d'un être, M-70)"
+  },
+  {
+   "n": 14,
+   "texte": "Elle a la puissance des guêpes géantes.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "giant wasp : indice 1/2 au bestiaire, écrit « puissance · fractionné » 2 (I-124, M17, RE-14)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

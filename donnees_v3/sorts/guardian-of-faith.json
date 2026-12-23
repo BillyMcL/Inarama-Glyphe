@@ -1,0 +1,430 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Gardien de la foi",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "invoquer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "hostile"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "seuil"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "fin-total",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           4,
+           3
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "blessure"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "symboles": [
+      {
+       "face": "lumineux"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "blessure-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "gardien",
+      "spectre",
+      "épée",
+      "bouclier",
+      "éclat",
+      "lévitation"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Guardian of Faith. Level 4, conjuration. Casting time: 1 action. Range: 30 feet. Components: V. Duration: 8 hours. Concentration: no. A Large spectral guardian appears and hovers for the duration in an unoccupied space of your choice that you can see within range. The guardian occupies that space and is indistinct except for a gleaming sword and shield emblazoned with the symbol of your deity. Any creature hostile to you that moves to a space within 10 feet of the guardian for the first time on a turn must succeed on a dexterity saving throw. The creature takes 20 radiant damage on a failed save, or half as much damage on a successful one. The guardian vanishes when it has dealt a total of 60 damage.",
+ "ressenti": "Aucune matière à prévoir : seule la voix compte. Tu choisis un endroit libre que tu vois, à neuf mètres de toi au plus, et tu prononces la formule ; deux secondes suffisent. Un grand gardien paraît là, pareil à un spectre, et il flotte sur place sans jamais en bouger. On le distingue mal, sauf son épée et son bouclier, qui brillent ; le bouclier porte le symbole de ta divinité. Autour de lui, il garde une boule de six mètres de large. Quiconque t'est hostile et vient à moins de trois mètres de lui est frappé d'une force de lumière, puis de nouveau à chaque instant où il avance encore dans la boule. S'il s'en garde par son adresse, il n'est blessé qu'à moitié. Tes amis, et ceux qui ne te veulent aucun mal, passent sans rien craindre. Tu n'as pas à te concentrer : le gardien veille huit heures. Mais ses blessures s'additionnent : quand il a fait, en tout, autant de mal que trois blessures entières, il disparaît avant l'heure, et le sort finit avec lui.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un gardien paraît, pareil à un spectre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "A Large spectral guardian appears (le verbe dit l'appel ; l'être n'est qu'une apparence, tout ce qui agit est la zone, comme Esprits gardiens ; vue : 1 sens, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Il est plus grand qu'un homme.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Large (catégorie de taille du jeu, sans échelle : C-12, M43)"
+  },
+  {
+   "n": 3,
+   "texte": "Il flotte sur place jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "duree"
+   ],
+   "jeu": "hovers for the duration (« lévitation », M77 ; il ne se déplace pas : aucun « pas »)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur choisit l'endroit où il paraît, à 9 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "in ... space of your choice ... within range ; Range: 30 feet"
+  },
+  {
+   "n": 5,
+   "texte": "Au moment de lancer, il doit voir cet endroit.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (« vue », RC-25 ; au lancement seulement)"
+  },
+  {
+   "n": 6,
+   "texte": "Il faut que la place soit libre, et le gardien l'occupe ensuite.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in an unoccupied space ; The guardian occupies that space (M51)"
+  },
+  {
+   "n": 7,
+   "texte": "On le distingue mal, sauf son épée et son bouclier, qui brillent.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "is indistinct except for a gleaming sword and shield (« spectre », « épée », « bouclier », « éclat »)"
+  },
+  {
+   "n": 8,
+   "texte": "Le bouclier porte le symbole de la divinité du lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "emblazoned with the symbol of your deity (un ornement, qui change avec chaque lanceur et ne fait rien)"
+  },
+  {
+   "n": 9,
+   "texte": "Il s'en prend à tous les êtres hostiles au lanceur, et à eux seuls.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Any creature hostile to you (plein : tous ceux de la zone ; « hostile » les resserre)"
+  },
+  {
+   "n": 10,
+   "texte": "Il garde une boule de 6 m de large, dont il est le centre.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "within 10 feet of the guardian (3 m tout autour de lui : 6 m de diamètre, RC-14)"
+  },
+  {
+   "n": 11,
+   "texte": "Il blesse qui y entre ou y avance, une fois à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "blessure-rythme"
+   ],
+   "jeu": "that moves to a space within 10 feet ... for the first time on a turn (« chaque · instants », X117, D-28)"
+  },
+  {
+   "n": 12,
+   "texte": "C'est par son adresse que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must succeed on a dexterity saving throw"
+  },
+  {
+   "n": 13,
+   "texte": "Sa blessure est faite de lumière.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "takes 20 radiant damage on a failed save (20 tel quel ; symbole lumineux, RX-05)"
+  },
+  {
+   "n": 14,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 15,
+   "texte": "Le gardien disparaît quand il a fait, en tout, autant de mal que trois blessures entières.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin",
+    "fin-total"
+   ],
+   "jeu": "The guardian vanishes when it has dealt a total of 60 damage (60 = 3 × 20 ; « tantque · sans · seuil », 60 « blessure » : A19, RE-04 ; le gardien parti, le sort est fini)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 8 hours"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

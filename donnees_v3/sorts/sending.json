@@ -1,0 +1,379 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Communication à distance",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "connu"
+     ],
+     "au_lancement": [
+      "connu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "fil",
+      "cuivre"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "message",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "message"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mots": [
+        "plan"
+       ],
+       "mesure": "distance",
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "echec",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           4
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "sauf",
+          "chance",
+          "fractionné"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sens-compris",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "langue",
+      "compréhension"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "reponse",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "message"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reponse-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "quantité",
+   "cercles": [
+    {
+     "id": "longueur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "mot"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Sending. Level 3, evocation. Casting time: 1 action. Range: Unlimited. Components: V, S, M (A short piece of fine copper wire.). Duration: 1 round. Concentration: no. You send a short message of twenty-five words or less to a creature with which you are familiar. The creature hears the message in its mind, recognizes you as the sender if it knows you, and can answer in a like manner immediately. The spell enables creatures with Intelligence scores of at least 1 to understand the meaning of your message. You can send the message across any distance and even to other planes of existence, but if the target is on a different plane than you, there is a 5 percent chance that the message doesn't arrive.",
+ "ressenti": "Tu gardes sur toi un bout de fin fil de cuivre : il ne vaut presque rien, et le sort ne le détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, et tu envoies un message de vingt-cinq mots au plus à un être que tu connais bien. Il l'entend dans son esprit ; s'il te connaît, il sait que c'est toi. Il en comprend le sens, même s'il n'a qu'une lueur de raison. Il peut te répondre aussitôt, de la même façon, et tu entends sa réponse dans ton esprit. La distance ne compte pas : ton message l'atteint où qu'il soit, et même sur un autre plan. Dans ce dernier cas seulement, il se perd une fois sur vingt. Au bout de six secondes, le sort finit.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur envoie un message à un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "message"
+   ],
+   "jeu": "You send a short message to a creature (il le reçoit et peut y répondre : Cible 2, RC-05)"
+  },
+  {
+   "n": 2,
+   "texte": "Le message compte vingt-cinq mots au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "longueur"
+   ],
+   "jeu": "of twenty-five words or less (sans « plafond », RN-12)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur doit bien connaître cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "with which you are familiar (« connu », au lancement)"
+  },
+  {
+   "n": 4,
+   "texte": "L'être entend le message dans son esprit.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The creature hears the message in its mind"
+  },
+  {
+   "n": 5,
+   "texte": "S'il connaît le lanceur, il sait que le message vient de lui.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "recognizes you as the sender if it knows you"
+  },
+  {
+   "n": 6,
+   "texte": "Il peut répondre aussitôt au lanceur, de la même façon et en vingt-cinq mots au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "reponse-lanceur",
+    "longueur"
+   ],
+   "jeu": "and can answer in a like manner immediately (second Impact empilé, RS-01 ; il revient au lanceur, RL-13 ; la même longueur)"
+  },
+  {
+   "n": 7,
+   "texte": "L'être comprend le sens du message.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens-compris"
+   ],
+   "jeu": "The spell enables creatures to understand the meaning of your message (4 : comprendre sans parler, RD-06)"
+  },
+  {
+   "n": 8,
+   "texte": "Il suffit pour cela d'une lueur de raison.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "with Intelligence scores of at least 1"
+  },
+  {
+   "n": 9,
+   "texte": "Le message franchit n'importe quelle distance, et même la limite des plans.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "portee"
+   ],
+   "jeu": "Range: Unlimited ; You can send the message across any distance and even to other planes of existence"
+  },
+  {
+   "n": 10,
+   "texte": "Si l'être est sur un autre plan que le lanceur, le message a une chance sur vingt de ne pas arriver.",
+   "devenir": "écrite",
+   "cercles": [
+    "portee",
+    "echec"
+   ],
+   "jeu": "but if the target is on a different plane than you, there is a 5 percent chance that the message doesn't arrive : 1 sur 20 (RE-10)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 round"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut un bout de fin fil de cuivre ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A short piece of fine copper wire (pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 15,
+   "texte": "Ce fil de cuivre ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,447 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Invocation de fée",
+ "jeu": "5e",
+ "forme": "Fée",
+ "noyau": {
+  "verbe": "invoquer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     },
+     "mots": [
+      "fée"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           3,
+           3
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "puissance"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "injonction",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 7
+         },
+         "mots": [
+          "injonction"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "appel",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "appel"
+         ],
+         "satellites": [
+          {
+           "type": "complexe",
+           "id": "rupture",
+           "anneaux": [
+            {
+             "critere": "durée",
+             "cercles": [
+              {
+               "id": "rupture-duree",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 1
+                ],
+                "operation": "somme"
+               },
+               "unite": "heures"
+              }
+             ]
+            },
+            {
+             "critere": "condition",
+             "cercles": [
+              {
+               "id": "rupture-condition",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 1
+                ],
+                "operation": "somme"
+               },
+               "mots": [
+                "sans",
+                "concentration"
+               ]
+              }
+             ]
+            },
+            {
+             "critere": "impact",
+             "cercles": [
+              {
+               "id": "hostilite",
+               "valeur": {
+                "sorte": "attente",
+                "mot": "hostilité",
+                "ancienne": {
+                 "sorte": "degre",
+                 "forme": 4
+                }
+               },
+               "mots": [
+                "hostilité"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Conjure Fey. Level 6, conjuration. Casting time: 1 minute. Range: 90 feet. Components: V, S. Duration: Up to 1 hour. Concentration: yes. You summon a fey creature of challenge rating 6 or lower, or a fey spirit that takes the form of a beast of challenge rating 6 or lower. It appears in an unoccupied space that you can see within range. The fey creature disappears when it drops to 0 hit points or when the spell ends. The fey creature is friendly to you and your companions for the duration. Roll initiative for the creature, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you), as long as they don't violate its alignment. If you don't issue any commands to the fey creature, it defends itself from hostile creatures but otherwise takes no actions. If your concentration is broken, the fey creature doesn't disappear. Instead, you lose control of the fey creature, it becomes hostile toward you and your companions, and it might attack. An uncontrolled fey creature can't be dismissed by you, and it disappears 1 hour after you summoned it. The GM has the fey creature's statistics. At higher levels: When you cast this spell using a spell slot of 7th level or higher, the challenge rating increases by 1 for each slot level above 6th.",
+ "ressenti": "Aucune matière à prévoir, mais il te faut une minute entière, à tracer le glyphe et à prononcer la formule. Choisis un endroit que tu vois, à vingt-sept mètres de toi au plus. Au bout de la minute, une fée répond à ton appel. Elle paraît à l'endroit choisi, s'il y a la place. Elle peut être puissante, mais les plus grandes des fées ne viendront pas. Elle est ton amie et celle de tes compagnons. Tu lui parles, et elle fait ce que tu lui dis, sans que cela te retarde ; elle garde pourtant sa volonté, et si ton ordre va contre ce qu'elle tient pour juste, elle ne le suit pas. Au combat, elle agit de son côté, à son propre moment. Si tu ne lui demandes rien, elle se défend contre ceux qui lui veulent du mal, et c'est tout. Ce qu'elle sait faire, c'est ce que savent faire les fées de sa sorte. Elle reste une heure au plus, tant que tu te concentres, et elle disparaît quand le sort finit, ou plus tôt si elle tombe. Prends garde à une chose : si ta concentration se rompt, elle ne s'en va pas. Tu n'as plus aucune prise sur elle, elle devient ton ennemie et celle de tes compagnons, et elle peut vous attaquer. Tu ne peux plus la renvoyer ; elle disparaît d'elle-même une heure après ton appel. Si tu préfères un esprit fée qui prend la forme d'une bête, c'est un autre glyphe : tu choisis avant de lancer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur appelle une fée.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "etre",
+    "appel"
+   ],
+   "jeu": "You summon a fey creature (M6)"
+  },
+  {
+   "n": 2,
+   "texte": "La puissance de cette fée est de 6 au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "of challenge rating 6 or lower (le nombre s'écrit, sans « plafond », RN-12)"
+  },
+  {
+   "n": 3,
+   "texte": "Quelle fée répond, au juste, est au choix.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "a fey creature of challenge rating 6 or lower"
+  },
+  {
+   "n": 4,
+   "texte": "Ce que la fée sait faire est ce que font les fées de sa sorte.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "The GM has the fey creature's statistics"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur peut appeler à la place un esprit fée qui prend la forme d'une bête : le choix se fait avant de lancer, c'est une autre forme.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "or a fey spirit that takes the form of a beast"
+  },
+  {
+   "n": 6,
+   "texte": "Elle paraît à 27 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "It appears in … space … within range ; Range: 90 feet"
+  },
+  {
+   "n": 7,
+   "texte": "Elle paraît à un endroit que le lanceur voit.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (« vue » : une condition, qui ne vaut qu'au lancement, RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Elle paraît là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in an unoccupied space"
+  },
+  {
+   "n": 9,
+   "texte": "Elle disparaît si elle tombe, ou quand le sort finit.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "The fey creature disappears when it drops to 0 hit points or when the spell ends"
+  },
+  {
+   "n": 10,
+   "texte": "Tant que le sort dure, elle est l'amie du lanceur et des siens.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The fey creature is friendly to you and your companions for the duration (l'obéissance le dit : X74, M19)"
+  },
+  {
+   "n": 11,
+   "texte": "Au combat, elle agit à son propre moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Roll initiative for the creature, which has its own turns"
+  },
+  {
+   "n": 12,
+   "texte": "Elle obéit à tous les ordres que le lanceur lui donne à voix haute.",
+   "devenir": "écrite",
+   "cercles": [
+    "injonction"
+   ],
+   "jeu": "It obeys any verbal commands that you issue to it (degré 7 : elle garde sa volonté, RD-06, I-121)"
+  },
+  {
+   "n": 13,
+   "texte": "Donner un ordre ne prend pas de temps au lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "(no action required by you)"
+  },
+  {
+   "n": 14,
+   "texte": "Elle refuse un ordre qui va contre sa nature morale.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "as long as they don't violate its alignment (l'obéissance est à 7, pas au plein : le degré le dit)"
+  },
+  {
+   "n": 15,
+   "texte": "Sans ordre, elle se défend contre ceux qui lui veulent du mal, et ne fait rien d'autre.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "If you don't issue any commands to the fey creature, it defends itself from hostile creatures but otherwise takes no actions"
+  },
+  {
+   "n": 16,
+   "texte": "Si la concentration du lanceur se rompt, la fée ne disparaît pas : il en perd la maîtrise.",
+   "devenir": "écrite",
+   "cercles": [
+    "rupture",
+    "rupture-condition"
+   ],
+   "jeu": "If your concentration is broken, the fey creature doesn't disappear. Instead, you lose control of the fey creature (un Impact sous condition, RE-17 ; M24)"
+  },
+  {
+   "n": 17,
+   "texte": "Elle devient alors l'ennemie du lanceur et des siens.",
+   "devenir": "écrite",
+   "cercles": [
+    "rupture",
+    "hostilite"
+   ],
+   "jeu": "it becomes hostile toward you and your companions"
+  },
+  {
+   "n": 18,
+   "texte": "Elle peut les attaquer.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "and it might attack"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur ne peut plus la renvoyer.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "An uncontrolled fey creature can't be dismissed by you (il n'en a plus la maîtrise)"
+  },
+  {
+   "n": 20,
+   "texte": "Elle disparaît une heure après avoir été appelée.",
+   "devenir": "écrite",
+   "cercles": [
+    "rupture",
+    "rupture-duree"
+   ],
+   "jeu": "and it disappears 1 hour after you summoned it (la Durée parle de l'ensemble du satellite, RS-07 bis)"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 23,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 24,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 25,
+   "texte": "Lancé plus fort, le sort appelle un être plus puissant.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 7th level or higher, the challenge rating increases by 1 for each slot level above 6th."
+  }
+ ]
+}

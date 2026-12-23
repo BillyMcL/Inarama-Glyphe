@@ -1,0 +1,416 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Invocation d'êtres sylvestres",
+ "jeu": "5e",
+ "forme": "Huit êtres",
+ "noyau": {
+  "verbe": "invoquer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     },
+     "mots": [
+      "fée"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "baie"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "baie"
+       ],
+       "exact": "houx",
+       "reste": true
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "baies",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4,
+         4
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           4
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "puissance",
+          "fractionné"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "injonction",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 7
+         },
+         "mots": [
+          "injonction"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "appel",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "appel"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "nombre",
+           "critere": "quantité",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             4,
+             4
+            ],
+            "operation": "somme"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Conjure Woodland Beings. Level 4, conjuration. Casting time: 1 action. Range: 60 feet. Components: V, S, M (One holly berry per creature summoned.). Duration: Up to 1 hour. Concentration: yes. You summon fey creatures that appear in unoccupied spaces that you can see within range. Choose one of the following options for what appears: - One fey creature of challenge rating 2 or lower - Two fey creatures of challenge rating 1 or lower - Four fey creatures of challenge rating 1/2 or lower - Eight fey creatures of challenge rating 1/4 or lower A summoned creature disappears when it drops to 0 hit points or when the spell ends. The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which have their own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions. The GM has the creatures' statistics. At higher levels: When you cast this spell using certain higher-level spell slots, you choose one of the summoning options above, and more creatures appear: twice as many with a 6th-level slot and three times as many with an 8th-level slot.",
+ "ressenti": "Prends huit baies de houx, une par fée ; elles ne coûtent presque rien, et le sort ne les détruit pas. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule, en visant des endroits libres que tu vois, à dix-huit mètres de toi au plus. Huit fées y paraissent. La puissance de chacune a une limite, la plus basse des quatre tracés de ce sort. Elles sont tes amies et celles de tes compagnons. Tu leur parles, elles font ce que tu dis, et donner un ordre ne te prend pas de temps. Au combat, elles agissent ensemble, à leur propre moment. Si tu ne leur demandes rien, elles se défendent contre ceux qui leur veulent du mal, et ne font rien d'autre. Elles savent faire ce que savent faire les fées de leur sorte. Reste concentré : elles demeurent une heure au plus. Celle qu'on abat disparaît, et quand le sort finit, elles s'en vont de même. D'autres tracés appellent une, deux ou quatre fées, plus puissantes.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un être appelé par ce sort est une fée.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "You summon fey creatures (Cible 9 « fée », A3, M6)"
+  },
+  {
+   "n": 2,
+   "texte": "Quelle fée vient exactement, le glyphe ne le dit pas : cela se fixe en lançant.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "fey creatures of challenge rating ... (la sorte n'est pas donnée ; X73)"
+  },
+  {
+   "n": 3,
+   "texte": "Il paraît à 18 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range (60 feet : 18 m)"
+  },
+  {
+   "n": 4,
+   "texte": "En lançant le sort, le lanceur doit voir l'endroit où il paraît.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "spaces that you can see (« vue », au lancement seulement ; A7, RC-25)"
+  },
+  {
+   "n": 5,
+   "texte": "Il paraît là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "appear in unoccupied spaces that you can see within range"
+  },
+  {
+   "n": 6,
+   "texte": "Il est amical envers le lanceur et ses compagnons.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The summoned creatures are friendly to you and your companions (l'obéissance le dit, X74)"
+  },
+  {
+   "n": 7,
+   "texte": "Il obéit à tous les ordres que le lanceur lui donne à voix haute.",
+   "devenir": "écrite",
+   "cercles": [
+    "injonction"
+   ],
+   "jeu": "They obey any verbal commands that you issue to them (« injonction » 7, M19)"
+  },
+  {
+   "n": 8,
+   "texte": "Donner un ordre ne prend pas de temps au lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "no action required by you"
+  },
+  {
+   "n": 9,
+   "texte": "Sans ordre, il se défend contre ceux qui lui sont hostiles, et ne fait rien d'autre.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions"
+  },
+  {
+   "n": 10,
+   "texte": "Quand il tombe, ou quand le sort finit, il disparaît.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "A summoned creature disappears when it drops to 0 hit points or when the spell ends"
+  },
+  {
+   "n": 11,
+   "texte": "Ce qu'il sait faire est ce que sait faire un être de sa sorte.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "The GM has the creatures' statistics"
+  },
+  {
+   "n": 12,
+   "texte": "Huit êtres paraissent en même temps.",
+   "devenir": "écrite",
+   "cercles": [
+    "etre",
+    "appel",
+    "nombre"
+   ],
+   "jeu": "Eight fey creatures ... appear"
+  },
+  {
+   "n": 13,
+   "texte": "La puissance de chacun est d'un quart, ou moins.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "of challenge rating 1/4 or lower (M17 ; « or lower » : N sans plafond, RN-12)"
+  },
+  {
+   "n": 14,
+   "texte": "Ils agissent ensemble, à leur propre moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Roll initiative for the summoned creatures as a group, which has its own turns"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur peut appeler plutôt un, deux ou quatre êtres, plus puissants : ce sont les autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Choose one of the following options for what appears"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut huit baies de houx, une par être appelé ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "baies"
+   ],
+   "jeu": "M : One holly berry per creature summoned (A23)"
+  },
+  {
+   "n": 20,
+   "texte": "Ces baies ne valent presque rien : une pièce de cuivre pour le tout.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "baies"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 22,
+   "texte": "Lancé plus fort, le sort appelle deux fois plus d'êtres ; lancé bien plus fort encore, trois fois plus.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "At higher levels : more creatures appear: twice as many with a 6th-level slot and three times as many with an 8th-level slot (RN-09)"
+  }
+ ]
+}

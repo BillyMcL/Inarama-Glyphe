@@ -1,0 +1,416 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Écriture illusoire",
+ "jeu": "5e",
+ "forme": "Faux message",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "écrit"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "langue",
+      "connu"
+     ],
+     "au_lancement": [
+      "langue",
+      "connu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "encre",
+      "plomb",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "apparence",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "apparence",
+      "message"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sauf-toi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "sauf-lecteurs",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "sauf",
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "lecteurs-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "effacement",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "effacement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "dissipe",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "dissipation"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "efface-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "image"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Illusory Script. Level 1, illusion. Casting time: 1 minute. Range: Touch. Components: S, M (A lead-based ink worth at least 10gp, which this spell consumes.). Duration: 10 days. Concentration: no. You write on parchment, paper, or some other suitable writing material and imbue it with a potent illusion that lasts for the duration. To you and any creatures you designate when you cast the spell, the writing appears normal, written in your hand, and conveys whatever meaning you intended when you wrote the text. To all others, the writing appears as if it were written in an unknown or magical script that is unintelligible. Alternatively, you can cause the writing to appear to be an entirely different message, written in a different hand and language, though the language must be one you know. Should the spell be dispelled, the original script and the illusion both disappear. A creature with truesight can read the hidden message.",
+ "ressenti": "Prépare une encre à base de plomb, qui vaut au moins une pièce de platine ; le sort la détruit. Il te faut aussi un parchemin, un papier ou un autre support sur lequel on peut écrire. Compte une minute : tu écris toi-même ton texte, tu traces le glyphe, et l'illusion imprègne l'écrit que tu touches. À ce moment-là, tu choisis le faux message qu'il montrera, et tu désignes tous ceux qui pourront lire le vrai, aussi nombreux que tu veux. Pour eux comme pour toi, l'écrit reste normal : il est de ta main et il dit ce que tu as voulu dire. Tous les autres lisent le faux message, qui semble écrit par une autre main et dans une autre langue ; cette langue, il faut que tu la connaisses. Seul un être dont la vue perce les illusions lit quand même le message caché. L'illusion tient dix jours, sans que tu aies à y penser. Mais prends garde : si quelqu'un dissipe le sort, elle disparaît et ton vrai texte s'efface avec elle, pour toujours. Un autre glyphe, Écriture illisible, ne montre aux autres qu'une écriture qu'ils ne peuvent pas comprendre.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur écrit un texte et l'imprègne d'une illusion, en le touchant.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "apparence"
+   ],
+   "jeu": "« You write on… and imbue it with a potent illusion » ; Range: Touch ; I2 : la Cible est ce qui prend la fausse allure"
+  },
+  {
+   "n": 2,
+   "texte": "Il écrit sur un parchemin, un papier ou tout autre support qui s'y prête.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« on parchment, paper, or some other suitable writing material » ; au choix du lanceur"
+  },
+  {
+   "n": 3,
+   "texte": "L'illusion tient aussi longtemps que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "apparence"
+   ],
+   "jeu": "« that lasts for the duration » ; D-20"
+  },
+  {
+   "n": 4,
+   "texte": "L'illusion ne trompe que l'œil.",
+   "devenir": "écrite",
+   "cercles": [
+    "apparence",
+    "cosmetique"
+   ],
+   "jeu": "« the writing appears » ; le degré 4 est pour l'œil seul (échelle 5.2) ; un sens, la vue (CS-02)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur, lui, voit toujours le vrai texte.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf-toi"
+   ],
+   "jeu": "« To you… the writing appears normal » ; I22"
+  },
+  {
+   "n": 6,
+   "texte": "Ceux qu'il désigne en lançant le sort le voient aussi, aussi nombreux qu'il veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf-lecteurs",
+    "lecteurs-nombre"
+   ],
+   "jeu": "« and any creatures you designate when you cast the spell » ; I22, S-52, M34"
+  },
+  {
+   "n": 7,
+   "texte": "Pour eux, l'écrit est normal : il est de la main du lanceur et dit ce que celui-ci a voulu dire.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« appears normal, written in your hand, and conveys whatever meaning you intended when you wrote the text » ; la suite des deux « sauf »"
+  },
+  {
+   "n": 8,
+   "texte": "Si le sort est dissipé, le vrai texte s'efface pour toujours.",
+   "devenir": "écrite",
+   "cercles": [
+    "effacement",
+    "dissipe",
+    "efface-duree"
+   ],
+   "jeu": "« Should the spell be dispelled, the original script… disappear[s] » ; I23, RN-14, RC-26, RC-22"
+  },
+  {
+   "n": 9,
+   "texte": "L'illusion disparaît avec lui.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "« and the illusion both disappear » ; elle cesse avec le sort"
+  },
+  {
+   "n": 10,
+   "texte": "Un être dont la vue perce toutes les illusions peut lire le message caché.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "« A creature with truesight can read the hidden message » ; M98"
+  },
+  {
+   "n": 11,
+   "texte": "Tous les autres croient lire un tout autre message.",
+   "devenir": "écrite",
+   "cercles": [
+    "apparence"
+   ],
+   "jeu": "« you can cause the writing to appear to be an entirely different message » ; I21, « apparence · message », RD-06"
+  },
+  {
+   "n": 12,
+   "texte": "Ce faux message semble d'une autre main et dans une autre langue, comme le lanceur le choisit.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« written in a different hand and language » ; au choix du lanceur, comme X64"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur doit connaître la langue du faux message.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "« though the language must be one you know » ; I21, CD-39 ; ne vaut qu'au lancement (RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur peut préférer que l'écrit paraisse illisible : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "« the writing appears as if it were written in an unknown or magical script that is unintelligible »"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure dix jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 10 days"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 17,
+   "texte": "Il faut une encre à base de plomb ; le sort la détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A lead-based ink worth at least 10gp, which this spell consumes"
+  },
+  {
+   "n": 18,
+   "texte": "Cette encre vaut au moins une pièce de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "« worth at least 10gp » : 10 po = 1 platine (NB-61)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

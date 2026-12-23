@@ -1,0 +1,663 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Molosse fidèle",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "proche",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "proximité"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "proche-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           3,
+           2
+          ],
+          "operation": "produit"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "instrument",
+      "argent",
+      "os",
+      "fil"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "instrument"
+       ],
+       "exact": "sifflet"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "molosse",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "molosse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "invulnerable",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "immunité",
+        "blessure"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "lucide",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "immunité",
+        "illusion"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vision",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "vision",
+        "malgré",
+        "invisibilité"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vision-plan",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "vision",
+        "plan",
+        "immatériel"
+       ],
+       "approches": [
+        {
+         "mots": [
+          "immatériel"
+         ],
+         "exact": "éthéré"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "alerte",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "alerte"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "venu",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         4
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "approche"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "approche-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "motdepasse",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sauf",
+        "secret"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "morsure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "perce"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "mordu",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "morsure-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "morsure-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "invisible",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sauf-toi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "aboiement",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "cri"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "cri"
+       ],
+       "exact": "aboiement",
+       "reste": true
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "aboiement-quand",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Faithful Hound. Level 4, conjuration. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A tiny silver whistle, a piece of bone, and a thread). Duration: 8 hours. Concentration: no. You conjure a phantom watchdog in an unoccupied space that you can see within range, where it remains for the duration, until you dismiss it as an action, or until you move more than 100 feet away from it. The hound is invisible to all creatures except you and can't be harmed. When a Small or larger creature comes within 30 feet of it without first speaking the password that you specify when you cast this spell, the hound starts barking loudly. The hound sees invisible creatures and can see into the Ethereal Plane. It ignores illusions. At the start of each of your turns, the hound attempts to bite one creature within 5 feet of it that is hostile to you. The hound's attack bonus is equal to your spellcasting ability modifier + your proficiency bonus. On a hit, it deals 4d8 piercing damage.",
+ "ressenti": "Prends un tout petit sifflet d'argent, qui vaut cinq pièces de cuivre, un morceau d'os et un fil ; le sort ne les détruit pas. Choisis un endroit libre que tu vois, à neuf mètres de toi au plus, et un mot de passe. En deux secondes, tu traces le glyphe et tu prononces la formule : un molosse fantôme paraît à cet endroit, et il n'en bouge plus. Toi seul le vois, et rien ne peut le blesser. Il monte la garde de lui-même, sans attendre tes ordres. Dès qu'un être s'approche à neuf mètres de lui sans avoir d'abord dit le mot de passe, il se met à aboyer très fort ; seuls les tout petits êtres passent sans qu'il aboie. Se rendre invisible n'y change rien : il voit l'invisible, il voit même dans le plan éthéré, et aucune illusion ne le trompe. Toutes les six secondes, si tes ennemis viennent à deux mètres de lui ou moins, il tente d'en mordre un. On peut esquiver ses crocs, mais quand il mord, il perce les chairs et la blessure est sérieuse. Il reste huit heures. Tu peux le renvoyer plus tôt ; et si tu t'éloignes de lui de plus de trente mètres, le sort finit. Quand le sort finit, le molosse disparaît.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort fait paraître un molosse, un chien de garde.",
+   "devenir": "écrite",
+   "cercles": [
+    "molosse"
+   ],
+   "jeu": "You conjure a ... watchdog (« création · molosse » plein, sans Cible : RC-07, M25, RC-36)"
+  },
+  {
+   "n": 2,
+   "texte": "Ce n'est qu'un fantôme de chien.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "phantom (comme « quasi-real », A21 : ce que cela change est écrit, on ne le voit pas et rien ne le blesse)"
+  },
+  {
+   "n": 3,
+   "texte": "Il paraît à un endroit que le lanceur voit, à 9 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "condition"
+   ],
+   "jeu": "in an ... space that you can see within range (30 feet : 9 m ; « vue » ne compte qu'au lancement, RC-25)"
+  },
+  {
+   "n": 4,
+   "texte": "Il paraît là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in an unoccupied space"
+  },
+  {
+   "n": 5,
+   "texte": "Il ne quitte pas cet endroit tant que le sort dure.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "where it remains for the duration (aucun cercle ne le fait bouger ; la durée est dite par la clause commune)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur peut le renvoyer quand il veut.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "until you dismiss it as an action (E82)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort finit si le lanceur s'éloigne du molosse de plus de 30 m.",
+   "devenir": "écrite",
+   "cercles": [
+    "proche",
+    "proche-distance"
+   ],
+   "jeu": "or until you move more than 100 feet away from it (30 m ; « tantque proximité » sur la Durée, RE-04, M89)"
+  },
+  {
+   "n": 8,
+   "texte": "Personne ne voit le molosse, sauf le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "invisible",
+    "sauf-toi"
+   ],
+   "jeu": "The hound is invisible to all creatures except you (Cosmétique vide, RC-39 ; « sauf », RL-15 ; M102)"
+  },
+  {
+   "n": 9,
+   "texte": "Rien ne peut le blesser.",
+   "devenir": "écrite",
+   "cercles": [
+    "invulnerable"
+   ],
+   "jeu": "and can't be harmed (« immunité · blessure » plein sur la création, X85, M-50)"
+  },
+  {
+   "n": 10,
+   "texte": "Quand un être quelconque s'approche à 9 m du molosse ou moins, celui-ci se met à aboyer fort.",
+   "devenir": "écrite",
+   "cercles": [
+    "alerte",
+    "venu",
+    "declencheur",
+    "approche-distance",
+    "aboiement",
+    "aboiement-quand"
+   ],
+   "jeu": "When a ... creature comes within 30 feet of it ..., the hound starts barking loudly (« alerte » ; X109, X116 ; Cible 4, un être quelconque, C-04 ; il peut recommencer : rien à écrire, X112) ; le bruit : l'ouïe, 1 sens, CS-02"
+  },
+  {
+   "n": 11,
+   "texte": "Un tout petit être ne le fait pas aboyer.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a Small or larger creature (catégorie de taille, C-12)"
+  },
+  {
+   "n": 12,
+   "texte": "Il n'aboie pas si l'être a d'abord dit le mot de passe, que le lanceur a choisi en lançant le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "motdepasse"
+   ],
+   "jeu": "without first speaking the password that you specify when you cast this spell (« sauf · secret », S-52, M35)"
+  },
+  {
+   "n": 13,
+   "texte": "Le molosse voit les êtres invisibles.",
+   "devenir": "écrite",
+   "cercles": [
+    "vision"
+   ],
+   "jeu": "The hound sees invisible creatures (M95, M-58)"
+  },
+  {
+   "n": 14,
+   "texte": "Il voit aussi dans le plan éthéré.",
+   "devenir": "écrite",
+   "cercles": [
+    "vision-plan"
+   ],
+   "jeu": "and can see into the Ethereal Plane (« éther » n'est plus au lexique, LX-11 ; M96)"
+  },
+  {
+   "n": 15,
+   "texte": "Aucune illusion ne le trompe.",
+   "devenir": "écrite",
+   "cercles": [
+    "lucide"
+   ],
+   "jeu": "It ignores illusions (« immunité · illusion » plein, M-50 ; sur la création, comme X85)"
+  },
+  {
+   "n": 16,
+   "texte": "À chaque instant, il tente de mordre un ennemi du lanceur, à 2 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "morsure",
+    "mordu",
+    "morsure-portee",
+    "morsure-rythme"
+   ],
+   "jeu": "At the start of each of your turns, the hound attempts to bite one creature within 5 feet of it that is hostile to you (2 m ; X88, RL-12, RC-24)"
+  },
+  {
+   "n": 17,
+   "texte": "Sa morsure perce les chairs et blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "morsure"
+   ],
+   "jeu": "it deals 4d8 piercing damage (moyenne 18 ; « perce », RC-37)"
+  },
+  {
+   "n": 18,
+   "texte": "L'être peut esquiver ou écarter la morsure ; alors il n'a rien.",
+   "devenir": "écrite",
+   "jeu": "On a hit (rien sur l'Impact : on peut y échapper tout à fait, RA-16)",
+   "cercles": [
+    "morsure"
+   ]
+  },
+  {
+   "n": 19,
+   "texte": "Il faut que la morsure porte ; le molosse mord aussi bien que le lanceur frappe avec ses sorts.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "The hound's attack bonus is equal to your spellcasting ability modifier + your proficiency bonus"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 8 hours"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 23,
+   "texte": "Il faut un tout petit sifflet d'argent, un morceau d'os et un fil ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A tiny silver whistle, a piece of bone, and a thread (« sifflet » manque au lexique : « instrument » le dit à peu près, LX-08)"
+  },
+  {
+   "n": 24,
+   "texte": "Le sifflet vaut cinq pièces de cuivre ; l'os et le fil ne comptent presque pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "liste d'équipement du SRD 5.1 : Signal whistle, 5 cp (RC-30)"
+  },
+  {
+   "n": 25,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

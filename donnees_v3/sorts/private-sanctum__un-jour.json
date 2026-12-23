@@ -1,0 +1,487 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Sanctuaire privé",
+ "jeu": "5e",
+ "forme": "Un jour",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "plomb",
+      "verre",
+      "tissu",
+      "poudre",
+      "gemme"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "gemme"
+       ],
+       "exact": "chrysolite"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "son",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "son"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ]
+    },
+    {
+     "id": "vue",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "vue"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ]
+    },
+    {
+     "id": "devins",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "garde-savoir",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "savoir",
+        "scrutation"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "voyage",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "téléportation",
+      "passage",
+      "plan"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "obscurité",
+      "brouillard"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Private Sanctum. Level 4, abjuration. Casting time: 10 minutes. Range: 120 feet. Components: V, S, M (A thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered chrysolite.). Duration: 24 hours. Concentration: no. You make an area within range magically secure. The area is a cube that can be as small as 5 feet to as large as 100 feet on each side. The spell lasts for the duration or until you use an action to dismiss it. When you cast the spell, you decide what sort of security the spell provides, choosing any or all of the following properties: - Sound can't pass through the barrier at the edge of the warded area. - The barrier of the warded area appears dark and foggy, preventing vision (including darkvision) through it. - Sensors created by divination spells can't appear inside the protected area or pass through the barrier at its perimeter. - Creatures in the area can't be targeted by divination spells. - Nothing can teleport into or out of the warded area. - Planar travel is blocked within the warded area. Casting this spell on the same spot every day for a year makes this effect permanent. At higher levels: When you cast this spell using a spell slot of 5th level or higher, you can increase the size of the cube by 100 feet for each slot level beyond 4th. Thus you could protect a cube that can be up to 200 feet on one side by using a spell slot of 5th level.",
+ "ressenti": "Prépare une mince feuille de plomb, un morceau de verre opaque, un tampon de coton ou d'étoffe et de la chrysolite en poudre ; le tout ne vaut presque rien, et le sort ne le détruit pas. Choisis le lieu que tu veux garder, à trente-six mètres de toi au plus : un cube de trente mètres de côté, ou plus petit si tu préfères, jusqu'à deux mètres. Il te faut dix minutes : tu traces le glyphe et tu prononces la formule. Le bord du lieu devient alors sombre et brumeux, et aucun regard ne passe au travers, pas même celui d'yeux qui percent le noir. Aucun son ne le traverse non plus. Les yeux et les oreilles magiques des devins ne peuvent ni paraître dans ce lieu ni en passer le bord, et aucun sort de divination ne peut viser ceux qui s'y trouvent. On ne s'y téléporte pas, on n'en sort pas de cette façon, et l'on n'y passe pas d'un plan à un autre. Si tu ne veux que certaines de ces protections, tu le décides en lançant le sort. Il tient vingt-quatre heures sans que tu aies à rester concentré, et tu peux y mettre fin plus tôt. Quand le sort finit, le lieu redevient un lieu comme les autres. L'autre forme du sort garde le lieu pour toujours, au bout d'un an de patience.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort garde un lieu entier et tout ce qui s'y trouve, à 36 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You make an area within range magically secure (Range : 120 feet, 36 m)"
+  },
+  {
+   "n": 2,
+   "texte": "Ce lieu devient sûr.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "magically secure : une façon de parler, les protections disent en quoi"
+  },
+  {
+   "n": 3,
+   "texte": "Le lieu gardé est un cube de 30 m de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "The area is a cube that can be ... as large as 100 feet on each side (la plus grande mesure, sans « plafond », RN-12)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur peut le faire plus petit, jusqu'à 2 m de côté.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "as small as 5 feet"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur peut mettre fin au sort quand il le veut.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "or until you use an action to dismiss it"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort donne plusieurs protections en même temps.",
+   "devenir": "écrite",
+   "cercles": [
+    "son",
+    "vue",
+    "devins",
+    "voyage"
+   ],
+   "jeu": "you decide what sort of security the spell provides, choosing any or all of the following properties (toutes, en orbite, RS-15)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur peut n'en garder qu'une ou quelques-unes.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "choosing any or all : l'usage courant les prend toutes"
+  },
+  {
+   "n": 8,
+   "texte": "Aucun son ne traverse le bord du lieu gardé.",
+   "devenir": "écrite",
+   "cercles": [
+    "son"
+   ],
+   "jeu": "Sound can't pass through the barrier at the edge of the warded area"
+  },
+  {
+   "n": 9,
+   "texte": "Ce bord paraît sombre et brumeux.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "The barrier of the warded area appears dark and foggy (la vue seule, CS-02)"
+  },
+  {
+   "n": 10,
+   "texte": "Aucun regard ne passe au travers.",
+   "devenir": "écrite",
+   "cercles": [
+    "vue"
+   ],
+   "jeu": "preventing vision through it"
+  },
+  {
+   "n": 11,
+   "texte": "Des yeux qui percent le noir n'y voient pas mieux.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "(including darkvision) : le plein le dit déjà"
+  },
+  {
+   "n": 12,
+   "texte": "Les yeux et les oreilles magiques des devins ne peuvent ni paraître dans le lieu, ni en passer le bord.",
+   "devenir": "écrite",
+   "cercles": [
+    "devins",
+    "garde-savoir"
+   ],
+   "jeu": "Sensors created by divination spells can't appear inside the protected area or pass through the barrier at its perimeter (« scrutation »)"
+  },
+  {
+   "n": 13,
+   "texte": "Aucun sort de divination ne peut viser les êtres qui s'y trouvent.",
+   "devenir": "écrite",
+   "cercles": [
+    "devins",
+    "garde-savoir",
+    "cible"
+   ],
+   "jeu": "Creatures in the area can't be targeted by divination spells (« savoir », au plein : aucun)"
+  },
+  {
+   "n": 14,
+   "texte": "Rien ne peut se téléporter dans le lieu, ni hors de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "voyage"
+   ],
+   "jeu": "Nothing can teleport into or out of the warded area"
+  },
+  {
+   "n": 15,
+   "texte": "Depuis ce lieu, on ne passe pas d'un plan à un autre, et l'on n'y arrive pas d'un autre plan.",
+   "devenir": "écrite",
+   "cercles": [
+    "voyage"
+   ],
+   "jeu": "Planar travel is blocked within the warded area"
+  },
+  {
+   "n": 16,
+   "texte": "Lancé chaque jour au même endroit pendant un an, le sort ne finit plus : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Casting this spell on the same spot every day for a year makes this effect permanent (l'autre forme, « Pour toujours »)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure vingt-quatre heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 24 hours"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut une mince feuille de plomb, un morceau de verre opaque, un tampon de coton ou d'étoffe et de la chrysolite en poudre ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered chrysolite (« gemme » dit la chrysolite à peu près, LX-08)"
+  },
+  {
+   "n": 21,
+   "texte": "Le tout ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 23,
+   "texte": "Lancé plus fort, le sort garde un cube plus grand.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "using a spell slot of 5th level or higher, you can increase the size of the cube by 100 feet for each slot level beyond 4th"
+  }
+ ]
+}

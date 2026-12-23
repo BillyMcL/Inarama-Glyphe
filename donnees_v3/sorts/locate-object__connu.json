@@ -1,0 +1,344 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Localisation d'objet",
+ "jeu": "5e",
+ "forme": "Objet connu",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vu"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vu-distance",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ],
+     "au_lancement": [
+      "vu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "bois"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "bois"
+       ],
+       "exact": "brindille"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "direction",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "savoir",
+      "direction",
+      "mouvement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "direction-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "hectomètres"
+      },
+      {
+       "type": "simple",
+       "id": "cherche",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "objet"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "obstacle",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sans",
+        "plomb"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Locate Object. Level 2, divination. Casting time: 1 action. Range: Self. Components: V, S, M (A forked twig.). Duration: Up to 10 minutes. Concentration: yes. Describe or name an object that is familiar to you. You sense the direction to the object's location, as long as that object is within 1,000 feet of you. If the object is in motion, you know the direction of its movement. The spell can locate a specific object known to you, as long as you have seen it up close--within 30 feet--at least once. Alternatively, the spell can locate the nearest object of a particular kind, such as a certain kind of apparel, jewelry, furniture, tool, or weapon. This spell can't locate an object if any thickness of lead, even a thin sheet, blocks a direct path between you and the object.",
+ "ressenti": "Prends une brindille fourchue ; elle ne coûte presque rien, et le sort ne la détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, en nommant ou en décrivant l'objet que tu cherches. Ce doit être un objet précis, que tu connais et que tu as vu de près, à neuf mètres ou moins, au moins une fois. S'il est à trois cents mètres de toi au plus, tu sens de quel côté il se trouve ; s'il se déplace, tu sais aussi vers où il va. Tu ne sais pas à quelle distance il est. S'il est trop loin, tu ne sens rien. Méfie-toi du plomb : une simple feuille, en travers du chemin direct entre l'objet et toi, suffit à te le cacher. Le sort dure dix minutes au plus, tant que tu restes concentré ; quand il finit, tu ne sens plus rien. Un autre glyphe cherche l'objet le plus proche d'une certaine sorte.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "C'est le lanceur, et lui seul, qui reçoit ce savoir.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Range: Self ; You sense (RC-06, V1)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur sent dans quelle direction se trouve l'objet qu'il cherche.",
+   "devenir": "écrite",
+   "cercles": [
+    "direction",
+    "cherche"
+   ],
+   "jeu": "You sense the direction to the object's location (« savoir · direction » 4 ; la distance n'est pas donnée)"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort part du lanceur et porte jusqu'à trois cents mètres de lui ; plus loin, l'objet lui échappe.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "direction-portee"
+   ],
+   "jeu": "as long as that object is within 1,000 feet of you : 300 m, 3 hectomètres ; une portée, pas un diamètre (V3, V4)"
+  },
+  {
+   "n": 4,
+   "texte": "Si l'objet se déplace, le lanceur sait aussi dans quelle direction il va.",
+   "devenir": "écrite",
+   "cercles": [
+    "direction"
+   ],
+   "jeu": "If the object is in motion, you know the direction of its movement (« mouvement » en manière, V7)"
+  },
+  {
+   "n": 5,
+   "texte": "Du plomb, en travers du chemin direct entre le lanceur et l'objet, empêche le sort de le trouver ; une mince feuille suffit.",
+   "devenir": "écrite",
+   "cercles": [
+    "obstacle"
+   ],
+   "jeu": "This spell can't locate an object if any thickness of lead, even a thin sheet, blocks a direct path between you and the object (M106, RE-03)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur nomme ou décrit un objet précis, qui lui est familier.",
+   "devenir": "écrite",
+   "cercles": [
+    "cherche",
+    "condition"
+   ],
+   "jeu": "Describe or name an object that is familiar to you ; a specific object known to you (« vu » dit le familier, V13)"
+  },
+  {
+   "n": 7,
+   "texte": "Il doit l'avoir vu de près, à neuf mètres ou moins, au moins une fois.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "vu-distance"
+   ],
+   "jeu": "as long as you have seen it up close--within 30 feet--at least once (V13)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort peut aussi chercher l'objet le plus proche d'une certaine sorte : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Alternatively, the spell can locate the nearest object of a particular kind"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Il faut une brindille fourchue ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A forked twig"
+  },
+  {
+   "n": 13,
+   "texte": "Cette brindille ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,536 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Simulacre",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "scinder",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "bête",
+      "humanoïde"
+     ],
+     "au_lancement": [
+      "bête",
+      "humanoïde"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    },
+    {
+     "id": "neige",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "neige",
+      "glace",
+      "poil",
+      "griffe",
+      "chair"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "griffe"
+       ],
+       "exact": "ongle"
+      }
+     ]
+    },
+    {
+     "id": "rubis",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "poudre",
+      "rubis",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "puissance",
+          "mesure"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "vie",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           2
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "vie",
+          "fractionné"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "apparence",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 9
+         },
+         "mots": [
+          "apparence"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "croissance",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "sans",
+          "croissance"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "domination",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "domination",
+          "parole"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "animation",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "animation",
+          "double"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "un-seul",
+           "critere": "quantité",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "angles": [
+            {
+             "mot": "plafond",
+             "porte": "forme"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Simulacrum. Level 7, illusion. Casting time: 12 hours. Range: Touch. Components: V, S, M (Snow or ice in quantities sufficient to made a life-size copy of the duplicated creature; some hair, fingernail clippings, or other piece of that creature's body placed inside the snow or ice; and powdered ruby worth 1,500 gp, sprinkled over the duplicate and consumed by the spell.). Duration: Until dispelled. Concentration: no. You shape an illusory duplicate of one beast or humanoid that is within range for the entire casting time of the spell. The duplicate is a creature, partially real and formed from ice or snow, and it can take actions and otherwise be affected as a normal creature. It appears to be the same as the original, but it has half the creature's hit point maximum and is formed without any equipment. Otherwise, the illusion uses all the statistics of the creature it duplicates. The simulacrum is friendly to you and creatures you designate. It obeys your spoken commands, moving and acting in accordance with your wishes and acting on your turn in combat. The simulacrum lacks the ability to learn or become more powerful, so it never increases its level or other abilities, nor can it regain expended spell slots. If the simulacrum is damaged, you can repair it in an alchemical laboratory, using rare herbs and minerals worth 100 gp per hit point it regains. The simulacrum lasts until it drops to 0 hit points, at which point it reverts to snow and melts instantly. If you cast this spell again, any currently active duplicates you created with this spell are instantly destroyed.",
+ "ressenti": "Il te faut assez de neige ou de glace pour façonner un corps grandeur nature, et quelque chose de celui que tu copies : quelques poils ou cheveux, des rognures d'ongle ou un autre morceau de son corps, que tu glisses dans la neige. Il te faut aussi de la poudre de rubis, pour cent cinquante pièces de platine ; tu la répands sur la copie, et le sort la consume. L'original est une bête ou un humanoïde, et il doit rester à portée de ta main pendant les douze heures que dure le lancement. Tout ce temps, tu traces le glyphe et tu prononces la formule. À la fin, la neige est devenue son double, et le double se met à bouger. À le voir, même à le toucher, on le prend pour l'original. Ce n'est pourtant qu'une illusion à demi réelle : il n'a ni vêtements ni armes, et la moitié des blessures suffit à l'abattre. Pour le reste, il a la même force et sait faire les mêmes choses. Il agit comme n'importe quel être, et ce qui peut toucher un être ordinaire peut le toucher aussi. Il est ton ami et celui des gens que tu lui désignes ; il obéit à tout ce que tu lui dis de vive voix, et au combat il agit en même temps que toi. Il n'apprendra jamais rien et ne deviendra jamais plus fort, et les sorts qu'il lance ne lui reviennent pas. S'il est abîmé, tu peux le réparer dans un laboratoire d'alchimie, avec des herbes et des minéraux rares, et cela coûte cher. Il reste à ton service sans fin de durée, tant qu'on ne dissipe pas le sort et que ses blessures ne l'abattent pas : quand il tombe, il redevient de la neige et fond aussitôt. Tu n'en as jamais qu'un : si tu relances le sort, celui d'avant est détruit aussitôt.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur façonne le double d'un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "etre",
+    "animation"
+   ],
+   "jeu": "You shape an illusory duplicate of one… (verbe Scinder ; une chose de neige qui s'anime : « animation » plein, RC-36)"
+  },
+  {
+   "n": 2,
+   "texte": "Cet être est une bête ou un humanoïde.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "one beast or humanoid (une seule condition de nature, au lancement : RC-25, charte CD-39)"
+  },
+  {
+   "n": 3,
+   "texte": "L'original est à portée de main du lanceur, et il y reste pendant toutes les heures du lancement.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "incantation"
+   ],
+   "jeu": "that is within range for the entire casting time of the spell ; Range: Touch"
+  },
+  {
+   "n": 4,
+   "texte": "Le double n'est qu'une illusion à demi réelle.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "The duplicate is a creature, partially real ; illusory (la source n'en donne pas la part ; ce que cela change est écrit : la moitié de la vie, aucun progrès)"
+  },
+  {
+   "n": 5,
+   "texte": "Son corps est fait de la neige ou de la glace que l'on a préparée.",
+   "devenir": "écrite",
+   "cercles": [
+    "neige",
+    "animation"
+   ],
+   "jeu": "formed from ice or snow"
+  },
+  {
+   "n": 6,
+   "texte": "Il faut assez de neige ou de glace pour une copie grandeur nature.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "in quantities sufficient to make a life-size copy of the duplicated creature (la neige devient le corps, et ce corps est le double de l'original : la quantité en découle)"
+  },
+  {
+   "n": 7,
+   "texte": "Le morceau du corps se place dans la neige, et la poudre de rubis se répand sur le double.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "placed inside the snow or ice ; sprinkled over the duplicate (la manière de s'y prendre)"
+  },
+  {
+   "n": 8,
+   "texte": "Le double bouge et agit comme un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "animation"
+   ],
+   "jeu": "it can take actions"
+  },
+  {
+   "n": 9,
+   "texte": "Tout ce qui peut toucher un être ordinaire peut le toucher aussi.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "and otherwise be affected as a normal creature"
+  },
+  {
+   "n": 10,
+   "texte": "Il a exactement l'air de l'original, même au toucher.",
+   "devenir": "écrite",
+   "cercles": [
+    "apparence"
+   ],
+   "jeu": "It appears to be the same as the original (9 : elle tient au toucher, échelle 5.2)"
+  },
+  {
+   "n": 11,
+   "texte": "Il n'a que la moitié de la vie de l'original.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie"
+   ],
+   "jeu": "it has half the creature's hit point maximum (« vie · fractionné » 2, RE-14)"
+  },
+  {
+   "n": 12,
+   "texte": "Il est formé sans aucun équipement.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "is formed without any equipment (le sort n'en fait pas : l'absence du cercle le dit)"
+  },
+  {
+   "n": 13,
+   "texte": "Pour tout le reste, il a la force et les capacités de l'original.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "Otherwise, the illusion uses all the statistics of the creature it duplicates (« puissance · mesure », charte S-41)"
+  },
+  {
+   "n": 14,
+   "texte": "Il est l'ami du lanceur et de ceux que le lanceur désigne.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The simulacrum is friendly to you and creatures you designate (l'obéissance le dit)"
+  },
+  {
+   "n": 15,
+   "texte": "Il obéit à tout ce que le lanceur lui dit de vive voix.",
+   "devenir": "écrite",
+   "cercles": [
+    "domination"
+   ],
+   "jeu": "It obeys your spoken commands (« domination · parole » au plein : RE-23, charte I-121)"
+  },
+  {
+   "n": 16,
+   "texte": "Il va et agit selon les souhaits du lanceur.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "moving and acting in accordance with your wishes"
+  },
+  {
+   "n": 17,
+   "texte": "Au combat, il agit en même temps que le lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "and acting on your turn in combat"
+  },
+  {
+   "n": 18,
+   "texte": "Il ne peut rien apprendre ni devenir plus fort : il reste tel qu'il a été fait.",
+   "devenir": "écrite",
+   "cercles": [
+    "croissance"
+   ],
+   "jeu": "lacks the ability to learn or become more powerful, so it never increases its level or other abilities (« sans · X » au plein : charte M-59, RC-36)"
+  },
+  {
+   "n": 19,
+   "texte": "Les sorts qu'il a lancés ne lui reviennent pas.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "nor can it regain expended spell slots (la source le tire elle-même de ce qui précède : « so… nor can it »)"
+  },
+  {
+   "n": 20,
+   "texte": "S'il est abîmé, on peut le réparer dans un laboratoire d'alchimie, avec des herbes et des minéraux rares.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If the simulacrum is damaged, you can repair it in an alchemical laboratory, using rare herbs and minerals"
+  },
+  {
+   "n": 21,
+   "texte": "Cette réparation coûte cher, d'autant plus qu'il est plus abîmé.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "worth 100 gp per hit point it regains"
+  },
+  {
+   "n": 22,
+   "texte": "Quand il tombe, il redevient de la neige et fond aussitôt.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "The simulacrum lasts until it drops to 0 hit points, at which point it reverts to snow and melts instantly"
+  },
+  {
+   "n": 23,
+   "texte": "Le lanceur n'en a jamais plus d'un : s'il relance le sort, le double d'avant est détruit aussitôt.",
+   "devenir": "écrite",
+   "cercles": [
+    "un-seul"
+   ],
+   "jeu": "If you cast this spell again, any currently active duplicates you created with this spell are instantly destroyed (Quantité 1 « plafond » : RE-22, RA-14)"
+  },
+  {
+   "n": 24,
+   "texte": "Le sort tient pour toujours, tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 25,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 26,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 27,
+   "texte": "Il faut de la neige ou de la glace, quelques poils ou cheveux, des rognures d'ongle ou un autre morceau du corps de l'original, et de la poudre de rubis ; seule la poudre est consumée.",
+   "devenir": "écrite",
+   "cercles": [
+    "neige",
+    "rubis"
+   ],
+   "jeu": "M : snow or ice ; some hair, fingernail clippings, or other piece of that creature's body ; and powdered ruby…, consumed by the spell (« consommé » : le rubis seul, RC-31, charte CP-04 ; « ongle » n'est pas au lexique : « griffe », mot approché, charte LX-08 ; un autre morceau du corps : « chair », comme dream)"
+  },
+  {
+   "n": 28,
+   "texte": "La poudre de rubis vaut cent cinquante pièces de platine ; la neige et le morceau du corps, presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "rubis",
+    "neige"
+   ],
+   "jeu": "powdered ruby worth 1,500 gp : 150 platine (charte NB-61) ; la neige, la glace, les poils et les ongles n'ont pas de prix : 1 cuivre pour le tout (RC-30)"
+  },
+  {
+   "n": 29,
+   "texte": "Il faut 12 heures pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 12 hours (charte NB-54 ; RC-28)"
+  }
+ ]
+}

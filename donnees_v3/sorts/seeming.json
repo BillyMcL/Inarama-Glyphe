@@ -1,0 +1,316 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Apparence trompeuse",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "apparence",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "apparence"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "image"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Seeming. Level 5, illusion. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: 8 hours. Concentration: no. This spell allows you to change the appearance of any number of creatures that you can see within range. You give each target you choose a new, illusory appearance. An unwilling target can make a charisma saving throw, and if it succeeds, it is unaffected by this spell. The spell disguises physical appearance as well as clothing, armor, weapons, and equipment. You can make each creature seem 1 foot shorter or taller and appear thin, fat, or in between. You can't change a target's body type, so you must choose a form that has the same basic arrangement of limbs. Otherwise, the extent of the illusion is up to you. The spell lasts for the duration, unless you use your action to dismiss it sooner. The changes wrought by this spell fail to hold up to physical inspection. For example, if you use this spell to add a hat to a creature's outfit, objects pass through the hat, and anyone who touches it would feel nothing or would feel the creature's head and hair. If you use this spell to appear thinner than you are, the hand of someone who reaches out to touch you would bump into you while it was seemingly still in midair. A creature can use its action to inspect a target and make an Intelligence (Investigation) check against your spell save DC. If it succeeds, it becomes aware that the target is disguised.",
+ "ressenti": "Aucune matière à prévoir. Tu choisis autour de toi autant d'êtres que tu veux, pourvu que tu les voies et qu'ils soient à neuf mètres au plus ; puis, en deux secondes, tu traces le glyphe et tu prononces la formule. Aussitôt, chacun prend aux yeux de tous l'allure que tu lui as choisie, la sienne propre, et ses vêtements, son armure, ses armes et son équipement changent avec lui. Tu peux même déguiser quelqu'un contre son gré, mais celui qui refuse peut s'en garder par la force de son caractère, et le sort ne lui fait alors rien. Chacun peut paraître un peu plus grand ou un peu plus petit, mince, gros ou entre les deux ; le reste est à ton goût, mais tous gardent la même sorte de corps, avec autant de membres, placés de la même façon. Retiens que ces images ne tiennent que pour l'œil. Si tu as ajouté un chapeau à l'un d'eux, les objets passent au travers, et la main qui veut le toucher ne sent rien, ou sent la tête et les cheveux. Si tu l'as fait plus mince qu'il n'est, la main tendue vers lui bute sur son corps alors qu'elle semble encore dans le vide. Et quelqu'un qui prend le temps de bien l'examiner peut comprendre qu'il est déguisé. L'illusion dure huit heures, sans que tu aies à y penser, et tu peux y mettre fin plus tôt ; quand le sort finit, on revoit chacun tel qu'il est.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur change l'allure d'autant d'êtres qu'il veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre",
+    "apparence"
+   ],
+   "jeu": "« change the appearance of any number of creatures » ; M30, X63, RD-06"
+  },
+  {
+   "n": 2,
+   "texte": "Ces êtres sont à neuf mètres de lui au plus, et il doit les voir quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "condition"
+   ],
+   "jeu": "« that you can see within range » ; 30 feet ; « vue » ne vaut qu'au lancement (RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Il donne à chacun sa propre allure, celle qu'il choisit.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« You give each target you choose a new, illusory appearance »"
+  },
+  {
+   "n": 4,
+   "texte": "Un être qui ne veut pas de cette allure peut s'en garder, et le sort ne lui fait alors rien.",
+   "devenir": "non écrite",
+   "jeu": "« An unwilling target can make a charisma saving throw, and if it succeeds, it is unaffected » ; I11 : le sort vise des alliés (Cible 2), leur refus ne s'écrit pas, comme Lévitation",
+   "regle": "RN-03"
+  },
+  {
+   "n": 5,
+   "texte": "C'est par la force de son caractère que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "« a charisma saving throw »"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur peut aussi déguiser un ennemi malgré lui.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "« any number of creatures », « An unwilling target » ; I11 : la cible courante seule, l'allié"
+  },
+  {
+   "n": 7,
+   "texte": "Les vêtements, l'armure, les armes et l'équipement changent d'allure avec le corps.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« The spell disguises physical appearance as well as clothing, armor, weapons, and equipment » ; X64"
+  },
+  {
+   "n": 8,
+   "texte": "Chacun peut paraître un peu plus grand ou un peu plus petit, mince, gros ou entre les deux.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« You can make each creature seem 1 foot shorter or taller and appear thin, fat, or in between » ; X64"
+  },
+  {
+   "n": 9,
+   "texte": "Chacun garde la même sorte de corps : autant de membres, placés de la même façon.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« You can't change a target's body type… same basic arrangement of limbs » ; I10 : « apparence » dit l'allure, non le corps"
+  },
+  {
+   "n": 10,
+   "texte": "Pour tout le reste, le lanceur choisit l'allure qu'il veut.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« Otherwise, the extent of the illusion is up to you » ; X64"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur peut mettre fin au sort plus tôt.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "« unless you use your action to dismiss it sooner » ; E82"
+  },
+  {
+   "n": 12,
+   "texte": "Ces allures ne sont que des images, faites pour l'œil : le toucher les trahit.",
+   "devenir": "écrite",
+   "cercles": [
+    "apparence",
+    "cosmetique"
+   ],
+   "jeu": "« The changes wrought by this spell fail to hold up to physical inspection » ; X60 : le degré 4 est pour l'œil seul, et le toucher n'est pas dans la Cosmétique"
+  },
+  {
+   "n": 13,
+   "texte": "Un objet passe à travers un chapeau ajouté, et la main qui le touche ne sent rien, ou sent la tête et les cheveux.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« objects pass through the hat, and anyone who touches it would feel nothing or would feel the creature's head and hair » ; exemple du toucher qui trahit"
+  },
+  {
+   "n": 14,
+   "texte": "Si un être paraît plus mince qu'il n'est, la main qu'on tend vers lui bute sur son corps alors qu'elle semble encore dans le vide.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« the hand of someone who reaches out to touch you would bump into you while it was seemingly still in midair » ; exemple du toucher qui trahit"
+  },
+  {
+   "n": 15,
+   "texte": "Quelqu'un qui examine l'un d'eux avec attention peut comprendre qu'il est déguisé.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "« Intelligence (Investigation) check against your spell save DC » ; X61 : jamais « imparable » sur une allure"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 8 hours"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

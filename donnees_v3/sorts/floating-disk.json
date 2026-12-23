@@ -1,0 +1,506 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Disque flottant",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "proche",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "proximité"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "proche-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           3,
+           2
+          ],
+          "operation": "produit"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "mercure"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "disque",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "disque"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "largeur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "charge",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         5,
+         5
+        ],
+        "operation": "produit"
+       },
+       "mots": [
+        "seuil",
+        "kilo"
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "suivre",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "suivre-ecart",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "sans",
+            "proximité"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "suivre-distance",
+             "critere": "ampleur",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               3,
+               3
+              ],
+              "operation": "somme"
+             },
+             "mesure": "distance",
+             "unite": "mètres"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "sillage",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "allure",
+            "sillage"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "denivele",
+             "critere": "ampleur",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               3
+              ],
+              "operation": "somme"
+             },
+             "mesure": "hauteur",
+             "unite": "mètres"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lévitation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "flottement",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mesure": "hauteur",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Floating Disk. Level 1, conjuration. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A drop of mercury.). Duration: 1 hour. Concentration: no. This spell creates a circular, horizontal plane of force, 3 feet in diameter and 1 inch thick, that floats 3 feet above the ground in an unoccupied space of your choice that you can see within range. The disk remains for the duration, and can hold up to 500 pounds. If more weight is placed on it, the spell ends, and everything on the disk falls to the ground. The disk is immobile while you are within 20 feet of it. If you move more than 20 feet away from it, the disk follows you so that it remains within 20 feet of you. If can move across uneven terrain, up or down stairs, slopes and the like, but it can't cross an elevation change of 10 feet or more. For example, the disk can't move across a 10-foot-deep pit, nor could it leave such a pit if it was created at the bottom. If you move more than 100 feet away from the disk (typically because it can't move around an obstacle to follow you), the spell ends.",
+ "ressenti": "Tu prends une goutte de mercure ; elle ne vaut presque rien, et le sort te la laisse. Choisis un endroit libre que tu vois, à neuf mètres de toi au plus. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule. Un disque de force paraît à cet endroit, rond, bien à plat, large d'un mètre et épais de deux centimètres et demi. Il flotte à un mètre du sol et il dure une heure. Tu peux y poser jusqu'à deux cent vingt-cinq kilos ; si tu le charges davantage, le sort finit et tout ce qu'il portait tombe par terre. Tant que tu es à six mètres de lui ou moins, il ne bouge pas. Dès que tu t'éloignes davantage, il te suit de lui-même et reste à six mètres de toi au plus. Un sol inégal, un escalier, une pente ne le gênent pas, mais un dénivelé de trois mètres ou plus l'arrête : il ne traverse pas une fosse de cette profondeur, et si tu l'as fait paraître au fond, il n'en sort pas. Prends garde aux obstacles qu'il ne peut pas contourner : il reste derrière, et quand tu es à plus de trente mètres de lui, le sort finit.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort crée un disque de force, rond et bien à plat.",
+   "devenir": "écrite",
+   "cercles": [
+    "disque"
+   ],
+   "jeu": "« This spell creates a circular, horizontal plane of force » ; X86, RC-07 : créer, sans Cible ; la force : aucun mot de plus."
+  },
+  {
+   "n": 2,
+   "texte": "Il a 1 mètre de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "largeur"
+   ],
+   "jeu": "« 3 feet in diameter » : 1 m ; A13 : un satellite Ampleur, ni Forme ni étage Ampleur."
+  },
+  {
+   "n": 3,
+   "texte": "Il est très mince : 2,5 centimètres d'épaisseur.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« 1 inch thick » : 2,5 cm ; « disque » le dit déjà."
+  },
+  {
+   "n": 4,
+   "texte": "Il flotte à 1 mètre du sol.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "flottement"
+   ],
+   "jeu": "« that floats 3 feet above the ground » : 1 m ; M77, A12 : « lévitation »."
+  },
+  {
+   "n": 5,
+   "texte": "Il paraît à un endroit que le lanceur choisit et qu'il voit, à 9 mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "condition"
+   ],
+   "jeu": "« of your choice that you can see within range » : 30 feet, 9 m ; A7 : « vue » ne compte qu'au lancement (RC-25)."
+  },
+  {
+   "n": 6,
+   "texte": "Il paraît là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« in an unoccupied space » ; M51."
+  },
+  {
+   "n": 7,
+   "texte": "Il porte 225 kilos au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "charge"
+   ],
+   "jeu": "« can hold up to 500 pounds » : 225 kg ; A15, S-44, RN-12."
+  },
+  {
+   "n": 8,
+   "texte": "Si on le charge davantage, le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "charge"
+   ],
+   "jeu": "« If more weight is placed on it, the spell ends » ; A15 : le même seuil le dit."
+  },
+  {
+   "n": 9,
+   "texte": "Tout ce qu'il portait tombe alors par terre.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "« and everything on the disk falls to the ground » ; le sort finit, le disque ne porte plus rien : comme la chute de Vol (M79)."
+  },
+  {
+   "n": 10,
+   "texte": "Il reste immobile tant que le lanceur est à 6 mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "suivre-ecart",
+    "suivre-distance"
+   ],
+   "jeu": "« The disk is immobile while you are within 20 feet of it » : 6 m ; il ne bouge que « sans · proximité »."
+  },
+  {
+   "n": 11,
+   "texte": "Si le lanceur s'éloigne de plus de 6 mètres, le disque le suit, pour rester à 6 mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "suivre",
+    "suivre-ecart",
+    "suivre-distance",
+    "sillage"
+   ],
+   "jeu": "« If you move more than 20 feet away from it, the disk follows you so that it remains within 20 feet of you » ; RE-17 : un Impact sous condition."
+  },
+  {
+   "n": 12,
+   "texte": "Il passe sur un sol inégal, monte et descend les escaliers, les pentes et le reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "sillage",
+    "denivele"
+   ],
+   "jeu": "« can move across uneven terrain, up or down stairs, slopes and the like » ; son allure, jusqu'à la hauteur dite."
+  },
+  {
+   "n": 13,
+   "texte": "Un dénivelé de 3 mètres ou plus l'arrête.",
+   "devenir": "écrite",
+   "cercles": [
+    "denivele"
+   ],
+   "jeu": "« it can't cross an elevation change of 10 feet or more » : 3 m ; RN-12 : sans « plafond »."
+  },
+  {
+   "n": 14,
+   "texte": "Il ne traverse donc pas une fosse profonde de 3 mètres, et il n'en sort pas s'il y a été créé.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« For example, the disk can't move across a 10-foot-deep pit, nor could it leave such a pit if it was created at the bottom » : un exemple de la clause d'avant."
+  },
+  {
+   "n": 15,
+   "texte": "Si le lanceur s'éloigne du disque de plus de 30 mètres, le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "proche",
+    "proche-distance"
+   ],
+   "jeu": "« If you move more than 100 feet away from the disk …, the spell ends » : 30 m ; M89, RE-04."
+  },
+  {
+   "n": 16,
+   "texte": "Cela arrive surtout quand un obstacle, qu'il ne peut pas contourner, l'empêche de suivre.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« typically because it can't move around an obstacle to follow you » : les obstacles."
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure une heure, et le disque existe tout ce temps.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut une goutte de mercure ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A drop of mercury."
+  },
+  {
+   "n": 21,
+   "texte": "Cette goutte ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

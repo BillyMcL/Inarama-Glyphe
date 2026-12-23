@@ -1,0 +1,562 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Marche sur le vent",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         7,
+         4
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "feu",
+      "eau",
+      "bénite"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "nuage",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "forme"
+     ],
+     "symboles": [
+      {
+       "element": "Brume",
+       "maniere": "nuage"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nuage-reprise",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "minutes"
+      }
+     ]
+    },
+    {
+     "id": "passage",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "geste",
+      "mouvement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "passage-quand",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "changement"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "passage-temps",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      }
+     ]
+    },
+    {
+     "id": "vol",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vol"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vol-distance",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         5,
+         2
+        ],
+        "operation": "produit"
+       },
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "vol-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "resistance",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "résistance",
+      "arme",
+      "ordinaire"
+     ]
+    },
+    {
+     "id": "descente",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "chute"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "descente-quand",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "descente-distance",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         9
+        ],
+        "operation": "somme"
+       },
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "descente-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      },
+      {
+       "type": "simple",
+       "id": "descente-temps",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Wind Walk. Level 6, transmutation. Casting time: 1 minute. Range: 30 feet. Components: V, S, M (Fire and holy water.). Duration: 8 hours. Concentration: no. You and up to ten willing creatures you can see within range assume a gaseous form for the duration, appearing as wisps of cloud. While in this cloud form, a creature has a flying speed of 300 feet and has resistance to damage from nonmagical weapons. The only actions a creature can take in this form are the Dash action or to revert to its normal form. Reverting takes 1 minute, during which time a creature is incapacitated and can't move. Until the spell ends, a creature can revert to cloud form, which also requires the 1-minute transformation. If a creature is in cloud form and flying when the effect ends, the creature descends 60 feet per round for 1 minute until it lands, which it does safely. If it can't land after 1 minute, the creature falls the remaining distance.",
+ "ressenti": "Prépare du feu et une fiole d'eau bénite, qui vaut vingt-cinq pièces d'or ; le sort ne les détruit pas. Réunis ceux que tu emmènes, dix au plus en dehors de toi, tous d'accord, à neuf mètres de toi au plus et bien en vue. Pendant une minute, tu traces le glyphe et tu prononces la formule. Vos corps se défont alors : on ne voit plus de vous que des traînées de nuage, mais chacun garde son esprit. Vous volez, et vite : quatre-vingt-dix mètres toutes les six secondes, plus encore si vous ne pensez qu'à avancer. Les armes ordinaires vous blessent moitié moins. En revanche, un nuage ne sait rien faire d'autre que voler ou reprendre son corps. Chacun peut redevenir lui-même quand il le veut, puis nuage à nouveau, autant de fois qu'il lui plaît. Mais reprendre son corps demande une minute entière, redevenir nuage aussi, et pendant ce temps on ne peut ni agir ni bouger. Le sort dure huit heures. Si l'un de vous vole encore quand le sort finit, il descend doucement, de dix-huit mètres toutes les six secondes, et se pose sans mal. Cette descente ne dure qu'une minute : s'il était trop haut pour toucher le sol à temps, il tombe de la hauteur qui reste.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort agit sur le lanceur et sur dix autres êtres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "« You and up to ten … creatures » : 1 + 10 = 11 (M32, Q-13) ; « up to » : RN-12"
+  },
+  {
+   "n": 2,
+   "texte": "Ces êtres veulent bien du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "« willing » : Cible 2 (M27, RC-11 bis)"
+  },
+  {
+   "n": 3,
+   "texte": "Ils se tiennent à neuf mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "« within range » : 30 feet = 9 mètres"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur doit les voir au moment où il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "« you can see » : « vue », au lancement seulement (RC-25)"
+  },
+  {
+   "n": 5,
+   "texte": "Leur corps devient un nuage, et chacun garde son esprit.",
+   "devenir": "écrite",
+   "cercles": [
+    "nuage"
+   ],
+   "jeu": "« assume a gaseous form for the duration » : M130, 9 « forme » (RD-07) ; « cloud » : symbole de la Brume, manière « nuage » (RX-03 et la table des correspondances)"
+  },
+  {
+   "n": 6,
+   "texte": "On ne voit plus d'eux que des traînées de nuage.",
+   "devenir": "écrite",
+   "cercles": [
+    "nuage"
+   ],
+   "jeu": "« appearing as wisps of cloud » : cette allure est l'effet même, pas une Cosmétique (RC-41 bis)"
+  },
+  {
+   "n": 7,
+   "texte": "Tant qu'il est nuage, un être vole, et il parcourt jusqu'à quatre-vingt-dix mètres toutes les six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "vol",
+    "vol-distance",
+    "vol-rythme"
+   ],
+   "jeu": "« a flying speed of 300 feet » : 90 mètres par instant (M71, D-39, L-10)"
+  },
+  {
+   "n": 8,
+   "texte": "Tant qu'il est nuage, les armes ordinaires le blessent moitié moins.",
+   "devenir": "écrite",
+   "cercles": [
+    "resistance"
+   ],
+   "jeu": "« resistance to damage from nonmagical weapons » : 5 « résistance · arme · ordinaire » (E63, M-49)"
+  },
+  {
+   "n": 9,
+   "texte": "Il peut forcer l'allure pour aller plus loin.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« the Dash action »"
+  },
+  {
+   "n": 10,
+   "texte": "Tant qu'il est nuage, il ne peut rien faire d'autre que se hâter ou reprendre son corps.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« The only actions a creature can take in this form are… » : son nouveau corps le dit (Y13)"
+  },
+  {
+   "n": 11,
+   "texte": "Il peut reprendre son corps, puis redevenir nuage, aussi souvent qu'il le veut tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "nuage",
+    "nuage-reprise"
+   ],
+   "jeu": "« to revert to its normal form » ; « Until the spell ends, a creature can revert to cloud form » : Y19, X99, RS-17"
+  },
+  {
+   "n": 12,
+   "texte": "Reprendre son corps prend une minute, et redevenir nuage aussi.",
+   "devenir": "écrite",
+   "cercles": [
+    "passage",
+    "passage-quand",
+    "passage-temps"
+   ],
+   "jeu": "« Reverting takes 1 minute » ; « which also requires the 1-minute transformation » (Y19)"
+  },
+  {
+   "n": 13,
+   "texte": "Pendant cette minute, l'être ne peut ni agir ni bouger.",
+   "devenir": "écrite",
+   "cercles": [
+    "passage",
+    "passage-temps"
+   ],
+   "jeu": "« incapacitated and can't move » : E37 et E38 en un seul cercle (M-59, RC-36)"
+  },
+  {
+   "n": 14,
+   "texte": "Si le sort finit alors qu'un être vole encore, il descend de dix-huit mètres toutes les six secondes, pendant une minute au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "descente",
+    "descente-quand",
+    "descente-distance",
+    "descente-rythme",
+    "descente-temps"
+   ],
+   "jeu": "« descends 60 feet per round for 1 minute until it lands » : 18 mètres par instant (M79, Y20)"
+  },
+  {
+   "n": 15,
+   "texte": "Il se pose alors sans se blesser.",
+   "devenir": "écrite",
+   "cercles": [
+    "descente"
+   ],
+   "jeu": "« which it does safely » : « immunité · chute » (I-102)"
+  },
+  {
+   "n": 16,
+   "texte": "S'il n'a pas touché le sol au bout d'une minute, il tombe de la hauteur qui reste.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« If it can't land after 1 minute, the creature falls the remaining distance » : passé la minute, plus rien ne le retient (Y20)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 8 hours"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut du feu et de l'eau bénite ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Fire and holy water."
+  },
+  {
+   "n": 21,
+   "texte": "La fiole d'eau bénite vaut vingt-cinq pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "liste d'équipement du SRD 5.1 : Holy water (flask) = 25 gp, soit 25 = 5 × 5 or (RC-30)"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

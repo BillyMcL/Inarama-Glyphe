@@ -1,0 +1,955 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Possession",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "scinder"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "âme"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "récipient"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "gemme",
+      "cristal",
+      "talisman",
+      "récipient",
+      "consommé"
+     ],
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "talisman"
+       ],
+       "exact": "reliquaire"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "matiere-fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "corps-vide",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "geste",
+      "mouvement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "corps-laisse",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "corps"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dedans",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "sens-objet",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "sens",
+          "récipient"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "immobile",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "sans",
+          "geste",
+          "mouvement",
+          "riposte"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hote",
+     "etages": [
+      {
+       "critere": "cible",
+       "cercles": [
+        {
+         "id": "hote-etre",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           3
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "hote-condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           2
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "vue",
+          "humanoïde"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "possession",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "possession"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "possession-distance",
+           "critere": "ampleur",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             5,
+             3,
+             2
+            ],
+            "operation": "produit"
+           },
+           "mesure": "distance",
+           "unite": "mètres"
+          },
+          {
+           "type": "complexe",
+           "id": "mort-hote",
+           "anneaux": [
+            {
+             "critere": "cible",
+             "cercles": [
+              {
+               "id": "mort-hote-cible",
+               "valeur": {
+                "sorte": "barrieres",
+                "formes": [
+                 1
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "critere": "condition",
+             "cercles": [
+              {
+               "id": "mort-hote-condition",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 1
+                ],
+                "operation": "somme"
+               },
+               "mots": [
+                "mort"
+               ]
+              }
+             ]
+            },
+            {
+             "critere": "impact",
+             "cercles": [
+              {
+               "id": "mort-avec",
+               "valeur": {
+                "sorte": "degre",
+                "forme": 9
+               },
+               "mots": [
+                "mort"
+               ],
+               "satellites": [
+                {
+                 "type": "simple",
+                 "id": "sursaut",
+                 "critere": "condition",
+                 "valeur": {
+                  "sorte": "nombre",
+                  "formes": [
+                   2
+                  ],
+                  "operation": "somme"
+                 },
+                 "mots": [
+                  "sauf",
+                  "sursaut",
+                  "proximité"
+                 ],
+                 "satellites": [
+                  {
+                   "type": "simple",
+                   "id": "sursaut-distance",
+                   "critere": "ampleur",
+                   "valeur": {
+                    "sorte": "nombre",
+                    "formes": [
+                     5,
+                     3,
+                     2
+                    ],
+                    "operation": "produit"
+                   },
+                   "mesure": "distance",
+                   "unite": "mètres"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "geole",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "prison"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "geole-ame",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             3
+            ]
+           },
+           "mots": [
+            "âme"
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "geole-sens",
+           "critere": "impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "sens"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "refus",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "possession"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "refus-etre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "refus-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "contre"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "refus-sursaut",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "sursaut"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "refus-jour",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "jours"
+      }
+     ]
+    },
+    {
+     "id": "sans-retour",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "mort"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "soi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "autre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "sans-corps",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt",
+        "sans",
+        "corps"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "corps-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           3,
+           2
+          ],
+          "operation": "produit"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "passage",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "passage",
+     "récipient"
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "dedans",
+   "vers": "passage",
+   "mot": "choix"
+  },
+  {
+   "de": "hote",
+   "vers": "passage",
+   "mot": "choix"
+  }
+ ],
+ "source": "Magic Jar. Level 6, necromancy. Casting time: 1 minute. Range: Self. Components: V, S, M (A gem, crystal, reliquary, or some other ornamental container worth at least 500 gp.). Duration: Until dispelled. Concentration: no. Your body falls into a catatonic state as your soul leaves it and enters the container you used for the spell's material component. While your soul inhabits the container, you are aware of your surroundings as if you were in the container's space. You can't move or use reactions. The only action you can take is to project your soul up to 100 feet out of the container, either returning to your living body (and ending the spell) or attempting to possess a humanoids body. You can attempt to possess any humanoid within 100 feet of you that you can see (creatures warded by a protection from evil and good or magic circle spell can't be possessed). The target must make a charisma saving throw. On a failure, your soul moves into the target's body, and the target's soul becomes trapped in the container. On a success, the target resists your efforts to possess it, and you can't attempt to possess it again for 24 hours. Once you possess a creature's body, you control it. Your game statistics are replaced by the statistics of the creature, though you retain your alignment and your Intelligence, Wisdom, and Charisma scores. You retain the benefit of your own class features. If the target has any class levels, you can't use any of its class features. Meanwhile, the possessed creature's soul can perceive from the container using its own senses, but it can't move or take actions at all. While possessing a body, you can use your action to return from the host body to the container if it is within 100 feet of you, returning the host creature's soul to its body. If the host body dies while you're in it, the creature dies, and you must make a charisma saving throw against your own spellcasting DC. On a success, you return to the container if it is within 100 feet of you. Otherwise, you die. If the container is destroyed or the spell ends, your soul immediately returns to your body. If your body is more than 100 feet away from you or if your body is dead when you attempt to return to it, you die. If another creature's soul is in the container when it is destroyed, the creature's soul returns to its body if the body is alive and within 100 feet. Otherwise, that creature dies. When the spell ends, the container is destroyed.",
+ "ressenti": "Il te faut un bel objet pour recevoir ton âme : une gemme, un cristal, un reliquaire ou un autre récipient orné, qui vaille au moins cinquante pièces de platine. Compte une minute : tu traces le glyphe, tu prononces la formule, et ton âme quitte ton corps pour entrer dans l'objet. Ton corps reste derrière, inerte. Dans l'objet, tu perçois ce qui t'entoure comme si tu te tenais à cette place, mais tu ne peux ni bouger, ni agir, ni riposter. Une seule chose t'est permise : projeter ton âme au-dehors, à trente mètres au plus. Tu peux rentrer dans ton corps, et le sort finit. Tu peux aussi tenter de prendre celui d'un humanoïde que tu vois, si aucun autre sort ne l'en protège. Il peut résister, par la force de son caractère ; s'il y parvient, tu n'entres pas, et tu ne pourras plus rien tenter sur lui pendant un jour. S'il cède, son corps est à toi, et c'est son âme qui se trouve enfermée dans l'objet : elle perçoit ce qui l'entoure, avec ses propres sens, et ne peut rien faire d'autre. Tu as maintenant sa force, son adresse, sa santé ; tu gardes ton caractère, ton esprit et tout ce que tu as appris, mais ce qu'il avait appris, lui, tu ne l'as pas. Quand tu veux, si l'objet est à trente mètres au plus, tu quittes ce corps pour revenir dans l'objet, et l'âme de l'autre retrouve sa place. Veille sur le corps que tu empruntes : s'il meurt pendant que tu l'habites, son maître est mort, et tu meurs aussi, à moins de t'en arracher par la force de ton caractère et d'avoir l'objet à trente mètres au plus. Le sort n'a pas de terme : il tient tant que l'objet est entier, que tu n'y mets pas fin et qu'aucun autre sort ne le défait. Quand le sort finit, l'objet est détruit s'il ne l'était pas déjà, et chaque âme revient aussitôt dans son corps. Mais il faut que ce corps soit vivant, et à trente mètres au plus : sinon, c'est la mort, pour toi comme pour celui dont l'âme était enfermée.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "L'âme du lanceur quitte son corps et entre dans l'objet.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "passage"
+   ],
+   "jeu": "your soul leaves it and enters the container you used for the spell's material component (verbe Scinder ; Cible 1 « âme », Y22 ; Range: Self, Localisation vide, RC-17)"
+  },
+  {
+   "n": 2,
+   "texte": "Le corps laissé derrière est inerte : il ne bouge plus et ne fait plus rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "corps-vide",
+    "corps-laisse"
+   ],
+   "jeu": "Your body falls into a catatonic state (Y22, E38)"
+  },
+  {
+   "n": 3,
+   "texte": "Dans l'objet, le lanceur perçoit ce qui l'entoure, comme s'il était à cette place.",
+   "devenir": "écrite",
+   "cercles": [
+    "dedans",
+    "sens-objet"
+   ],
+   "jeu": "While your soul inhabits the container, you are aware of your surroundings as if you were in the container's space (Y23)"
+  },
+  {
+   "n": 4,
+   "texte": "Il ne peut ni bouger, ni agir, ni riposter.",
+   "devenir": "écrite",
+   "cercles": [
+    "dedans",
+    "immobile"
+   ],
+   "jeu": "You can't move or use reactions (Y23, E38, E40)"
+  },
+  {
+   "n": 5,
+   "texte": "Il ne peut faire qu'une chose : projeter son âme hors de l'objet, à trente mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "passage",
+    "dedans",
+    "hote",
+    "possession-distance"
+   ],
+   "jeu": "The only action you can take is to project your soul up to 100 feet out of the container (deux liens « choix » vers l'ancrage, RE-07 ; 30 mètres, une distance)"
+  },
+  {
+   "n": 6,
+   "texte": "Il peut la renvoyer dans son propre corps ; le sort finit alors.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "either returning to your living body (and ending the spell)"
+  },
+  {
+   "n": 7,
+   "texte": "Il peut aussi tenter de prendre le corps d'un autre être.",
+   "devenir": "écrite",
+   "cercles": [
+    "hote",
+    "hote-etre",
+    "possession"
+   ],
+   "jeu": "or attempting to possess a humanoids body (Y24)"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut que ce soit un humanoïde, et que le lanceur le voie.",
+   "devenir": "écrite",
+   "cercles": [
+    "hote-condition"
+   ],
+   "jeu": "You can attempt to possess any humanoid … that you can see (voir ne borne que la prise d'un corps, non le lancement)"
+  },
+  {
+   "n": 9,
+   "texte": "Cet être est à trente mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "possession-distance"
+   ],
+   "jeu": "within 100 feet of you"
+  },
+  {
+   "n": 10,
+   "texte": "Un être que protège un autre sort contre les possessions ne peut pas être pris.",
+   "devenir": "non écrite",
+   "regle": "RN-07",
+   "jeu": "creatures warded by a protection from evil and good or magic circle spell can't be possessed"
+  },
+  {
+   "n": 11,
+   "texte": "C'est par la force de son caractère que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "The target must make a charisma saving throw"
+  },
+  {
+   "n": 12,
+   "texte": "S'il ne résiste pas, l'âme du lanceur entre dans son corps et s'en rend maîtresse.",
+   "devenir": "écrite",
+   "cercles": [
+    "possession",
+    "hote-etre"
+   ],
+   "jeu": "On a failure, your soul moves into the target's body ; Once you possess a creature's body, you control it"
+  },
+  {
+   "n": 13,
+   "texte": "L'âme de l'être est enfermée dans l'objet, à la place de celle du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "geole",
+    "geole-ame"
+   ],
+   "jeu": "and the target's soul becomes trapped in the container (Y24)"
+  },
+  {
+   "n": 14,
+   "texte": "Il peut résister ; alors l'âme du lanceur n'entre pas en lui, et la sienne reste où elle est.",
+   "devenir": "écrite",
+   "cercles": [
+    "possession",
+    "geole"
+   ],
+   "jeu": "On a success, the target resists your efforts to possess it (aucun angle : RA-16)"
+  },
+  {
+   "n": 15,
+   "texte": "S'il a résisté, le lanceur ne peut plus tenter de le prendre pendant un jour.",
+   "devenir": "écrite",
+   "cercles": [
+    "refus",
+    "refus-etre",
+    "refus-contre",
+    "refus-sursaut",
+    "refus-jour"
+   ],
+   "jeu": "and you can't attempt to possess it again for 24 hours (E83)"
+  },
+  {
+   "n": 16,
+   "texte": "Dans ce corps, le lanceur a la force, l'adresse et la santé de l'hôte.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Your game statistics are replaced by the statistics of the creature (il a pris son corps : la possession le dit)"
+  },
+  {
+   "n": 17,
+   "texte": "Il garde son propre caractère, sa raison, sa lucidité et sa prestance.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "though you retain your alignment and your Intelligence, Wisdom, and Charisma scores (c'est son âme qui a bougé)"
+  },
+  {
+   "n": 18,
+   "texte": "Il garde tout ce qu'il a appris à faire.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "You retain the benefit of your own class features"
+  },
+  {
+   "n": 19,
+   "texte": "Il n'acquiert pas ce que l'hôte avait appris à faire.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "If the target has any class levels, you can't use any of its class features"
+  },
+  {
+   "n": 20,
+   "texte": "Pendant ce temps, l'âme enfermée perçoit ce qui entoure l'objet, avec ses propres sens.",
+   "devenir": "écrite",
+   "cercles": [
+    "geole",
+    "geole-sens"
+   ],
+   "jeu": "Meanwhile, the possessed creature's soul can perceive from the container using its own senses"
+  },
+  {
+   "n": 21,
+   "texte": "Elle ne peut ni bouger ni agir.",
+   "devenir": "écrite",
+   "cercles": [
+    "geole",
+    "geole-ame"
+   ],
+   "jeu": "but it can't move or take actions at all (« prison » plein, Y24)"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur peut quitter le corps de l'hôte et revenir dans l'objet, s'il en est à trente mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "passage",
+    "hote",
+    "dedans",
+    "possession-distance"
+   ],
+   "jeu": "While possessing a body, you can use your action to return from the host body to the container if it is within 100 feet of you (le choix change en route : RS-17)"
+  },
+  {
+   "n": 23,
+   "texte": "L'âme de l'hôte retrouve alors son corps.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "returning the host creature's soul to its body"
+  },
+  {
+   "n": 24,
+   "texte": "Si le corps de l'hôte meurt pendant que le lanceur l'habite, l'hôte est mort.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If the host body dies while you're in it, the creature dies"
+  },
+  {
+   "n": 25,
+   "texte": "Le lanceur meurt avec ce corps, à moins de s'en arracher et de revenir dans l'objet, qui doit être à trente mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "mort-hote",
+    "mort-hote-cible",
+    "mort-hote-condition",
+    "mort-avec",
+    "sursaut",
+    "sursaut-distance"
+   ],
+   "jeu": "you must make a charisma saving throw… On a success, you return to the container if it is within 100 feet of you. Otherwise, you die (Y25)"
+  },
+  {
+   "n": 26,
+   "texte": "C'est par la force de son caractère que le lanceur s'en arrache.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "a charisma saving throw against your own spellcasting DC"
+  },
+  {
+   "n": 27,
+   "texte": "Un autre sort peut mettre fin à celui-ci.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "Duration: Until dispelled (X119) ; la destruction de l'objet est dans la clause de la durée"
+  },
+  {
+   "n": 28,
+   "texte": "Quand le sort finit, l'âme du lanceur revient aussitôt dans son corps.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "your soul immediately returns to your body"
+  },
+  {
+   "n": 29,
+   "texte": "Si, quand le sort finit, son corps est mort ou à plus de trente mètres, le lanceur meurt.",
+   "devenir": "écrite",
+   "cercles": [
+    "sans-retour",
+    "soi",
+    "sans-corps",
+    "corps-distance"
+   ],
+   "jeu": "If your body is more than 100 feet away from you or if your body is dead when you attempt to return to it, you die (Y26)"
+  },
+  {
+   "n": 30,
+   "texte": "L'âme d'un autre être, si l'objet la tenait encore, revient elle aussi dans son corps.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "If another creature's soul is in the container when it is destroyed, the creature's soul returns to its body if the body is alive and within 100 feet"
+  },
+  {
+   "n": 31,
+   "texte": "Si, à ce moment, ce corps est mort ou à plus de trente mètres, cet être meurt.",
+   "devenir": "écrite",
+   "cercles": [
+    "sans-retour",
+    "autre",
+    "sans-corps",
+    "corps-distance"
+   ],
+   "jeu": "Otherwise, that creature dies (Y26)"
+  },
+  {
+   "n": 32,
+   "texte": "Le sort tient pour toujours, tant que l'objet qui reçoit l'âme n'est pas détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "Until dispelled ; If the container is destroyed or the spell ends (« tantque · récipient » sur la Durée, RE-04)"
+  },
+  {
+   "n": 33,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 34,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 35,
+   "texte": "Il faut une gemme, un cristal, un reliquaire ou un autre bel objet qui serve de récipient ; il n'est détruit que lorsque le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-fin"
+   ],
+   "jeu": "M : A gem, crystal, reliquary, or some other ornamental container ; When the spell ends, the container is destroyed (« consommé », avec le satellite « déclencheur · arrêt » ; « talisman » dit le reliquaire à peu près, LX-08)"
+  },
+  {
+   "n": 36,
+   "texte": "Cet objet vaut au moins cinquante pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 500 gp : 50 platine (charte NB-61)"
+  },
+  {
+   "n": 37,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

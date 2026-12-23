@@ -1,0 +1,492 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Messager animal",
+ "jeu": "5e",
+ "forme": "Messager ailé",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "bête",
+      "minuscule",
+      "lieuconnu"
+     ],
+     "au_lancement": [
+      "vue",
+      "bête",
+      "minuscule",
+      "lieuconnu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "nourriture"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "ordre",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "injonction"
+     ]
+    },
+    {
+     "id": "trajet",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vol"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "trajet-distance",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4,
+         4
+        ],
+        "operation": "produit"
+       },
+       "unite": "kilomètres"
+      },
+      {
+       "type": "simple",
+       "id": "trajet-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "jours"
+      }
+     ]
+    },
+    {
+     "id": "retour",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "allure",
+      "origine"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "retour-fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt",
+        "échec"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "message",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "message"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "destinataire",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         4
+        ]
+       },
+       "mots": [
+        "apparence"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "quantité",
+   "cercles": [
+    {
+     "id": "mots-message",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "mot"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "voix",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "voix"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Animal Messenger. Level 2, enchantment. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A morsel of food.). Duration: 24 hours. Concentration: no. By means of this spell, you use an animal to deliver a message. Choose a Tiny beast you can see within range, such as a squirrel, a blue jay, or a bat. You specify a location, which you must have visited, and a recipient who matches a general description, such as \"a man or woman dressed in the uniform of the town guard\" or \"a red-haired dwarf wearing a pointed hat.\" You also speak a message of up to twenty-five words. The target beast travels for the duration of the spell toward the specified location, covering about 50 miles per 24 hours for a flying messenger, or 25 miles for other animals. When the messenger arrives, it delivers your message to the creature that you described, replicating the sound of your voice. The messenger speaks only to a creature matching the description you gave. If the messenger doesn't reach its destination before the spell ends, the message is lost, and the beast makes its way back to where you cast this spell. At higher levels: If you cast this spell using a spell slot of 3nd level or higher, the duration of the spell increases by 48 hours for each slot level above 2nd.",
+ "ressenti": "Garde sur toi un petit morceau de nourriture ; le sort ne le détruit pas. Il te faut une toute petite bête qui vole, un geai ou une chauve-souris par exemple, à neuf mètres de toi au plus, et tu dois la voir. Deux secondes te suffisent pour lancer le sort : tu traces le glyphe et tu prononces la formule. Tu indiques à la bête un lieu où tu es déjà allé. Tu lui décris en gros celui qu'elle doit y trouver, par exemple une femme en uniforme de la garde ou un nain roux au chapeau pointu. Et tu lui dis ton message, en vingt-cinq mots au plus. Elle part alors vers ce lieu et vole pour toi pendant vingt-quatre heures, le temps que dure le sort ; elle couvre environ quatre-vingts kilomètres dans ce temps. Une fois arrivée, elle délivre ton message à celui que tu as décrit, et c'est ta voix qu'il entend. Elle ne parle à personne d'autre. Si elle n'est pas arrivée quand le sort finit, le message est perdu, et elle revient à l'endroit où tu as lancé le sort. Le glyphe a une autre forme, le messager à terre, pour les bêtes qui ne volent pas.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur se sert d'une bête pour porter un message.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "ordre",
+    "message"
+   ],
+   "jeu": "By means of this spell, you use an animal to deliver a message (Cible 2 : elle devient son messager et n'en souffre pas ; « injonction » 5, un acte simple, DG-52)"
+  },
+  {
+   "n": 2,
+   "texte": "Il choisit une bête minuscule qu'il voit, à 9 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "condition",
+    "localisation"
+   ],
+   "jeu": "Choose a Tiny beast you can see within range (30 feet : 9 m ; « vue · bête · minuscule », CD-39, RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur indique à la bête un lieu où il est déjà allé.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "You specify a location, which you must have visited (« lieuconnu », CD-39 ; ne vaut qu'au lancement, RC-25)"
+  },
+  {
+   "n": 4,
+   "texte": "Il lui décrit en gros l'apparence de celui qui doit recevoir le message.",
+   "devenir": "écrite",
+   "cercles": [
+    "message",
+    "destinataire"
+   ],
+   "jeu": "and a recipient who matches a general description (Cible 4, un être que l'on ne désigne pas, C-04 ; « apparence » le resserre)"
+  },
+  {
+   "n": 5,
+   "texte": "Par exemple : un homme ou une femme en uniforme de la garde de la ville, ou un nain roux au chapeau pointu.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "such as \"a man or woman dressed in the uniform of the town guard\" or \"a red-haired dwarf wearing a pointed hat\" (des exemples)"
+  },
+  {
+   "n": 6,
+   "texte": "Il lui dit un message de vingt-cinq mots au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "message",
+    "mots-message"
+   ],
+   "jeu": "You also speak a message of up to twenty-five words (sans « plafond », RN-12 ; charte Q-06)"
+  },
+  {
+   "n": 7,
+   "texte": "Une fois arrivée, la bête délivre le message à l'être décrit.",
+   "devenir": "écrite",
+   "cercles": [
+    "message",
+    "destinataire"
+   ],
+   "jeu": "When the messenger arrives, it delivers your message to the creature that you described (« puis », RS-01)"
+  },
+  {
+   "n": 8,
+   "texte": "Elle le dit avec la voix du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "voix"
+   ],
+   "jeu": "replicating the sound of your voice (l'ouïe, 1 sens, CS-02)"
+  },
+  {
+   "n": 9,
+   "texte": "Elle ne parle qu'à un être qui répond à la description.",
+   "devenir": "écrite",
+   "cercles": [
+    "message",
+    "destinataire"
+   ],
+   "jeu": "The messenger speaks only to a creature matching the description you gave"
+  },
+  {
+   "n": 10,
+   "texte": "Si la bête n'est pas arrivée quand le sort finit, le message est perdu.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If the messenger doesn't reach its destination before the spell ends, the message is lost"
+  },
+  {
+   "n": 11,
+   "texte": "Elle revient alors à l'endroit où le sort a été lancé.",
+   "devenir": "écrite",
+   "cercles": [
+    "retour",
+    "retour-fin"
+   ],
+   "jeu": "and the beast makes its way back to where you cast this spell (seulement si elle n'est pas arrivée : « échec » ; il agit après la fin du sort, donc il s'écrit, RN-14 ; « déclencheur · arrêt », RC-22)"
+  },
+  {
+   "n": 12,
+   "texte": "Tant que le sort dure, la bête vole vers ce lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre",
+    "trajet",
+    "duree"
+   ],
+   "jeu": "The target beast travels for the duration of the spell toward the specified location (« vol », plein, I-115)"
+  },
+  {
+   "n": 13,
+   "texte": "Elle couvre environ 80 km par jour.",
+   "devenir": "écrite",
+   "cercles": [
+    "trajet-distance",
+    "trajet-rythme"
+   ],
+   "jeu": "covering about 50 miles per 24 hours for a flying messenger (80 km ; D-39, L-10)"
+  },
+  {
+   "n": 14,
+   "texte": "Une bête qui ne vole pas couvre moitié moins de chemin : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "or 25 miles for other animals (l'autre forme, « Messager à terre »)"
+  },
+  {
+   "n": 15,
+   "texte": "Ce peut être un geai ou une chauve-souris.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "such as a squirrel, a blue jay, or a bat (des exemples)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure vingt-quatre heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 24 hours"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut un petit morceau de nourriture ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A morsel of food"
+  },
+  {
+   "n": 20,
+   "texte": "Il ne coûte presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 22,
+   "texte": "Lancé plus fort, le sort dure plus longtemps.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "If you cast this spell using a spell slot of 3nd level or higher, the duration of the spell increases by 48 hours for each slot level above 2nd."
+  }
+ ]
+}

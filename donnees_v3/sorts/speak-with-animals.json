@@ -1,0 +1,209 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Communication avec les animaux",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "langue",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "langue",
+      "bête"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Speak with Animals. Level 1, divination. Casting time: 1 action. Range: Self. Components: V, S. Duration: 10 minutes. Concentration: no. You gain the ability to comprehend and verbally communicate with beasts for the duration. The knowledge and awareness of many beasts is limited by their intelligence, but at a minimum, beasts can give you information about nearby locations and monsters, including whatever they can perceive or have perceived within the past day. You might be able to persuade a beast to perform a small favor for you, at the GM's discretion.",
+ "ressenti": "Aucune matière à prévoir. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule, pour toi seul. Pendant dix minutes, tu comprends ce que disent les bêtes, et elles comprennent ce que tu leur dis de vive voix. N'attends pas d'elles plus d'esprit qu'elles n'en ont : beaucoup savent peu de choses et en remarquent peu. Elles peuvent au moins te renseigner sur les lieux et les monstres des environs, te dire ce qu'elles perçoivent et ce qu'elles ont perçu depuis un jour. Le sort ne les force à rien, mais si tu sais lui parler, une bête acceptera peut-être de te rendre un petit service. Quand le sort finit, vous ne vous comprenez plus.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur lance le sort sur lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: Self. RC-06, RC-17."
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur comprend les bêtes et leur parle.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "langue"
+   ],
+   "jeu": "« You gain the ability to comprehend and verbally communicate with beasts for the duration ». X33 ; RD-06 : 5, il comprend et parle une langue."
+  },
+  {
+   "n": 3,
+   "texte": "Beaucoup de bêtes savent et remarquent peu de choses, faute d'esprit.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« The knowledge and awareness of many beasts is limited by their intelligence ». Le sort donne la langue, il ne change pas la bête."
+  },
+  {
+   "n": 4,
+   "texte": "Les bêtes peuvent au moins le renseigner sur les lieux et les monstres des environs.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« at a minimum, beasts can give you information about nearby locations and monsters ». Suite directe de la parole."
+  },
+  {
+   "n": 5,
+   "texte": "Elles peuvent dire ce qu'elles perçoivent et ce qu'elles ont perçu depuis un jour.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« including whatever they can perceive or have perceived within the past day ». C'est la mémoire de la bête, non un savoir que donne le sort."
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur peut convaincre une bête de lui rendre un petit service.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« You might be able to persuade a beast to perform a small favor for you, at the GM's discretion ». Il la persuade en lui parlant ; le sort ne la contraint pas."
+  },
+  {
+   "n": 7,
+   "texte": "Le sort dure dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 10 minutes"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Allié planaire",
+ "jeu": "5e",
+ "forme": "Allié élémentaire",
+ "noyau": {
+  "verbe": "invoquer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     },
+     "mots": [
+      "élémentaire"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "connu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "contrepartie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     },
+     "mots": [
+      "contrepartie"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "durée",
+       "cercles": [
+        {
+         "id": "sejour",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "usage"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           3,
+           3
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "puissance"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "suggestion",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 4
+         },
+         "mots": [
+          "suggestion"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "entente",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "compréhension"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "appel",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "appel"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Planar Ally. Level 6, conjuration. Casting time: 10 minutes. Range: 60 feet. Components: V, S. Duration: Instantaneous. Concentration: no. You beseech an otherworldly entity for aid. The being must be known to you: a god, a primordial, a demon prince, or some other being of cosmic power. That entity sends a celestial, an elemental, or a fiend loyal to it to aid you, making the creature appear in an unoccupied space within range. If you know a specific creature's name, you can speak that name when you cast this spell to request that creature, though you might get a different creature anyway (GM's choice). When the creature appears, it is under no compulsion to behave in any particular way. You can ask the creature to perform a service in exchange for payment, but it isn't obliged to do so. The requested task could range from simple (fly us across the chasm, or help us fight a battle) to complex (spy on our enemies, or protect us during our foray into the dungeon). You must be able to communicate with the creature to bargain for its services. Payment can take a variety of forms. A celestial might require a sizable donation of gold or magic items to an allied temple, while a fiend might demand a living sacrifice or a gift of treasure. Some creatures might exchange their service for a quest undertaken by you. As a rule of thumb, a task that can be measured in minutes requires a payment worth 100 gp per minute. A task measured in hours requires 1,000 gp per hour. And a task measured in days (up to 10 days) requires 10,000 gp per day. The GM can adjust these payments based on the circumstances under which you cast the spell. If the task is aligned with the creature's ethos, the payment might be halved or even waived. Nonhazardous tasks typically require only half the suggested payment, while especially dangerous tasks might require a greater gift. Creatures rarely accept tasks that seem suicidal. After the creature completes the task, or when the agreed-upon duration of service expires, the creature returns to its home plane after reporting back to you, if appropriate to the task and if possible. If you are unable to agree on a price for the creature's service, the creature immediately returns to its home plane. A creature enlisted to join your group counts as a member of it, receiving a full share of experience points awarded.",
+ "ressenti": "Aucune matière à prévoir, mais garde de quoi payer : l'aide que tu demandes a un prix. Il te faut d'abord connaître une entité d'un autre monde à qui t'adresser : un dieu, un primordial, un prince démon, ou une autre puissance de ce rang. Pendant dix minutes, tu traces le glyphe, tu prononces la formule et tu implores son aide. Si tu sais le nom d'un de ses fidèles, tu peux le dire pour que ce soit lui qui vienne ; elle t'en enverra peut-être un autre. Puis l'être qu'elle t'envoie paraît, à dix-huit mètres de toi au plus : ici, un élémentaire. Il est puissant, mais il ne t'appartient pas : rien ne le force à t'obéir, ni à se conduire d'une façon plutôt que d'une autre. Il faut que vous puissiez vous comprendre, sinon tu ne peux pas marchander avec lui. Tu lui demandes un service : une chose simple, comme te faire passer un gouffre par les airs ou se battre à tes côtés, ou une chose plus compliquée, comme espionner tes ennemis ou te protéger sous terre. Il est libre de refuser, et s'il accepte, il faut le payer. Le prix prend bien des formes : de l'or, un présent, ou une quête que tu accomplis en échange. Compte cent pièces d'or par minute de service, mille par heure si cela prend des heures, dix mille par jour si cela prend des jours, et dix jours au plus. Une tâche sans danger se paie souvent la moitié ; une tâche qui lui tient à cœur, la moitié ou rien du tout ; une tâche très dangereuse, davantage. Il accepte rarement d'aller à une mort certaine. Si vous ne tombez pas d'accord sur le prix, il rentre aussitôt dans son monde. Sinon il te sert, et s'il se joint à ton groupe, il compte comme l'un des tiens. Il s'en va une fois la tâche faite ou le temps convenu passé, après t'avoir rendu compte s'il le peut et si la tâche s'y prête. Pour qu'on t'envoie un être des plans du côté de la lumière, ou du côté des ténèbres, ce sont d'autres glyphes.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur implore l'aide d'une entité d'un autre monde, qu'il doit connaître.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "You beseech an otherworldly entity for aid. The being must be known to you (« connu » : une condition de plus que « parole », CD-39, RC-25)"
+  },
+  {
+   "n": 2,
+   "texte": "Cette entité est un dieu, un primordial, un prince démon, ou une autre puissance de ce rang.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "a god, a primordial, a demon prince, or some other being of cosmic power (au choix du lanceur)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être paraît à 18 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "appel"
+   ],
+   "jeu": "making the creature appear … within range ; Range: 60 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Il paraît là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in an unoccupied space (M51)"
+  },
+  {
+   "n": 5,
+   "texte": "L'être envoyé est puissant, à la mesure du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "la source ne donne aucun indice de dangerosité : « puissance » au niveau du sort, 6 (A11, I-122)"
+  },
+  {
+   "n": 6,
+   "texte": "Si le lanceur connaît le nom d'un être précis, il peut le prononcer pour demander que ce soit lui.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "If you know a specific creature's name, you can speak that name when you cast this spell to request that creature (au choix du lanceur, X73)"
+  },
+  {
+   "n": 7,
+   "texte": "Il se peut qu'un autre être vienne à sa place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "though you might get a different creature anyway (GM's choice) (X131)"
+  },
+  {
+   "n": 8,
+   "texte": "Quand il paraît, rien ne force l'être à se conduire d'une façon plutôt que d'une autre.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "When the creature appears, it is under no compulsion to behave in any particular way (pas d'« injonction » sur le glyphe : l'absence le dit, comme A6)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur peut lui demander un service ; l'être est libre de refuser.",
+   "devenir": "écrite",
+   "cercles": [
+    "suggestion"
+   ],
+   "jeu": "You can ask the creature to perform a service …, but it isn't obliged to do so (« suggestion » 4 : l'être se négocie, X77, I-121, DG-51)"
+  },
+  {
+   "n": 10,
+   "texte": "Ce service se paie.",
+   "devenir": "écrite",
+   "cercles": [
+    "contrepartie"
+   ],
+   "jeu": "in exchange for payment (Composante « contrepartie », au plein ; CP-03, CP-21)"
+  },
+  {
+   "n": 11,
+   "texte": "Le service peut être simple, comme faire passer un gouffre par les airs ou aider à se battre, ou compliqué, comme espionner des ennemis ou protéger le groupe sous terre.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "The requested task could range from simple (fly us across the chasm, or help us fight a battle) to complex (spy on our enemies, or protect us during our foray into the dungeon) : ce qu'on demande à l'être (X13)"
+  },
+  {
+   "n": 12,
+   "texte": "Pour marchander, le lanceur et l'être doivent pouvoir se comprendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "entente",
+    "suggestion"
+   ],
+   "jeu": "You must be able to communicate with the creature to bargain for its services (satellite Condition sur la « suggestion » : elle seule en dépend, pas la venue de l'être)"
+  },
+  {
+   "n": 13,
+   "texte": "Le prix prend bien des formes : un grand don d'or ou d'objets magiques à un temple ami, un sacrifice vivant, un trésor, une quête que le lanceur accomplit.",
+   "devenir": "écrite",
+   "cercles": [
+    "contrepartie"
+   ],
+   "jeu": "Payment can take a variety of forms. A celestial might require a sizable donation of gold or magic items to an allied temple, while a fiend might demand a living sacrifice or a gift of treasure. Some creatures might exchange their service for a quest undertaken by you (un prix autre qu'en métal est une contrepartie, CP-21)"
+  },
+  {
+   "n": 14,
+   "texte": "Une tâche de quelques minutes se paie d'ordinaire 100 pièces d'or par minute ; de quelques heures, 1 000 par heure ; de quelques jours, dix au plus, 10 000 par jour.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As a rule of thumb, … 100 gp per minute … 1,000 gp per hour … measured in days (up to 10 days) requires 10,000 gp per day"
+  },
+  {
+   "n": 15,
+   "texte": "Ce prix change avec les circonstances : la moitié ou rien pour une tâche qui tient à cœur à l'être, la moitié pour une tâche sans danger, davantage pour une tâche très dangereuse.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The GM can adjust these payments based on the circumstances … If the task is aligned with the creature's ethos, the payment might be halved or even waived. Nonhazardous tasks typically require only half the suggested payment, while especially dangerous tasks might require a greater gift"
+  },
+  {
+   "n": 16,
+   "texte": "L'être accepte rarement une tâche où il irait à la mort.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "Creatures rarely accept tasks that seem suicidal (le degré 4 le dit, comme X15 et X16)"
+  },
+  {
+   "n": 17,
+   "texte": "L'être reste le temps du service ; la tâche faite, ou le temps convenu passé, il rentre dans son monde.",
+   "devenir": "écrite",
+   "cercles": [
+    "sejour",
+    "etre"
+   ],
+   "jeu": "After the creature completes the task, or when the agreed-upon duration of service expires, the creature returns to its home plane (« usage » : le temps d'un service, A9, S-35)"
+  },
+  {
+   "n": 18,
+   "texte": "Avant de partir, il rend compte au lanceur, si la tâche s'y prête et si c'est possible.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "after reporting back to you, if appropriate to the task and if possible"
+  },
+  {
+   "n": 19,
+   "texte": "S'ils ne s'accordent pas sur le prix, l'être rentre aussitôt dans son monde.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If you are unable to agree on a price for the creature's service, the creature immediately returns to its home plane (il ne reste que le temps d'un service : sans service, pas de séjour)"
+  },
+  {
+   "n": 20,
+   "texte": "Un être qui rejoint le groupe compte comme l'un des siens et reçoit sa part de ce que le groupe apprend.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "A creature enlisted to join your group counts as a member of it, receiving a full share of experience points awarded"
+  },
+  {
+   "n": 21,
+   "texte": "L'entité envoie un de ses fidèles aider le lanceur : ici, un élémentaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "etre",
+    "appel"
+   ],
+   "jeu": "That entity sends … an elemental … loyal to it to aid you (Cible 9 « élémentaire », M6)"
+  },
+  {
+   "n": 22,
+   "texte": "Un être des plans du côté de la lumière, ou du côté des ténèbres, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "a celestial, an elemental, or a fiend : trois sortes, trois formes (M9, A5)"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 24,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 25,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 26,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  }
+ ]
+}

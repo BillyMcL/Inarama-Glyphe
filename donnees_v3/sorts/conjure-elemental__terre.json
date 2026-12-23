@@ -1,0 +1,528 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Invocation d'élémentaire",
+ "jeu": "5e",
+ "forme": "Terre",
+ "noyau": {
+  "verbe": "invoquer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     },
+     "mots": [
+      "élémentaire"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "terre"
+     ],
+     "unite": "mètres",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lieu-cote",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "côté",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "terre"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "terre"
+       ],
+       "exact": "argile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "puissance"
+         ],
+         "symboles": [
+          {
+           "element": "terre"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "injonction",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 7
+         },
+         "mots": [
+          "injonction"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "appel",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "appel"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "abords",
+           "critere": "localisation",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          },
+          {
+           "type": "complexe",
+           "id": "rupture",
+           "anneaux": [
+            {
+             "critere": "durée",
+             "cercles": [
+              {
+               "id": "rupture-duree",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 1
+                ],
+                "operation": "somme"
+               },
+               "unite": "heures"
+              }
+             ]
+            },
+            {
+             "critere": "condition",
+             "cercles": [
+              {
+               "id": "rupture-condition",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 1
+                ],
+                "operation": "somme"
+               },
+               "mots": [
+                "sans",
+                "concentration"
+               ]
+              }
+             ]
+            },
+            {
+             "critere": "impact",
+             "cercles": [
+              {
+               "id": "hostilite",
+               "valeur": {
+                "sorte": "attente",
+                "mot": "hostilité",
+                "ancienne": {
+                 "sorte": "degre",
+                 "forme": 4
+                }
+               },
+               "mots": [
+                "hostilité"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Conjure Elemental. Level 5, conjuration. Casting time: 1 minute. Range: 90 feet. Components: V, S, M (Burning incense for air, soft clay for earth, sulfur and phosphorus for fire, or water and sand for water.). Duration: Up to 1 hour. Concentration: yes. You call forth an elemental servant. Choose an area of air, earth, fire, or water that fills a 10-foot cube within range. An elemental of challenge rating 5 or lower appropriate to the area you chose appears in an unoccupied space within 10 feet of it. For example, a fire elemental emerges from a bonfire, and an earth elemental rises up from the ground. The elemental disappears when it drops to 0 hit points or when the spell ends. The elemental is friendly to you and your companions for the duration. Roll initiative for the elemental, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you). If you don't issue any commands to the elemental, it defends itself from hostile creatures but otherwise takes no actions. If your concentration is broken, the elemental doesn't disappear. Instead, you lose control of the elemental, it becomes hostile toward you and your companions, and it might attack. An uncontrolled elemental can't be dismissed by you, and it disappears 1 hour after you summoned it. The GM has the elemental's statistics. At higher levels: When you cast this spell using a spell slot of 6th level or higher, the challenge rating increases by 1 for each slot level above 5th.",
+ "ressenti": "Tu prends un peu d'argile molle ; le sort ne la détruit pas. Tu choisis un endroit de terre, de trois mètres de côté, à vingt-sept mètres de toi au plus. Pendant une minute, tu prononces la formule et tu traces le glyphe. Un élémentaire de terre paraît alors à cet endroit ou à trois mètres au plus, là où il y a la place : il peut s'élever du sol, par exemple. Les plus puissants ne répondent pas à cet appel. Il est à ton service, amical envers toi et les tiens. Il obéit à tout ce que tu lui dis de vive voix, sans que cela te prenne de temps ; au combat, il agit à son propre moment. Si tu ne lui demandes rien, il se défend quand on lui veut du mal, et ne fait rien d'autre. Ce qu'il sait faire, c'est ce que savent faire les élémentaires de sa sorte. Tu le gardes une heure au plus, tant que tu restes concentré ; s'il tombe, ou quand le sort finit, il disparaît. Mais si ta concentration se rompt, il ne s'en va pas : il t'échappe, il devient hostile envers toi et les tiens, et il peut vous attaquer. Tu ne peux plus le renvoyer ; il ne disparaît qu'une heure après ton appel. Le même sort a trois autres formes, selon l'endroit et la matière : l'air, le feu et l'eau.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort appelle un seul être, un élémentaire, qui se met au service du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "etre",
+    "appel",
+    "injonction"
+   ],
+   "jeu": "You call forth an elemental servant (Cible 9 « élémentaire », M6 ; petite pile finie par « appel », A2 ; un seul être : pas de Quantité)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit l'endroit d'où il vient : un lieu de trois mètres de côté, à 27 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "lieu-cote"
+   ],
+   "jeu": "Choose an area … that fills a 10-foot cube within range. Range: 90 feet : 27 m ; 10-foot cube : 3 m de côté"
+  },
+  {
+   "n": 3,
+   "texte": "Selon que ce lieu est d'air, de terre, de feu ou d'eau, l'élémentaire est d'air, de terre, de feu ou d'eau : c'est une forme par élément.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Choose an area of air, earth, fire, or water ; appropriate to the area you chose"
+  },
+  {
+   "n": 4,
+   "texte": "La puissance de cet élémentaire est de 5 au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "An elemental of challenge rating 5 or lower : 5, sans « plafond » (RN-12, M17)"
+  },
+  {
+   "n": 5,
+   "texte": "Quel élémentaire de cette sorte répond, au juste, est au choix.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "An elemental of challenge rating 5 or lower appropriate to the area (X73, A5)"
+  },
+  {
+   "n": 6,
+   "texte": "Il paraît à trois mètres au plus de ce lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "appel",
+    "abords"
+   ],
+   "jeu": "appears … within 10 feet of it : 3 m, compté depuis le lieu choisi"
+  },
+  {
+   "n": 7,
+   "texte": "Il paraît là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in an unoccupied space (M51)"
+  },
+  {
+   "n": 8,
+   "texte": "Un élémentaire de feu sort d'un brasier, un élémentaire de terre s'élève du sol : ce sont des exemples.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "For example, a fire elemental emerges from a bonfire, and an earth elemental rises up from the ground (M15)"
+  },
+  {
+   "n": 9,
+   "texte": "Il disparaît quand il tombe, ou quand le sort finit.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "The elemental disappears when it drops to 0 hit points or when the spell ends (M22)"
+  },
+  {
+   "n": 10,
+   "texte": "Il est amical envers le lanceur et les siens tant que le sort dure.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The elemental is friendly to you and your companions for the duration (X74 : l'obéissance le dit)"
+  },
+  {
+   "n": 11,
+   "texte": "Au combat, il agit à son propre moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Roll initiative for the elemental, which has its own turns (X74)"
+  },
+  {
+   "n": 12,
+   "texte": "Il obéit à tous les ordres que le lanceur lui donne de vive voix.",
+   "devenir": "écrite",
+   "cercles": [
+    "injonction"
+   ],
+   "jeu": "It obeys any verbal commands that you issue to it (« injonction » 7 : il garde sa volonté, RD-06, M19)"
+  },
+  {
+   "n": 13,
+   "texte": "Lui donner un ordre ne prend pas de temps.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "(no action required by you)"
+  },
+  {
+   "n": 14,
+   "texte": "Sans ordre, il se défend contre ceux qui lui sont hostiles, et ne fait rien d'autre.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "If you don't issue any commands to the elemental, it defends itself from hostile creatures but otherwise takes no actions (M21)"
+  },
+  {
+   "n": 15,
+   "texte": "Si la concentration du lanceur est brisée, l'élémentaire ne disparaît pas : il lui échappe, et devient hostile envers lui et les siens.",
+   "devenir": "écrite",
+   "cercles": [
+    "rupture",
+    "rupture-condition",
+    "hostilite"
+   ],
+   "jeu": "If your concentration is broken, the elemental doesn't disappear. Instead, you lose control of the elemental, it becomes hostile toward you and your companions (M24)"
+  },
+  {
+   "n": 16,
+   "texte": "Il peut alors les attaquer.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "and it might attack : la suite directe de l'hostilité"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur ne peut plus le renvoyer.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "An uncontrolled elemental can't be dismissed by you (il n'en a plus la maîtrise)"
+  },
+  {
+   "n": 18,
+   "texte": "Il disparaît une heure après avoir été appelé.",
+   "devenir": "écrite",
+   "cercles": [
+    "rupture",
+    "rupture-duree"
+   ],
+   "jeu": "and it disappears 1 hour after you summoned it (la Durée parle de l'ensemble du satellite, RS-07 bis)"
+  },
+  {
+   "n": 19,
+   "texte": "Ce qu'il sait faire est propre à l'élémentaire.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "The GM has the elemental's statistics (X73)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lieu choisi est de terre, et c'est un élémentaire de terre qui en vient.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "puissance"
+   ],
+   "jeu": "an area of … earth ; an elemental … appropriate to the area you chose (le symbole sur la puissance, RX-04)"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 23,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 24,
+   "texte": "Il faut de l'argile molle ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : soft clay for earth (l'argile n'a pas de mot : « terre » ; rien ne dit que le sort la détruit)"
+  },
+  {
+   "n": 25,
+   "texte": "L'argile ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 26,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 27,
+   "texte": "Lancé plus fort, le sort appelle un élémentaire plus puissant.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 6th level or higher, the challenge rating increases by 1 for each slot level above 5th."
+  }
+ ]
+}

@@ -1,0 +1,432 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Éveil",
+ "jeu": "5e",
+ "forme": "Bête",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "bête",
+      "sans",
+      "raison"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "agate",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "eveil",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "éveil"
+     },
+     "mots": [
+      "éveil"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "eveil-raison",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "raison"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "eveil-reste",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "langue",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "langue"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "langue-reste",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "charme",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "charme",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     },
+     "mots": [
+      "charme"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "charme-psyche",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "psyché"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "charme-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         3,
+         2
+        ],
+        "operation": "produit"
+       },
+       "unite": "jours"
+      },
+      {
+       "type": "simple",
+       "id": "charme-fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "hostilité"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Awaken. Level 5, transmutation. Casting time: 8 hours. Range: Touch. Components: V, S, M (An agate worth at least 1,000 gp, which the spell consumes.). Duration: Instantaneous. Concentration: no. After spending the casting time tracing magical pathways within a precious gemstone, you touch a Huge or smaller beast or plant. The target must have either no Intelligence score or an Intelligence of 3 or less. The target gains an Intelligence of 10. The target also gains the ability to speak one language you know. If the target is a plant, it gains the ability to move its limbs, roots, vines, creepers, and so forth, and it gains senses similar to a human's. Your GM chooses statistics appropriate for the awakened plant, such as the statistics for the awakened shrub or the awakened tree. The awakened beast or plant is charmed by you for 30 days or until you or your companions do anything harmful to it. When the charmed condition ends, the awakened creature chooses whether to remain friendly to you, based on how you treated it while it was charmed.",
+ "ressenti": "Il te faut une agate qui vaille au moins cent pièces de platine : le sort la détruit. Garde ta journée : pendant huit heures, tu prononces la formule et tu traces le glyphe à l'intérieur même de la pierre, chemin après chemin. Ensuite, tu touches une bête. Elle peut être énorme, mais les plus colossales sont hors de portée du sort, et il faut qu'elle n'ait pas de quoi raisonner : sur une bête qui pense déjà, il ne se passe rien. La raison lui vient alors, celle d'un être humain ordinaire, et avec elle la parole, dans une langue que tu connais. Ni l'une ni l'autre ne la quitteront plus. Elle te tient aussi pour un ami, sans pouvoir s'en défendre. Cela dure trente jours, ou moins si toi ou l'un de tes compagnons lui faites du mal. Après, elle est libre : elle reste ton amie ou non, selon la façon dont tu l'as traitée pendant ce temps. L'autre forme du sort éveille une plante.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur passe ce temps à tracer des chemins de magie à l'intérieur de l'agate.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation",
+    "matiere"
+   ],
+   "jeu": "After spending the casting time tracing magical pathways within a precious gemstone (le tracé lui-même est le geste, NE-01)"
+  },
+  {
+   "n": 2,
+   "texte": "Il touche ensuite une bête.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "condition"
+   ],
+   "jeu": "you touch a ... beast (Cible 2, « bête » en Condition, A8, CD-39)"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort éveille aussi les plantes, qui se mettent alors à bouger et à percevoir : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "beast or plant ; If the target is a plant, … Your GM chooses statistics appropriate for the awakened plant, … (l'autre forme, « Plante »)"
+  },
+  {
+   "n": 4,
+   "texte": "La bête peut être énorme, mais pas plus grande encore.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Huge or smaller (catégorie de taille du jeu, M43)"
+  },
+  {
+   "n": 5,
+   "texte": "Il faut que cette bête n'ait pas de quoi raisonner.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "The target must have either no Intelligence score or an Intelligence of 3 or less (« sans · raison », A8)"
+  },
+  {
+   "n": 6,
+   "texte": "La bête reçoit la raison d'un être humain ordinaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "eveil",
+    "eveil-raison"
+   ],
+   "jeu": "The target gains an Intelligence of 10 (« éveil » sur la « raison », en attente du barème, comme Appel de destrier)"
+  },
+  {
+   "n": 7,
+   "texte": "Cette raison lui reste pour toujours.",
+   "devenir": "écrite",
+   "cercles": [
+    "eveil-reste"
+   ],
+   "jeu": "Duration: Instantaneous ; l'effet reste (RC-19, RC-22)"
+  },
+  {
+   "n": 8,
+   "texte": "Elle peut aussi parler une langue, l'une de celles que connaît le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "langue"
+   ],
+   "jeu": "The target also gains the ability to speak one language you know (5 : elle comprend et parle une langue, RD-06 ; « langue » seul, X33, comme Appel de destrier pour « one language ... that you speak »)"
+  },
+  {
+   "n": 9,
+   "texte": "Elle garde cette langue pour toujours.",
+   "devenir": "écrite",
+   "cercles": [
+    "langue-reste"
+   ],
+   "jeu": "Duration: Instantaneous ; l'effet reste (RC-19, RC-22)"
+  },
+  {
+   "n": 10,
+   "texte": "La bête éveillée tient le lanceur pour un ami, sans pouvoir s'en défendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "charme",
+    "charme-psyche"
+   ],
+   "jeu": "The awakened beast ... is charmed by you (E13 : 4, en attente ; aucun jet : imparable, E1, EV-07)"
+  },
+  {
+   "n": 11,
+   "texte": "Ce charme dure trente jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "charme-duree"
+   ],
+   "jeu": "for 30 days"
+  },
+  {
+   "n": 12,
+   "texte": "Il cesse avant si le lanceur ou l'un de ses compagnons lui fait du mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "charme-fin"
+   ],
+   "jeu": "or until you or your companions do anything harmful to it (E79 ; sur l'Impact, le sort est instantané, RC-21)"
+  },
+  {
+   "n": 13,
+   "texte": "Quand le charme cesse, elle choisit de rester l'amie du lanceur ou non, selon la façon dont il l'a traitée.",
+   "devenir": "non écrite",
+   "regle": "RN-13",
+   "jeu": "When the charmed condition ends, the awakened creature chooses whether to remain friendly to you, based on how you treated it while it was charmed (le sort n'en décide pas)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 17,
+   "texte": "Il faut une agate ; le sort la détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : An agate ..., which the spell consumes"
+  },
+  {
+   "n": 18,
+   "texte": "Cette agate vaut au moins cent pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 1,000 gp : 100 platine (NB-61)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut 8 heures pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 8 hours (charte NB-54 ; RC-28)"
+  }
+ ]
+}

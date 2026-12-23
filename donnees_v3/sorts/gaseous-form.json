@@ -1,0 +1,494 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Forme gazeuse",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sauf-sans-corps",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         7
+        ]
+       },
+       "mots": [
+        "sauf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "mourant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "tissu",
+      "fumée"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "nuage",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "forme"
+     ],
+     "symboles": [
+      {
+       "element": "Brume",
+       "maniere": "nuage"
+      }
+     ]
+    },
+    {
+     "id": "vol",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vol"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vol-distance",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "vol-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "traversee",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "traversée",
+      "fissure"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "traversee-liquide",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sans",
+        "liquide"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "suspendu",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "chute"
+     ]
+    },
+    {
+     "id": "resistance",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "résistance",
+      "blessure",
+      "ordinaire"
+     ]
+    },
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-corps",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "résistance",
+        "force",
+        "adresse",
+        "endurance"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Gaseous Form. Level 3, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (A bit of gauze and a wisp of smoke.). Duration: Up to 1 hour. Concentration: yes. You transform a willing creature you touch, along with everything it's wearing and carrying, into a misty cloud for the duration. The spell ends if the creature drops to 0 hit points. An incorporeal creature isn't affected. While in this form, the target's only method of movement is a flying speed of 10 feet. The target can enter and occupy the space of another creature. The target has resistance to nonmagical damage, and it has advantage on Strength, Dexterity, and constitution saving throws. The target can pass through small holes, narrow openings, and even mere cracks, though it treats liquids as though they were solid surfaces. The target can't fall and remains hovering in the air even when stunned or otherwise incapacitated. While in the form of a misty cloud, the target can't talk or manipulate objects, and any objects it was carrying or holding can't be dropped, used, or otherwise interacted with. The target can't attack or cast spells.",
+ "ressenti": "Prends un bout de gaze et un filet de fumée ; ils ne valent presque rien, et le sort te les laisse. En deux secondes, tu traces le glyphe, tu prononces la formule et tu touches un être qui le veut bien. Son corps devient un nuage de brume, avec tout ce qu'il porte et tout ce qu'il tient, mais il garde son esprit. Il ne se déplace plus qu'en volant, et lentement : trois mètres en six secondes. En revanche, il passe par un petit trou, par une ouverture étroite et même par une simple fissure, et il peut entrer là où se tient quelqu'un d'autre, et y rester. Un liquide, lui, l'arrête comme le ferait un mur. Il ne tombe jamais : même étourdi, il reste suspendu en l'air. Les coups et les choses ordinaires ne le blessent qu'à moitié, et il résiste mieux à tout ce qui éprouve sa force, son adresse ou son endurance. Mais un nuage ne parle pas, ne prend rien, n'attaque pas et ne lance aucun sort ; ce qu'il avait sur lui ne peut être ni lâché, ni employé, ni touché. Sur un être qui n'a pas de corps, le sort ne fait rien. Cela dure une heure au plus, tant que tu te concentres, et le sort finit plus tôt si cet être tombe mourant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être qui le veut bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "a willing creature you touch (M27)"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort change son corps en un nuage de brume ; il y garde son esprit.",
+   "devenir": "écrite",
+   "cercles": [
+    "nuage"
+   ],
+   "jeu": "You transform … into a misty cloud for the duration (M130 : 9, il garde son esprit)"
+  },
+  {
+   "n": 3,
+   "texte": "Ce qu'il porte et ce qu'il tient devient brume avec lui ; rien n'en peut être lâché, employé ni touché.",
+   "devenir": "manque",
+   "manque": "aucun mot ne dit « ce qu'il porte », les affaires qui suivent l'être",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "along with everything it's wearing and carrying ; any objects it was carrying or holding can't be dropped, used, or otherwise interacted with (M50, Y12)"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort finit si cet être tombe mourant.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "The spell ends if the creature drops to 0 hit points (E81)"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort ne fait rien à un être sans corps.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "sauf-sans-corps"
+   ],
+   "jeu": "An incorporeal creature isn't affected (Y18)"
+  },
+  {
+   "n": 6,
+   "texte": "Le nuage vole, de trois mètres au plus toutes les six secondes ; il ne se déplace pas autrement.",
+   "devenir": "écrite",
+   "cercles": [
+    "vol",
+    "vol-distance",
+    "vol-rythme"
+   ],
+   "jeu": "the target's only method of movement is a flying speed of 10 feet : 3 mètres (M71, Y17)"
+  },
+  {
+   "n": 7,
+   "texte": "Il peut entrer là où se tient un autre être, et y rester.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The target can enter and occupy the space of another creature : un nuage se mêle à tout"
+  },
+  {
+   "n": 8,
+   "texte": "Les coups et les choses ordinaires ne le blessent qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "resistance"
+   ],
+   "jeu": "The target has resistance to nonmagical damage (E63)"
+  },
+  {
+   "n": 9,
+   "texte": "Il résiste mieux à ce qui éprouve sa force, son adresse ou son endurance.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-corps"
+   ],
+   "jeu": "advantage on Strength, Dexterity, and Constitution saving throws (E48)"
+  },
+  {
+   "n": 10,
+   "texte": "Il passe par les petits trous, les ouvertures étroites et même les simples fissures.",
+   "devenir": "écrite",
+   "cercles": [
+    "traversee"
+   ],
+   "jeu": "can pass through small holes, narrow openings, and even mere cracks (M91)"
+  },
+  {
+   "n": 11,
+   "texte": "Un liquide l'arrête comme le ferait un mur.",
+   "devenir": "écrite",
+   "cercles": [
+    "traversee",
+    "traversee-liquide"
+   ],
+   "jeu": "it treats liquids as though they were solid surfaces (Y17, RE-03)"
+  },
+  {
+   "n": 12,
+   "texte": "Il ne peut pas tomber : il reste suspendu en l'air, même étourdi ou incapable d'agir.",
+   "devenir": "écrite",
+   "cercles": [
+    "suspendu"
+   ],
+   "jeu": "can't fall and remains hovering in the air even when stunned or otherwise incapacitated (Y17)"
+  },
+  {
+   "n": 13,
+   "texte": "Il ne peut ni parler ni manier les choses.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "can't talk or manipulate objects : un nuage n'a ni voix ni mains (Y13)"
+  },
+  {
+   "n": 14,
+   "texte": "Il ne peut ni attaquer ni lancer de sort.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The target can't attack or cast spells : son corps de nuage le dit (Y13)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut un bout de gaze et un filet de fumée ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of gauze and a wisp of smoke"
+  },
+  {
+   "n": 19,
+   "texte": "Le tout vaut une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

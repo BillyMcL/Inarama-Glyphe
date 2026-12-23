@@ -1,0 +1,339 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Lien télépathique",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "mots": [
+      "raison"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4,
+         4
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "coquilles"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "coquilles"
+       ],
+       "exact": "œuf",
+       "reste": true
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "especes",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "espèce"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lien",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "lien",
+      "télépathie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mesure": "distance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Telepathic Bond. Level 5, divination. Casting time: 1 action. Range: 30 feet. Components: V, S, M (Pieces of eggshell from two different kinds of creatures). Duration: 1 hour. Concentration: no. You forge a telepathic link among up to eight willing creatures of your choice within range, psychically linking each creature to all the others for the duration. Creatures with Intelligence scores of 2 or less aren't affected by this spell. Until the spell ends, the targets can communicate telepathically through the bond whether or not they have a common language. The communication is possible over any distance, though it can't extend to other planes of existence.",
+ "ressenti": "Tu gardes sur toi des morceaux de coquilles d'œufs de deux espèces différentes : ils ne valent presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule. Tu choisis jusqu'à huit êtres qui y consentent, à neuf mètres de toi au plus, et tu noues entre eux un lien d'esprit : chacun est relié à tous les autres. Pendant une heure, ils se parlent en pensée, même s'ils n'ont aucune langue en commun. Une fois le lien noué, ils peuvent s'éloigner autant qu'ils veulent, il tient à toute distance ; mais il ne passe pas d'un plan à un autre. Un être presque sans raison n'est pas touché par le sort. Quand le sort finit, le lien se défait.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur noue un lien d'esprit entre des êtres de son choix, huit au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre",
+    "lien"
+   ],
+   "jeu": "You forge a telepathic link among up to eight creatures of your choice (sans « plafond », RN-12)"
+  },
+  {
+   "n": 2,
+   "texte": "Ces êtres y consentent.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "willing creatures (Cible 2, RC-11 bis)"
+  },
+  {
+   "n": 3,
+   "texte": "Ils sont à 9 m au plus du lanceur quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Chacun est relié à tous les autres aussi longtemps que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "lien",
+    "nombre",
+    "duree"
+   ],
+   "jeu": "psychically linking each creature to all the others for the duration"
+  },
+  {
+   "n": 5,
+   "texte": "Les êtres presque sans raison ne sont pas touchés.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Creatures with Intelligence scores of 2 or less aren't affected by this spell (« raison » sur la Cible : en Condition, elle annulerait le sort pour les autres, RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Par ce lien, ils se parlent en pensée jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "lien"
+   ],
+   "jeu": "Until the spell ends, the targets can communicate telepathically through the bond"
+  },
+  {
+   "n": 7,
+   "texte": "Ils se comprennent même sans langue commune.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "whether or not they have a common language (le lien va d'esprit à esprit)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lien tient à n'importe quelle distance.",
+   "devenir": "écrite",
+   "cercles": [
+    "portee"
+   ],
+   "jeu": "The communication is possible over any distance"
+  },
+  {
+   "n": 9,
+   "texte": "Il ne passe pas d'un plan à un autre.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "though it can't extend to other planes of existence (l'Ampleur ne porte pas « plan »)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut des morceaux de coquilles d'œufs de deux espèces différentes ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "especes"
+   ],
+   "jeu": "M : Pieces of eggshell from two different kinds of creatures (pas de « consommé » : la source ne le dit pas ; « œuf » manque au lexique)"
+  },
+  {
+   "n": 14,
+   "texte": "Ce que valent ces coquilles : presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "especes"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

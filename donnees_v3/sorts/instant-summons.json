@@ -1,0 +1,600 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Convocation instantanée",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "longueur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "longueur",
+       "unite": "mètres",
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "saphir"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "marque",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "marque"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "marque-objet",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "objet"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "marque-saphir",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "saphir",
+        "nom"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "poids",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "seuil",
+        "kilo"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "rappel",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "rappel"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rappel-distance",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mots": [
+        "plan"
+       ],
+       "mesure": "distance"
+      },
+      {
+       "type": "simple",
+       "id": "en-main",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       },
+       "mots": [
+        "main"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "une-fois",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "usage"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "nom",
+        "écrasement",
+        "saphir"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "libre",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sauf",
+        "porteur"
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "tenu",
+       "anneaux": [
+        {
+         "critere": "cible",
+         "cercles": [
+          {
+           "id": "tenu-lanceur",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             1
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "tenu-instant",
+           "valeur": {
+            "sorte": "vide",
+            "nature": "nombre"
+           }
+          }
+         ]
+        },
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "tenu-porteur",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "porteur"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "qui",
+           "valeur": {
+            "sorte": "degre",
+            "forme": 7
+           },
+           "mots": [
+            "savoir",
+            "lecture",
+            "identité"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "ou",
+           "valeur": {
+            "sorte": "degre",
+            "forme": 4
+           },
+           "mots": [
+            "savoir",
+            "direction"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Instant Summons. Level 6, conjuration. Casting time: 1 minute. Range: Touch. Components: V, S, M (A sapphire worth 1,000 gp.). Duration: Until dispelled. Concentration: no. You touch an object weighing 10 pounds or less whose longest dimension is 6 feet or less. The spell leaves an invisible mark on its surface and invisibly inscribes the name of the item on the sapphire you use as the material component. Each time you cast this spell, you must use a different sapphire. At any time thereafter, you can use your action to speak the item's name and crush the sapphire. The item instantly appears in your hand regardless of physical or planar distances, and the spell ends. If another creature is holding or carrying the item, crushing the sapphire doesn't transport the item to you, but instead you learn who the creature possessing the object is and roughly where that creature is located at that moment. Dispel magic or a similar effect successfully applied to the sapphire ends this spell's effect.",
+ "ressenti": "Prends un saphir qui vaut cent pièces de platine. Il t'en faudra un autre chaque fois que tu lanceras ce sort. Choisis aussi l'objet que tu veux pouvoir rappeler : cinq kilos au plus, et pas plus de deux mètres dans sa plus grande longueur. Pendant une minute, tu traces le glyphe et tu prononces la formule, la main sur l'objet. Le sort laisse une marque sur lui et écrit son nom sur le saphir ; tout cela est invisible. Ensuite, garde bien ce saphir : le sort ne l'a pas détruit, et il attend aussi longtemps que tu veux. Le jour où tu as besoin de l'objet, tu dis son nom et tu écrases le saphir. Aussitôt, il est dans ta main, si loin qu'il ait été, même s'il était sur un autre plan, et le sort finit. Mais si quelqu'un d'autre le tient ou le porte à ce moment-là, il ne vient pas. À la place, tu apprends qui l'a, et à peu près où cet être se trouve à cet instant-là, rien de plus ; ton saphir, lui, est écrasé tout de même. Enfin, un sort qui défait les autres, s'il réussit sur ton saphir, met fin au tien, et l'objet ne reviendra plus.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un objet.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You touch an object (M40)"
+  },
+  {
+   "n": 2,
+   "texte": "Cet objet pèse cinq kilos au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "poids"
+   ],
+   "jeu": "weighing 10 pounds or less : 5 kilos (M45, charte S-44 ; sur la marque, le premier effet : trop lourd, l'objet n'est pas marqué)"
+  },
+  {
+   "n": 3,
+   "texte": "Sa plus grande longueur est de deux mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "longueur"
+   ],
+   "jeu": "whose longest dimension is 6 feet or less : 2 mètres, plafond (M42)"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort laisse une marque sur l'objet.",
+   "devenir": "écrite",
+   "cercles": [
+    "marque",
+    "marque-objet"
+   ],
+   "jeu": "The spell leaves an … mark on its surface"
+  },
+  {
+   "n": 5,
+   "texte": "Il écrit aussi le nom de l'objet sur le saphir.",
+   "devenir": "écrite",
+   "cercles": [
+    "marque",
+    "marque-saphir"
+   ],
+   "jeu": "and … inscribes the name of the item on the sapphire you use as the material component (la même marque, sur deux choses : deux satellites Cible, RL-12)"
+  },
+  {
+   "n": 6,
+   "texte": "La marque et le nom sont invisibles.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "invisible mark ; invisibly inscribes (Cosmétique vide, RC-39)"
+  },
+  {
+   "n": 7,
+   "texte": "Il faut un autre saphir chaque fois que l'on lance ce sort.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Each time you cast this spell, you must use a different sapphire (la suite de ce qui est écrit : ce saphir porte déjà le nom d'un objet, et il est écrasé au rappel)"
+  },
+  {
+   "n": 8,
+   "texte": "Ensuite, à n'importe quel moment, le lanceur peut rappeler l'objet : il dit son nom et il écrase le saphir.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur",
+    "rappel",
+    "duree"
+   ],
+   "jeu": "At any time thereafter, you can … speak the item's name and crush the sapphire (deux conditions, RC-25 ; « puis » : l'Impact est empilé après la marque, RE-18)"
+  },
+  {
+   "n": 9,
+   "texte": "Dire le nom et écraser le saphir lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "use your action to"
+  },
+  {
+   "n": 10,
+   "texte": "L'objet paraît aussitôt dans la main du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "rappel",
+    "en-main"
+   ],
+   "jeu": "The item instantly appears in your hand (« rappel », M83 ; Localisation vide « main », A22)"
+  },
+  {
+   "n": 11,
+   "texte": "Il vient de n'importe quelle distance, même d'un autre plan.",
+   "devenir": "écrite",
+   "cercles": [
+    "rappel-distance"
+   ],
+   "jeu": "regardless of physical or planar distances (M70)"
+  },
+  {
+   "n": 12,
+   "texte": "L'objet revenu, le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "une-fois"
+   ],
+   "jeu": "and the spell ends (« usage », X112, charte D-26)"
+  },
+  {
+   "n": 13,
+   "texte": "Si un autre être tient ou porte l'objet, l'objet ne revient pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "libre"
+   ],
+   "jeu": "If another creature is holding or carrying the item, crushing the sapphire doesn't transport the item to you (« sauf · porteur », charte FO-13)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur apprend alors qui est cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "tenu",
+    "tenu-lanceur",
+    "tenu-porteur",
+    "qui"
+   ],
+   "jeu": "but instead you learn who the creature possessing the object is (un second cas imposé par la source : un Impact sous condition, RE-17, FO-13)"
+  },
+  {
+   "n": 15,
+   "texte": "Il apprend aussi à peu près où cet être se trouve à cet instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "ou",
+    "tenu-instant"
+   ],
+   "jeu": "and roughly where that creature is located at that moment (« savoir · direction » 4, M104 ; Durée vide : un savoir d'un instant ; ensuite, le sort n'apprend plus rien)"
+  },
+  {
+   "n": 16,
+   "texte": "Un sort qui défait les sorts, s'il réussit sur le saphir, met fin à celui-ci.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "Dispel magic or a similar effect successfully applied to the sapphire ends this spell's effect ; Until dispelled"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort tient pour toujours, tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut un saphir ; le sort ne le détruit pas : le lanceur le garde, et l'écrase plus tard pour rappeler l'objet.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A sapphire worth 1,000 gp (pas « consommé » : la source ne dit pas que le sort le détruit, RC-31, charte CP-04 ; c'est le lanceur qui l'écrase)"
+  },
+  {
+   "n": 21,
+   "texte": "Ce saphir vaut cent pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth 1,000 gp : 1000 po = 100 platine (charte NB-61)"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

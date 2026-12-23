@@ -1,0 +1,386 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Séquestration",
+ "jeu": "5e",
+ "forme": "Objet",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin-blessure",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "blessure"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "fin-choix",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "déclencheur",
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "fin-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           4,
+           4
+          ],
+          "operation": "produit"
+         },
+         "mesure": "distance",
+         "unite": "hectomètres"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "poussière",
+      "diamant",
+      "émeraude",
+      "rubis",
+      "saphir",
+      "consommé"
+     ],
+     "unite": "platine",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "matiere-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "invisibilite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "invisibilité"
+     ]
+    },
+    {
+     "id": "barriere",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "garde-savoir",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "savoir",
+        "scrutation"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Sequester. Level 7, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (A powder composed of diamond, emerald, ruby, and sapphire dust worth at least 5,000 gp, which the spell consumes.). Duration: Until dispelled. Concentration: no. By means of this spell, a willing creature or an object can be hidden away, safe from detection for the duration. When you cast the spell and touch the target, it becomes invisible and can't be targeted by divination spells or perceived through scrying sensors created by divination spells. If the target is a creature, it falls into a state of suspended animation. Time ceases to flow for it, and it doesn't grow older. You can set a condition for the spell to end early. The condition can be anything you choose, but it must occur or be visible within 1 mile of the target. Examples include \"after 1,000 years\" or \"when the tarrasque awakens.\" This spell also ends if the target takes any damage.",
+ "ressenti": "Il te faut une poudre faite de poussière de diamant, d'émeraude, de rubis et de saphir ; elle vaut cinq cents pièces de platine au moins, et le sort la détruit. Choisis l'objet que tu veux mettre à l'abri. Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule et tu touches cet objet. Il devient invisible, et personne ne peut le découvrir. Aucun sort de divination ne peut le viser, et les yeux et les oreilles magiques qui épient de loin ne le perçoivent plus. Cela dure pour toujours, sans que tu aies à y penser, tant que rien ne met fin au sort. Si tu veux qu'il reparaisse un jour, fixe, au moment où tu lances le sort, l'événement qui y mettra fin : ce que tu veux, « dans mille ans » ou « quand tel monstre s'éveillera », pourvu que cela arrive, ou se voie, à mille six cents mètres de lui au plus. Prends garde à l'endroit où tu le laisses : au moindre dommage, le sort finit aussi. Quand le sort finit, l'objet reparaît là où il est. L'autre forme du sort met un être à l'abri.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un objet.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "or an object ... ; When you cast the spell and touch the target"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort met cet objet à l'abri : on ne peut plus le découvrir.",
+   "devenir": "écrite",
+   "cercles": [
+    "invisibilite",
+    "barriere"
+   ],
+   "jeu": "can be hidden away, safe from detection for the duration (ce que font ensemble l'invisibilité et la barrière)"
+  },
+  {
+   "n": 3,
+   "texte": "Il devient invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "invisibilite"
+   ],
+   "jeu": "it becomes invisible (plein : ni attaquer ni lancer un sort ne le révèle, E10, RD-04 ; un bienfait, pas d'angle)"
+  },
+  {
+   "n": 4,
+   "texte": "Aucun sort de divination ne peut le viser.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "garde-savoir"
+   ],
+   "jeu": "can't be targeted by divination spells (« savoir », au plein : aucun)"
+  },
+  {
+   "n": 5,
+   "texte": "Aucun œil ni aucune oreille magique ne peut l'épier de loin.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "garde-savoir"
+   ],
+   "jeu": "or perceived through scrying sensors created by divination spells (« scrutation »)"
+  },
+  {
+   "n": 6,
+   "texte": "En lançant le sort, le lanceur peut fixer un événement qui y mettra fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin-choix"
+   ],
+   "jeu": "You can set a condition for the spell to end early. The condition can be anything you choose (RE-04, X110 ; ne pas en fixer, c'est ne pas tout employer, RN-12)"
+  },
+  {
+   "n": 7,
+   "texte": "Cet événement doit arriver, ou se voir, à 1 600 m de l'objet au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin-choix",
+    "fin-distance"
+   ],
+   "jeu": "it must occur or be visible within 1 mile of the target (1,6 km = 16 hectomètres)"
+  },
+  {
+   "n": 8,
+   "texte": "Ce peut être le passage de mille ans, ou le réveil d'un monstre endormi.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "Examples include \"after 1,000 years\" or \"when the tarrasque awakens\" (au choix du lanceur)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort finit aussi dès que l'objet est abîmé.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin-blessure"
+   ],
+   "jeu": "This spell also ends if the target takes any damage (E78, RE-04)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort tient pour toujours, tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut une poudre faite de poussière de diamant, d'émeraude, de rubis et de saphir, que le sort détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-nombre"
+   ],
+   "jeu": "M : A powder composed of diamond, emerald, ruby, and sapphire dust ... which the spell consumes"
+  },
+  {
+   "n": 14,
+   "texte": "Cette poudre vaut au moins 500 pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-nombre"
+   ],
+   "jeu": "worth at least 5,000 gp : 500 platine, sans tracé conforme (NB-06) ; écrit 5 parts de 100 platine, produit exact (RC-30, RF-05)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

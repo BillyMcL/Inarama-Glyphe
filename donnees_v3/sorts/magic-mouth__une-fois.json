@@ -1,0 +1,443 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Bouche magique",
+ "jeu": "5e",
+ "forme": "Une seule fois",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "nourriture",
+      "poussière",
+      "jade",
+      "consommé"
+     ],
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "nourriture"
+       ],
+       "exact": "rayon de miel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "message",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "message"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "choix",
+        "vue",
+        "ouïe"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "declencheur-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "longueur",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      },
+      {
+       "type": "simple",
+       "id": "usage",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "usage"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "quantité",
+   "cercles": [
+    {
+     "id": "quantite",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "mot"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "bouche",
+      "voix"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Magic Mouth. Level 2, illusion. Casting time: 1 minute. Range: 30 feet. Components: V, S, M (A honeycomb and jade dust of at least 10 inches, the spell consumes.). Duration: Until dispelled. Concentration: no. You plant a message to an object in the range of the spell. The message is verbalized when the trigger conditions are met. Choose an object that you see, and that is not worn or carried by another creature. Then say the message, which should not exceed 25 words but listening can take up to 10 minutes. Finally, establish the circumstances that trigger the spell to deliver your message. When these conditions are satisfied, a magical mouth appears on the object and it articulates the message imitating your voice, the same tone used during implantation of the message. If the selected object has a mouth or something that approaches such as the mouth of a statue, the magic mouth come alive at this point, giving the illusion that the words come from the mouth of the object. When you cast this spell, you may decide that the spell ends when the message is delivered or it can persist and repeat the message whenever circumstances occur. The triggering circumstance can be as general or as detailed as you like, though it must be based on visual or audible conditions that occur within 30 feet of the object. For example, you could instruct the mouth to speak when any creature moves within 30 feet of the object or when a silver bell rings within 30 feet of it.",
+ "ressenti": "Il te faut un rayon de miel et de la poussière de jade, pour une pièce de platine au moins ; le sort les détruit. Choisis un objet que tu vois, à neuf mètres de toi au plus, et que personne d'autre ne porte ni ne tient. Compte une minute pour lancer le sort : tu traces le glyphe, tu prononces la formule, puis tu dis toi-même le message que tu veux laisser, en vingt-cinq mots au plus. Tu fixes enfin l'événement qui le fera dire. Il peut être vague ou très précis, mais il doit se voir ou s'entendre à neuf mètres de l'objet au plus : un être qui bouge, une clochette d'argent qui tinte. Le sort attend alors aussi longtemps qu'il le faut, tant que rien n'y met fin. Quand l'événement arrive, une bouche paraît sur l'objet et dit ton message, avec ta voix et sur le ton que tu avais en le confiant ; elle peut y mettre jusqu'à dix minutes. Si l'objet a déjà une bouche, ou ce qui y ressemble, comme celle d'une statue, c'est elle qui s'anime, et l'on croirait que l'objet parle. Une fois le message dit, le sort finit. Un autre glyphe donne une bouche qui redit son message à chaque fois.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur confie un message à un objet, à 9 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "message",
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You plant a message to an object in the range of the spell (30 feet : 9 m)"
+  },
+  {
+   "n": 2,
+   "texte": "Il doit voir cet objet quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "Choose an object that you see (« vue », au lancement seulement, RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Personne d'autre ne porte ni ne tient l'objet.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "and that is not worn or carried by another creature"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur dit lui-même le message en lançant le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "message"
+   ],
+   "jeu": "Then say the message (« parole »)"
+  },
+  {
+   "n": 5,
+   "texte": "Le message compte vingt-cinq mots au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "quantite"
+   ],
+   "jeu": "which should not exceed 25 words (Q-06, RN-12)"
+  },
+  {
+   "n": 6,
+   "texte": "Il peut mettre jusqu'à dix minutes à se dire.",
+   "devenir": "écrite",
+   "cercles": [
+    "longueur"
+   ],
+   "jeu": "but listening can take up to 10 minutes (un satellite Durée sur le message, RC-22, RN-12)"
+  },
+  {
+   "n": 7,
+   "texte": "Le message n'est dit que lorsqu'arrive un événement fixé d'avance par le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "message",
+    "declencheur"
+   ],
+   "jeu": "The message is verbalized when the trigger conditions are met ; establish the circumstances that trigger the spell to deliver your message (« déclencheur choix », RC-26)"
+  },
+  {
+   "n": 8,
+   "texte": "L'événement doit se voir ou s'entendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur"
+   ],
+   "jeu": "it must be based on visual or audible conditions (« vue ouïe »)"
+  },
+  {
+   "n": 9,
+   "texte": "Il doit se produire à 9 m de l'objet au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur-distance"
+   ],
+   "jeu": "that occur within 30 feet of the object (9 m ; une portée d'effet, RC-16)"
+  },
+  {
+   "n": 10,
+   "texte": "Il peut être aussi vague ou aussi précis que le lanceur le veut.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "The triggering circumstance can be as general or as detailed as you like"
+  },
+  {
+   "n": 11,
+   "texte": "Ce peut être un être qui bouge près de l'objet, ou une clochette d'argent qui tinte.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "For example, ... when any creature moves within 30 feet of the object or when a silver bell rings within 30 feet of it"
+  },
+  {
+   "n": 12,
+   "texte": "Une bouche paraît alors sur l'objet et dit le message, avec la voix du lanceur et sur le ton qu'il avait en le confiant.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "message",
+    "cible"
+   ],
+   "jeu": "a magical mouth appears on the object and it articulates the message imitating your voice, the same tone used during implantation of the message (la vue et l'ouïe, 2 sens, CS-02)"
+  },
+  {
+   "n": 13,
+   "texte": "Si l'objet a déjà une bouche, ou ce qui y ressemble, comme celle d'une statue, c'est elle qui s'anime et semble parler.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "If the selected object has a mouth or something that approaches such as the mouth of a statue, the magic mouth come alive at this point, giving the illusion that the words come from the mouth of the object"
+  },
+  {
+   "n": 14,
+   "texte": "Le message n'est dit qu'une fois ; après quoi, le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "usage"
+   ],
+   "jeu": "you may decide that the spell ends when the message is delivered (« usage », D-26)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur peut préférer une bouche qui redit le message à chaque fois : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "or it can persist and repeat the message whenever circumstances occur"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort tient pour toujours, tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut un rayon de miel et de la poussière de jade, que le sort détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A honeycomb and jade dust ..., the spell consumes (« nourriture » dit le rayon de miel à peu près, LX-08)"
+  },
+  {
+   "n": 20,
+   "texte": "La poussière de jade vaut au moins une pièce de platine ; le rayon de miel ne compte presque pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "« at least 10 inches » : coquille de la source de 2014 pour une poudre ; les éditions 3.5 et 2024 disent 10 pièces d'or, soit 1 platine (RC-30)"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

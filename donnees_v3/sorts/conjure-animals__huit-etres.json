@@ -1,0 +1,368 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Invocation d'animaux",
+ "jeu": "5e",
+ "forme": "Huit êtres",
+ "noyau": {
+  "verbe": "invoquer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     },
+     "mots": [
+      "fée"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           4
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "puissance",
+          "fractionné",
+          "bête"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "injonction",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 7
+         },
+         "mots": [
+          "injonction"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "appel",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "appel"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "nombre",
+           "critere": "quantité",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             4,
+             4
+            ],
+            "operation": "somme"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Conjure Animals. Level 3, conjuration. Casting time: 1 action. Range: 60 feet. Components: V, S. Duration: Up to 1 hour. Concentration: yes. You summon fey spirits that take the form of beasts and appear in unoccupied spaces that you can see within range. Choose one of the following options for what appears: - One beast of challenge rating 2 or lower - Two beasts of challenge rating 1 or lower - Four beasts of challenge rating 1/2 or lower - Eight beasts of challenge rating 1/4 or lower - Each beast is also considered fey, and it disappears when it drops to 0 hit points or when the spell ends. The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions. The GM has the creatures' statistics. At higher levels: When you cast this spell using certain higher-level spell slots, you choose one of the summoning options above, and more creatures appear: twice as many with a 5th-level slot, three times as many with a 7th-level.",
+ "ressenti": "Aucune matière à prévoir, et deux secondes te suffisent : tu traces le glyphe et tu prononces la formule, en visant des endroits libres que tu vois, à dix-huit mètres de toi au plus. Huit esprits fées y paraissent, chacun dans le corps d'une bête. La puissance de chacune a une limite, la plus basse des quatre tracés de ce sort. Elles sont tes amies et celles de tes compagnons. Tu leur parles, elles font ce que tu dis, et donner un ordre ne te prend pas de temps. Au combat, elles agissent ensemble, à leur propre moment. Si tu ne leur demandes rien, elles se défendent contre ceux qui leur veulent du mal, et ne font rien d'autre. Elles savent faire ce que savent faire les bêtes de leur sorte. Reste concentré : elles demeurent une heure au plus. Celle qu'on abat disparaît, et quand le sort finit, elles s'en vont de même. D'autres tracés appellent une, deux ou quatre bêtes, plus puissantes.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un être appelé par ce sort est un esprit fée.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "You summon fey spirits ; Each beast is also considered fey (Cible 9 « fée », A3, M23)"
+  },
+  {
+   "n": 2,
+   "texte": "Il prend le corps d'une bête.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "that take the form of beasts (« puissance · bête », M23)"
+  },
+  {
+   "n": 3,
+   "texte": "Quelle bête vient exactement, le glyphe ne le dit pas : cela se fixe en lançant.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "beasts of challenge rating ... (la sorte n'est pas donnée ; X73)"
+  },
+  {
+   "n": 4,
+   "texte": "Il paraît à 18 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range (60 feet : 18 m)"
+  },
+  {
+   "n": 5,
+   "texte": "En lançant le sort, le lanceur doit voir l'endroit où il paraît.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "spaces that you can see (« vue », au lancement seulement ; A7, RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Il paraît là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "appear in unoccupied spaces that you can see within range"
+  },
+  {
+   "n": 7,
+   "texte": "Il est amical envers le lanceur et ses compagnons.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The summoned creatures are friendly to you and your companions (l'obéissance le dit, X74)"
+  },
+  {
+   "n": 8,
+   "texte": "Il obéit à tous les ordres que le lanceur lui donne à voix haute.",
+   "devenir": "écrite",
+   "cercles": [
+    "injonction"
+   ],
+   "jeu": "They obey any verbal commands that you issue to them (« injonction » 7, M19)"
+  },
+  {
+   "n": 9,
+   "texte": "Donner un ordre ne prend pas de temps au lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "no action required by you"
+  },
+  {
+   "n": 10,
+   "texte": "Sans ordre, il se défend contre ceux qui lui sont hostiles, et ne fait rien d'autre.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions"
+  },
+  {
+   "n": 11,
+   "texte": "Quand il tombe, ou quand le sort finit, il disparaît.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "Each beast ... disappears when it drops to 0 hit points or when the spell ends"
+  },
+  {
+   "n": 12,
+   "texte": "Ce qu'il sait faire est ce que sait faire un être de sa sorte.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "The GM has the creatures' statistics"
+  },
+  {
+   "n": 13,
+   "texte": "Huit êtres paraissent en même temps.",
+   "devenir": "écrite",
+   "cercles": [
+    "etre",
+    "appel",
+    "nombre"
+   ],
+   "jeu": "Eight beasts ... appear"
+  },
+  {
+   "n": 14,
+   "texte": "La puissance de chacun est d'un quart, ou moins.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "of challenge rating 1/4 or lower (M17 ; « or lower » : N sans plafond, RN-12)"
+  },
+  {
+   "n": 15,
+   "texte": "Ils agissent ensemble, à leur propre moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Roll initiative for the summoned creatures as a group, which has its own turns"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur peut appeler plutôt un, deux ou quatre êtres, plus puissants : ce sont les autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Choose one of the following options for what appears"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 21,
+   "texte": "Lancé plus fort, le sort appelle deux fois plus d'êtres ; lancé bien plus fort encore, trois fois plus.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "At higher levels : more creatures appear: twice as many with a 5th-level slot, three times as many with a 7th-level (RN-09)"
+  }
+ ]
+}

@@ -1,0 +1,475 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Épée magique",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "épée",
+      "minuscule",
+      "platine",
+      "cuivre",
+      "métal"
+     ],
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "métal"
+       ],
+       "exact": "zinc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "epee",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "épée"
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "pas",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "pas-distance",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3,
+             3
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "pas-rythme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "pas-vue",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "vue"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "pas-vol",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "vol"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coup",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5,
+       3
+      ],
+      "operation": "somme"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "coup-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "coup-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "coup-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Arcane Sword. Level 7, evocation. Casting time: 1 action. Range: 60 feet. Components: V, S, M (A miniature platinum sword with a grip and pommel of copper and zinc, worth 250 gp.). Duration: Up to 1 minute. Concentration: yes. You create a sword-shaped plane of force that hovers within range. It lasts for the duration. When the sword appears, you make a melee spell attack against a target of your choice within 5 feet of the sword. On a hit, the target takes 3d10 force damage. Until the spell ends, you can use a bonus action on each of your turns to move the sword up to 20 feet to a spot you can see and repeat this attack against the same target or a different one.",
+ "ressenti": "Il te faut une épée minuscule en platine, avec la poignée et le pommeau en cuivre et en zinc. Elle vaut vingt-cinq pièces de platine, mais le sort ne la détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule, et une épée paraît là où tu la veux, à dix-huit mètres de toi au plus. Elle est toute plate, faite de force magique, et elle flotte sur place sans que personne la tienne. À peine parue, elle frappe l'être que tu choisis, à deux mètres d'elle au plus. Si elle le touche, sa force magique le blesse ; s'il l'esquive, il n'a rien. Ensuite, à chaque instant, tu peux l'envoyer jusqu'à six mètres plus loin, vers un endroit que tu vois, et la faire frapper encore, le même être ou un autre. Cela ne te prend qu'un court moment. L'épée reste une minute au plus, tant que tu te concentres. Quand le sort finit, elle disparaît, et il ne reste que les blessures.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître une épée.",
+   "devenir": "écrite",
+   "cercles": [
+    "epee"
+   ],
+   "jeu": "You create a sword-shaped ... (« création · épée » plein, sans Cible : RC-07, RC-36, X86)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle est plate et faite de force magique.",
+   "devenir": "écrite",
+   "cercles": [
+    "epee"
+   ],
+   "jeu": "plane of force (la force est l'énergie de l'Arcane : ni mot ni symbole, RC-37 ; « épée » dit la forme)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle flotte en l'air, sans que personne la tienne.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-vol"
+   ],
+   "jeu": "that hovers (elle se déplace : « vol » le dit, M84, A14, comme Arme spirituelle)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle paraît à 18 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 60 feet"
+  },
+  {
+   "n": 5,
+   "texte": "Elle dure autant que le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "epee",
+    "duree"
+   ],
+   "jeu": "It lasts for the duration (pas de satellite Durée : D-20)"
+  },
+  {
+   "n": 6,
+   "texte": "Dès qu'elle paraît, elle frappe un être que le lanceur choisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup",
+    "coup-cible",
+    "coup-rythme"
+   ],
+   "jeu": "When the sword appears, you make a melee spell attack against a target of your choice (« chaque · instants » compte le premier coup ; le choix : la Cible le dit, M26)"
+  },
+  {
+   "n": 7,
+   "texte": "Cet être est à 2 m de l'épée au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup-portee"
+   ],
+   "jeu": "within 5 feet of the sword (la portée d'un effet est une Ampleur, RC-16)"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut que le coup porte.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "make a melee spell attack"
+  },
+  {
+   "n": 9,
+   "texte": "Si l'épée touche l'être, sa force magique le blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup"
+   ],
+   "jeu": "On a hit, the target takes 3d10 force damage (moyenne 16,5, soit 17 ; force : ni mot ni symbole, RC-37)"
+  },
+  {
+   "n": 10,
+   "texte": "Il peut esquiver le coup ; alors il n'a rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup"
+   ],
+   "jeu": "On a hit (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 11,
+   "texte": "À chaque instant, le lanceur peut envoyer l'épée 6 m plus loin au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-distance",
+    "pas-rythme",
+    "pas-vol"
+   ],
+   "jeu": "Until the spell ends, ... on each of your turns to move the sword up to 20 feet (M84 ; elle flotte : « vol », A14)"
+  },
+  {
+   "n": 12,
+   "texte": "Il doit voir l'endroit où il l'envoie.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-vue"
+   ],
+   "jeu": "to a spot you can see (« vue » ne borne que ce pas, A14 ; pas le lancement, RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "À chaque instant aussi, elle peut frapper de nouveau.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup",
+    "coup-rythme"
+   ],
+   "jeu": "and repeat this attack (RC-24)"
+  },
+  {
+   "n": 14,
+   "texte": "Elle frappe alors le même être, ou un autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup-cible",
+    "coup-rythme"
+   ],
+   "jeu": "against the same target or a different one (la Cible 3 est nue : rien ne la lie au premier être)"
+  },
+  {
+   "n": 15,
+   "texte": "La mener ainsi lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "you can use a bonus action"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut une épée minuscule en platine, dont la poignée et le pommeau sont en cuivre et en zinc ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A miniature platinum sword with a grip and pommel of copper and zinc (« zinc » manque au lexique : « métal » le dit à peu près, LX-08)"
+  },
+  {
+   "n": 20,
+   "texte": "Cette petite épée vaut vingt-cinq pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth 250 gp (250 po = 25 platine, NB-61)"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

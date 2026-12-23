@@ -1,0 +1,367 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Lien planaire",
+ "jeu": "5e",
+ "forme": "Élémentaire",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     },
+     "mots": [
+      "élémentaire"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "gemme",
+      "consommé"
+     ],
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "gemme"
+       ],
+       "exact": "joyau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "ordre",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "injonction"
+     ]
+    },
+    {
+     "id": "prolongation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "extension",
+      "durée"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sort-appel",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sort",
+        "appel"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Planar Binding. Level 5, abjuration. Casting time: 1 hour. Range: 60 feet. Components: V, S, M (A jewel worth at least 1,000 gp, which the spell consumes.). Duration: 24 hours. Concentration: no. With this spell, you attempt to bind a celestial, an elemental, a fey, or a fiend to your service. The creature must be within range for the entire casting of the spell. (Typically, the creature is first summoned into the center of an inverted magic circle in order to keep it trapped while this spell is cast.) At the completion of the casting, the target must make a charisma saving throw. On a failed save, it is bound to serve you for the duration. If the creature was summoned or created by another spell, that spell's duration is extended to match the duration of this spell. A bound creature must follow your instructions to the best of its ability. You might command the creature to accompany you on an adventure, to guard a location, or to deliver a message. The creature obeys the letter of your instructions, but if the creature is hostile to you, it strives to twist your words to achieve its own objectives. If the creature carries out your instructions completely before the spell ends, it travels to you to report this fact if you are on the same plane of existence. If you are on a different plane of existence, it returns to the place where you bound it and remains there until the spell ends. At higher levels: When you cast this spell using a spell slot of a higher level, the duration increases to 10 days with a 6th-level slot, to 30 days with a 7th-level slot, to 180 days with an 8th-level slot, and to a year and a day with a 9th-level spell slot.",
+ "ressenti": "Il te faut un joyau qui vaille au moins cent pièces de platine : le sort le détruit. Tu veux prendre à ton service un élémentaire, qui est déjà là, à dix-huit mètres de toi au plus. Pendant une heure, tu traces le glyphe et tu prononces la formule, et il doit rester à cette distance jusqu'au bout. C'est pourquoi on le fait d'habitude venir d'abord au milieu d'un cercle magique à l'envers, qui le retient le temps qu'il faut. Au bout de l'heure, le sort s'attache à lui. Il peut encore y résister, par la force de son caractère ; dans ce cas, il n'est pas lié. Sinon, il te sert pendant vingt-quatre heures. Si c'est un autre sort qui l'a fait venir ou qui l'a créé, cet autre sort dure désormais aussi longtemps que celui-ci. Il suit tes instructions du mieux qu'il peut : t'accompagner dans une aventure, garder un lieu, porter un message. Mais il obéit à la lettre de ce que tu dis ; un être qui t'est hostile cherche à tourner tes mots pour arriver à ses propres fins. Quand il a tout accompli avant la fin du sort, il vient te le dire si vous êtes sur le même plan ; si tu es sur un autre plan, il retourne là où tu l'as lié, et il y reste jusqu'à la fin. Quand le sort finit, il ne te sert plus. Pour lier un être de plan du côté de la lumière, une fée ou un être de plan du côté des ténèbres, ce sont d'autres glyphes. Tu choisis avant de lancer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "L'être est déjà là, à dix-huit mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: 60 feet ; The creature must be within range : 60 pieds = 18 m ; le sort ne le fait pas venir, donc ni pile ni « appel » (I-121)"
+  },
+  {
+   "n": 2,
+   "texte": "Il doit rester à cette distance pendant toute l'heure que dure l'incantation.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "incantation"
+   ],
+   "jeu": "The creature must be within range for the entire casting of the spell"
+  },
+  {
+   "n": 3,
+   "texte": "D'habitude, on le fait d'abord venir au centre d'un cercle magique à l'envers, qui le retient pendant ce temps.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Typically, the creature is first summoned into the center of an inverted magic circle in order to keep it trapped while this spell is cast : un conseil de jeu, un autre sort"
+  },
+  {
+   "n": 4,
+   "texte": "À la fin de l'incantation, l'être peut encore résister ; alors il n'est pas lié, et rien ne change pour lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre",
+    "prolongation"
+   ],
+   "jeu": "At the completion of the casting, the target must make a … saving throw. On a failed save … : ni assuré ni imparable sur les deux Impacts (RA-16)"
+  },
+  {
+   "n": 5,
+   "texte": "C'est par la force de son caractère que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "a charisma saving throw"
+  },
+  {
+   "n": 6,
+   "texte": "S'il n'y résiste pas, il est lié au service du lanceur, tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre",
+    "duree"
+   ],
+   "jeu": "it is bound to serve you for the duration : le verbe Lier, et l'injonction à 7 (DG-51, RD-06)"
+  },
+  {
+   "n": 7,
+   "texte": "Si un autre sort l'a appelé ou créé, cet autre sort dure désormais aussi longtemps que celui-ci.",
+   "devenir": "écrite",
+   "cercles": [
+    "prolongation",
+    "sort-appel",
+    "duree"
+   ],
+   "jeu": "If the creature was summoned or created by another spell, that spell's duration is extended to match the duration of this spell : un Impact à part, le sort modifié en satellite Cible (S-46, RL-12) ; une action binaire, au plein (RC-36)"
+  },
+  {
+   "n": 8,
+   "texte": "Il suit les instructions du lanceur du mieux qu'il peut.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre"
+   ],
+   "jeu": "A bound creature must follow your instructions to the best of its ability : 7, il agit encore, mais plus selon sa volonté (RD-04)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur peut lui commander de l'accompagner, de garder un lieu, de porter un message.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "You might command the creature to accompany you on an adventure, to guard a location, or to deliver a message : le contenu de l'ordre"
+  },
+  {
+   "n": 10,
+   "texte": "Il obéit à la lettre des instructions ; s'il est hostile, il cherche à en tourner les mots pour ses propres fins.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "The creature obeys the letter of your instructions, but if the creature is hostile to you, it strives to twist your words to achieve its own objectives : c'est le sens de « injonction »"
+  },
+  {
+   "n": 11,
+   "texte": "Quand il a tout accompli avant la fin du sort, il vient le dire au lanceur, s'ils sont sur le même plan.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "If the creature carries out your instructions completely before the spell ends, it travels to you to report this fact if you are on the same plane of existence"
+  },
+  {
+   "n": 12,
+   "texte": "Si le lanceur est sur un autre plan, l'être retourne là où il a été lié, et il y reste jusqu'à la fin du sort.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "If you are on a different plane of existence, it returns to the place where you bound it and remains there until the spell ends"
+  },
+  {
+   "n": 13,
+   "texte": "L'être que le sort lie est un élémentaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "to bind … an elemental … to your service : Cible 9 (C-04), la sorte en mot"
+  },
+  {
+   "n": 14,
+   "texte": "Une autre sorte d'être, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "a celestial, an elemental, a fey, or a fiend : quatre sortes, quatre formes (M9)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure vingt-quatre heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 24 hours"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut un joyau, et le sort le détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "A jewel …, which the spell consumes : « gemme », le mot le plus proche de joyau (LX-08), « consommé » (RC-31)"
+  },
+  {
+   "n": 19,
+   "texte": "Ce joyau vaut au moins cent pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 1,000 gp : 1000 po = 100 platine (charte NB-61)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut une heure pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 hour (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 21,
+   "texte": "Lancé plus fort, le sort dure plus longtemps.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of a higher level, the duration increases to 10 days with a 6th-level slot, to 30 days with a 7th-level slot, to 180 days with an 8th-level slot, and to a y"
+  }
+ ]
+}

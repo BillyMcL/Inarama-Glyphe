@@ -1,0 +1,516 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Projection d'image",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4,
+       4,
+       2
+      ],
+      "operation": "produit"
+     },
+     "unite": "kilomètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "blessure"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "fin-double",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           1
+          ]
+         },
+         "mots": [
+          "double"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "lieuconnu"
+     ],
+     "au_lancement": [
+      "lieuconnu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "statuette",
+      "portrait"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "double",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "double"
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "double-lien",
+       "anneaux": [
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "sens",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "lien",
+            "sens"
+           ],
+           "satellites": [
+            {
+             "type": "complexe",
+             "id": "sens-suite",
+             "anneaux": [
+              {
+               "critere": "cible",
+               "cercles": [
+                {
+                 "id": "sens-soi",
+                 "valeur": {
+                  "sorte": "barrieres",
+                  "formes": [
+                   1
+                  ]
+                 }
+                }
+               ]
+              },
+              {
+               "critere": "condition",
+               "cercles": [
+                {
+                 "id": "sens-tantque",
+                 "valeur": {
+                  "sorte": "nombre",
+                  "formes": [
+                   1
+                  ],
+                  "operation": "somme"
+                 },
+                 "mots": [
+                  "tantque"
+                 ]
+                }
+               ]
+              },
+              {
+               "critere": "impact",
+               "cercles": [
+                {
+                 "id": "sens-aveuglement",
+                 "valeur": {
+                  "sorte": "plein",
+                  "nature": "degre"
+                 },
+                 "mots": [
+                  "aveuglement"
+                 ]
+                }
+               ]
+              },
+              {
+               "critere": "impact",
+               "cercles": [
+                {
+                 "id": "sens-surdite",
+                 "valeur": {
+                  "sorte": "plein",
+                  "nature": "degre"
+                 },
+                 "mots": [
+                  "surdité"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "image",
+      "voix"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Project Image. Level 7, illusion. Casting time: 1 action. Range: 500 miles. Components: V, S, M (A small replica of you made from materials worth at least 5 gp.). Duration: Up to 24 hours. Concentration: yes. You create an illusory copy of yourself that lasts for the duration. The copy can appear at any location within range that you have seen before, regardless of intervening obstacles. The illusion looks and sounds like you but is intangible. If the illusion takes any damage, it disappears, and the spell ends. You can use your action to move this illusion up to twice your speed, and make it gesture, speak, and behave in whatever way you choose. It mimics your mannerisms perfectly. You can see through its eyes and hear through its ears as if you were in its space. On your turn as a bonus action, you can switch from using its senses to using your own, or back again. While you are using its senses, you are blinded and deafened in regard to your own surroundings. Physical interaction with the image reveals it to be an illusion, because things can pass through it. A creature that uses its action to examine the image can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the creature can see through the image, and any noise it makes sounds hollow to the creature.",
+ "ressenti": "Prends sur toi une statuette à ton image, faite de matières qui valent au moins cinq pièces d'or ; elle te resservira, le sort ne la détruit pas. Deux secondes te suffisent : tu penses à un endroit que tu as déjà vu, tu traces le glyphe et tu prononces la formule. Là-bas, jusqu'à huit cents kilomètres de toi, quels que soient les obstacles entre vous, un double de toi paraît. Il a ton allure, ta voix et jusqu'à tes manières, mais ce n'est qu'une illusion : rien en lui ne se touche. Tu le mènes comme tu veux : tu le fais marcher, ou courir aussi vite que tu cours toi-même, et tu lui fais faire et dire ce qu'il te plaît. Tu peux aussi voir par ses yeux et entendre par ses oreilles, comme si tu étais à sa place. Pendant ce temps, tu es aveugle et sourd à ce qui se passe autour de ton propre corps. Tu reviens à tes sens quand tu veux, puis tu repars dans les siens. Qui touche le double passe au travers et comprend ; qui l'examine avec soin peut comprendre aussi, et dès lors il voit au travers et ses bruits lui paraissent creux. Le sort dure un jour entier au plus, tant que tu restes concentré. À la moindre blessure, le double disparaît et le sort finit aussitôt.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort crée un double illusoire du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "double"
+   ],
+   "jeu": "You create an illusory copy of yourself ; Cible 1 malgré le verbe Créer : le double est celui du lanceur (C-19, X68)."
+  },
+  {
+   "n": 2,
+   "texte": "Le double reste aussi longtemps que le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "double",
+    "duree"
+   ],
+   "jeu": "that lasts for the duration."
+  },
+  {
+   "n": 3,
+   "texte": "Le double paraît là où le lanceur le veut, jusqu'à huit cents kilomètres de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "The copy can appear at any location within range ; 500 milles = 800 kilomètres (NB-50)."
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur doit avoir déjà vu cet endroit.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you have seen before ; « lieuconnu », au lancement seulement (M39, CD-39, RC-25)."
+  },
+  {
+   "n": 5,
+   "texte": "Aucun obstacle entre le lanceur et cet endroit n'empêche le double d'y paraître.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "regardless of intervening obstacles."
+  },
+  {
+   "n": 6,
+   "texte": "Le double a l'apparence et la voix du lanceur, mais rien en lui ne se touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "double",
+    "cosmetique"
+   ],
+   "jeu": "The illusion looks and sounds like you but is intangible ; Cosmétique 2, vue et ouïe : le toucher n'y est pas (CS-02)."
+  },
+  {
+   "n": 7,
+   "texte": "À la moindre blessure, le double disparaît et le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin",
+    "fin-double"
+   ],
+   "jeu": "If the illusion takes any damage, it disappears, and the spell ends (RE-04, E78, I18)."
+  },
+  {
+   "n": 8,
+   "texte": "Mener le double demande un geste au lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "You can use your action (comme Double illusoire)."
+  },
+  {
+   "n": 9,
+   "texte": "Le double va jusqu'à deux fois l'allure du lanceur : il court comme lui.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "to move this illusion up to twice your speed (I17 ; comme Double illusoire : c'est la course, et non une vitesse doublée)."
+  },
+  {
+   "n": 10,
+   "texte": "Le double bouge, parle et se conduit comme le lanceur le veut.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "and make it gesture, speak, and behave in whatever way you choose (X68)."
+  },
+  {
+   "n": 11,
+   "texte": "Le double imite à la perfection les manières du lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "It mimics your mannerisms perfectly : « double » le dit déjà."
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur peut voir par les yeux du double et entendre par ses oreilles, comme s'il était à sa place.",
+   "devenir": "écrite",
+   "cercles": [
+    "double-lien",
+    "sens"
+   ],
+   "jeu": "You can see through its eyes and hear through its ears as if you were in its space (M99)."
+  },
+  {
+   "n": 13,
+   "texte": "Tant qu'il se sert des sens du double, le lanceur est aveugle et sourd à ce qui entoure son propre corps.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens-suite",
+    "sens-soi",
+    "sens-tantque",
+    "sens-aveuglement",
+    "sens-surdite"
+   ],
+   "jeu": "While you are using its senses, you are blinded and deafened in regard to your own surroundings (E8, RE-16)."
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur peut passer des sens du double aux siens, et retour, quand il le veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens",
+    "sens-tantque"
+   ],
+   "jeu": "you can switch from using its senses to using your own, or back again (« tantque » : le lien ne tient que tant qu'il s'en sert)."
+  },
+  {
+   "n": 15,
+   "texte": "Ce passage lui demande un petit geste.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "On your turn as a bonus action."
+  },
+  {
+   "n": 16,
+   "texte": "Toucher le double révèle l'illusion, car les choses passent au travers.",
+   "devenir": "écrite",
+   "cercles": [
+    "double",
+    "cosmetique"
+   ],
+   "jeu": "Physical interaction with the image reveals it to be an illusion, because things can pass through it (X60)."
+  },
+  {
+   "n": 17,
+   "texte": "Un être qui prend le temps d'examiner le double peut reconnaître l'illusion.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "A creature that uses its action to examine the image… Intelligence (Investigation) check against your spell save DC (X61)."
+  },
+  {
+   "n": 18,
+   "texte": "Celui qui a reconnu l'illusion voit au travers du double, et ses bruits lui paraissent creux.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "the creature can see through the image, and any noise it makes sounds hollow to the creature (X62)."
+  },
+  {
+   "n": 19,
+   "texte": "Le sort dure vingt-quatre heures au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 24 hours ; Concentration: yes"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut une statuette : une petite réplique du lanceur ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small replica of you made from materials worth at least 5 gp."
+  },
+  {
+   "n": 23,
+   "texte": "Cette statuette est faite de matières qui valent au moins cinq pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "5 po = 5 or (charte NB-61)"
+  },
+  {
+   "n": 24,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

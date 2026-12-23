@@ -1,0 +1,505 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Coursier fantôme",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "premier-coup",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "blessure"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "monture",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "monture"
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "pas",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "pas-localisation",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             5,
+             3,
+             2
+            ],
+            "operation": "produit"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "pas-duree",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "pas-impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "allure"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "harnais",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "cuir"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "cuir"
+       ],
+       "exact": "selle"
+      },
+      {
+       "mots": [
+        "cuir"
+       ],
+       "exact": "mors"
+      },
+      {
+       "mots": [
+        "cuir"
+       ],
+       "exact": "bride"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "harnais-pres",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "proximité",
+        "monture"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "harnais-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           3
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sursis",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sursis"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sursis-fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "sursis-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "fumee",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "fumée"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fumee-loin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sans",
+        "proximité",
+        "monture"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Phantom Steed. Level 3, illusion. Casting time: 1 minute. Range: 30 feet. Components: V, S. Duration: 1 hour. Concentration: no. A Large quasi-real, horselike creature appears on the ground in an unoccupied space of your choice within range. You decide the creature's appearance, but it is equipped with a saddle, bit, and bridle. Any of the equipment created by the spell vanishes in a puff of smoke if it is carried more than 10 feet away from the steed. For the duration, you or a creature you choose can ride the steed. The creature uses the statistics for a riding horse, except it has a speed of 100 feet and can travel 10 miles in an hour, or 13 miles at a fast pace. When the spell ends, the steed gradually fades, giving the rider 1 minute to dismount. The spell ends if you use an action to dismiss it or if the steed takes any damage.",
+ "ressenti": "Aucune matière à prévoir, mais il te faut une minute entière : tu traces le glyphe et tu prononces la formule. Une monture semblable à un cheval paraît sur le sol, là où tu le veux, à neuf mètres de toi au plus. Tu décides de son apparence ; elle vient toujours avec une selle, un mors et une bride. Grande comme un cheval, elle n'est pourtant qu'à demi réelle. Tu la montes, ou tu la laisses à quelqu'un d'autre. Elle a la force d'un cheval de selle, mais elle est bien plus rapide : trente mètres toutes les six secondes, seize kilomètres dans l'heure, près de vingt et un si tu la presses. N'espère pas garder la selle ou la bride : ce que l'on emporte à plus de trois mètres de la monture disparaît dans une bouffée de fumée. Cela dure une heure. Tu peux la renvoyer plus tôt, et la moindre blessure qu'elle reçoit met fin au sort. Quand le sort finit, elle ne se dérobe pas d'un coup sous son cavalier : elle s'efface peu à peu, et il a une minute pour mettre pied à terre. Ensuite, il n'en reste rien.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une monture semblable à un cheval paraît, à 9 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "monture",
+    "localisation"
+   ],
+   "jeu": "A … horselike creature appears … within range (30 feet) ; une chose faite par le sort : « création · monture », sans Cible (M25, RC-07)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle est de grande taille.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Large (A13)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle n'est qu'à demi réelle.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "quasi-real ; la source n'en donne pas la part, et ce que cela change est écrit : un seul coup la défait (A21)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle paraît sur le sol, à l'endroit libre que le lanceur choisit.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "on the ground in an unoccupied space of your choice (A7, M51)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur décide de l'apparence qu'elle a.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "You decide the creature's appearance (X129)"
+  },
+  {
+   "n": 6,
+   "texte": "Elle porte une selle, un mors et une bride, que le sort crée avec elle.",
+   "devenir": "écrite",
+   "cercles": [
+    "harnais"
+   ],
+   "jeu": "but it is equipped with a saddle, bit, and bridle ; « cuir » pour la selle et le harnais (LX-08)"
+  },
+  {
+   "n": 7,
+   "texte": "Une pièce de cet équipement disparaît si on l'emporte à plus de 3 m de la monture.",
+   "devenir": "écrite",
+   "cercles": [
+    "harnais",
+    "harnais-pres",
+    "harnais-distance"
+   ],
+   "jeu": "Any of the equipment created by the spell vanishes … if it is carried more than 10 feet away from the steed (écriture de M89, mise sur l'Impact)"
+  },
+  {
+   "n": 8,
+   "texte": "Elle disparaît alors dans une bouffée de fumée.",
+   "devenir": "écrite",
+   "cercles": [
+    "fumee",
+    "fumee-loin"
+   ],
+   "jeu": "in a puff of smoke ; la vue seule : 1 (CS-02)"
+  },
+  {
+   "n": 9,
+   "texte": "Tant que le sort dure, le lanceur, ou une créature qu'il choisit, peut la monter.",
+   "devenir": "écrite",
+   "cercles": [
+    "monture",
+    "duree"
+   ],
+   "jeu": "For the duration, you or a creature you choose can ride the steed ; « monture » le dit"
+  },
+  {
+   "n": 10,
+   "texte": "Pour le reste, elle a le corps et la force d'un cheval de selle.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "The creature uses the statistics for a riding horse (X82)"
+  },
+  {
+   "n": 11,
+   "texte": "Elle avance de 30 m au plus à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-localisation",
+    "pas-duree",
+    "pas-impact"
+   ],
+   "jeu": "except it has a speed of 100 feet (M84, A14)"
+  },
+  {
+   "n": 12,
+   "texte": "En voyage, elle fait 16 km en une heure, ou près de 21 km si on la presse.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "and can travel 10 miles in an hour, or 13 miles at a fast pace ; la suite de son allure"
+  },
+  {
+   "n": 13,
+   "texte": "Quand le sort finit, la monture s'efface peu à peu : son cavalier a une minute pour mettre pied à terre.",
+   "devenir": "écrite",
+   "cercles": [
+    "sursis",
+    "sursis-fin",
+    "sursis-duree"
+   ],
+   "jeu": "When the spell ends, the steed gradually fades, giving the rider 1 minute to dismount (A20, RN-14)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur peut renvoyer la monture avant l'heure.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "The spell ends if you use an action to dismiss it (E82)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort finit dès que la monture est blessée, même à peine.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "premier-coup"
+   ],
+   "jeu": "or if the steed takes any damage (E78)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

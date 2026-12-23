@@ -1,0 +1,361 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Terrain hallucinatoire",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "terrain"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "pierre",
+      "bois",
+      "plante"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "bois"
+       ],
+       "exact": "brindille"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "apparence",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "apparence",
+      "terrain"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "image",
+      "son",
+      "odeur"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Hallucinatory Terrain. Level 4, illusion. Casting time: 10 minutes. Range: 300 feet. Components: V, S, M (A stone, a twig, and a bit of green plant.). Duration: 24 hours. Concentration: no. You make natural terrain in a 150-foot cube in range look, sound, and smell like some other sort of natural terrain. Thus, open fields or a road can be made to resemble a swamp, hill, crevasse, or some other difficult or impassable terrain. A pond can be made to seem like a grassy meadow, a precipice like a gentle slope, or a rock-strewn gully like a wide and smooth road. Manufactured structures, equipment, and creatures within the area aren't changed in appearance. The tactile characteristics of the terrain are unchanged, so creatures entering the area are likely to see through the illusion. If the difference isn't obvious by touch, a creature carefully examining the illusion can attempt an Intelligence (Investigation) check against your spell save DC to disbelieve it. A creature who discerns the illusion for what it is, sees it as a vague image superimposed on the terrain.",
+ "ressenti": "Tu prends une pierre, une brindille et un peu de plante verte, que le sort ne détruit pas. Il te faut dix minutes : tu traces le glyphe et tu prononces la formule, et tu choisis le terrain qui va paraître. Alors, dans un cube de 45 mètres de côté, à 90 mètres de toi au plus, tout le terrain naturel semble en être un autre. D'un champ ou d'une route, tu fais un marais, une colline, une crevasse ou un autre endroit difficile ou impossible à franchir ; d'un étang, une prairie ; d'un précipice, une pente douce ; d'un ravin plein de rochers, une route large et lisse. On voit ce faux terrain, on l'entend, on en sent l'odeur. Les bâtisses, l'équipement et les êtres qui s'y trouvent gardent leur allure. Le toucher, lui, n'est pas trompé : le sol reste ce qu'il est sous le pied, et qui entre dans la zone a de bonnes chances de comprendre. Si le pied n'apprend rien, il faut examiner l'illusion avec soin pour la démasquer. Qui l'a percée ne voit plus qu'une image vague, posée sur le vrai terrain. Tout cela tient vingt-quatre heures ; quand le sort finit, le terrain se montre de nouveau tel qu'il est.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort agit sur tout le terrain naturel d'une zone.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "« You make natural terrain in a 150-foot cube » ; RC-06 : la Cible est ce qui prend la fausse allure"
+  },
+  {
+   "n": 2,
+   "texte": "Cette zone est un cube de 45 mètres de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "« a 150-foot cube » : 45 = 9 × 5"
+  },
+  {
+   "n": 3,
+   "texte": "Elle se trouve à 90 mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "« in range » ; 300 feet : 90 = 9 × 5 × 2"
+  },
+  {
+   "n": 4,
+   "texte": "Ce terrain semble être un autre terrain naturel.",
+   "devenir": "écrite",
+   "cercles": [
+    "apparence"
+   ],
+   "jeu": "« some other sort of natural terrain » ; RD-06, échelle 5.2 : 5"
+  },
+  {
+   "n": 5,
+   "texte": "Le faux terrain trompe la vue, l'ouïe et l'odorat.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "« look, sound, and smell like » : trois sens (CS-02)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur choisit ce terrain : un champ ou une route passe pour un marais, une colline, une crevasse ou un autre endroit difficile ou impossible à franchir ; un étang, pour une prairie ; un précipice, pour une pente douce ; un ravin plein de rochers, pour une route large et lisse.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« Thus, open fields or a road can be made to resemble a swamp, hill, crevasse… »"
+  },
+  {
+   "n": 7,
+   "texte": "Les bâtisses, l'équipement et les êtres de la zone gardent leur allure.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "« Manufactured structures, equipment, and creatures within the area aren't changed in appearance » : la Cible ne nomme que le terrain"
+  },
+  {
+   "n": 8,
+   "texte": "Au toucher, le terrain reste ce qu'il est ; qui entre dans la zone a donc de bonnes chances de percer l'illusion.",
+   "devenir": "écrite",
+   "cercles": [
+    "apparence",
+    "cosmetique"
+   ],
+   "jeu": "« The tactile characteristics of the terrain are unchanged » : l'apparence reste à 5, et « toucher » n'est pas dans la Cosmétique (X60)"
+  },
+  {
+   "n": 9,
+   "texte": "Si le toucher n'apprend rien, un être peut encore démasquer l'illusion en l'examinant avec soin.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "« Intelligence (Investigation) check against your spell save DC to disbelieve it »"
+  },
+  {
+   "n": 10,
+   "texte": "Qui l'a démasquée ne voit plus qu'une image vague posée sur le vrai terrain.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« sees it as a vague image superimposed on the terrain »"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure vingt-quatre heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 24 hours"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut une pierre, une brindille et un peu de plante verte ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "« A stone, a twig, and a bit of green plant »"
+  },
+  {
+   "n": 15,
+   "texte": "Le tout ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  }
+ ]
+}

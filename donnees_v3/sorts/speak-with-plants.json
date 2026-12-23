@@ -1,0 +1,497 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Communication avec les plantes",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "plante"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "langue",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "langue"
+     ]
+    },
+    {
+     "id": "reponse",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "savoir",
+      "réponse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reponse-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "reponse-passe",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "passé"
+       ],
+       "unite": "jours"
+      }
+     ]
+    },
+    {
+     "id": "ordre",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "injonction"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ordre-sauf",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         4
+        ]
+       },
+       "mots": [
+        "sauf",
+        "créature"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "degagement",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "lenteur",
+      "délivrance"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "degagement-passants",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lenteur-passants",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       }
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "animation",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "animation",
+     "liane"
+    ],
+    "approches": [
+     {
+      "mots": [
+       "liane"
+      ],
+      "exact": "branche",
+      "reste": true
+     },
+     {
+      "mots": [
+       "liane"
+      ],
+      "exact": "tige",
+      "reste": true
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "degagement",
+   "vers": "animation",
+   "mot": "choix"
+  },
+  {
+   "de": "lenteur",
+   "vers": "animation",
+   "mot": "choix"
+  }
+ ],
+ "source": "Speak with Plants. Level 3, transmutation. Casting time: 1 action. Range: Self. Components: V, S. Duration: 10 minutes. Concentration: no. You imbue plants within 30 feet of you with limited sentience and animation, giving them the ability to communicate with you and follow your simple commands. You can question plants about events in the spell's area within the past day, gaining information about creatures that have passed, weather, and other circumstances. You can also turn difficult terrain caused by plant growth (such as thickets and undergrowth) into ordinary terrain that lasts for the duration. Or you can turn ordinary terrain where plants are present into difficult terrain that lasts for the duration, causing vines and branches to hinder pursuers, for example. Plants might be able to perform other tasks on your behalf, at the GM's discretion. The spell doesn't enable plants to uproot themselves and move about, but they can freely move branches, tendrils, and stalks. If a plant creature is in the area, you can communicate with it as if you shared a common language, but you gain no magical ability to influence it. This spell can cause the plants created by the entangle spell to release a restrained creature.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule. Pendant dix minutes, toutes les plantes à moins de 9 m autour de toi s'éveillent un peu : elles remuent d'elles-mêmes leurs branches, leurs vrilles et leurs tiges, mais restent enracinées là où elles sont. Tu leur parles et elles te répondent. Demande-leur ce qui s'est passé là depuis un jour : quelles créatures sont passées, quel temps il a fait, et d'autres choses de ce genre. Elles obéissent à tes ordres simples, et tu peux en obtenir parfois un autre service. Si des fourrés ou des broussailles gênent le passage, tu peux faire qu'on y marche comme en terrain facile ; tu peux aussi faire le contraire, là où il y a des plantes, et leurs lianes et leurs branches ralentissent de moitié ceux qui y marchent, tes poursuivants par exemple. Le terrain reste ainsi tant que le sort dure. Les plantes nées du sort Enchevêtrement peuvent lâcher l'être qu'elles retiennent. Si une créature végétale se trouve là, vous vous parlez comme si vous aviez une langue commune, mais le sort ne te donne aucun pouvoir sur elle. Quand le sort finit, les plantes se taisent et ne bougent plus d'elles-mêmes.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort touche toutes les plantes à moins de 9 m du lanceur, tout autour de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "« plants within 30 feet of you » : rayon de 9 m, diamètre 18. RC-17."
+  },
+  {
+   "n": 2,
+   "texte": "Les plantes s'animent : elles remuent librement leurs branches, leurs vrilles et leurs tiges.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "animation"
+   ],
+   "jeu": "« You imbue plants (…) with limited (…) animation » ; « they can freely move branches, tendrils, and stalks ». RC-36."
+  },
+  {
+   "n": 3,
+   "texte": "Les plantes ne peuvent ni se déraciner ni se déplacer.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« The spell doesn't enable plants to uproot themselves and move about ». Aucun cercle ne dit qu'elles marchent."
+  },
+  {
+   "n": 4,
+   "texte": "Un peu d'esprit vient aux plantes : elles peuvent parler avec le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "langue"
+   ],
+   "jeu": "« limited sentience (…) giving them the ability to communicate with you ». X33, RD-06."
+  },
+  {
+   "n": 5,
+   "texte": "Les plantes obéissent aux ordres simples du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre"
+   ],
+   "jeu": "« and follow your simple commands ». X14, DG-52."
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur peut interroger les plantes sur ce qui s'est passé depuis un jour dans l'espace que couvre le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "reponse-lanceur",
+    "reponse-passe",
+    "ampleur"
+   ],
+   "jeu": "« You can question plants about events in the spell's area within the past day ». X44, V18 ; aucun nombre de questions."
+  },
+  {
+   "n": 7,
+   "texte": "Elles lui disent quelles créatures sont passées, quel temps il a fait, et d'autres circonstances.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse"
+   ],
+   "jeu": "« gaining information about creatures that have passed, weather, and other circumstances »."
+  },
+  {
+   "n": 8,
+   "texte": "Là où les plantes gênent le passage, comme dans des fourrés ou des broussailles, le lanceur peut rendre le terrain facile : plus personne n'y est ralenti tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "degagement",
+    "degagement-passants",
+    "duree"
+   ],
+   "jeu": "« turn difficult terrain caused by plant growth (such as thickets and undergrowth) into ordinary terrain that lasts for the duration ». M-78 ; RL-12 : ce sont les passants qui ne sont plus ralentis, non les plantes."
+  },
+  {
+   "n": 9,
+   "texte": "Il peut aussi, là où poussent des plantes, rendre pénible un terrain facile : lianes et branches ralentissent ceux qui y passent, des poursuivants par exemple, tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur",
+    "lenteur-passants",
+    "duree"
+   ],
+   "jeu": "« Or you can turn ordinary terrain where plants are present into difficult terrain that lasts for the duration, causing vines and branches to hinder pursuers, for example ». RD-15 : deux fois moins vite."
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur choisit entre dégager le terrain et l'encombrer.",
+   "devenir": "écrite",
+   "cercles": [
+    "animation",
+    "degagement",
+    "lenteur"
+   ],
+   "jeu": "« You can also turn (…) Or you can turn (…) ». Choix fait pendant le sort : RS-17, RE-07."
+  },
+  {
+   "n": 11,
+   "texte": "Les plantes peuvent parfois accomplir d'autres tâches pour le lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« Plants might be able to perform other tasks on your behalf, at the GM's discretion ». X131."
+  },
+  {
+   "n": 12,
+   "texte": "Une créature végétale qui se trouve là peut parler avec le lanceur comme s'ils avaient une langue commune.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "langue"
+   ],
+   "jeu": "« If a plant creature is in the area, you can communicate with it as if you shared a common language »."
+  },
+  {
+   "n": 13,
+   "texte": "Le sort ne donne au lanceur aucun pouvoir sur une créature végétale.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre",
+    "ordre-sauf"
+   ],
+   "jeu": "« but you gain no magical ability to influence it ». RL-15."
+  },
+  {
+   "n": 14,
+   "texte": "Les plantes nées du sort Enchevêtrement peuvent lâcher la créature qu'elles retiennent.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« This spell can cause the plants created by the entangle spell to release a restrained creature ». Elles remuent et obéissent : c'en est la suite."
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 10 minutes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

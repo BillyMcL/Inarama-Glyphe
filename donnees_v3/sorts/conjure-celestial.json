@@ -1,0 +1,339 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Invocation d'être astral",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "invoquer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     },
+     "symboles": [
+      {
+       "face": "lumineux"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           4
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "puissance"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "injonction",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 7
+         },
+         "mots": [
+          "injonction"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "appel",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "appel"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Conjure Celestial. Level 7, conjuration. Casting time: 1 minute. Range: 90 feet. Components: V, S. Duration: Up to 1 hour. Concentration: yes. You summon a celestial of challenge rating 4 or lower, which appears in an unoccupied space that you can see within range. The celestial disappears when it drops to 0 hit points or when the spell ends. The celestial is friendly to you and your companions for the duration. Roll initiative for the celestial, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you), as long as they don't violate its alignment. If you don't issue any commands to the celestial, it defends itself from hostile creatures but otherwise takes no actions. The GM has the celestial's statistics. At higher levels: When you cast this spell using a 9th-level spell slot, you summon a celestial of challenge rating 5 or lower.",
+ "ressenti": "Aucune matière à prévoir, mais il te faut une minute entière, à tracer le glyphe et à prononcer la formule. Choisis un endroit que tu vois, à vingt-sept mètres de toi au plus. Au bout de la minute, un être de lumière, venu d'un autre plan, répond à ton appel. Il paraît à l'endroit choisi, s'il y a la place. Sa puissance a une limite : les plus grands de sa sorte ne viendront pas. Il est ton ami et celui de tes compagnons. Tu lui parles, et il fait ce que tu lui dis, sans que cela te retarde ; il garde pourtant sa volonté, et si ton ordre va contre ce qu'il tient pour juste, il ne le suit pas. Au combat, il agit de son côté, à son propre moment. Si tu ne lui demandes rien, il se défend contre ceux qui lui veulent du mal, et c'est tout. Ce qu'il sait faire, c'est ce que savent faire les êtres de sa sorte. Il reste une heure au plus, tant que tu te concentres. Il disparaît quand le sort finit, ou plus tôt s'il tombe.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur appelle un être d'un autre plan, du côté de la lumière.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "etre",
+    "appel"
+   ],
+   "jeu": "You summon a celestial (Cible 9 et la face lumineuse, sans mot : M5, RX-06 ; la source n'en nomme qu'une sorte : une seule forme, RX-05)"
+  },
+  {
+   "n": 2,
+   "texte": "La puissance de cet être est de 4 au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "of challenge rating 4 or lower (le nombre s'écrit, sans « plafond », RN-12)"
+  },
+  {
+   "n": 3,
+   "texte": "Quel être de lumière répond, au juste, est au choix.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "a celestial of challenge rating 4 or lower"
+  },
+  {
+   "n": 4,
+   "texte": "Il paraît à 27 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "which appears in … space … within range ; Range: 90 feet"
+  },
+  {
+   "n": 5,
+   "texte": "Il paraît à un endroit que le lanceur voit.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (« vue » : une condition, qui ne vaut qu'au lancement, RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Il paraît là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in an unoccupied space"
+  },
+  {
+   "n": 7,
+   "texte": "Il disparaît s'il tombe, ou quand le sort finit.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "The celestial disappears when it drops to 0 hit points or when the spell ends"
+  },
+  {
+   "n": 8,
+   "texte": "Tant que le sort dure, il est l'ami du lanceur et des siens.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The celestial is friendly to you and your companions for the duration (l'obéissance le dit : X74, M19)"
+  },
+  {
+   "n": 9,
+   "texte": "Au combat, il agit à son propre moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Roll initiative for the celestial, which has its own turns"
+  },
+  {
+   "n": 10,
+   "texte": "Il obéit à tous les ordres que le lanceur lui donne à voix haute.",
+   "devenir": "écrite",
+   "cercles": [
+    "injonction"
+   ],
+   "jeu": "It obeys any verbal commands that you issue to it (degré 7 : il garde sa volonté, RD-06, I-121)"
+  },
+  {
+   "n": 11,
+   "texte": "Donner un ordre ne prend pas de temps au lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "(no action required by you)"
+  },
+  {
+   "n": 12,
+   "texte": "Il refuse un ordre qui va contre sa nature morale.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "as long as they don't violate its alignment (l'obéissance est à 7, pas au plein : le degré le dit)"
+  },
+  {
+   "n": 13,
+   "texte": "Sans ordre, il se défend contre ceux qui lui veulent du mal, et ne fait rien d'autre.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "If you don't issue any commands to the celestial, it defends itself from hostile creatures but otherwise takes no actions"
+  },
+  {
+   "n": 14,
+   "texte": "Ce que l'être sait faire est ce que font les êtres de sa sorte.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "The GM has the celestial's statistics"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 19,
+   "texte": "Lancé bien plus fort, le sort appelle un être plus puissant.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a 9th-level spell slot, you summon a celestial of challenge rating 5 or lower."
+  }
+ ]
+}

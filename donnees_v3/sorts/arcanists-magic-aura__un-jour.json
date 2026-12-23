@@ -1,0 +1,385 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Aura magique",
+ "jeu": "5e",
+ "forme": "Un jour",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "soie"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "aura",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 2
+     },
+     "mots": [
+      "apparence",
+      "aura"
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "prise",
+       "anneaux": [
+        {
+         "critere": "cible",
+         "cercles": [
+          {
+           "id": "prise-cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             4
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "prise-condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "contact"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "presence",
+           "valeur": {
+            "sorte": "degre",
+            "forme": 2
+           },
+           "mots": [
+            "savoir",
+            "présence"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "espece",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 2
+     },
+     "mots": [
+      "apparence",
+      "espèce"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Arcanist's Magic Aura. Level 2, illusion. Casting time: 1 action. Range: Touch. Components: V, S, M (A small square of silk.). Duration: 24 hours. Concentration: no. You place an illusion on a creature or an object you touch so that divination spells reveal false information about it. The target can be a willing creature or an object that isn't being carried or worn by another creature. When you cast the spell, choose one or both of the following effects. The effect lasts for the duration. If you cast this spell on the same creature or object every day for 30 days, placing the same effect on it each time, the illusion lasts until it is dispelled. ***False Aura.*** You change the way the target appears to spells and magical effects, such as detect magic, that detect magical auras. You can make a nonmagical object appear magical, a magical object appear nonmagical, or change the object's magical aura so that it appears to belong to a specific school of magic that you choose. When you use this effect on an object, you can make the false magic apparent to any creature that handles the item. ***Mask.*** You change the way the target appears to spells and magical effects that detect creature types, such as a paladin's Divine Sense or the trigger of a symbol spell. You choose a creature type and other spells and magical effects treat the target as if it were a creature of that type or of that alignment.",
+ "ressenti": "Prends un petit carré de soie, qui ne coûte presque rien ; le sort ne le détruit pas. Tu touches l'objet que tu veux déguiser, que personne d'autre ne doit porter ni tenir, et en deux secondes tu traces le glyphe et tu prononces la formule. Le sort marche aussi sur un être, s'il le veut bien. L'illusion trompe la magie : les sorts qui cherchent à connaître l'objet, ou l'être, en apprennent du faux. Tu as deux tromperies, et tu prends l'une, l'autre ou les deux. La première donne une fausse aura : un objet ordinaire paraît magique, un objet magique paraît ordinaire, ou son aura semble de l'école de magie que tu choisis. Si tu le veux, quiconque prend l'objet en main sent lui aussi cette fausse magie. La seconde donne une fausse nature : tu choisis une sorte d'être ou un penchant moral, et les autres sorts traitent l'objet, ou l'être, comme s'il était vraiment de cette sorte ou de ce penchant. L'illusion dure vingt-quatre heures, sans que tu aies à y penser. Un autre glyphe, Pour toujours, la fait durer sans fin, si tu la reposes chaque jour pendant trente jours.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un objet et place une illusion sur lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "aura",
+    "espece"
+   ],
+   "jeu": "« You place an illusion on… an object you touch » ; Range: Touch ; I24"
+  },
+  {
+   "n": 2,
+   "texte": "Les sorts qui cherchent à connaître cet objet en apprennent du faux.",
+   "devenir": "écrite",
+   "cercles": [
+    "aura",
+    "espece"
+   ],
+   "jeu": "« so that divination spells reveal false information about it » ; X56"
+  },
+  {
+   "n": 3,
+   "texte": "La cible peut aussi être un être qui le veut bien.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "« The target can be a willing creature » ; I24, M36"
+  },
+  {
+   "n": 4,
+   "texte": "Personne d'autre ne doit porter ni tenir l'objet.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« or an object that isn't being carried or worn by another creature » ; M49"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort peut produire deux effets en même temps, une fausse aura et une fausse nature, et ils durent autant que lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "aura",
+    "espece",
+    "duree"
+   ],
+   "jeu": "« choose one or both of the following effects. The effect lasts for the duration » ; X128, RS-15, D-20"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur peut n'en prendre qu'un.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "« choose one… of the following effects » ; X128"
+  },
+  {
+   "n": 7,
+   "texte": "Les sorts et les effets magiques qui perçoivent les auras voient sur l'objet une fausse aura.",
+   "devenir": "écrite",
+   "cercles": [
+    "aura"
+   ],
+   "jeu": "« You change the way the target appears to spells and magical effects… that detect magical auras » ; X56, échelle 5.2 (2 : un seul trait)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur choisit cette aura : un objet ordinaire paraît magique, un objet magique paraît ordinaire, ou son aura semble d'une autre école de magie.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« You can make a nonmagical object appear magical, a magical object appear nonmagical, or change the object's magical aura so that it appears to belong to a specific school of magic that you choose »"
+  },
+  {
+   "n": 9,
+   "texte": "Quiconque prend l'objet en main sent cette fausse magie.",
+   "devenir": "écrite",
+   "cercles": [
+    "prise",
+    "prise-cible",
+    "prise-condition",
+    "presence"
+   ],
+   "jeu": "« you can make the false magic apparent to any creature that handles the item » ; I25, RE-17, M29"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur peut aussi ne pas la laisser sentir.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« When you use this effect on an object, you can… » ; au choix du lanceur"
+  },
+  {
+   "n": 11,
+   "texte": "Les sorts et les effets magiques qui reconnaissent la sorte des êtres prennent la cible pour ce qu'elle n'est pas, et la traitent ainsi.",
+   "devenir": "écrite",
+   "cercles": [
+    "espece"
+   ],
+   "jeu": "« You change the way the target appears to spells and magical effects that detect creature types… other spells and magical effects treat the target as if it were a creature of that type or of that alignment » ; X56"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur choisit la sorte d'être, ou le penchant moral, que la cible semble avoir.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« You choose a creature type… or of that alignment »"
+  },
+  {
+   "n": 13,
+   "texte": "Cela trompe par exemple un sort qui détecte la magie, le sens divin d'un paladin ou un symbole piégé.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "« such as detect magic » ; « such as a paladin's Divine Sense or the trigger of a symbol spell » ; de simples exemples"
+  },
+  {
+   "n": 14,
+   "texte": "Si le lanceur pose le même effet sur le même objet chaque jour pendant trente jours, l'illusion ne finit plus : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "« If you cast this spell on the same creature or object every day for 30 days, placing the same effect on it each time, the illusion lasts until it is dispelled » ; X121"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure vingt-quatre heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 24 hours"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut un petit carré de soie ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small square of silk"
+  },
+  {
+   "n": 19,
+   "texte": "Ce bout de soie ne coûte presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

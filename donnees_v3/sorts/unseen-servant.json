@@ -1,0 +1,479 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Serviteur invisible",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "pres",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "proximité"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "pres-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9,
+           9
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "corde",
+      "bois"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "corde"
+       ],
+       "exact": "ficelle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "serviteur",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "serviteur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reserve",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "réserve"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "sans-attaque",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "sauf",
+        "attaque"
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "pas",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "pas-localisation",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             5
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "pas-duree",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "pas-impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "allure"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "obeissance",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "domination",
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Unseen Servant. Level 1, conjuration. Casting time: 1 action. Range: 60 feet. Components: V, S, M (A piece of string and a bit of wood.). Duration: 1 hour. Concentration: no. This spell creates an invisible, mindless, shapeless force that performs simple tasks at your command until the spell ends. The servant springs into existence in an unoccupied space on the ground within range. It has AC 10, 1 hit point, and a Strength of 2, and it can't attack. If it drops to 0 hit points, the spell ends. Once on each of your turns as a bonus action, you can mentally command the servant to move up to 15 feet and interact with an object. The servant can perform simple tasks that a human servant could do, such as fetching things, cleaning, mending, folding clothes, lighting fires, serving food, and pouring wine. Once you give the command, the servant performs the task to the best of its ability until it completes the task, then waits for your next command. If you command the servant to perform a task that would move it more than 60 feet away from you, the spell ends.",
+ "ressenti": "Tu prends un bout de ficelle et un morceau de bois ; ils ne valent presque rien, et le sort te les laisse. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule. Une force paraît sur le sol, à l'endroit libre que tu as choisi, à dix-huit mètres de toi au plus. Elle est invisible, elle n'a ni forme ni esprit, et elle te sert pendant une heure. Tu lui donnes tes ordres par la pensée, et cela ne te prend qu'un court moment. Toutes les six secondes, tu peux l'envoyer à cinq mètres au plus et lui faire prendre ou manier un objet. Elle fait ce que ferait un serviteur humain, tant que la tâche est simple : aller chercher une chose, nettoyer, raccommoder, plier du linge, allumer un feu, servir un plat, verser du vin. Elle s'applique de son mieux jusqu'à ce que ce soit fini, puis elle attend l'ordre suivant. Elle a très peu de force et elle ne peut attaquer personne. Elle n'est pas difficile à toucher, et le moindre coup la défait ; le sort finit alors. Il finit aussi si tu lui donnes une tâche qui l'emmène à plus de dix-huit mètres de toi. Quand le sort finit, elle disparaît.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort crée un serviteur fait de force.",
+   "devenir": "écrite",
+   "cercles": [
+    "serviteur"
+   ],
+   "jeu": "« This spell creates an … force », « The servant springs into existence » ; M25, X86 : créer, sans Cible."
+  },
+  {
+   "n": 2,
+   "texte": "Il est invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "« invisible » ; E11, M102, RC-39 : la Cosmétique vide."
+  },
+  {
+   "n": 3,
+   "texte": "Il n'a pas de forme.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« shapeless » : aucun étage Forme, l'absence du cercle le dit."
+  },
+  {
+   "n": 4,
+   "texte": "Il n'a pas d'esprit à lui : il obéit en tout au lanceur, jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "obeissance"
+   ],
+   "jeu": "« mindless », « at your command until the spell ends » ; M20, RE-23."
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur le commande par la pensée.",
+   "devenir": "écrite",
+   "cercles": [
+    "obeissance"
+   ],
+   "jeu": "« you can mentally command the servant » ; M20 : « domination · psyché »."
+  },
+  {
+   "n": 6,
+   "texte": "Il paraît à 18 mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "« within range » : 60 feet, 18 m."
+  },
+  {
+   "n": 7,
+   "texte": "Il paraît sur le sol, là où il y a la place.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« in an unoccupied space on the ground » ; M51, A7."
+  },
+  {
+   "n": 8,
+   "texte": "Un rien suffit à le défaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "reserve"
+   ],
+   "jeu": "« 1 hit point » ; X84 : la vie d'une chose créée."
+  },
+  {
+   "n": 9,
+   "texte": "Il n'est ni difficile à toucher, ni fort.",
+   "devenir": "non écrite",
+   "regle": "NE-08",
+   "jeu": "« AC 10 … and a Strength of 2 » ; X82 ; X83 : une CA de 10 ne s'écrit pas."
+  },
+  {
+   "n": 10,
+   "texte": "Il ne peut pas attaquer.",
+   "devenir": "écrite",
+   "cercles": [
+    "sans-attaque"
+   ],
+   "jeu": "« it can't attack » ; X81, RL-15."
+  },
+  {
+   "n": 11,
+   "texte": "S'il est défait, le sort finit.",
+   "devenir": "non écrite",
+   "regle": "RE-22",
+   "jeu": "« If it drops to 0 hit points, the spell ends » ; A19 : sa réserve le dit."
+  },
+  {
+   "n": 12,
+   "texte": "À chaque instant, le lanceur peut l'envoyer à 5 mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-localisation",
+    "pas-duree",
+    "pas-impact"
+   ],
+   "jeu": "« Once on each of your turns … to move up to 15 feet » : 5 m ; M84, A14 : « allure », il est au sol."
+  },
+  {
+   "n": 13,
+   "texte": "Lui donner un ordre prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« as a bonus action »."
+  },
+  {
+   "n": 14,
+   "texte": "Il peut alors se servir d'un objet.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "« and interact with an object » ; X91."
+  },
+  {
+   "n": 15,
+   "texte": "Il fait les tâches simples d'un serviteur humain : aller chercher une chose, nettoyer, raccommoder, plier du linge, allumer un feu, servir un plat, verser du vin.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "« performs simple tasks », « The servant can perform simple tasks that a human servant could do, such as fetching things, cleaning, mending, folding clothes, lighting fires, serving food, and pouring wine » ; X13, X91."
+  },
+  {
+   "n": 16,
+   "texte": "Il fait de son mieux jusqu'au bout de la tâche, puis il attend l'ordre suivant.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "« performs the task to the best of its ability until it completes the task, then waits for your next command » ; X13."
+  },
+  {
+   "n": 17,
+   "texte": "Si un ordre l'emmène à plus de 18 mètres du lanceur, le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "pres",
+    "pres-distance"
+   ],
+   "jeu": "« a task that would move it more than 60 feet away from you, the spell ends » : 18 m ; M89, RE-04."
+  },
+  {
+   "n": 18,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut un bout de ficelle et un morceau de bois ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A piece of string and a bit of wood."
+  },
+  {
+   "n": 22,
+   "texte": "Cette matière ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

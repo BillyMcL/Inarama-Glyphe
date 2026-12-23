@@ -1,0 +1,463 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Métamorphose",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sauf",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "sauf",
+        "métamorphose"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "mourant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "soie",
+      "insecte"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "soie"
+       ],
+       "exact": "cocon"
+      },
+      {
+       "mots": [
+        "insecte"
+       ],
+       "exact": "chenille",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "métamorphose",
+      "bête"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "force",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "puissance",
+        "mesure"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "caractere",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "conservation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "caractere-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "identité"
+       ],
+       "approches": [
+        {
+         "mots": [
+          "identité"
+         ],
+         "exact": "caractère"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Polymorph. Level 4, transmutation. Casting time: 1 action. Range: 60 feet. Components: V, S, M (A caterpillar cocoon.). Duration: Up to 1 hour. Concentration: yes. This spell transforms a creature that you can see within range into a new form. An unwilling creature must make a wisdom saving throw to avoid the effect. A shapechanger automatically succeeds on this saving throw. The transformation lasts for the duration, or until the target drops to 0 hit points or dies. The new form can be any beast whose challenge rating is equal to or less than the target's (or the target's level, if it doesn't have a challenge rating). The target's game statistics, including mental ability scores, are replaced by the statistics of the chosen beast. It retains its alignment and personality. The target assumes the hit points of its new form. When it reverts to its normal form, the creature returns to the number of hit points it had before it transformed. If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form. As long as the excess damage doesn't reduce the creature's normal form to 0 hit points, it isn't knocked unconscious. The creature is limited in the actions it can perform by the nature of its new form, and it can't speak, cast spells, or take any other action that requires hands or speech. The target's gear melds into the new form. The creature can't activate, use, wield, or otherwise benefit from any of its equipment.",
+ "ressenti": "Tu gardes sur toi un cocon de chenille ; il ne vaut presque rien, et il resservira. Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule, et tu vises un être que tu vois, à dix-huit mètres au plus. Il devient la bête que tu as choisie, à condition qu'elle ne soit pas plus forte que lui. Tout change, le corps, la force et même l'intelligence : il pense comme une bête. Seuls son caractère et ses valeurs lui restent. Il ne parle plus, il ne lance plus de sort, il ne fait que ce que ce corps permet, et tout ce qu'il portait s'est fondu dans la bête, hors d'usage. S'il refuse de changer, il peut te résister par la force de son esprit, et alors il ne lui arrive rien ; un être qui change de forme de lui-même t'échappe toujours. Tu restes concentré, une heure au plus. Si la bête meurt, le sort finit. Si elle est seulement abattue, il finit aussi, et ce que le coup avait de trop le blesse, lui ; il reste conscient, sauf si cela suffit à l'abattre à son tour. Quand le sort finit, il retrouve son corps, son esprit, ses affaires et la santé qu'il avait avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort change un être en bête.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme"
+   ],
+   "jeu": "This spell transforms a creature … into a new form ; The new form can be any beast ; X93, Y4."
+  },
+  {
+   "n": 2,
+   "texte": "Cet être est à dix-huit mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range (60 feet)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur doit le voir au moment où il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a creature that you can see"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort peut aussi changer un allié qui le veut bien.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "An unwilling creature must… : celui qui accepte ne résiste pas ; Y4."
+  },
+  {
+   "n": 5,
+   "texte": "Celui qui ne veut pas changer peut résister ; alors il ne lui arrive rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "caractere"
+   ],
+   "jeu": "An unwilling creature must make a wisdom saving throw to avoid the effect ; RA-16, aucun angle."
+  },
+  {
+   "n": 6,
+   "texte": "C'est par la force de son esprit que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "wisdom saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "Un être qui sait changer de forme de lui-même échappe toujours au sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf"
+   ],
+   "jeu": "A shapechanger automatically succeeds on this saving throw ; E90."
+  },
+  {
+   "n": 8,
+   "texte": "Le sort finit plus tôt si l'être changé est abattu ou meurt.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "or until the target drops to 0 hit points or dies ; E81, Y5."
+  },
+  {
+   "n": 9,
+   "texte": "La bête ne peut pas être plus forte que l'être que l'on change.",
+   "devenir": "écrite",
+   "cercles": [
+    "force"
+   ],
+   "jeu": "whose challenge rating is equal to or less than the target's (or the target's level, if it doesn't have a challenge rating) ; X95."
+  },
+  {
+   "n": 10,
+   "texte": "La bête est au choix du lanceur.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "any beast"
+  },
+  {
+   "n": 11,
+   "texte": "Son corps, sa force et même son intelligence deviennent ceux de la bête.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "force"
+   ],
+   "jeu": "The target's game statistics, including mental ability scores, are replaced by the statistics of the chosen beast ; Y1, plein : l'esprit est pris aussi."
+  },
+  {
+   "n": 12,
+   "texte": "Il garde son caractère et ses valeurs.",
+   "devenir": "écrite",
+   "cercles": [
+    "caractere",
+    "caractere-cible"
+   ],
+   "jeu": "It retains its alignment and personality ; Y2."
+  },
+  {
+   "n": 13,
+   "texte": "Il a la vitalité de la bête tant qu'il en a le corps.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The target assumes the hit points of its new form ; Y14."
+  },
+  {
+   "n": 14,
+   "texte": "Redevenu lui-même, il retrouve la santé qu'il avait avant de changer.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "When it reverts to its normal form, the creature returns to the number of hit points it had before it transformed."
+  },
+  {
+   "n": 15,
+   "texte": "Si la bête est abattue, ce que le coup avait de trop blesse l'être redevenu lui-même.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form ; Y14."
+  },
+  {
+   "n": 16,
+   "texte": "Tant que ce reste du coup ne l'abat pas lui aussi, il garde connaissance.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As long as the excess damage doesn't reduce the creature's normal form to 0 hit points, it isn't knocked unconscious."
+  },
+  {
+   "n": 17,
+   "texte": "Il ne peut faire que ce que permet le corps de la bête.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The creature is limited in the actions it can perform by the nature of its new form ; Y13."
+  },
+  {
+   "n": 18,
+   "texte": "Il ne peut ni parler, ni lancer de sort, ni rien faire qui demande des mains ou une voix.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "it can't speak, cast spells, or take any other action that requires hands or speech ; Y13, X98."
+  },
+  {
+   "n": 19,
+   "texte": "Tout ce qu'il porte se fond dans son nouveau corps, et il ne peut plus s'en servir.",
+   "devenir": "manque",
+   "manque": "aucun mot du lexique ne dit « ce qu'il porte »",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "The target's gear melds into the new form. The creature can't activate, use, wield, or otherwise benefit from any of its equipment ; Y12, M50."
+  },
+  {
+   "n": 20,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 23,
+   "texte": "Il faut un cocon de chenille ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M (A caterpillar cocoon.)"
+  },
+  {
+   "n": 24,
+   "texte": "Le cocon ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 25,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

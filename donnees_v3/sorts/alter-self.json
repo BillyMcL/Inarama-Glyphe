@@ -1,0 +1,555 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Modification d'apparence",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "aquatique",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "souffle",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "souffle"
+         ],
+         "symboles": [
+          {
+           "element": "eau"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "nage",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "nage"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "apparence",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "apparence"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "apparence-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "armes",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "griffe",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           4
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "griffe"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "griffe-frappe",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             1
+            ]
+           },
+           "mots": [
+            "frappe"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "renfort",
+         "valeur": {
+          "sorte": "attente",
+          "mot": "renfort",
+          "ancienne": {
+           "sorte": "degre",
+           "forme": 1
+          }
+         },
+         "mots": [
+          "renfort"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "renfort-attaque",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             1
+            ]
+           },
+           "mots": [
+            "attaque"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "surcroit",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "surcroit-frappe",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             1
+            ]
+           },
+           "mots": [
+            "frappe"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "arme-magique",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "énergie",
+          "pure"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "arme-magique-arme",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             1
+            ]
+           },
+           "mots": [
+            "arme"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "prise",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "saisie"
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "aquatique",
+   "vers": "prise",
+   "mot": "choix"
+  },
+  {
+   "de": "apparence",
+   "vers": "prise",
+   "mot": "choix"
+  },
+  {
+   "de": "armes",
+   "vers": "prise",
+   "mot": "choix"
+  }
+ ],
+ "source": "Alter Self. Level 2, transmutation. Casting time: 1 action. Range: Self. Components: V, S. Duration: Up to 1 hour. Concentration: yes. You assume a different form. When you cast the spell, choose one of the following options, the effects of which last for the duration of the spell. While the spell lasts, you can end one option as an action to gain the benefits of a different one. ***Aquatic Adaptation.*** You adapt your body to an aquatic environment, sprouting gills and growing webbing between your fingers. You can breathe underwater and gain a swimming speed equal to your walking speed. ***Change Appearance.*** You transform your appearance. You decide what you look like, including your height, weight, facial features, sound of your voice, hair length, coloration, and distinguishing characteristics, if any. You can make yourself appear as a member of another race, though none of your statistics change. You also can't appear as a creature of a different size than you, and your basic shape stays the same; if you're bipedal, you can't use this spell to become quadrupedal, for instance. At any time for the duration of the spell, you can use your action to change your appearance in this way again. ***Natural Weapons.*** You grow claws, fangs, spines, horns, or a different natural weapon of your choice. Your unarmed strikes deal 1d6 bludgeoning, piercing, or slashing damage, as appropriate to the natural weapon you chose, and you are proficient with your unarmed strikes. Finally, the natural weapon is magic and you have a +1 bonus to the attack and damage rolls you make using it.",
+ "ressenti": "Aucune matière à prévoir : tu traces le glyphe, tu prononces la formule, et en deux secondes tu te saisis de ton propre corps. Tu le gardes en main une heure au plus, tant que tu restes concentré. Tu peux le changer de trois façons, une seule à la fois : tu choisis la première en lançant le sort, et ensuite tu peux la laisser pour une autre quand tu veux ; cela ne te prend qu'un moment. Tu peux te faire à l'eau : des branchies te viennent, tes doigts se palment, tu respires sous l'eau et tu y nages aussi vite que tu marches. Tu peux changer d'apparence : ta taille, ton poids, ton visage, ta voix, tes cheveux, tes couleurs, tes marques, tout est à ton goût, et tu peux même avoir l'air d'être d'une autre espèce. Ce n'est pas une image : c'est ton corps qui a changé, et on peut le toucher. Mais tu ne sais rien faire de plus, tu ne deviens ni beaucoup plus grand ni beaucoup plus petit, et ta silhouette reste la même : si tu marches sur deux jambes, tu ne te mettras pas à quatre pattes. Si ce visage ne te va plus, tu en prends un autre, aussi souvent que tu le veux. Tu peux enfin te faire pousser une arme : des griffes, des crocs, des épines, des cornes, ce que tu préfères. Tes coups à mains nues tranchent, percent ou cognent selon l'arme, et ils blessent bien plus. Tu sais t'en servir tout de suite. Elle est faite de magie, et avec elle tes coups portent un peu mieux et blessent un peu plus. Quand le sort finit, tu retrouves ton corps tel qu'il était.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur se saisit de son propre corps et le change.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "prise"
+   ],
+   "jeu": "You assume a different form ; Range: Self (Cible 1, le lanceur ; Localisation vide, RC-17)"
+  },
+  {
+   "n": 2,
+   "texte": "Il peut le changer de trois façons, une à la fois, à son choix.",
+   "devenir": "écrite",
+   "cercles": [
+    "prise",
+    "aquatique",
+    "apparence",
+    "armes"
+   ],
+   "jeu": "When you cast the spell, choose one of the following options (trois liens « choix » vers l'ancrage, RE-07, Y15)"
+  },
+  {
+   "n": 3,
+   "texte": "Le changement choisi tient jusqu'à la fin du sort, ou jusqu'à ce que le lanceur en prenne un autre à la place.",
+   "devenir": "écrite",
+   "cercles": [
+    "prise",
+    "duree"
+   ],
+   "jeu": "the effects of which last for the duration of the spell ; While the spell lasts, you can end one option … to gain the benefits of a different one (un choix qui change en route : un seul glyphe, RS-17)"
+  },
+  {
+   "n": 4,
+   "texte": "Passer d'un changement à l'autre lui prend un moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "as an action"
+  },
+  {
+   "n": 5,
+   "texte": "Premier choix : son corps se fait à l'eau ; des branchies lui viennent et ses doigts se palment.",
+   "devenir": "écrite",
+   "cercles": [
+    "aquatique",
+    "souffle",
+    "nage"
+   ],
+   "jeu": "Aquatic Adaptation : You adapt your body to an aquatic environment, sprouting gills and growing webbing between your fingers (la façon dont il respire et nage)"
+  },
+  {
+   "n": 6,
+   "texte": "Il respire sous l'eau.",
+   "devenir": "écrite",
+   "cercles": [
+    "souffle"
+   ],
+   "jeu": "You can breathe underwater (M125)"
+  },
+  {
+   "n": 7,
+   "texte": "Il nage aussi vite qu'il marche.",
+   "devenir": "écrite",
+   "cercles": [
+    "nage"
+   ],
+   "jeu": "gain a swimming speed equal to your walking speed (M72 : sans distance)"
+  },
+  {
+   "n": 8,
+   "texte": "Deuxième choix : son apparence change pour de bon, et elle tient au toucher.",
+   "devenir": "écrite",
+   "cercles": [
+    "apparence"
+   ],
+   "jeu": "Change Appearance : You transform your appearance (degré 9, X65 ; le corps change, ce n'est pas une image)"
+  },
+  {
+   "n": 9,
+   "texte": "Il décide de tout : sa taille, son poids, ses traits, sa voix, ses cheveux, ses couleurs, ses marques.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "You decide what you look like, including your height, weight, facial features, sound of your voice, hair length, coloration, and distinguishing characteristics, if any"
+  },
+  {
+   "n": 10,
+   "texte": "Il peut avoir l'air d'être d'une autre espèce.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "You can make yourself appear as a member of another race"
+  },
+  {
+   "n": 11,
+   "texte": "Ce qu'il sait et ce qu'il peut faire ne change pas.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "though none of your statistics change"
+  },
+  {
+   "n": 12,
+   "texte": "Il ne devient ni beaucoup plus grand ni beaucoup plus petit, et sa silhouette reste la même : s'il marche sur deux jambes, il ne se met pas à quatre pattes.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "You also can't appear as a creature of a different size than you, and your basic shape stays the same; if you're bipedal, you can't use this spell to become quadrupedal, for instance"
+  },
+  {
+   "n": 13,
+   "texte": "Tant que le sort dure, il peut changer encore d'apparence, à chaque instant s'il le veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "apparence",
+    "apparence-rythme"
+   ],
+   "jeu": "At any time for the duration of the spell, you can use your action to change your appearance in this way again (X99, Y10)"
+  },
+  {
+   "n": 14,
+   "texte": "Troisième choix : une arme pousse sur son corps, et ses coups à mains nues blessent bien plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "armes",
+    "griffe",
+    "griffe-frappe"
+   ],
+   "jeu": "Natural Weapons : You grow claws, fangs, spines, horns, or a different natural weapon ; Your unarmed strikes deal 1d6 damage : 3,5, soit 4 (Y16)"
+  },
+  {
+   "n": 15,
+   "texte": "Griffes, crocs, épines, cornes ou autre chose : c'est à son choix, et le coup tranche, perce ou cogne selon l'arme choisie.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "of your choice ; bludgeoning, piercing, or slashing damage, as appropriate to the natural weapon you chose"
+  },
+  {
+   "n": 16,
+   "texte": "Il sait se servir de cette arme.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "you are proficient with your unarmed strikes"
+  },
+  {
+   "n": 17,
+   "texte": "Cette arme est faite de magie.",
+   "devenir": "écrite",
+   "cercles": [
+    "armes",
+    "arme-magique",
+    "arme-magique-arme"
+   ],
+   "jeu": "the natural weapon is magic (« énergie · pure », E57 ; c'est l'arme, et non le lanceur, qui devient magique : satellite Cible, RC-09)"
+  },
+  {
+   "n": 18,
+   "texte": "Ses coups portent un peu mieux.",
+   "devenir": "écrite",
+   "cercles": [
+    "renfort",
+    "renfort-attaque"
+   ],
+   "jeu": "you have a +1 bonus to the attack … rolls you make using it (E56)"
+  },
+  {
+   "n": 19,
+   "texte": "Ses coups blessent un peu plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "surcroit",
+    "surcroit-frappe"
+   ],
+   "jeu": "+1 bonus to the … damage rolls you make using it (E56)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

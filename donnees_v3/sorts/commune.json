@@ -1,0 +1,340 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Communion",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     },
+     "mots": [
+      "divinité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "encens",
+      "eau",
+      "bénite"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "reponse",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "savoir",
+      "réponse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reponse-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "questions",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "un-mot",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "mot"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Commune. Level 5, divination. Casting time: 1 minute. Range: Self. Components: V, S, M (Incense and a vial of holy or unholy water.). Duration: 1 minute. Concentration: no. You contact your deity or a divine proxy and ask up to three questions that can be answered with a yes or no. You must ask your questions before the spell ends. You receive a correct answer for each question. Divine beings aren't necessarily omniscient, so you might receive \"unclear\" as an answer if a question pertains to information that lies beyond the deity's knowledge. In a case where a one-word answer could be misleading or contrary to the deity's interests, the GM might offer a short phrase as an answer instead. If you cast the spell two or more times before finishing your next long rest, there is a cumulative 25 percent chance for each casting after the first that you get no answer. The GM makes this roll in secret.",
+ "ressenti": "Il te faut de l'encens et une fiole d'eau bénite ; le tout vaut vingt-cinq pièces d'or, et le sort n'en détruit rien. Pendant une minute, tu traces le glyphe et tu prononces la formule. Alors le contact se fait : ton dieu t'écoute, ou bien quelqu'un qui parle en son nom. Tu as une minute pour lui poser trois questions au plus, de celles auxquelles on répond par oui ou par non, et chaque réponse te vient en un seul mot. Ce qu'il te dit est juste. Mais un dieu ne sait pas forcément tout : si ta question le dépasse, il te répond que la chose n'est pas claire. Et quand un seul mot te tromperait, ou irait contre ses intérêts, il peut te donner une courte phrase à la place. Au bout de la minute, le contact se rompt, et les questions que tu n'as pas posées sont perdues. Ne recommence pas trop vite : tant que tu n'as pas pris une vraie nuit de repos, chaque nouvel essai risque davantage de rester sans réponse, et rien ne t'en prévient. Le glyphe que je te décris est écrit pour de l'eau bénite ; on peut aussi l'écrire pour une eau profanée.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur entre en contact avec son dieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You contact your deity ; Range: Self (celui qui répond est la Cible, 9 « divinité » : V2 ; le contact part du lanceur, RC-17)"
+  },
+  {
+   "n": 2,
+   "texte": "Un envoyé du dieu peut répondre à sa place.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or a divine proxy (l'usage courant : le dieu lui-même)"
+  },
+  {
+   "n": 3,
+   "texte": "Le dieu répond aux questions du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "reponse-lanceur"
+   ],
+   "jeu": "You receive a correct answer for each question (« savoir · réponse » 5, X44 ; le lanceur reçoit la réponse : satellite Cible 1, RL-13)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur peut lui poser trois questions au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "questions"
+   ],
+   "jeu": "ask up to three questions (3, sans « plafond », RN-12)"
+  },
+  {
+   "n": 5,
+   "texte": "Ce sont des questions auxquelles on répond par oui ou par non : la réponse tient en un mot.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "un-mot"
+   ],
+   "jeu": "that can be answered with a yes or no (X45)"
+  },
+  {
+   "n": 6,
+   "texte": "Il a une minute pour les poser.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "You must ask your questions before the spell ends"
+  },
+  {
+   "n": 7,
+   "texte": "Chaque réponse est juste.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "You receive a correct answer (X51, comme Communication avec les morts)"
+  },
+  {
+   "n": 8,
+   "texte": "Le dieu ne sait pas tout ; si la question le dépasse, il répond que la chose n'est pas claire.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "Divine beings aren't necessarily omniscient, so you might receive \"unclear\" as an answer if a question pertains to information that lies beyond the deity's knowledge (X51)"
+  },
+  {
+   "n": 9,
+   "texte": "Quand un seul mot tromperait le lanceur, ou irait contre les intérêts du dieu, la réponse peut être une courte phrase.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "In a case where a one-word answer could be misleading or contrary to the deity's interests, the GM might offer a short phrase as an answer instead (au gré du meneur de jeu, X131)"
+  },
+  {
+   "n": 10,
+   "texte": "S'il relance le sort avant un long repos, il a de plus en plus de chances de rester sans réponse.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "two or more times before finishing your next long rest, there is a cumulative 25 percent chance for each casting after the first that you get no answer (X47)"
+  },
+  {
+   "n": 11,
+   "texte": "Rien ne lui dit d'avance que le sort restera sans réponse.",
+   "devenir": "non écrite",
+   "regle": "RN-04",
+   "jeu": "The GM makes this roll in secret (comme Augure)"
+  },
+  {
+   "n": 12,
+   "texte": "Une eau profanée peut remplacer l'eau bénite.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or unholy water (on écrit l'usage courant)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut de l'encens et une fiole d'eau bénite ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Incense and a vial of holy … water (la source ne dit pas « which the spell consumes » : pas de « consommé », RC-31 ; un seul cercle pour toute la composante, V24)"
+  },
+  {
+   "n": 17,
+   "texte": "L'encens et l'eau bénite valent ensemble 25 pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ; liste d'équipement du SRD 5.1 : Holy water (flask) = 25 gp, l'encens n'y vaut presque rien (RC-30) ; 25 = 5 × 5"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

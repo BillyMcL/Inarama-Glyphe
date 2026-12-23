@@ -1,0 +1,412 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Apaisement des émotions",
+ "jeu": "5e",
+ "forme": "Indifférence",
+ "noyau": {
+  "verbe": "stabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "psyché",
+      "humanoïde"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "attaque",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "attaque",
+        "sort"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "ami-blesse",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "regard",
+        "blessure"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "ses-amis",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           2
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "suspension",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "suspension"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "emotion",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "hostilité"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "epargnes",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "contre",
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "epargnes-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Calm Emotions. Level 2, enchantment. Casting time: 1 action. Range: 60 feet. Components: V, S. Duration: Up to 1 minute. Concentration: yes. You attempt to suppress strong emotions in a group of people. Each humanoid in a 20-foot-radius sphere centered on a point you choose within range must make a charisma saving throw; a creature can choose to fail this saving throw if it wishes. If a creature fails its saving throw, choose one of the following two effects. You can suppress any effect causing a target to be charmed or frightened. When this spell ends, any suppressed effect resumes, provided that its duration has not expired in the meantime. Alternatively, you can make a target indifferent about creatures of your choice that it is hostile toward. This indifference ends if the target is attacked or harmed by a spell or if it witnesses any of its friends being harmed. When the spell ends, the creature becomes hostile again, unless the GM rules otherwise.",
+ "ressenti": "Aucune matière à prévoir. Tu choisis un point à dix-huit mètres au plus, tu traces le glyphe et tu prononces la formule : en deux secondes, le calme se pose sur une boule de douze mètres de large. Il gagne l'esprit de tous les gens qui s'y trouvent ; les bêtes et les monstres n'en sentent rien. On peut s'y refuser, ou se laisser faire si on le veut bien. Tu désignes ceux que tu veux mettre à l'abri de leur colère, toi, tes compagnons, autant que tu veux : ceux que le sort a pris leur en voulaient, et d'un coup cela leur est égal. Reste concentré ; cela tient une minute au plus. Et ne gâche rien : si l'un d'eux est attaqué, si un sort lui fait du mal ou s'il voit un de ses amis en recevoir, son indifférence tombe aussitôt. Quand le sort finit, leur hostilité revient d'ordinaire comme avant. Le glyphe a une autre forme, l'apaisement, qui suspend les charmes et les peurs.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait taire des émotions fortes dans un groupe de gens.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension"
+   ],
+   "jeu": "You attempt to suppress strong emotions in a group of people (« suspension » : l'émotion se tait, elle n'est pas levée)"
+  },
+  {
+   "n": 2,
+   "texte": "Sont atteints tous les humanoïdes d'une sphère de 6 m de rayon, soit 12 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "Each humanoid in a 20-foot-radius sphere"
+  },
+  {
+   "n": 3,
+   "texte": "La sphère est centrée sur un point au choix du lanceur, à 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point you choose within range ; Range: 60 feet"
+  },
+  {
+   "n": 4,
+   "texte": "C'est par la force de son caractère que chacun s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a charisma saving throw"
+  },
+  {
+   "n": 5,
+   "texte": "Celui qui le veut peut se laisser faire.",
+   "devenir": "non écrite",
+   "regle": "RN-03",
+   "jeu": "a creature can choose to fail this saving throw if it wishes"
+  },
+  {
+   "n": 6,
+   "texte": "Celui qui s'en défend n'est pas apaisé.",
+   "devenir": "écrite",
+   "cercles": [
+    "suspension"
+   ],
+   "jeu": "If a creature fails its saving throw (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort a deux effets, et le lanceur en choisit un : c'est une forme par effet.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "choose one of the following two effects ; Alternatively"
+  },
+  {
+   "n": 8,
+   "texte": "L'être devient indifférent à ceux que le lanceur désigne et à qui il en voulait, autant qu'il y en a.",
+   "devenir": "écrite",
+   "cercles": [
+    "suspension",
+    "emotion",
+    "epargnes",
+    "epargnes-nombre"
+   ],
+   "jeu": "you can make a target indifferent about creatures of your choice that it is hostile toward (son hostilité contre eux est suspendue ; « of your choice », sans nombre : Quantité plein)"
+  },
+  {
+   "n": 9,
+   "texte": "Cette indifférence cesse si on l'attaque ou si un sort lui fait du mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "attaque",
+    "duree"
+   ],
+   "jeu": "This indifference ends if the target is attacked or harmed by a spell (deux conditions, RE-04, RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Elle cesse aussi s'il voit un de ses amis recevoir du mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "ami-blesse",
+    "ses-amis"
+   ],
+   "jeu": "or if it witnesses any of its friends being harmed (une condition : voir la blessure d'un ami)"
+  },
+  {
+   "n": 11,
+   "texte": "Quand le sort finit, l'être redevient hostile.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "When the spell ends, the creature becomes hostile again"
+  },
+  {
+   "n": 12,
+   "texte": "Il arrive pourtant que son hostilité ne revienne pas.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "unless the GM rules otherwise"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

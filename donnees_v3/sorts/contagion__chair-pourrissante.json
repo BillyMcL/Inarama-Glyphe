@@ -1,0 +1,315 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Contagion",
+ "jeu": "5e",
+ "forme": "Chair pourrissante",
+ "noyau": {
+  "verbe": "corrompre"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "faiblesse",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse",
+      "maladie",
+      "pourriture"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "faiblesse-prestance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "prestance"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vulnerabilite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "maladie",
+      "vulnérabilité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Contagion. Level 5, necromancy. Casting time: 1 action. Range: Touch. Components: V, S. Duration: 7 days. Concentration: no. Your touch inflicts disease. Make a melee spell attack against a creature within your reach. On a hit, you afflict the creature with a disease of your choice from any of the ones described below. At the end of each of the target's turns, it must make a constitution saving throw. After failing three of these saving throws, the disease's effects last for the duration, and the creature stops making these saves. After succeeding on three of these saving throws, the creature recovers from the disease, and the spell ends. Since this spell induces a natural disease in its target, any effect that removes a disease or otherwise ameliorates a disease's effects apply to it. ***Blinding Sickness.*** Pain grips the creature's mind, and its eyes turn milky white. The creature has disadvantage on wisdom checks and wisdom saving throws and is blinded. ***Filth Fever.*** A raging fever sweeps through the creature's body. The creature has disadvantage on strength checks, strength saving throws, and attack rolls that use Strength. ***Flesh Rot.*** The creature's flesh decays. The creature has disadvantage on Charisma checks and vulnerability to all damage. ***Mindfire.*** The creature's mind becomes feverish. The creature has disadvantage on intelligence checks and intelligence saving throws, and the creature behaves as if under the effects of the confusion spell during combat. ***Seizure.*** The creature is overcome with shaking. The creature has disadvantage on dexterity checks, dexterity saving throws, and attack rolls that use Dexterity. ***Slimy Doom.*** The creature begins to bleed uncontrollably. The creature has disadvantage on constitution checks and constitution saving throws. In addition, whenever the creature takes damage, it is stunned until the end of its next turn.",
+ "ressenti": "Aucune matière à prévoir, mais il te faut approcher : en deux secondes, tu traces le glyphe, tu prononces la formule et tu tends la main vers l'être que tu veux rendre malade. S'il esquive ta main, il ne lui arrive rien. Si tu le touches, le mal est aussitôt en lui. Sa chair se met à pourrir ; dans cet état, il a plus de mal à convaincre, à plaire ou à en imposer. Surtout, son corps ne tient plus : le fer, le feu, le froid, tout ce qui le blesse le blesse deux fois plus. Son corps lutte dans la demi-minute qui suit : s'il l'emporte, l'être guérit et le sort finit là. Sinon, le mal s'installe pour sept jours, sans que tu aies à t'en occuper. C'est une maladie comme les autres : ce qui guérit ou soulage une maladie agit aussi sur elle. Le même sort s'écrit aussi pour le mal aveuglant, la fièvre des ordures, le feu de l'esprit, les crises et la mort visqueuse : ce sont cinq autres glyphes, et tu choisis avant de lancer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être et lui donne une maladie.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "faiblesse"
+   ],
+   "jeu": "Your touch inflicts disease ; a creature within your reach ; you afflict the creature with a disease (« maladie » dit la nature du mal et accompagne chaque effet, M-08)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit une maladie parmi six : c'est une forme par maladie.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "a disease of your choice from any of the ones described below"
+  },
+  {
+   "n": 3,
+   "texte": "Le corps de l'être lutte contre le mal ; s'il l'emporte, l'être guérit et le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "it must make a constitution saving throw ; the creature recovers from the disease, and the spell ends (RE-04)"
+  },
+  {
+   "n": 4,
+   "texte": "Il lutte à chaque instant.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "At the end of each of the target's turns : le rythme de la lutte ne s'écrit pas"
+  },
+  {
+   "n": 5,
+   "texte": "Il faut trois réussites pour guérir ; après trois échecs, l'être ne lutte plus et garde le mal jusqu'au bout.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "After failing three of these saving throws, the disease's effects last for the duration, and the creature stops making these saves. After succeeding on three of these saving throws"
+  },
+  {
+   "n": 6,
+   "texte": "C'est une maladie comme celles de la nature.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse"
+   ],
+   "jeu": "Since this spell induces a natural disease in its target (le mot « maladie »)"
+  },
+  {
+   "n": 7,
+   "texte": "Ce qui guérit ou soulage une maladie agit aussi sur celle-ci.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "any effect that removes a disease or otherwise ameliorates a disease's effects apply to it"
+  },
+  {
+   "n": 8,
+   "texte": "L'être peut esquiver ce contact ; il ne lui arrive alors rien.",
+   "devenir": "écrite",
+   "jeu": "Make a melee spell attack ; On a hit (ni « assuré » ni « imparable », RA-16 ; le jet : NE-05)",
+   "cercles": [
+    "faiblesse",
+    "vulnerabilite"
+   ]
+  },
+  {
+   "n": 9,
+   "texte": "La chair de l'être pourrit.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse"
+   ],
+   "jeu": "The creature's flesh decays (« pourriture », manière de la faiblesse)"
+  },
+  {
+   "n": 10,
+   "texte": "Il réussit moins bien ce qui demande de la prestance.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse",
+    "faiblesse-prestance"
+   ],
+   "jeu": "disadvantage on Charisma checks (Charisme : « prestance », C-21 ; les épreuves seules, comme Splendeur de l'aigle)"
+  },
+  {
+   "n": 11,
+   "texte": "Tout ce qui le blesse le blesse deux fois plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "vulnerabilite"
+   ],
+   "jeu": "and vulnerability to all damage (sans symbole : toutes les blessures ; « maladie » passe devant, pour ne pas se lire « vulnérable à la maladie »)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort dure 7 jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 7 days"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

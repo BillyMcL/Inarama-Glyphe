@@ -1,0 +1,335 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Charme-personne",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "hostilité"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "humanoïde"
+     ],
+     "au_lancement": [
+      "vue",
+      "humanoïde"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "charme",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "charme",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     },
+     "mots": [
+      "charme"
+     ]
+    },
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-resistance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vigueur-combat",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "combat"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Charm Person. Level 1, enchantment. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: 1 hour. Concentration: no. You attempt to charm a humanoid you can see within range. It must make a wisdom saving throw, and does so with advantage if you or your companions are fighting it. If it fails the saving throw, it is charmed by you until the spell ends or until you or your companions do anything harmful to it. The charmed creature regards you as a friendly acquaintance. When the spell ends, the creature knows it was charmed by you. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st. The creatures must be within 30 feet of each other when you target them.",
+ "ressenti": "Aucune matière à prévoir. Choisis un humanoïde que tu vois, à neuf mètres au plus. En deux secondes, tu traces le glyphe et tu prononces la formule. Le sort lui prend l'esprit, et il te regarde désormais comme une connaissance amicale. Il peut résister, et alors rien ne change pour lui. Il résiste d'ailleurs mieux si toi ou tes compagnons êtes en train de le combattre : lance donc ce sort avant la bagarre, pas pendant. Le charme tient une heure, sans que tu aies à t'en occuper. Mais si toi ou l'un de tes compagnons lui faites du mal, de quelque façon que ce soit, il se rompt aussitôt. Et prends garde à la suite : quand le sort finit, il sait que tu l'as charmé.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un humanoïde qu'il voit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "condition"
+   ],
+   "jeu": "You attempt to charm a humanoid you can see (« humanoïde » et « vue » : deux conditions, M2, CD-39)"
+  },
+  {
+   "n": 2,
+   "texte": "L'humanoïde est à 9 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort prend son esprit et le charme.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "charme"
+   ],
+   "jeu": "You attempt to charm … ; it is charmed by you until the spell ends"
+  },
+  {
+   "n": 4,
+   "texte": "L'être charmé voit dans le lanceur une connaissance amicale.",
+   "devenir": "écrite",
+   "cercles": [
+    "charme"
+   ],
+   "jeu": "The charmed creature regards you as a friendly acquaintance (E13 : 4, en attente du barème)"
+  },
+  {
+   "n": 5,
+   "texte": "L'être visé peut y résister ; il ne lui arrive alors rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "charme"
+   ],
+   "jeu": "It must make a … saving throw ; If it fails the saving throw (aucun angle : on y échappe tout à fait, EV-07)"
+  },
+  {
+   "n": 6,
+   "texte": "C'est par la force de son esprit que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "wisdom saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "Si le lanceur ou ses compagnons sont en train de le combattre, il résiste mieux.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-resistance",
+    "vigueur-combat"
+   ],
+   "jeu": "and does so with advantage if you or your companions are fighting it (E52 : 2, en attente du barème)"
+  },
+  {
+   "n": 8,
+   "texte": "Si le lanceur ou ses compagnons lui font du mal, de quelque façon que ce soit, le charme cesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "or until you or your companions do anything harmful to it (E79, RE-04)"
+  },
+  {
+   "n": 9,
+   "texte": "Quand le sort finit, l'être sait que le lanceur l'a charmé.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "When the spell ends, the creature knows it was charmed by you (X4 : son esprit lui revient, et sa mémoire est intacte)"
+  },
+  {
+   "n": 10,
+   "texte": "Lancé plus fort, il ne prend que des êtres à 9 m au plus les uns des autres.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "The creatures must be within 30 feet of each other when you target them (M33)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 15,
+   "texte": "Lancé plus fort, le sort charme un ou plusieurs êtres de plus.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st. The creatures must be within 30 feet of each other when you ta"
+  }
+ ]
+}

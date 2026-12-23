@@ -1,0 +1,256 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Cécité/surdité",
+ "jeu": "5e",
+ "forme": "Surdité",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "surdite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "surdité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Blindness/Deafness. Level 2, necromancy. Casting time: 1 action. Range: 30 feet. Components: V. Duration: 1 minute. Concentration: no. You can blind or deafen a foe. Choose one creature that you can see within range to make a constitution saving throw. If it fails, the target is either blinded or deafened (your choice) for the duration. At the end of each of its turns, the target can make a constitution saving throw. On a success, the spell ends. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd.",
+ "ressenti": "Aucune matière à prévoir : ta voix suffit. Tu choisis un adversaire que tu vois, à neuf mètres au plus, et tu prononces la formule ; cela te prend deux secondes. Son corps peut résister, et alors il ne lui arrive rien. S'il cède, l'ouïe le quitte : il n'entend plus rien du tout, pendant une minute. Tu n'as rien à tenir, le mal reste seul sur lui. Son corps lutte pourtant sans cesse, et s'il prend le dessus, le sort s'arrête là et l'ouïe lui revient. Sinon, elle lui revient au bout de la minute. Le sort a une autre forme, Cécité, qui lui prend la vue au lieu de l'ouïe ; tu choisis avant de parler.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur s'en prend à un seul être, un adversaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a foe ; Choose one creature"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur doit voir cet être quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (« vue », au lancement seulement, RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est à neuf mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet = 9 m"
+  },
+  {
+   "n": 4,
+   "texte": "Une fois atteint, il peut encore lutter contre le mal ; s'il en vient à bout, le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "the target can make a constitution saving throw. On a success, the spell ends (« tantque · sans · sursaut », sur la Durée : RE-04, E75)"
+  },
+  {
+   "n": 5,
+   "texte": "Il recommence cette lutte toutes les six secondes.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "At the end of each of its turns (le rythme de la lutte)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur choisit, avant de lancer, de rendre l'être aveugle ou sourd : c'est une forme pour chacun.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "either blinded or deafened (your choice)"
+  },
+  {
+   "n": 7,
+   "texte": "L'être est sourd tant que le sort dure ; il n'entend plus rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "surdite",
+    "duree"
+   ],
+   "jeu": "You can ... deafen a foe ; the target is ... deafened ... for the duration (E6 ; pas de satellite Durée, D-20 ; « your choice », avant de lancer : une forme, RS-16)"
+  },
+  {
+   "n": 8,
+   "texte": "Il peut résister au sort ; il ne lui arrive alors rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "surdite"
+   ],
+   "jeu": "to make a constitution saving throw. If it fails (aucun angle, EV-07)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 12,
+   "texte": "Lancé plus fort, le sort rend sourds d'autres êtres.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd."
+  }
+ ]
+}

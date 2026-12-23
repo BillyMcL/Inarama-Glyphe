@@ -1,0 +1,531 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Télékinésie",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "deplacement",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "déplacement"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "deplacement-pas",
+           "critere": "localisation",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "entrave",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 9
+         },
+         "mots": [
+          "entrave",
+          "lévitation"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "entrave-duree",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3,
+             3
+            ],
+            "operation": "somme"
+           },
+           "unite": "secondes"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chose",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "déplacement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "chose-objet",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "objet"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "chose-pas",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9
+        ],
+        "operation": "somme"
+       },
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "chose-poids",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         5,
+         5,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mots": [
+        "seuil",
+        "kilo"
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "saisie",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "saisie"
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "saisie-rythme",
+      "critere": "durée",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        1
+       ],
+       "operation": "somme"
+      },
+      "mots": [
+       "chaque"
+      ],
+      "unite": "instants"
+     },
+     {
+      "type": "simple",
+      "id": "saisie-seule",
+      "critere": "quantité",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        1
+       ],
+       "operation": "somme"
+      },
+      "angles": [
+       {
+        "mot": "plafond",
+        "porte": "forme"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "etre",
+   "vers": "saisie",
+   "mot": "choix"
+  },
+  {
+   "de": "chose",
+   "vers": "saisie",
+   "mot": "choix"
+  }
+ ],
+ "source": "Telekinesis. Level 5, transmutation. Casting time: 1 action. Range: 60 feet. Components: V, S. Duration: Up to 10 minutes. Concentration: yes. You gain the ability to move or manipulate creatures or objects by thought. When you cast the spell, and as your action each round for the duration, you can exert your will on one creature or object that you can see within range, causing the appropriate effect below. You can affect the same target round after round, or choose a new one at any time. If you switch targets, the prior target is no longer affected by the spell. ***Creature.*** You can try to move a Huge or smaller creature. Make an ability check with your spellcasting ability contested by the creature's Strength check. If you win the contest, you move the creature up to 30 feet in any direction, including upward but not beyond the range of this spell. Until the end of your next turn, the creature is restrained in your telekinetic grip. A creature lifted upward is suspended in mid-air. On subsequent rounds, you can use your action to attempt to maintain your telekinetic grip on the creature by repeating the contest. ***Object.*** You can try to move an object that weighs up to 1,000 pounds. If the object isn't being worn or carried, you automatically move it up to 30 feet in any direction, but not beyond the range of this spell. If the object is worn or carried by a creature, you must make an ability check with your spellcasting ability contested by that creature's Strength check. If you succeed, you pull the object away from that creature and can move it up to 30 feet in any direction but not beyond the range of this spell. You can exert fine control on objects with your telekinetic grip, such as manipulating a simple tool, opening a door or a container, stowing or retrieving an item from an open container, or pouring the contents from a vial.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule, les yeux sur un être ou un objet, à dix-huit mètres au plus. Ta pensée se referme dessus comme une main. Si c'est un être, il lutte de toute sa force contre ta prise ; s'il est le plus faible, tu le déplaces de neuf mètres au plus, où tu veux, même vers le haut. Il reste ensuite entravé six secondes, et suspendu en l'air si tu l'as soulevé. Un être vraiment colossal est trop grand pour toi. Si c'est un objet, tu peux aller jusqu'à quatre cent cinquante kilos. Celui que personne ne tient vient tout seul, de neuf mètres au plus. Celui que quelqu'un porte, il faut l'arracher à son porteur, qui le retient tant qu'il peut. Ta prise est fine : tu manies un outil simple, tu ouvres une porte ou un coffre, tu y ranges une chose ou tu l'en sors, tu vides une fiole. Tant que tu restes concentré, dix minutes au plus, tu recommences d'instant en instant : tu gardes ta prise sur le même être, qui lutte à nouveau, tu déplaces encore le même objet, ou tu passes à un autre être ou à un autre objet, pourvu que tu le voies. Tu n'en tiens qu'un à la fois : dès que tu changes, le premier est libre. Rien ne peut être emmené au-delà des dix-huit mètres.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Par la pensée, le lanceur saisit un être ou un objet, et le déplace.",
+   "devenir": "écrite",
+   "cercles": [
+    "saisie",
+    "cible",
+    "etre",
+    "chose",
+    "chose-objet"
+   ],
+   "jeu": "You gain the ability to move or manipulate creatures or objects by thought ; N28, RS-17"
+  },
+  {
+   "n": 2,
+   "texte": "Il le fait en lançant le sort, puis de nouveau à chaque instant s'il le veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "saisie",
+    "saisie-rythme"
+   ],
+   "jeu": "When you cast the spell, and as your action each round for the duration ; un tour = un instant ; X125"
+  },
+  {
+   "n": 3,
+   "texte": "Il faut voir l'être ou l'objet que l'on saisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "one creature or object that you can see ; RC-25"
+  },
+  {
+   "n": 4,
+   "texte": "L'être ou l'objet est à dix-huit mètres au plus, et rien ne l'emmène plus loin.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; but not beyond the range of this spell : 60 feet = 18 m"
+  },
+  {
+   "n": 5,
+   "texte": "À chaque fois, le lanceur choisit : un être ou un objet, le même ou un autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "saisie",
+    "etre",
+    "chose"
+   ],
+   "jeu": "You can affect the same target round after round, or choose a new one at any time ; RE-07, deux liens « choix »"
+  },
+  {
+   "n": 6,
+   "texte": "Il n'en tient qu'un seul à la fois : s'il en saisit un autre, il lâche le premier.",
+   "devenir": "écrite",
+   "cercles": [
+    "saisie",
+    "saisie-seule"
+   ],
+   "jeu": "one creature or object ; If you switch targets, the prior target is no longer affected by the spell ; X120, RA-14"
+  },
+  {
+   "n": 7,
+   "texte": "L'être est déplacé de neuf mètres au plus, dans n'importe quelle direction, même vers le haut.",
+   "devenir": "écrite",
+   "cercles": [
+    "etre",
+    "deplacement",
+    "deplacement-pas"
+   ],
+   "jeu": "you move the creature up to 30 feet in any direction, including upward ; 30 feet = 9 m ; M88"
+  },
+  {
+   "n": 8,
+   "texte": "Il est ensuite entravé par cette prise pendant six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "etre",
+    "entrave",
+    "entrave-duree"
+   ],
+   "jeu": "Until the end of your next turn, the creature is restrained in your telekinetic grip ; E27, E84, D-19"
+  },
+  {
+   "n": 9,
+   "texte": "S'il a été soulevé, il reste suspendu en l'air.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave"
+   ],
+   "jeu": "A creature lifted upward is suspended in mid-air ; « lévitation » en manière de l'entrave, N28"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur peut prolonger sa prise sur le même être, d'instant en instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "saisie",
+    "saisie-rythme"
+   ],
+   "jeu": "On subsequent rounds, you can use your action to attempt to maintain your telekinetic grip on the creature by repeating the contest"
+  },
+  {
+   "n": 11,
+   "texte": "À chaque nouvelle prise, l'être peut résister ; alors il n'est ni déplacé ni entravé.",
+   "devenir": "écrite",
+   "jeu": "contested by the creature's Strength check ; by repeating the contest (aucun angle, RA-16, I-39)",
+   "cercles": [
+    "etre",
+    "deplacement",
+    "entrave"
+   ]
+  },
+  {
+   "n": 12,
+   "texte": "Un être vraiment colossal est trop grand pour cette prise.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a Huge or smaller creature ; M43, C-12"
+  },
+  {
+   "n": 13,
+   "texte": "L'objet pèse quatre cent cinquante kilos au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "chose",
+    "chose-poids"
+   ],
+   "jeu": "an object that weighs up to 1,000 pounds ; M45, S-44"
+  },
+  {
+   "n": 14,
+   "texte": "L'objet est déplacé de neuf mètres au plus, dans n'importe quelle direction.",
+   "devenir": "écrite",
+   "cercles": [
+    "chose",
+    "chose-objet",
+    "chose-pas"
+   ],
+   "jeu": "you automatically move it up to 30 feet in any direction ; 30 feet = 9 m ; M88"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur peut aussi arracher un objet à celui qui le porte, puis le déplacer de même.",
+   "devenir": "écrite",
+   "cercles": [
+    "chose",
+    "chose-objet",
+    "chose-pas"
+   ],
+   "jeu": "you pull the object away from that creature and can move it up to 30 feet in any direction"
+  },
+  {
+   "n": 16,
+   "texte": "Un objet que personne ne porte vient sans résister.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If the object isn't being worn or carried, you automatically move it ; E92"
+  },
+  {
+   "n": 17,
+   "texte": "Celui qui porte l'objet peut le retenir ; alors l'objet ne bouge pas.",
+   "devenir": "écrite",
+   "jeu": "contested by that creature's Strength check (aucun angle, RA-16)",
+   "cercles": [
+    "chose"
+   ]
+  },
+  {
+   "n": 18,
+   "texte": "C'est de toute sa force que l'on résiste à cette prise.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "Strength check"
+  },
+  {
+   "n": 19,
+   "texte": "La prise est assez fine pour manier un outil simple, ouvrir une porte ou un récipient, ranger ou sortir une chose, vider une fiole.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "You can exert fine control on objects with your telekinetic grip ; N28"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

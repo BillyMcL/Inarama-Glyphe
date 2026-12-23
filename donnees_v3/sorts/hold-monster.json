@@ -1,0 +1,308 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Immobilisation de monstre",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "ancrer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue",
+      "sans",
+      "mortvivant"
+     ],
+     "au_lancement": [
+      "vue",
+      "sans",
+      "mortvivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "fer"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "paralysie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "paralysie"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Hold Monster. Level 5, enchantment. Casting time: 1 action. Range: 90 feet. Components: V, S, M (A small piece of iron.). Duration: Up to 1 minute. Concentration: yes. Choose a creature you can see and reach. The target must make a saving throw of Wisdom or be paralyzed for the duration of the spell. This spell has no effect against the undead. At the end of each round, the target can make a new saving throw of Wisdom. If successful, the spell ends for the creature. At higher levels: When you cast this spell using a level 6 or higher location, you can target an additional creature for each level of location beyond the fifth. The creatures must be within 30 feet o f each other when you target them.",
+ "ressenti": "Il te faut un petit morceau de fer ; il ne vaut presque rien, et le sort ne le détruit pas. Tu choisis un être que tu vois, à vingt-sept mètres au plus : une personne, une bête, un monstre, tout sauf un mort-vivant, sur qui le sort ne prend pas. En deux secondes, tu traces le glyphe et tu prononces la formule. Sa volonté peut te résister, et alors il ne se passe rien. Si elle cède, son corps se fige d'un coup, si gros et si fort qu'il soit : il ne peut plus faire un geste. Tu le tiens ainsi une minute au plus, tant que tu restes concentré. Lui, de son côté, lutte sans cesse pour se reprendre, et s'il y arrive, le sort finit pour lui. Quand la minute est passée, ou si ta concentration se rompt, il retrouve tous ses mouvements.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un être, un adversaire, de n'importe quelle sorte ou presque.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Choose a creature"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur doit voir cet être quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "you can see (« vue », au lancement seulement, RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est à sa portée, à vingt-sept mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "and reach ; Range: 90 feet = 27 m"
+  },
+  {
+   "n": 4,
+   "texte": "Il est paralysé, tout entier, tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "paralysie",
+    "duree"
+   ],
+   "jeu": "or be paralyzed for the duration of the spell (E28, DG-35 ; pas de satellite Durée, D-20)"
+  },
+  {
+   "n": 5,
+   "texte": "Il peut résister au sort ; il ne lui arrive alors rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "paralysie"
+   ],
+   "jeu": "The target must make a saving throw of Wisdom (aucun angle, EV-07 ; pas de « psyché », N2)"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort ne prend pas sur un mort-vivant.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "This spell has no effect against the undead (« sans · mortvivant », CD-39, M10)"
+  },
+  {
+   "n": 7,
+   "texte": "Une fois pris, il peut encore lutter pour s'arracher au sort ; s'il y parvient, le sort finit pour lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "the target can make a new saving throw of Wisdom. If successful, the spell ends for the creature (« tantque · sans · sursaut », sur la Durée : RE-04, E75)"
+  },
+  {
+   "n": 8,
+   "texte": "Il recommence cette lutte toutes les six secondes.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "At the end of each round (le rythme de la lutte)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Il faut un petit morceau de fer ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small piece of iron"
+  },
+  {
+   "n": 13,
+   "texte": "Ce morceau de fer ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 15,
+   "texte": "Lancé plus fort, le sort paralyse d'autres êtres, proches les uns des autres.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "you can target an additional creature for each level of location beyond the fifth. The creatures must be within 30 feet of each other when you target them (RN-09, M33)"
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Quête",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "écoute",
+      "compréhension"
+     ],
+     "au_lancement": [
+      "vue",
+      "écoute",
+      "compréhension"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "ordre",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "injonction"
+     ]
+    },
+    {
+     "id": "chatiment",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4
+      ],
+      "operation": "produit"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "revolte",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "révolte"
+       ],
+       "approches": [
+        {
+         "mots": [
+          "révolte"
+         ],
+         "exact": "désobéir"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "jours"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Geas. Level 5, enchantment. Casting time: 1 minute. Range: 60 feet. Components: V. Duration: 30 days. Concentration: no. You place a magical command on a creature that you can see within range, forcing it to carry out some service or refrain from some action or course of activity as you decide. If the creature can understand you, it must succeed on a wisdom saving throw or become charmed by you for the duration. While the creature is charmed by you, it takes 5d10 psychic damage each time it acts in a manner directly counter to your instructions, but no more than once each day. A creature that can't understand you is unaffected by the spell. You can issue any command you choose, short of an activity that would result in certain death. Should you issue a suicidal command, the spell ends. You can end the spell early by using an action to dismiss it. A remove curse, greater restoration, or wish spell also ends it. At higher levels: When you cast this spell using a spell slot of 7th or 8th level, the duration is 1 year. When you cast this spell using a spell slot of 9th level, the spell lasts until it is ended by one of the spells mentioned above.",
+ "ressenti": "Aucune matière à prévoir : tout passe par ta voix. Pendant une minute, tu parles à un être que tu vois, à dix-huit mètres au plus, qui t'entend et qui te comprend ; s'il ne te comprend pas, le sort ne lui fait rien. Tu lui donnes un ordre : te rendre un service, ou renoncer à un acte ou à une conduite. S'il ne te résiste pas, l'ordre s'installe dans son esprit et y pèse pendant trente jours. Il peut encore te désobéir, mais il le paie : dès qu'il agit directement contre ton ordre, une douleur violente lui blesse l'esprit, une fois par jour au plus. Tu peux lui commander ce que tu veux, sauf d'aller à une mort certaine : si tu lui ordonnes de se tuer, le sort s'arrête aussitôt. Tu peux aussi le libérer avant l'heure ; un sort qui lève les malédictions, une restauration supérieure ou un souhait le délivrent de même. S'il te résiste dès le début, il ne lui arrive rien.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur impose un ordre à l'esprit d'un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "ordre"
+   ],
+   "jeu": "You place a magical command on a creature ; H11, DG-51 : un ordre quelconque, sauf se tuer, 7"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur doit voir cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est à dix-huit mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 60 feet = 18 mètres"
+  },
+  {
+   "n": 4,
+   "texte": "L'être est forcé de rendre un service, ou de s'abstenir d'un acte ou d'une conduite.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre"
+   ],
+   "jeu": "forcing it to carry out some service or refrain from some action or course of activity"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur choisit l'ordre qu'il veut.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "as you decide ; You can issue any command you choose"
+  },
+  {
+   "n": 6,
+   "texte": "L'être doit entendre le lanceur et le comprendre ; sinon, le sort ne lui fait rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "If the creature can understand you ; A creature that can't understand you is unaffected by the spell ; X17 : deux conditions"
+  },
+  {
+   "n": 7,
+   "texte": "Il peut résister à l'ordre.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre"
+   ],
+   "jeu": "it must succeed on a wisdom saving throw ; aucun angle"
+  },
+  {
+   "n": 8,
+   "texte": "S'il ne résiste pas, l'ordre pèse sur lui pendant trente jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre",
+    "duree"
+   ],
+   "jeu": "or become charmed by you for the duration ; E14 : « charmed » n'est que l'étiquette de l'ordre"
+  },
+  {
+   "n": 9,
+   "texte": "Quand il agit directement contre l'ordre, son esprit est blessé.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "chatiment",
+    "revolte"
+   ],
+   "jeu": "it takes 5d10 psychic damage each time it acts in a manner directly counter to your instructions ; 5d10 : 28"
+  },
+  {
+   "n": 10,
+   "texte": "Cette blessure ne le frappe qu'une fois par jour au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "rythme"
+   ],
+   "jeu": "but no more than once each day"
+  },
+  {
+   "n": 11,
+   "texte": "On ne peut pas lui ordonner d'aller à une mort certaine : un ordre de se tuer met fin au sort.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "short of an activity that would result in certain death. Should you issue a suicidal command, the spell ends ; le degré le dit"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur peut renoncer au sort quand il le veut.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "You can end the spell early by using an action to dismiss it."
+  },
+  {
+   "n": 13,
+   "texte": "Un sort qui lève les malédictions, une restauration supérieure ou un souhait y met fin.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "A remove curse, greater restoration, or wish spell also ends it."
+  },
+  {
+   "n": 14,
+   "texte": "Le sort dure 30 jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 30 days"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 17,
+   "texte": "Lancé plus fort, le sort dure un an, ou jusqu'à ce qu'un autre sort le lève.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 7th or 8th level, the duration is 1 year. When you cast this spell using a spell slot of 9th level, the spell lasts until it is ended by one of the spell"
+  }
+ ]
+}

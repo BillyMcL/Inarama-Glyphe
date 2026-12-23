@@ -1,0 +1,360 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Enchevêtrement",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "entrave",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "entrave"
+     ],
+     "symboles": [
+      {
+       "element": "Plante",
+       "maniere": "liane"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "degage",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "herbe",
+      "liane"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Entangle. Level 1, conjuration. Casting time: 1 action. Range: 90 feet. Components: V, S. Duration: Up to 1 minute. Concentration: yes. Grasping weeds and vines sprout from the ground in a 20-foot square starting form a point within range. For the duration, these plants turn the ground in the area into difficult terrain. A creature in the area when you cast the spell must succeed on a strength saving throw or be restrained by the entangling plants until the spell ends. A creature restrained by the plants can use its action to make a Strength check against your spell save DC. On a success, it frees itself. When the spell ends, the conjured plants wilt away.",
+ "ressenti": "Aucune matière à prévoir, et deux secondes te suffisent : tu traces le glyphe, tu prononces la formule et tu choisis un point, à vingt-sept mètres au plus. Des herbes et des lianes sortent du sol et le couvrent, dans un carré de six mètres de côté. Tous ceux qui s'y trouvent à ce moment-là, les tiens comme les autres, sont agrippés. Celui qui a assez de force leur échappe ; les autres restent tenus sur place. Ils peuvent encore lutter de toutes leurs forces : celui qui s'arrache est libre, et les plantes ne le reprennent pas. Celui qui entre plus tard dans le carré n'est pas agrippé, mais on n'y avance qu'à la moitié de son allure, et personne n'y échappe. Cela dure une minute au plus, tant que tu restes concentré. Quand le sort finit, les plantes se fanent et lâchent ceux qu'elles tenaient encore.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un point, à vingt-sept mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "starting from a point within range ; Range: 90 feet = 27 m"
+  },
+  {
+   "n": 2,
+   "texte": "Des herbes et des lianes sortent du sol, dans un carré de six mètres de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur",
+    "cosmetique"
+   ],
+   "jeu": "Grasping weeds and vines sprout from the ground in a 20-foot square (6 m de côté ; un carré au sol : cube)"
+  },
+  {
+   "n": 3,
+   "texte": "Tant que le sort dure, on n'y avance qu'à la moitié de son allure, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur",
+    "duree"
+   ],
+   "jeu": "For the duration, these plants turn the ground in the area into difficult terrain (la moitié : 5, RD-15 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 4,
+   "texte": "Au moment où le sort est lancé, les plantes agrippent tous ceux qui se trouvent dans le carré et les tiennent sur place.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "entrave"
+   ],
+   "jeu": "Grasping ; A creature in the area when you cast the spell must … or be restrained by the entangling plants (entrave 9, RD-07 ; aucun rythme : pris au lancement seulement, D-28)"
+  },
+  {
+   "n": 5,
+   "texte": "Celui qui a assez de force leur échappe.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave"
+   ],
+   "jeu": "must succeed on a Strength saving throw (l'Impact ne porte pas « imparable » : NE-05)"
+  },
+  {
+   "n": 6,
+   "texte": "Celui qui entre plus tard dans le carré n'est pas agrippé.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "in the area when you cast the spell (aucun « chaque · instants » sur l'entrave)"
+  },
+  {
+   "n": 7,
+   "texte": "Les plantes tiennent leurs prises jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave",
+    "duree"
+   ],
+   "jeu": "until the spell ends (l'état dure autant que le sort : D-20)"
+  },
+  {
+   "n": 8,
+   "texte": "Celui qui est tenu peut s'arracher aux plantes ; il est alors libre.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave",
+    "degage"
+   ],
+   "jeu": "On a success, it frees itself (lui seul est libre, le sort continue : la fin est sur l'entrave, RE-04)"
+  },
+  {
+   "n": 9,
+   "texte": "Pour s'arracher, il doit y mettre toute sa force, et ne rien faire d'autre pendant ce temps.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "can use its action to make a Strength check against your spell save DC (le geste de la lutte ne s'écrit pas)"
+  },
+  {
+   "n": 10,
+   "texte": "Quand le sort finit, les plantes se fanent.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "When the spell ends, the conjured plants wilt away"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

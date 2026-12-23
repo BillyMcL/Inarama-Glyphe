@@ -1,0 +1,324 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Détection du mal et du bien",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "direction",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "savoir",
+      "direction"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "direction-etres",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         9
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "presence",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 2
+     },
+     "mots": [
+      "savoir",
+      "présence"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "presence-lieux",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "lieu",
+        "objet"
+       ],
+       "symboles": [
+        {
+         "face": "lumineux"
+        },
+        {
+         "face": "ténébreux"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "sens",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "sens"
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "sens-portee",
+      "critere": "ampleur",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        9
+       ],
+       "operation": "somme"
+      },
+      "mesure": "distance",
+      "unite": "mètres"
+     },
+     {
+      "type": "simple",
+      "id": "sens-obstacle",
+      "critere": "condition",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        4
+       ],
+       "operation": "somme"
+      },
+      "mots": [
+       "sans",
+       "pierre",
+       "métal",
+       "bois",
+       "terre"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Detect Evil and Good. Level 1, divination. Casting time: 1 action. Range: Self. Components: V, S. Duration: Up to 10 minutes. Concentration: yes. For the duration, you know if there is an aberration, celestial, elemental, fey, fiend, or undead within 30 feet of you, as well as where the creature is located. Similarly, you know if there is a place or object within 30 feet of you that has been magically consecrated or desecrated. The spell can penetrate most barriers, but it is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt.",
+ "ressenti": "Tu n'as aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule, et un sens de plus s'ouvre en toi, jusqu'à neuf mètres tout autour. S'il s'y trouve une aberration, un céleste, un élémentaire, une fée, un fiélon ou un mort-vivant, tu le sais, et tu sais où il est, même si tu ne le vois pas. Tu sais de même s'il y a là un lieu ou un objet que la magie a consacré ou profané ; mais cette fois tu apprends seulement qu'il est proche, sans savoir où. La plupart des obstacles ne gênent pas ce sens. Il faut trente centimètres de pierre, deux centimètres et demi de métal commun, une simple feuille de plomb, ou un mètre de bois ou de terre pour l'arrêter : ne te crois donc pas seul parce que tu ne sens rien derrière un gros mur. Le sens t'accompagne quand tu marches. Il dure dix minutes au plus, tant que tu restes concentré ; quand le sort finit, il se referme.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Pendant toute la durée du sort, le lanceur reçoit un sens de plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "sens",
+    "duree"
+   ],
+   "jeu": "Range: Self ; For the duration, you know ; V1, V6"
+  },
+  {
+   "n": 2,
+   "texte": "Ce sens part de lui et porte jusqu'à neuf mètres.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "sens-portee"
+   ],
+   "jeu": "within 30 feet of you : 30 feet = 9 m ; une portée, pas un diamètre (V3)"
+  },
+  {
+   "n": 3,
+   "texte": "Il sait s'il s'y trouve une aberration, un céleste, un élémentaire, une fée, un fiélon ou un mort-vivant.",
+   "devenir": "écrite",
+   "cercles": [
+    "direction",
+    "direction-etres"
+   ],
+   "jeu": "you know if there is an aberration, celestial, elemental, fey, fiend, or undead ; toute la liste : Cible 9 nue (M8, C-10) ; la direction dit aussi la présence (V5)"
+  },
+  {
+   "n": 4,
+   "texte": "Il sait aussi où est cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "direction"
+   ],
+   "jeu": "as well as where the creature is located ; M104"
+  },
+  {
+   "n": 5,
+   "texte": "De même, il sait s'il s'y trouve un lieu ou un objet que la magie a consacré ou profané.",
+   "devenir": "écrite",
+   "cercles": [
+    "presence",
+    "presence-lieux"
+   ],
+   "jeu": "Similarly, you know if there is a place or object within 30 feet of you that has been magically consecrated or desecrated ; V10 : la lumière et les ténèbres ; la source ne dit pas où : présence 2"
+  },
+  {
+   "n": 6,
+   "texte": "Ce sens traverse la plupart des obstacles, mais la pierre, le métal, le bois et la terre l'arrêtent quand ils sont assez épais.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens",
+    "sens-obstacle"
+   ],
+   "jeu": "The spell can penetrate most barriers, but it is blocked by stone, common metal, lead, wood or dirt ; M105 : le plomb est un métal"
+  },
+  {
+   "n": 7,
+   "texte": "Il faut trente centimètres de pierre, deux centimètres et demi de métal commun, une mince feuille de plomb, ou un mètre de bois ou de terre pour l'arrêter.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt ; les épaisseurs (M105)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

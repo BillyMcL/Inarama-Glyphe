@@ -1,0 +1,600 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Nuage puant",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "brise",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "vent"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "brise-force",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 2
+         },
+         "mots": [
+          "climat"
+         ],
+         "symboles": [
+          {
+           "element": "air",
+           "maniere": "vent"
+          }
+         ]
+        },
+        {
+         "type": "simple",
+         "id": "brise-delai",
+         "critere": "durée",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           4
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "délai"
+         ],
+         "unite": "instants"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "ventfort",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "vent"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "ventfort-force",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 4
+         },
+         "mots": [
+          "climat"
+         ],
+         "symboles": [
+          {
+           "element": "air",
+           "maniere": "vent"
+          }
+         ]
+        },
+        {
+         "type": "simple",
+         "id": "ventfort-delai",
+         "critere": "durée",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "délai"
+         ],
+         "unite": "instants"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "nourriture",
+      "pourriture",
+      "plante"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "nourriture",
+        "pourriture"
+       ],
+       "exact": "œuf pourri"
+      },
+      {
+       "mots": [
+        "plante"
+       ],
+       "exact": "chou puant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "nausee",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "nausée"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nausee-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      },
+      {
+       "type": "simple",
+       "id": "nausee-sauf",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "sauf",
+        "immunité",
+        "poison"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "nausee-souffle",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "souffle"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "obscurite",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "obscurité",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     },
+     "mots": [
+      "obscurité"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "gaz",
+      "jaune",
+      "puanteur"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Stinking Cloud. Level 3, conjuration. Casting time: 1 action. Range: 90 feet. Components: V, S, M (A rotten egg or several skunk cabbage leaves.). Duration: Up to 1 minute. Concentration: yes. You create a 20-foot-radius sphere of yellow, nauseating gas centered on a point within range. The cloud spreads around corners, and its area is heavily obscured. The cloud lingers in the air for the duration. Each creature that is completely within the cloud at the start of its turn must make a constitution saving throw against poison. On a failed save, the creature spends its action that turn retching and reeling. Creatures that don't need to breathe or are immune to poison automatically succeed on this saving throw. A moderate wind (at least 10 miles per hour) disperses the cloud after 4 rounds. A strong wind (at least 20 miles per hour) disperses it after 1 round.",
+ "ressenti": "Prends sur toi un œuf pourri, ou quelques feuilles de chou puant : l'un ou l'autre suffit, cela ne vaut presque rien et le sort ne les détruit pas. Tu traces le glyphe, tu prononces la formule, et en deux secondes un gaz jaune et puant se forme autour d'un point que tu choisis, à vingt-sept mètres au plus. Il fait une boule de douze mètres de large et se répand jusque derrière les obstacles. Il est si épais que personne n'y voit plus, tes amis pas plus que les autres. Celui qui s'y trouve tout entier respire cette odeur, et son ventre se retourne : il vomit, il chancelle, et le geste qu'il allait faire est perdu. Un corps solide peut tenir bon, mais c'est à refaire toutes les six secondes, tant qu'on reste dedans. Ceux qui n'ont pas besoin de respirer et ceux que le poison n'atteint pas n'ont pas la nausée, mais ils n'y voient pas mieux. Le nuage reste en l'air une minute au plus, tant que tu restes concentré. Méfie-toi du vent : un vent modéré le disperse en vingt-quatre secondes, un vent fort en six.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un point à 27 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point within range ; Range: 90 feet"
+  },
+  {
+   "n": 2,
+   "texte": "Une boule de gaz de 12 m de large se forme autour de ce point.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "You create a 20-foot-radius sphere of … gas (6 m de rayon, 12 m de diamètre)"
+  },
+  {
+   "n": 3,
+   "texte": "Le gaz est jaune, et il pue.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "yellow, nauseating gas (la vue et l'odorat : 2, CS-02)"
+  },
+  {
+   "n": 4,
+   "texte": "Le nuage se répand derrière les obstacles.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The cloud spreads around corners"
+  },
+  {
+   "n": 5,
+   "texte": "On n'y voit plus, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "obscurite"
+   ],
+   "jeu": "its area is heavily obscured (M119 : DG-42 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 6,
+   "texte": "Le nuage reste en l'air tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "The cloud lingers in the air for the duration"
+  },
+  {
+   "n": 7,
+   "texte": "Le gaz agit sur tous ceux qui sont dedans, amis ou ennemis.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature that is … within the cloud (Cible plein : C-01)"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut être tout entier dans le nuage pour que le gaz agisse.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "completely within the cloud"
+  },
+  {
+   "n": 9,
+   "texte": "Le gaz donne la nausée : celui qu'elle prend perd son geste à vomir et à chanceler.",
+   "devenir": "écrite",
+   "cercles": [
+    "nausee"
+   ],
+   "jeu": "On a failed save, the creature spends its action that turn retching and reeling (E35 : DG-44)"
+  },
+  {
+   "n": 10,
+   "texte": "À chaque instant passé dans le nuage, la nausée peut le prendre à nouveau.",
+   "devenir": "écrite",
+   "cercles": [
+    "nausee",
+    "nausee-rythme"
+   ],
+   "jeu": "at the start of its turn ; that turn (E35 : D-28)"
+  },
+  {
+   "n": 11,
+   "texte": "Un corps assez solide y résiste, et garde alors son geste.",
+   "devenir": "écrite",
+   "cercles": [
+    "nausee"
+   ],
+   "jeu": "On a failed save (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 12,
+   "texte": "C'est son corps qui doit tenir bon, comme contre un poison.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a constitution saving throw against poison"
+  },
+  {
+   "n": 13,
+   "texte": "Ceux qui n'ont pas besoin de respirer n'ont pas la nausée.",
+   "devenir": "écrite",
+   "cercles": [
+    "nausee-souffle"
+   ],
+   "jeu": "Creatures that don't need to breathe … automatically succeed on this saving throw (N12 : RL-16)"
+  },
+  {
+   "n": 14,
+   "texte": "Ceux que le poison n'atteint pas ne l'ont pas non plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "nausee-sauf"
+   ],
+   "jeu": "or are immune to poison automatically succeed (N12 : RL-15)"
+  },
+  {
+   "n": 15,
+   "texte": "Un vent modéré disperse le nuage en quatre instants.",
+   "devenir": "écrite",
+   "cercles": [
+    "brise",
+    "brise-force",
+    "brise-delai"
+   ],
+   "jeu": "A moderate wind (at least 10 miles per hour) disperses the cloud after 4 rounds (N13 : RE-04, D-42 ; la vitesse du vent est dans le degré 2)"
+  },
+  {
+   "n": 16,
+   "texte": "Un vent fort le disperse en un seul instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "ventfort",
+    "ventfort-force",
+    "ventfort-delai"
+   ],
+   "jeu": "A strong wind (at least 20 miles per hour) disperses it after 1 round (N13 ; la vitesse du vent est dans le degré 4)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut un œuf pourri ou quelques feuilles de chou puant, au choix ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A rotten egg or several skunk cabbage leaves (au choix : tous les mots, une seule valeur ; « œuf » et « chou puant » manquent au lexique : le cercle dit « nourriture · pourriture » et « plante », LX-08)"
+  },
+  {
+   "n": 21,
+   "texte": "L'un ou l'autre ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre (RC-30)"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

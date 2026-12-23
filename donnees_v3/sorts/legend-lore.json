@@ -1,0 +1,319 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mythes et légendes",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "renommée"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "encens",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "encens",
+      "consommé"
+     ],
+     "unite": "platine"
+    },
+    {
+     "id": "ivoire",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "ivoire"
+     ],
+     "unite": "platine",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ivoire-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "savoir",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "savoir",
+      "légende"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "mesure",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "savoir",
+        "mesure"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Legend Lore. Level 5, divination. Casting time: 10 minutes. Range: Self. Components: V, S, M (Incense worth at least 250 gp, which the spell consumes, and four ivory strips worth at least 50 gp each.). Duration: Instantaneous. Concentration: no. Name or describe a person, place, or object. The spell brings to your mind a brief summary of the significant lore about the thing you named. The lore might consist of current tales, forgotten stories, or even secret lore that has never been widely known. If the thing you named isn't of legendary importance, you gain no information. The more information you already have about the thing, the more precise and detailed the information you receive is. The information you learn is accurate but might be couched in figurative language. For example, if you have a mysterious magic axe on hand the spell might yield this information: \"Woe to the evildoer whose hand touches the axe, for even the haft slices the hand of the evil ones. Only a true Child of Stone, lover and beloved of Moradin, may awaken the true powers of the axe, and only with the sacred word *Rudnogg* on the lips.\"",
+ "ressenti": "C'est un sort cher. Il te faut de l'encens pour au moins vingt-cinq pièces de platine, qui part en fumée, et quatre lamelles d'ivoire d'au moins cinq pièces de platine chacune, que tu gardes. Compte dix minutes : tu traces le glyphe, tu prononces la formule, et tu nommes ou tu décris une personne, un lieu ou un objet. Puis le savoir te vient à l'esprit, d'un coup, en un court résumé : l'essentiel de ce qui se raconte là-dessus, les récits d'aujourd'hui, les histoires oubliées, parfois un secret que presque personne n'a jamais su. Apprends d'abord tout ce que tu peux par toi-même : plus tu en sais avant de commencer, plus ce que tu reçois est précis et détaillé. Tout est vrai, mais pas toujours clair : cela peut te venir en images, comme dans un poème, et c'est à toi de le démêler. Et choisis bien : si ce que tu nommes n'a rien de légendaire, tu n'apprends rien. Le sort s'arrête là ; il ne te reste que ce que tu as appris.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur nomme ou décrit une personne, un lieu ou un objet, à son choix.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "Name or describe a person, place, or object"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort agit sur le lanceur lui-même : le savoir lui vient à l'esprit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "savoir"
+   ],
+   "jeu": "The spell brings to your mind ; Range: Self (Cible 1 nue, V1 ; Localisation vide, RC-17)"
+  },
+  {
+   "n": 3,
+   "texte": "Il apprend l'essentiel de ce que l'on raconte de la chose nommée.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir"
+   ],
+   "jeu": "the significant lore about the thing you named (« savoir · légende » 9, X43)"
+  },
+  {
+   "n": 4,
+   "texte": "Ce peut être des récits d'aujourd'hui, des histoires oubliées, ou même des secrets que presque personne n'a jamais sus.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir"
+   ],
+   "jeu": "current tales, forgotten stories, or even secret lore that has never been widely known (le degré 9 le dit : rien de tout cela ne lui échappe, RD-07)"
+  },
+  {
+   "n": 5,
+   "texte": "Ce savoir est un court résumé.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "a brief summary (X51)"
+  },
+  {
+   "n": 6,
+   "texte": "Si la chose nommée n'a rien de légendaire, le lanceur n'apprend rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "If the thing you named isn't of legendary importance, you gain no information (« renommée », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Plus il en sait déjà sur la chose, plus ce qu'il apprend est précis et détaillé.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir",
+    "mesure"
+   ],
+   "jeu": "The more information you already have about the thing, the more precise and detailed the information you receive is (« savoir · mesure » plein : à la mesure de ce qu'il sait, S-41)"
+  },
+  {
+   "n": 8,
+   "texte": "Ce qu'il apprend est vrai, mais peut lui venir en images et en tournures obscures.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "The information you learn is accurate but might be couched in figurative language (X51)"
+  },
+  {
+   "n": 9,
+   "texte": "Pour une hache magique et mystérieuse, par exemple, ce peut être quelques vers obscurs sur qui la touche et sur qui saurait l'éveiller.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "For example, if you have a mysterious magic axe on hand the spell might yield this information: « Woe to the evildoer… »"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut avoir de l'encens, que le sort consume, et quatre lamelles d'ivoire, qui restent.",
+   "devenir": "écrite",
+   "cercles": [
+    "encens",
+    "ivoire",
+    "ivoire-nombre"
+   ],
+   "jeu": "Incense…, which the spell consumes, and four ivory strips"
+  },
+  {
+   "n": 14,
+   "texte": "L'encens vaut au moins 25 pièces de platine, et chacune des quatre lamelles au moins 5.",
+   "devenir": "écrite",
+   "cercles": [
+    "encens",
+    "ivoire",
+    "ivoire-nombre"
+   ],
+   "jeu": "worth at least 250 gp : 25 platine ; at least 50 gp each : 5 platine, quatre fois (charte NB-61)"
+  },
+  {
+   "n": 15,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  }
+ ]
+}

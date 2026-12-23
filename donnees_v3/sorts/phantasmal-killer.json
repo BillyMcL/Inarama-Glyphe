@@ -1,0 +1,315 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Assassin imaginaire",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "effroi",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "effroi",
+      "cauchemar"
+     ]
+    },
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9,
+       4
+      ],
+      "operation": "somme"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Phantasmal Killer. Level 4, illusion. Casting time: 1 action. Range: 120 feet. Components: V, S. Duration: Up to 1 minute. Concentration: yes. You tap into the nightmares of a creature you can see within range and create an illusory manifestation of its deepest fears, visible only to that creature. The target must make a wisdom saving throw. On a failed save, the target becomes frightened for the duration. At the start of each of the target's turns before the spell ends, the target must succeed on a wisdom saving throw or take 4d10 psychic damage. On a successful save, the spell ends. At higher levels: When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d10 for each slot level above 4th.",
+ "ressenti": "Aucune matière à prévoir. Tu choisis un être que tu vois, à trente-six mètres au plus, tu traces le glyphe et tu prononces la formule : deux secondes te suffisent. Tu puises dans ses cauchemars, et ce qu'il craint le plus au monde se dresse devant lui. Lui seul le voit ; toi et les autres, vous ne voyez qu'un être terrifié par du vide. S'il ne s'en défend pas, l'effroi le tient, et d'instant en instant le cauchemar blesse son esprit. Tu dois rester concentré, et cela dure une minute au plus. Il peut lutter tout du long : dès qu'il s'arrache à son cauchemar, le sort est fini, même si la minute n'est pas passée. Les blessures de son esprit, elles, restent.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur puise dans les cauchemars d'un seul être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "effroi"
+   ],
+   "jeu": "You tap into the nightmares of a creature (Cible 3 « psyché » : le sort prend l'esprit, RC-11 bis ; « effroi · cauchemar », RC-34)"
+  },
+  {
+   "n": 2,
+   "texte": "Il doit voir cet être, à 36 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "localisation"
+   ],
+   "jeu": "you can see within range ; Range: 120 feet (« vue », exigée pour lancer seulement, RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Il donne une apparence aux peurs les plus profondes de cet être, qui est seul à la voir.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "effroi"
+   ],
+   "jeu": "create an illusory manifestation of its deepest fears, visible only to that creature (tout se passe dans son esprit : ni image ni Cosmétique)"
+  },
+  {
+   "n": 4,
+   "texte": "C'est par la force de son esprit que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "The target must make a wisdom saving throw"
+  },
+  {
+   "n": 5,
+   "texte": "Il peut se défendre de l'effroi et de la blessure.",
+   "devenir": "écrite",
+   "cercles": [
+    "effroi",
+    "blessure"
+   ],
+   "jeu": "On a failed save ; must succeed on a wisdom saving throw or take 4d10 psychic damage (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 6,
+   "texte": "S'il ne s'en défend pas, l'effroi le tient aussi longtemps que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "effroi",
+    "duree"
+   ],
+   "jeu": "On a failed save, the target becomes frightened for the duration (degré 5 : effrayé, sans fuite imposée)"
+  },
+  {
+   "n": 7,
+   "texte": "D'instant en instant, son cauchemar le blesse dans son esprit.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "rythme",
+    "cible"
+   ],
+   "jeu": "At the start of each of the target's turns before the spell ends, … take 4d10 psychic damage : 22 en moyenne"
+  },
+  {
+   "n": 8,
+   "texte": "À chaque instant, il peut lutter de nouveau.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "At the start of each of the target's turns before the spell ends, the target must succeed on a wisdom saving throw (le rythme de la lutte)"
+  },
+  {
+   "n": 9,
+   "texte": "Dès qu'il s'arrache à son cauchemar, le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin",
+    "duree"
+   ],
+   "jeu": "On a successful save, the spell ends"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 14,
+   "texte": "Lancé plus fort, le sort blesse davantage l'esprit.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d10 for each slot level above 4th."
+  }
+ ]
+}

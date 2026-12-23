@@ -1,0 +1,459 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Sommeil",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "réduire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reserve",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         7,
+         7
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "vie",
+        "répartir"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "sauf-mort",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         7
+        ]
+       },
+       "mots": [
+        "sauf",
+        "mortvivant"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "sauf-charme",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "sauf",
+        "immunité",
+        "charme"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reveil",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "blessure",
+        "secousse"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "sable",
+      "pétale",
+      "rose",
+      "criquet"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "criquet"
+       ],
+       "exact": "grillon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "sommeil",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "sommeil"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Sleep. Level 1, enchantment. Casting time: 1 action. Range: 90 feet. Components: V, S, M (A pinch of fine sand, rose petals, or a cricket.). Duration: 1 minute. Concentration: no. This spell sends creatures into a magical slumber. Roll 5d8; the total is how many hit points of creatures this spell can affect. Creatures within 20 feet of a point you choose within range are affected in ascending order of their current hit points (ignoring unconscious creatures). Starting with the creature that has the lowest current hit points, each creature affected by this spell falls unconscious until the spell ends, the sleeper takes damage, or someone uses an action to shake or slap the sleeper awake. Subtract each creature's hit points from the total before moving on to the creature with the next lowest hit points. A creature's hit points must be equal to or less than the remaining total for that creature to be affected. Undead and creatures immune to being charmed aren't affected by this spell. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, roll an additional 2d8 for each slot level above 1st.",
+ "ressenti": "Il te faut une pincée de sable fin, des pétales de rose ou un grillon, au choix ; cela ne vaut presque rien, et le sort ne les détruit pas. Tu choisis un point à vingt-sept mètres au plus. En deux secondes, tu traces le glyphe et tu prononces la formule, et le sommeil tombe sur tous ceux qui se trouvent à six mètres de ce point ou moins, dans toutes les directions, amis comme ennemis. Ils perdent connaissance et s'écroulent. On ne peut pas y résister, mais le sort n'a de prise que sur une certaine quantité de vie. Les plus faibles, ou les plus mal en point, s'endorment d'abord, puis les autres, tant qu'il reste au sort de quoi les prendre ; un être trop robuste pour ce qui en reste ne s'endort pas. Ceux qui étaient déjà sans connaissance ne comptent pas. Les morts-vivants n'y sont pas sensibles, ni ceux que rien ne peut charmer. Le sommeil dure une minute, sans que tu aies à le tenir. Un dormeur se réveille plus tôt si on le blesse, ou si quelqu'un prend le temps de le secouer ou de le gifler ; les autres continuent de dormir.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort plonge des êtres dans un sommeil magique.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "sommeil"
+   ],
+   "jeu": "This spell sends creatures into a magical slumber ; falls unconscious (DG-33, E32)"
+  },
+  {
+   "n": 2,
+   "texte": "Personne ne peut y résister.",
+   "devenir": "écrite",
+   "cercles": [
+    "sommeil"
+   ],
+   "jeu": "aucun jet de sauvegarde ni d'attaque dans la source : « imparable » (RA-13, E1)"
+  },
+  {
+   "n": 3,
+   "texte": "Il prend tous ceux qui se trouvent dans une sphère de douze mètres de diamètre, autour d'un point.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "Creatures within 20 feet of a point (un rayon de 6 m)"
+  },
+  {
+   "n": 4,
+   "texte": "Ce point est au choix du lanceur, à vingt-sept mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "a point you choose within range ; Range: 90 feet = 27 m"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort n'a prise que sur une certaine quantité de vie, à répartir entre eux.",
+   "devenir": "écrite",
+   "cercles": [
+    "reserve"
+   ],
+   "jeu": "Roll 5d8; the total is how many hit points of creatures this spell can affect (22,5 en moyenne, soit 23)"
+  },
+  {
+   "n": 6,
+   "texte": "Il commence par celui à qui il reste le moins de vie, puis passe au suivant.",
+   "devenir": "non écrite",
+   "regle": "CD-24",
+   "jeu": "are affected in ascending order of their current hit points ; Starting with the creature that has the lowest current hit points (« sans ordre imposé », E89)"
+  },
+  {
+   "n": 7,
+   "texte": "La vie de chaque être endormi est retranchée de cette quantité.",
+   "devenir": "écrite",
+   "cercles": [
+    "reserve"
+   ],
+   "jeu": "Subtract each creature's hit points from the total before moving on to the creature with the next lowest hit points (« répartir »)"
+  },
+  {
+   "n": 8,
+   "texte": "Un être dont la vie dépasse ce qui en reste ne s'endort pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "reserve"
+   ],
+   "jeu": "A creature's hit points must be equal to or less than the remaining total for that creature to be affected"
+  },
+  {
+   "n": 9,
+   "texte": "Un être déjà inconscient ne compte pas.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "(ignoring unconscious creatures)"
+  },
+  {
+   "n": 10,
+   "texte": "Chacun dort jusqu'à ce que le sort finisse.",
+   "devenir": "écrite",
+   "cercles": [
+    "sommeil",
+    "duree"
+   ],
+   "jeu": "until the spell ends (pas de satellite Durée, D-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Un dormeur se réveille avant l'heure s'il est blessé, ou si quelqu'un le secoue ou le gifle ; le sort finit alors pour lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "reveil"
+   ],
+   "jeu": "the sleeper takes damage, or someone ... to shake or slap the sleeper awake (« tantque · sans · blessure · secousse » : RE-04, E33)"
+  },
+  {
+   "n": 12,
+   "texte": "Secouer un dormeur prend le temps d'une action.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "uses an action"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort ne prend pas sur les morts-vivants.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf-mort"
+   ],
+   "jeu": "Undead ... aren't affected by this spell (RL-15, M11)"
+  },
+  {
+   "n": 14,
+   "texte": "Il ne prend pas non plus sur ceux que rien ne peut charmer.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf-charme"
+   ],
+   "jeu": "and creatures immune to being charmed aren't affected by this spell (RL-15, E16)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut une pincée de sable fin, des pétales de rose ou un grillon ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A pinch of fine sand, rose petals, or a cricket (l'une ou l'autre ; le lexique n'a que « criquet » pour le grillon, LX-08)"
+  },
+  {
+   "n": 19,
+   "texte": "La pincée de sable, les pétales ou le grillon ne valent presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 21,
+   "texte": "Lancé plus fort, le sort endort davantage d'êtres.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 2nd level or higher, roll an additional 2d8 for each slot level above 1st."
+  }
+ ]
+}

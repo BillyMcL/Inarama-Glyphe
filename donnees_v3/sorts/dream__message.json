@@ -1,0 +1,519 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Songe",
+ "jeu": "5e",
+ "forme": "Message",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "connu"
+     ],
+     "au_lancement": [
+      "connu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "sable",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "sable"
+     ],
+     "unite": "cuivre"
+    },
+    {
+     "id": "encre",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "encre"
+     ],
+     "unite": "platine"
+    },
+    {
+     "id": "plume",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "plume",
+      "oiseau",
+      "sommeil"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "transe",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "geste",
+      "mouvement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "messager",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "contact",
+         "critere": "localisation",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           2
+          ],
+          "operation": "somme"
+         },
+         "unite": "mètres"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "message",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "message",
+      "rêve"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "message-sommeil",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sommeil"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "facon",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "façonnage",
+      "rêve"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "facon-sommeil",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sommeil"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "souvenir",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "souvenir",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     },
+     "mots": [
+      "souvenir",
+      "rêve"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reveil",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "réveil"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "souvenir-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Dream. Level 5, illusion. Casting time: 1 minute. Range: Special. Components: V, S, M (A handful of sand, a dab of ink, and a writing quill plucked from a sleeping bird.). Duration: 8 hours. Concentration: no. This spell shapes a creature's dreams. Choose a creature known to you as the target of this spell. The target must be on the same plane of existence as you. Creatures that don't sleep, such as elves, can't be contacted by this spell. You, or a willing creature you touch, enters a trance state, acting as a messenger. While in the trance, the messenger is aware of his or her surroundings, but can't take actions or move. If the target is asleep, the messenger appears in the target's dreams and can converse with the target as long as it remains asleep, through the duration of the spell. The messenger can also shape the environment of the dream, creating landscapes, objects, and other images. The messenger can emerge from the trance at any time, ending the effect of the spell early. The target recalls the dream perfectly upon waking. If the target is awake when you cast the spell, the messenger knows it, and can either end the trance (and the spell) or wait for the target to fall asleep, at which point the messenger appears in the target's dreams. You can make the messenger appear monstrous and terrifying to the target. If you do, the messenger can deliver a message of no more than ten words and then the target must make a wisdom saving throw. On a failed save, echoes of the phantasmal monstrosity spawn a nightmare that lasts the duration of the target's sleep and prevents the target from gaining any benefit from that rest. In addition, when the target wakes up, it takes 3d6 psychic damage. If you have a body part, lock of hair, clipping from a nail, or similar portion of the target's body, the target makes its saving throw with disadvantage.",
+ "ressenti": "Prévois une poignée de sable, un peu d'encre et une plume prise sur un oiseau endormi ; le sort ne les détruit pas. Il te faut une minute : tu choisis quelqu'un que tu connais, tu traces le glyphe, tu prononces la formule et tu poses la main sur celui qui te servira de messager. Il doit être d'accord ; tu peux aussi tenir ce rôle toi-même. L'être que tu veux joindre peut se trouver au bout du monde, pourvu qu'il soit sur le même plan que toi ; mais s'il est de ceux qui ne dorment jamais, tu ne l'atteindras pas. Le messager entre en transe : il perçoit encore ce qui l'entoure, mais il ne peut plus agir ni bouger. Si l'être dort, le messager paraît dans son rêve et parle avec lui, et l'autre lui répond. Il façonne ce rêve comme il l'entend : un paysage, des objets, toutes sortes d'images. Si l'être veille, le messager le sait tout de suite, et il peut attendre qu'il s'endorme. Tout cela tient huit heures au plus, tant que l'être dort et que le messager ne sort pas de sa transe ; il en sort quand il veut, et le sort s'arrête là. À son réveil, le dormeur se rappelle son rêve dans les moindres détails, et ce souvenir lui reste. Le glyphe a une autre forme, le cauchemar.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort entre dans les rêves d'un être et agit sur eux.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "message"
+   ],
+   "jeu": "This spell shapes a creature's dreams (la Cible est la psyché, RC-11 bis ; « rêve » ou « cauchemar » en manière du message)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit un être qu'il connaît.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "condition"
+   ],
+   "jeu": "Choose a creature known to you as the target of this spell (« connu », charte CD-39 ; ne vaut qu'au lancement, RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Cet être peut se trouver à n'importe quelle distance, pourvu qu'il soit sur le même plan que le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "The target must be on the same plane of existence as you ; Range: Special (Localisation pleine sans le mot « plan » : le même plan, charte A-13, L-04)"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort n'atteint pas les êtres qui ne dorment jamais.",
+   "devenir": "écrite",
+   "cercles": [
+    "message-sommeil"
+   ],
+   "jeu": "Creatures that don't sleep, such as elves, can't be contacted by this spell (« tantque · sommeil » le dit : sans sommeil, aucun effet)"
+  },
+  {
+   "n": 5,
+   "texte": "Ce sont par exemple les elfes.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "such as elves"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur touche un être consentant, qui lui sert de messager.",
+   "devenir": "écrite",
+   "cercles": [
+    "messager",
+    "contact"
+   ],
+   "jeu": "a willing creature you touch ... acting as a messenger (Cible 2, un allié ; le contact, 2 m, charte L-02)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur peut aussi être lui-même le messager.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "You, or a willing creature (l'usage courant est écrit)"
+  },
+  {
+   "n": 8,
+   "texte": "Le messager entre en transe : il ne peut plus agir ni bouger.",
+   "devenir": "écrite",
+   "cercles": [
+    "transe",
+    "messager"
+   ],
+   "jeu": "enters a trance state ; can't take actions or move (« sans · geste · mouvement », plein, charte M-59, RC-36)"
+  },
+  {
+   "n": 9,
+   "texte": "Il perçoit toujours ce qui l'entoure.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "the messenger is aware of his or her surroundings (le sort ne lui ôte pas ses sens)"
+  },
+  {
+   "n": 10,
+   "texte": "Il peut sortir de la transe quand il veut, et le sort finit alors.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "The messenger can emerge from the trance at any time, ending the effect of the spell early ; can either end the trance (and the spell)"
+  },
+  {
+   "n": 11,
+   "texte": "Quand l'être visé dort, le messager paraît dans son rêve.",
+   "devenir": "écrite",
+   "cercles": [
+    "message",
+    "message-sommeil"
+   ],
+   "jeu": "If the target is asleep, the messenger appears in the target's dreams"
+  },
+  {
+   "n": 12,
+   "texte": "Si l'être visé veille encore, le messager peut attendre qu'il s'endorme, tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "message-sommeil",
+    "duree"
+   ],
+   "jeu": "or wait for the target to fall asleep, at which point the messenger appears in the target's dreams (« sommeil » tient l'effet, pas le sort : le sort court déjà, RC-26)"
+  },
+  {
+   "n": 13,
+   "texte": "Le messager sait si l'être visé est éveillé.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If the target is awake when you cast the spell, the messenger knows it (il ne trouve pas de rêve où entrer)"
+  },
+  {
+   "n": 14,
+   "texte": "Le messager et le dormeur se parlent, aussi longtemps que l'être dort et que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "message",
+    "message-sommeil",
+    "duree"
+   ],
+   "jeu": "can converse with the target as long as it remains asleep, through the duration of the spell"
+  },
+  {
+   "n": 15,
+   "texte": "Le messager façonne le rêve : il y crée des paysages, des objets et d'autres images.",
+   "devenir": "écrite",
+   "cercles": [
+    "facon",
+    "facon-sommeil"
+   ],
+   "jeu": "The messenger can also shape the environment of the dream, creating landscapes, objects, and other images (« façonnage · rêve », plein, RC-36)"
+  },
+  {
+   "n": 16,
+   "texte": "À son réveil, l'être se rappelle parfaitement ce rêve, et il en garde le souvenir.",
+   "devenir": "écrite",
+   "cercles": [
+    "souvenir",
+    "reveil",
+    "souvenir-duree"
+   ],
+   "jeu": "The target recalls the dream perfectly upon waking (degré en attente du barème ; le souvenir reste, RC-22)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur peut aussi rendre le messager monstrueux, pour donner un cauchemar au dormeur.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You can make the messenger appear monstrous and terrifying to the target (l'autre forme, « Cauchemar »)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 8 hours"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut une poignée de sable, un peu d'encre et une plume prise sur un oiseau endormi ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "sable",
+    "encre",
+    "plume"
+   ],
+   "jeu": "M : A handful of sand, a dab of ink, and a writing quill plucked from a sleeping bird."
+  },
+  {
+   "n": 22,
+   "texte": "Le sable vaut une pièce de cuivre, l'encre une pièce de platine et la plume deux pièces de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "sable",
+    "encre",
+    "plume"
+   ],
+   "jeu": "liste d'équipement du SRD 5.1 : Ink (1 ounce bottle) 10 gp = 1 pp ; Ink pen 2 cp ; le sable n'a pas de prix, 1 cuivre (RC-30)"
+  },
+  {
+   "n": 23,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

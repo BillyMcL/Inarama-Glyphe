@@ -1,0 +1,431 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Terreur",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "repousser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 3
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-longueur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "longueur",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "hors-de-vue",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "sans",
+          "regard"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "plume",
+      "blanc",
+      "cœur",
+      "oiseau"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "oiseau"
+       ],
+       "exact": "poule"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "effroi",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "effroi",
+      "cauchemar"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "peur-du-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "contre"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lacher",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "lâcher"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lacher-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Fear. Level 3, illusion. Casting time: 1 action. Range: Self. Components: V, S, M (A white feather or the heart of a hen.). Duration: Up to 1 minute. Concentration: yes. You project a phantasmal image of a creature's worst fears. Each creature in a 30-foot cone must succeed on a wisdom saving throw or drop whatever it is holding and become frightened for the duration. While frightened by this spell, a creature must take the Dash action and move away from you by the safest available route on each of its turns, unless there is nowhere to move. If the creature ends its turn in a location where it doesn't have line of sight to you, the creature can make a wisdom saving throw. On a successful save, the spell ends for that creature.",
+ "ressenti": "Prends une plume blanche ou le cœur d'une poule ; l'un ou l'autre ne coûte presque rien, et le sort ne le détruit pas. Tu traces le glyphe, tu prononces la formule, et en deux secondes le sort s'ouvre en cône devant toi, sur neuf mètres de long. Tous ceux qui s'y trouvent, amis ou ennemis, voient surgir dans leur esprit ce qu'ils craignent le plus. Celui qui ne s'en défend pas lâche ce qu'il a dans les mains et s'enfuit loin de toi, en courant, par le chemin le plus sûr ; s'il n'a nulle part où aller, il reste là, pris par l'effroi. Reste concentré : la peur dure une minute au plus. Tant qu'il peut te voir, il n'a aucune chance de se reprendre. Dès qu'il ne te voit plus, il peut lutter, et s'il y parvient, le sort est fini pour lui, mais pas pour les autres. Ce qu'ils ont lâché est resté par terre.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait surgir dans l'esprit de chacun l'image de ses pires peurs.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "effroi"
+   ],
+   "jeu": "You project a phantasmal image of a creature's worst fears (« effroi · cauchemar », RC-34 ; l'image n'est que dans l'esprit : pas de Cosmétique)"
+  },
+  {
+   "n": 2,
+   "texte": "Sont atteints tous les êtres qui se trouvent dans un cône de 9 m de long.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "forme-longueur",
+    "forme-largeur",
+    "ampleur"
+   ],
+   "jeu": "Each creature in a 30-foot cone (cône : proportions 2 et 1, charte F-06)"
+  },
+  {
+   "n": 3,
+   "texte": "Le cône part du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Self (Localisation vide, RC-17)"
+  },
+  {
+   "n": 4,
+   "texte": "C'est par la force de son esprit que chacun s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must succeed on a wisdom saving throw"
+  },
+  {
+   "n": 5,
+   "texte": "Chacun peut s'en défendre ; alors il ne lui arrive rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "effroi",
+    "lacher"
+   ],
+   "jeu": "must succeed on a wisdom saving throw or … (ni « assuré » ni « imparable » : on y échappe tout à fait, RA-16)"
+  },
+  {
+   "n": 6,
+   "texte": "Celui qui ne s'en défend pas lâche aussitôt ce qu'il tient.",
+   "devenir": "écrite",
+   "cercles": [
+    "lacher",
+    "lacher-duree"
+   ],
+   "jeu": "or drop whatever it is holding (un coup d'un instant : Durée vide, RC-22 ; il peut s'en défendre : aucun angle)"
+  },
+  {
+   "n": 7,
+   "texte": "L'effroi le tient aussi longtemps que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "effroi",
+    "duree"
+   ],
+   "jeu": "and become frightened for the duration (il peut s'en défendre : aucun angle)"
+  },
+  {
+   "n": 8,
+   "texte": "Tant qu'il a peur, il s'enfuit loin du lanceur, d'instant en instant, en courant.",
+   "devenir": "écrite",
+   "cercles": [
+    "effroi",
+    "peur-du-lanceur"
+   ],
+   "jeu": "While frightened by this spell, a creature must take the Dash action and move away from you … on each of its turns (le degré 7 dit la fuite ; « contre » : c'est le lanceur qu'il fuit, RL-14)"
+  },
+  {
+   "n": 9,
+   "texte": "Il prend le chemin le plus sûr, et il ne bouge pas s'il n'a nulle part où aller.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "by the safest available route ; unless there is nowhere to move"
+  },
+  {
+   "n": 10,
+   "texte": "Dès qu'il ne voit plus le lanceur, il peut lutter ; s'il se reprend, le sort prend fin pour lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin",
+    "hors-de-vue"
+   ],
+   "jeu": "If the creature ends its turn in a location where it doesn't have line of sight to you, the creature can make a wisdom saving throw. On a successful save, the spell ends for that creature (RE-04, charte CD-29)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut une plume blanche ou le cœur d'une poule ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M (A white feather or the heart of a hen) : deux matières au choix, une seule valeur ; « oiseau » dit la poule, à peu près"
+  },
+  {
+   "n": 15,
+   "texte": "Cela ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

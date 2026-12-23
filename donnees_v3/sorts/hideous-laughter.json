@@ -1,0 +1,422 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Fou rire",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déstabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue",
+      "raison"
+     ],
+     "au_lancement": [
+      "vue",
+      "raison"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "nourriture",
+      "plume"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "nourriture"
+       ],
+       "exact": "tartelette"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "chute",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "renversement",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "renversement",
+      "rire"
+     ]
+    },
+    {
+     "id": "inaction",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "geste"
+     ]
+    },
+    {
+     "id": "reprise",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reprise-defense",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "reprise-douleur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "blessure"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Hideous Laughter. Level 1, enchantment. Casting time: 1 action. Range: 30 feet. Components: V, S, M (Tiny tarts and a feather that is waved in the air.). Duration: Up to 1 minute. Concentration: yes. A creature of your choice that you can see within range perceives everything as hilariously funny and falls into fits of laughter if this spell affects it. The target must succeed on a wisdom saving throw or fall prone, becoming incapacitated and unable to stand up for the duration. A creature with an Intelligence score of 4 or less isn't affected. At the end of each of its turns, and each time it takes damage, the target can make another wisdom saving throw. The target had advantage on the saving throw if it's triggered by damage. On a success, the spell ends.",
+ "ressenti": "Il te faut de minuscules tartelettes et une plume : cela ne vaut presque rien, et le sort n'en détruit rien. Tu choisis un être que tu vois, à neuf mètres au plus. Il lui faut un minimum de raison : sur un esprit trop simple, le sort n'a aucune prise. Tu traces le glyphe, tu prononces la formule, et en deux secondes tu atteins son esprit. S'il s'en défend, il ne lui arrive rien. Sinon, tout lui paraît d'une drôlerie irrésistible : il éclate de rire, il tombe à terre, et il s'y tord sans pouvoir se relever ni rien faire d'autre. Cela dure une minute au plus, tant que tu restes concentré. Il peut lutter tout du long, et la douleur l'aide : chaque blessure lui donne une chance de plus de se reprendre, et une meilleure. Retiens donc tes coups si tu veux le garder à terre. Dès qu'il se reprend, le sort s'arrête là.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur agite la plume en l'air.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "a feather that is waved in the air (le geste)"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort prend l'esprit d'un seul être, un adversaire que le lanceur choisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "A creature of your choice (Cible 3 « psyché » : H1 ; charte F-13)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur doit voir cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (« vue », RC-25 ; au lancement seulement)"
+  },
+  {
+   "n": 4,
+   "texte": "L'être est à 9 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 5,
+   "texte": "Tout lui paraît d'une drôlerie irrésistible, et il éclate d'un fou rire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "chute"
+   ],
+   "jeu": "perceives everything as hilariously funny and falls into fits of laughter (« psyché » : cela se passe dans l'esprit ; « rire », manière de la chute : H10, RC-34)"
+  },
+  {
+   "n": 6,
+   "texte": "C'est par la force de son esprit que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "The target must succeed on a wisdom saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "Il peut s'en défendre, et alors il ne lui arrive rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute",
+    "inaction"
+   ],
+   "jeu": "if this spell affects it ; must succeed … or … (ni « assuré » ni « imparable » : on peut y échapper, RA-16)"
+  },
+  {
+   "n": 8,
+   "texte": "Il tombe à terre, plié de rire.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute"
+   ],
+   "jeu": "or fall prone (« renversement · rire » : E31)"
+  },
+  {
+   "n": 9,
+   "texte": "Il ne peut plus agir.",
+   "devenir": "écrite",
+   "cercles": [
+    "inaction"
+   ],
+   "jeu": "becoming incapacitated (« sans · geste » plein : E37)"
+  },
+  {
+   "n": 10,
+   "texte": "Il ne peut pas se relever tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute",
+    "duree"
+   ],
+   "jeu": "and unable to stand up for the duration (le renversement dure autant que le sort : pas de satellite Durée vide, E31, D-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort n'a aucune prise sur un être qui n'a presque pas de raison.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "A creature with an Intelligence score of 4 or less isn't affected (Condition « raison » ; le chiffre est du jeu : H4, CD-39)"
+  },
+  {
+   "n": 12,
+   "texte": "Il peut lutter de nouveau à chaque instant, et chaque fois qu'il est blessé.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "At the end of each of its turns, and each time it takes damage, the target can make another wisdom saving throw (le rythme de la lutte)"
+  },
+  {
+   "n": 13,
+   "texte": "La douleur l'aide à se reprendre : quand on le blesse, il lutte mieux.",
+   "devenir": "écrite",
+   "cercles": [
+    "reprise",
+    "reprise-defense",
+    "reprise-douleur"
+   ],
+   "jeu": "The target had advantage on the saving throw if it's triggered by damage (« vigueur » 2, RD-17 : H10)"
+  },
+  {
+   "n": 14,
+   "texte": "S'il se reprend, le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "On a success, the spell ends (« tantque · sans · sursaut » sur la Durée : E75, RE-04)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut de minuscules tartelettes et une plume ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Tiny tarts and a feather that is waved in the air."
+  },
+  {
+   "n": 19,
+   "texte": "Ces tartelettes et cette plume ne valent presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

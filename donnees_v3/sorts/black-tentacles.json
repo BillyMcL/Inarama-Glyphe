@@ -1,0 +1,564 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Tentacules noirs",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "tentacule",
+      "géant"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "tentacule"
+       ],
+       "exact": "pieuvre",
+       "reste": true
+      },
+      {
+       "mots": [
+        "tentacule"
+       ],
+       "exact": "calmar",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "coup",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "choc",
+      "tentacule"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "coup-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "entrave",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "entrave",
+      "tentacule"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "degage",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "entrave-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      },
+      {
+       "type": "complexe",
+       "id": "serre",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "serre-tenu",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "tantque"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "etreinte",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             7,
+             4
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "choc"
+           ],
+           "angles": [
+            {
+             "mot": "imparable",
+             "porte": "cercle"
+            }
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "etreinte-rythme",
+             "critere": "durée",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               1
+              ],
+              "operation": "somme"
+             },
+             "mots": [
+              "chaque"
+             ],
+             "unite": "instants"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "tentacule",
+      "noir"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Black Tentacles. Level 4, conjuration. Casting time: 1 action. Range: 90 feet. Components: V, S, M (A piece of tentacle from a giant octopus or a giant squid). Duration: Up to 1 minute. Concentration: yes. Squirming, ebony tentacles fill a 20-foot square on ground that you can see within range. For the duration, these tentacles turn the ground in the area into difficult terrain. When a creature enters the affected area for the first time on a turn or starts its turn there, the creature must succeed on a Dexterity saving throw or take 3d6 bludgeoning damage and be restrained by the tentacles until the spell ends. A creature that starts its turn in the area and is already restrained by the tentacles takes 3d6 bludgeoning damage. A creature restrained by the tentacles can use its action to make a Strength or Dexterity check (its choice) against your spell save DC. On a success, it frees itself.",
+ "ressenti": "Il te faut un morceau de tentacule, pris à une pieuvre géante ou à un calmar géant ; il ne vaut presque rien, et le sort ne le détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, les yeux sur l'endroit du sol que tu vises, à vingt-sept mètres au plus. Des tentacules noirs qui se tordent y emplissent un carré de six mètres de côté. On n'y avance plus qu'à la moitié de son allure, et personne n'y échappe. Dès qu'un être y entre ou s'y trouve, les tentacules se jettent sur lui, ami ou ennemi : ils le frappent et le saisissent d'un même mouvement. S'il est assez vif, il esquive tout, mais ils recommencent toutes les six secondes tant qu'il reste là. S'il est pris, il ne peut plus quitter sa place, et l'étreinte le meurtrit encore à chaque fois sans qu'il puisse s'en garder. Ils le gardent ainsi jusqu'à la fin du sort, à moins qu'il ne s'arrache, par la force ou par l'adresse ; il est alors libre, mais ils peuvent le reprendre s'il reste dans le carré. Cela dure une minute au plus, tant que tu restes concentré.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un endroit du sol, à vingt-sept mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "on ground … within range ; Range: 90 feet = 27 m"
+  },
+  {
+   "n": 2,
+   "texte": "Il doit voir cet endroit quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "on ground that you can see (« vue » ne vaut qu'au lancement : RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Des tentacules noirs emplissent un carré de six mètres de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur",
+    "cosmetique"
+   ],
+   "jeu": "ebony tentacles fill a 20-foot square (6 m de côté ; un carré au sol : cube)"
+  },
+  {
+   "n": 4,
+   "texte": "Les tentacules se tordent.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "Squirming (l'image de tentacules vivants : le mot « tentacule » la donne)"
+  },
+  {
+   "n": 5,
+   "texte": "Tant que le sort dure, on n'y avance qu'à la moitié de son allure, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur",
+    "duree"
+   ],
+   "jeu": "For the duration, these tentacles turn the ground in the area into difficult terrain (la moitié : 5, RD-15 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 6,
+   "texte": "Les tentacules s'en prennent à tout être qui entre dans le carré ou qui s'y trouve, et ils recommencent à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "coup-rythme",
+    "entrave-rythme"
+   ],
+   "jeu": "When a creature enters the affected area for the first time on a turn or starts its turn there (« chaque · instants » dit les deux : D-28)"
+  },
+  {
+   "n": 7,
+   "texte": "Ils le frappent et lui meurtrissent le corps.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup"
+   ],
+   "jeu": "take 3d6 bludgeoning damage (moyenne 10,5, soit 11 ; « choc »)"
+  },
+  {
+   "n": 8,
+   "texte": "En même temps, ils le saisissent et le tiennent sur place.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave"
+   ],
+   "jeu": "and be restrained by the tentacles (entrave 9, RD-07 ; en orbite avec le coup : RE-18)"
+  },
+  {
+   "n": 9,
+   "texte": "Celui qui est assez vif esquive le coup et la prise.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup",
+    "entrave"
+   ],
+   "jeu": "must succeed on a Dexterity saving throw or … (ni « imparable » ni « assuré » : NE-05)"
+  },
+  {
+   "n": 10,
+   "texte": "Ils le tiennent jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave",
+    "duree"
+   ],
+   "jeu": "until the spell ends (l'état dure autant que le sort : D-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Tant qu'ils le tiennent, ils le serrent et le meurtrissent de nouveau à chaque instant, et il ne peut rien contre cette étreinte.",
+   "devenir": "écrite",
+   "cercles": [
+    "serre",
+    "serre-tenu",
+    "etreinte",
+    "etreinte-rythme"
+   ],
+   "jeu": "A creature that starts its turn in the area and is already restrained by the tentacles takes 3d6 bludgeoning damage (11 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 12,
+   "texte": "Celui qui est tenu peut s'arracher aux tentacules ; il est alors libre.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave",
+    "degage"
+   ],
+   "jeu": "On a success, it frees itself (lui seul est libre, le sort continue : la fin est sur l'entrave, RE-04)"
+  },
+  {
+   "n": 13,
+   "texte": "Il ne fait rien d'autre pendant qu'il lutte.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "can use its action to make a … check against your spell save DC (le geste de la lutte ne s'écrit pas)"
+  },
+  {
+   "n": 14,
+   "texte": "Il se dégage par la force ou par l'adresse, comme il préfère.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a Strength or Dexterity check (its choice)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut un morceau de tentacule, pris à une pieuvre géante ou à un calmar géant ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A piece of tentacle from a giant octopus or a giant squid (« pieuvre » et « calmar » manquent au lexique : « tentacule », LX-08)"
+  },
+  {
+   "n": 19,
+   "texte": "Ce morceau de tentacule ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,591 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mauvais œil",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "corrompre"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "sommeil",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "sommeil"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reveil",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "blessure",
+        "secousse"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "effroi",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "effroi"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "effroi-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "contre"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "effroi-vue",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "regard"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "effroi-pres",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "sauf",
+          "proximité"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "effroi-distance",
+           "critere": "ampleur",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9,
+             9
+            ],
+            "operation": "somme"
+           },
+           "mesure": "distance",
+           "unite": "mètres"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "malaise",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "malaise-sur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "attaque",
+        "aptitude"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "malaise-fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "immunite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "sommeil",
+      "effroi",
+      "faiblesse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "resiste",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "prise",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "saisie"
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "prise-rythme",
+      "critere": "durée",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        1
+       ],
+       "operation": "somme"
+      },
+      "mots": [
+       "chaque"
+      ],
+      "unite": "instants"
+     },
+     {
+      "type": "simple",
+      "id": "prise-distance",
+      "critere": "ampleur",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        9,
+        9
+       ],
+       "operation": "somme"
+      },
+      "mesure": "distance",
+      "unite": "mètres"
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "regard",
+      "encre"
+     ]
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "sommeil",
+   "vers": "prise",
+   "mot": "choix"
+  },
+  {
+   "de": "effroi",
+   "vers": "prise",
+   "mot": "choix"
+  },
+  {
+   "de": "malaise",
+   "vers": "prise",
+   "mot": "choix"
+  }
+ ],
+ "source": "Eyebite. Level 6, necromancy. Casting time: 1 action. Range: Self. Components: V, S. Duration: Up to 1 minute. Concentration: yes. For the spell's duration, your eyes become an inky void imbued with dread power. One creature of your choice within 60 feet of you that you can see must succeed on a wisdom saving throw or be affected by one of the following effects of your choice for the duration. On each of your turns until the spell ends, you can use your action to target another creature but can't target a creature again if it has succeeded on a saving throw against this casting of eyebite. ***Asleep.*** The target falls unconscious. It wakes up if it takes any damage or if another creature uses its action to shake the sleeper awake. ***Panicked.*** The target is frightened of you. On each of its turns, the frightened creature must take the Dash action and move away from you by the safest and shortest available route, unless there is nowhere to move. If the target moves to a place at least 60 feet away from you where it can no longer see you, this effect ends. ***Sickened.*** The target has disadvantage on attack rolls and ability checks. At the end of each of its turns, it can make another wisdom saving throw. If it succeeds, the effect ends.",
+ "ressenti": "Aucune matière à prévoir. Tu traces le glyphe, tu prononces la formule, et en deux secondes tes yeux ne sont plus qu'un vide couleur d'encre. Ils le restent une minute au plus, tant que tu gardes ta concentration. Choisis un être que tu vois, à dix-huit mètres de toi au plus, et regarde-le. Il peut te résister ; sinon tu le tiens, et tu décides de ce qui lui arrive. Tu peux l'endormir : il s'effondre, et il ne se réveille que si on le blesse ou si quelqu'un vient le secouer. Tu peux l'effrayer : il a peur de toi et s'enfuit en courant, par le chemin le plus sûr et le plus court ; s'il n'a nulle part où aller, il reste là, avec sa peur. Elle ne le quitte que lorsqu'il est à dix-huit mètres de toi au moins et qu'il ne te voit plus. Tu peux enfin le rendre malade : il frappe moins bien et réussit moins bien ce qu'il entreprend, mais il lutte sans cesse, et son malaise s'arrête dès qu'il se reprend. Toutes les six secondes, tu peux t'arrêter un moment pour tourner ton regard vers un autre être et choisir de nouveau ; ceux que tu as déjà pris le restent. N'insiste pas sur celui qui t'a résisté, tout de suite ou plus tard : ce sort-là ne peut plus rien contre lui. Quand la minute est passée, ou que ta concentration se rompt, tes yeux redeviennent les tiens, et tous ceux que tu tenais encore sont libres.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Tant que le sort dure, les yeux du lanceur ne sont plus qu'un vide couleur d'encre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "duree"
+   ],
+   "jeu": "For the spell's duration, your eyes become an inky void (une apparence, la vue seule : 1, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Une puissance d'effroi habite ce regard.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "imbued with dread power"
+  },
+  {
+   "n": 3,
+   "texte": "Le regard part du lanceur et prend un être de son choix, à 18 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "prise",
+    "prise-distance"
+   ],
+   "jeu": "One creature of your choice within 60 feet of you (Range: Self : Localisation vide, RC-17 ; jusqu'où le regard porte : satellite Ampleur, RC-16)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur doit voir l'être qu'il vise.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see"
+  },
+  {
+   "n": 5,
+   "texte": "L'être visé peut résister au regard ; alors il ne lui arrive rien.",
+   "devenir": "écrite",
+   "jeu": "must succeed on a wisdom saving throw or be affected (ni « assuré » ni « imparable » : on y échappe tout à fait, RA-16)",
+   "cercles": [
+    "sommeil",
+    "effroi",
+    "malaise"
+   ]
+  },
+  {
+   "n": 6,
+   "texte": "C'est par la force de son esprit qu'il s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "wisdom saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "S'il n'y parvient pas, le lanceur l'endort, l'effraie ou le rend malade : un seul des trois, à son choix, et pour aussi longtemps que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "prise",
+    "sommeil",
+    "effroi",
+    "malaise",
+    "duree"
+   ],
+   "jeu": "or be affected by one of the following effects of your choice for the duration (l'effet dure autant que le sort : pas de satellite Durée, D-20 ; choix fait pendant le sort : un seul glyphe, trois liens « choix », RS-17, RE-07)"
+  },
+  {
+   "n": 8,
+   "texte": "D'instant en instant, tant que le sort dure, le lanceur peut tourner son regard vers un autre être.",
+   "devenir": "écrite",
+   "cercles": [
+    "prise",
+    "prise-rythme"
+   ],
+   "jeu": "On each of your turns until the spell ends, you can … target another creature (X125)"
+  },
+  {
+   "n": 9,
+   "texte": "Chaque nouveau regard occupe le lanceur un moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "you can use your action"
+  },
+  {
+   "n": 10,
+   "texte": "Celui qui a résisté une fois, d'emblée ou plus tard, ne peut plus être pris par ce même sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "immunite",
+    "resiste"
+   ],
+   "jeu": "but can't target a creature again if it has succeeded on a saving throw against this casting of eyebite (immunité jusqu'à la fin du sort : pas de satellite Durée)"
+  },
+  {
+   "n": 11,
+   "texte": "Endormi : l'être perd conscience et tombe dans un profond sommeil.",
+   "devenir": "écrite",
+   "cercles": [
+    "sommeil"
+   ],
+   "jeu": "Asleep. The target falls unconscious"
+  },
+  {
+   "n": 12,
+   "texte": "Il se réveille s'il est blessé, ou si un autre être le secoue.",
+   "devenir": "écrite",
+   "cercles": [
+    "sommeil",
+    "reveil"
+   ],
+   "jeu": "It wakes up if it takes any damage or if another creature uses its action to shake the sleeper awake (deux conditions, sur l'effet : lui seul cesse, RE-04)"
+  },
+  {
+   "n": 13,
+   "texte": "Paniqué : l'être a peur du lanceur, et il s'enfuit loin de lui, en courant, d'instant en instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "effroi",
+    "effroi-contre"
+   ],
+   "jeu": "Panicked. The target is frightened of you. On each of its turns, the frightened creature must take the Dash action and move away from you (le degré 7 dit la fuite, RD-04)"
+  },
+  {
+   "n": 14,
+   "texte": "Il prend le chemin le plus sûr et le plus court, et il reste là s'il n'a nulle part où aller.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "by the safest and shortest available route, unless there is nowhere to move"
+  },
+  {
+   "n": 15,
+   "texte": "La peur le quitte quand il est à 18 m au moins du lanceur et qu'il ne le voit plus ; il faut les deux.",
+   "devenir": "écrite",
+   "cercles": [
+    "effroi",
+    "effroi-vue",
+    "effroi-pres",
+    "effroi-distance"
+   ],
+   "jeu": "If the target moves to a place at least 60 feet away from you where it can no longer see you, this effect ends (elle tient tant qu'il voit le lanceur ; tout près, elle tient même sans le voir)"
+  },
+  {
+   "n": 16,
+   "texte": "Malade : l'être frappe moins bien et réussit moins bien ce qu'il entreprend.",
+   "devenir": "écrite",
+   "cercles": [
+    "malaise",
+    "malaise-sur"
+   ],
+   "jeu": "Sickened. The target has disadvantage on attack rolls and ability checks (RD-17)"
+  },
+  {
+   "n": 17,
+   "texte": "Il lutte d'instant en instant contre ce malaise.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "At the end of each of its turns, it can make another wisdom saving throw (le rythme de la lutte ne s'écrit pas)"
+  },
+  {
+   "n": 18,
+   "texte": "S'il se reprend, le malaise cesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "malaise",
+    "malaise-fin"
+   ],
+   "jeu": "If it succeeds, the effect ends (sur l'effet, non sur la Durée : le sort continue, RE-04)"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

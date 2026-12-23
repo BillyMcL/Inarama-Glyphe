@@ -1,0 +1,250 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Malédiction",
+ "jeu": "5e",
+ "forme": "Lucidité",
+ "noyau": {
+  "verbe": "corrompre"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "lucidité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "mal",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse",
+      "malédiction"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Bestow Curse. Level 3, necromancy. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Up to 1 minute. Concentration: yes. You touch a creature, and that creature must succeed on a wisdom saving throw or become cursed for the duration of the spell. When you cast this spell, choose the nature of the curse from the following options: - Choose one ability score. While cursed, the target has disadvantage on ability checks and saving throws made with that ability score. - While cursed, the target has disadvantage on attack rolls against you. - While cursed, the target must make a wisdom saving throw at the start of each of its turns. If it fails, it wastes its action that turn doing nothing. - While the target is cursed, your attacks and spells deal an extra 1d8 necrotic damage to the target. A remove curse spell ends this effect. At the GM's option, you may choose an alternative curse effect, but it should be no more powerful than those described above. The GM has final say on such a curse's effect. At higher levels: If you cast this spell using a spell slot of 4th level or higher, the duration is concentration, up to 10 minutes. If you use a spell slot of 5th level or higher, the duration is 8 hours. If you use a spell slot of 7th level or higher, the duration is 24 hours. If you use a 9th level spell slot, the spell lasts until it is dispelled. Using a spell slot of 5th level or higher grants a duration that doesn't require concentration.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe, tu prononces la formule et tu touches l'être que tu veux maudire. S'il te résiste, il ne lui arrive rien. Sinon, sa lucidité flanche. Il remarque moins bien ce qui l'entoure, il juge mal les gens, et il résiste moins bien à ce qui s'en prend à sa volonté. Tu dois rester concentré, et cela dure une minute au plus ; si ton attention lâche, il est libre. Un sort fait pour lever les malédictions le délivrerait aussi. Le glyphe a huit autres formes, et tu choisis avant de lancer : cinq pour les autres facultés, la force, l'adresse, l'endurance, la raison et la prestance ; une qui fait dévier son bras quand il t'attaque ; une qui lui fait perdre ses gestes ; une qui rend tes coups et tes sorts plus cruels.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You touch a creature ; Range: Touch : le contact, 2 m (charte L-02)"
+  },
+  {
+   "n": 2,
+   "texte": "L'être peut résister ; alors il ne lui arrive rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "mal"
+   ],
+   "jeu": "that creature must succeed on a wisdom saving throw or… (NE-05 ; aucun angle : on peut y échapper tout à fait, RA-16)"
+  },
+  {
+   "n": 3,
+   "texte": "Sinon, il est maudit aussi longtemps que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "mal",
+    "duree"
+   ],
+   "jeu": "or become cursed for the duration of the spell (le verbe Corrompre le dit ; « malédiction » accompagne en manière le mot d'état quand il y en a un, charte M-08)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur choisit, avant de lancer, la nature de la malédiction : une faculté affaiblie, des attaques gênées contre lui, des gestes perdus ou un châtiment.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "When you cast this spell, choose the nature of the curse from the following options (neuf formes)"
+  },
+  {
+   "n": 5,
+   "texte": "Un sort fait pour lever les malédictions met fin à celle-ci.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "A remove curse spell ends this effect"
+  },
+  {
+   "n": 6,
+   "texte": "Une autre malédiction peut être inventée, pas plus forte que celles-ci.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "At the GM's option, you may choose an alternative curse effect, but it should be no more powerful than those described above. The GM has final say on such a curse's effect"
+  },
+  {
+   "n": 7,
+   "texte": "Tant qu'il est maudit, l'être réussit moins bien tout ce qui demande de la lucidité.",
+   "devenir": "écrite",
+   "cercles": [
+    "mal",
+    "cible"
+   ],
+   "jeu": "Choose one ability score. While cursed, the target has disadvantage on ability checks … made with that ability score : wisdom (désavantagé : « faiblesse », RD-17 ; la faculté va dans la Cible, charte C-21, et dans la Cible principale puisque c'est le seul effet, RC-09, charte C-20)"
+  },
+  {
+   "n": 8,
+   "texte": "Il résiste moins bien, aussi, à ce dont sa lucidité devrait le garder.",
+   "devenir": "écrite",
+   "cercles": [
+    "mal",
+    "cible"
+   ],
+   "jeu": "and saving throws made with that ability score (la faculté seule dit les épreuves et les résistances, charte C-21)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 13,
+   "texte": "Lancé plus fort, le sort tient plus longtemps : dix minutes, huit heures, un jour entier, et pour finir jusqu'à ce qu'on le lève ; à partir de huit heures, il se passe de concentration.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "At higher levels : 4th, concentration, up to 10 minutes ; 5th, 8 hours ; 7th, 24 hours ; 9th, until it is dispelled ; 5th or higher : a duration that doesn't require concentration"
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Divination",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     },
+     "mots": [
+      "divinité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "encens",
+      "offrande",
+      "consommé"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "reponse",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "savoir",
+      "réponse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reponse-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "questions",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "avenir",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         7
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "avenir"
+       ],
+       "unite": "jours"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Divination. Level 4, divination. Casting time: 1 action. Range: Self. Components: V, S, M (Incense and a sacrificial offering appropriate to your religion, together worth at least 25gp, which the spell consumes.). Duration: Instantaneous. Concentration: no. Your magic and an offering put you in contact with a god or a god's servants. You ask a single question concerning a specific goal, event, or activity to occur within 7 days. The GM offers a truthful reply. The reply might be a short phrase, a cryptic rhyme, or an omen. The spell doesn't take into account any possible circumstances that might change the outcome, such as the casting of additional spells or the loss or gain of a companion. If you cast the spell two or more times before finishing your next long rest, there is a cumulative 25 percent chance for each casting after the first that you get a random reading. The GM makes this roll in secret.",
+ "ressenti": "Il te faut de l'encens et une offrande qui convienne à ta religion ; à eux deux, ils doivent valoir au moins vingt-cinq pièces d'or, et le sort les détruit. Tu traces le glyphe, tu prononces la formule, et en deux secondes te voilà en contact avec un dieu, ou avec ceux qui le servent. Tu lui poses une question, une seule, sur une chose précise qui doit arriver dans les sept jours : un but que tu poursuis, un événement, une activité. La réponse te vient d'un coup, et elle est vraie. Elle n'est pas toujours claire pour autant : c'est parfois une courte phrase, parfois quelques vers obscurs, parfois un simple présage. Puis le contact se rompt. Si quelque chose change ensuite, un autre sort qu'on lance, un compagnon que tu perds ou que tu gagnes, la réponse n'en tient pas compte. Et ne redemande pas trop vite : tant que tu n'as pas pris une vraie nuit de repos, chaque nouvel essai risque davantage de ne te donner qu'une réponse au hasard, et rien ne te le dira.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur entre en contact avec un dieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Your magic and an offering put you in contact with a god ; Range: Self (celui qui répond est la Cible, 9 « divinité » : V2 ; le contact part du lanceur, RC-17)"
+  },
+  {
+   "n": 2,
+   "texte": "Les serviteurs du dieu peuvent répondre à sa place.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or a god's servants (l'usage courant : le dieu lui-même)"
+  },
+  {
+   "n": 3,
+   "texte": "Le dieu répond d'un coup à la question du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "reponse-lanceur",
+    "duree"
+   ],
+   "jeu": "a truthful reply ; Duration: Instantaneous (« savoir · réponse » 5, X44 ; le lanceur reçoit la réponse : satellite Cible 1, RL-13)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur ne peut poser qu'une question.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "questions"
+   ],
+   "jeu": "You ask a single question"
+  },
+  {
+   "n": 5,
+   "texte": "La question porte sur une chose qui doit arriver dans les sept jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "avenir"
+   ],
+   "jeu": "to occur within 7 days (jusqu'où le savoir porte dans le temps, RE-02, X46, comme Augure)"
+  },
+  {
+   "n": 6,
+   "texte": "C'est un but, un événement ou une activité précise, au choix du lanceur.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "concerning a specific goal, event, or activity (quelle question : fixé au lancement, sans signe)"
+  },
+  {
+   "n": 7,
+   "texte": "La réponse est vraie.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "a truthful reply (X51, comme Communication avec les morts)"
+  },
+  {
+   "n": 8,
+   "texte": "Elle peut être une courte phrase, des vers obscurs ou un présage.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "The reply might be a short phrase, a cryptic rhyme, or an omen (X51)"
+  },
+  {
+   "n": 9,
+   "texte": "Le meneur de jeu choisit la réponse.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The GM offers (X131)"
+  },
+  {
+   "n": 10,
+   "texte": "La réponse ne tient pas compte de ce qui peut encore changer les choses, par exemple un autre sort, ou un compagnon perdu ou gagné.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The spell doesn't take into account any possible circumstances that might change the outcome, such as the casting of additional spells or the loss or gain of a companion (comme Augure)"
+  },
+  {
+   "n": 11,
+   "texte": "S'il relance le sort avant un long repos, la réponse a de plus en plus de chances d'être due au hasard.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "two or more times before finishing your next long rest, there is a cumulative 25 percent chance for each casting after the first that you get a random reading (X47)"
+  },
+  {
+   "n": 12,
+   "texte": "Rien ne lui dit alors que la réponse est due au hasard.",
+   "devenir": "non écrite",
+   "regle": "RN-04",
+   "jeu": "The GM makes this roll in secret (comme Augure)"
+  },
+  {
+   "n": 13,
+   "texte": "L'offrande doit convenir à la religion du lanceur.",
+   "devenir": "non écrite",
+   "regle": "RC-11 bis",
+   "jeu": "appropriate to your religion (la Cible « divinité » dit déjà à qui l'offrande s'adresse ; laquelle dépend du dieu)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 17,
+   "texte": "Il faut de l'encens et une offrande ; le sort les détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Incense and a sacrificial offering … which the spell consumes (« consommé », RC-31 ; un seul cercle : les deux ont un seul prix et sont détruits ensemble)"
+  },
+  {
+   "n": 18,
+   "texte": "L'encens et l'offrande valent ensemble au moins 25 pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "together worth at least 25gp (le prix de la source ; 25 = 5 × 5)"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Suggestion",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sauf",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "sauf",
+        "immunité",
+        "charme"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "hostilité"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue",
+      "écoute",
+      "compréhension"
+     ],
+     "au_lancement": [
+      "vue",
+      "écoute",
+      "compréhension"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "organe",
+      "serpent",
+      "nourriture",
+      "huile"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "organe"
+       ],
+       "exact": "langue (l'organe)"
+      },
+      {
+       "mots": [
+        "nourriture"
+       ],
+       "exact": "rayon de miel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "suggestion",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "suggestion"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Suggestion. Level 2, enchantment. Casting time: 1 action. Range: 30 feet. Components: V, M (A snake's tongue and either a bit of honeycomb or a drop of sweet oil.). Duration: Up to 8 hours. Concentration: yes. You suggest a course of activity (limited to a sentence or two) and magically influence a creature you can see within range that can hear and understand you. Creatures that can't be charmed are immune to this effect. The suggestion must be worded in such a manner as to make the course of action sound reasonable. Asking the creature to stab itself, throw itself onto a spear, immolate itself, or do some other obviously harmful act ends the spell. The target must make a wisdom saving throw. On a failed save, it pursues the course of action you described to the best of its ability. The suggested course of action can continue for the entire duration. If the suggested activity can be completed in a shorter time, the spell ends when the subject finishes what it was asked to do. You can also specify conditions that will trigger a special activity during the duration. For example, you might suggest that a knight give her warhorse to the first beggar she meets. If the condition isn't met before the spell expires, the activity isn't performed. If you or any of your companions damage the target, the spell ends.",
+ "ressenti": "Il te faut une langue de serpent, et avec elle un bout de rayon de miel ou une goutte d'huile douce ; cela ne vaut presque rien, et le sort ne les détruit pas. Tu n'as aucun geste à faire : tout passe par la voix. Choisis un être que tu vois, à neuf mètres au plus, qui t'entend et qui comprend ce que tu dis. En deux secondes, tu prononces la formule et tu lui suggères une conduite, en une phrase ou deux. Tourne-la pour qu'elle paraisse raisonnable : si tu lui demandes de se poignarder, de se jeter sur une lance, de se brûler vif ou de se nuire d'une autre façon évidente, le sort s'arrête net. L'être peut résister, et ceux que rien ne peut charmer n'y sont pas sensibles. S'il est pris, il suit de son mieux la conduite que tu as décrite. Tu peux aussi la faire dépendre d'un événement : suggère à une chevalière de donner son cheval de guerre au premier mendiant qu'elle croisera, et elle le fera ; si elle n'en croise aucun à temps, il ne se passe rien. Cela dure huit heures au plus, tant que tu restes concentré, et finit plus tôt si la tâche est faite. Si toi ou l'un de tes compagnons le blessez, le sort se rompt aussitôt.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a creature"
+  },
+  {
+   "n": 2,
+   "texte": "Il doit le voir, et l'être doit l'entendre et le comprendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "you can see … that can hear and understand you (« vue », « écoute », « compréhension » : trois conditions, X17, M38)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est à 9 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur lui suggère une conduite, et le sort prend son esprit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suggestion"
+   ],
+   "jeu": "You suggest a course of activity … and magically influence …"
+  },
+  {
+   "n": 5,
+   "texte": "La suggestion tient en une phrase ou deux.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "limited to a sentence or two"
+  },
+  {
+   "n": 6,
+   "texte": "Un être que rien ne peut charmer y échappe.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf"
+   ],
+   "jeu": "Creatures that can't be charmed are immune to this effect (H3, RL-15)"
+  },
+  {
+   "n": 7,
+   "texte": "La conduite doit être dite de façon à paraître raisonnable.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "The suggestion must be worded in such a manner as to make the course of action sound reasonable (le degré le dit : une suggestion, pas un ordre, X16)"
+  },
+  {
+   "n": 8,
+   "texte": "Demander un acte clairement nuisible, comme se poignarder, se jeter sur une lance ou se brûler vif, met fin au sort.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "Asking the creature to stab itself, throw itself onto a spear, immolate itself, or do some other obviously harmful act ends the spell (X16)"
+  },
+  {
+   "n": 9,
+   "texte": "L'être visé peut y résister ; il ne lui arrive alors rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "suggestion"
+   ],
+   "jeu": "The target must make a … saving throw. On a failed save, … (aucun angle : on y échappe tout à fait, EV-07)"
+  },
+  {
+   "n": 10,
+   "texte": "C'est par la force de son esprit que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "wisdom saving throw"
+  },
+  {
+   "n": 11,
+   "texte": "L'être pris suit de son mieux la conduite décrite.",
+   "devenir": "écrite",
+   "cercles": [
+    "suggestion"
+   ],
+   "jeu": "it pursues the course of action you described to the best of its ability (4 : DG-51)"
+  },
+  {
+   "n": 12,
+   "texte": "Il peut la suivre aussi longtemps que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "suggestion"
+   ],
+   "jeu": "The suggested course of action can continue for the entire duration"
+  },
+  {
+   "n": 13,
+   "texte": "Si la tâche demande moins de temps, le sort finit dès qu'elle est faite.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "If the suggested activity can be completed in a shorter time, the spell ends when the subject finishes what it was asked to do (X18)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur peut lier la conduite à un événement, qui la déclenchera pendant que dure le sort.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "You can also specify conditions that will trigger a special activity during the duration (X18 : c'est le contenu de la suggestion)"
+  },
+  {
+   "n": 15,
+   "texte": "Par exemple, une chevalière donnera son cheval de guerre au premier mendiant qu'elle croisera.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "For example, you might suggest that a knight give her warhorse to the first beggar she meets"
+  },
+  {
+   "n": 16,
+   "texte": "Si l'événement n'arrive pas avant la fin du sort, rien n'est fait.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If the condition isn't met before the spell expires, the activity isn't performed"
+  },
+  {
+   "n": 17,
+   "texte": "Si le lanceur ou l'un de ses compagnons blesse l'être, le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "If you or any of your companions damage the target, the spell ends (H12, RE-04)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort dure huit heures au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 8 hours ; Concentration: yes"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut une langue de serpent, et avec elle un peu de rayon de miel ou une goutte d'huile douce ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A snake's tongue and either a bit of honeycomb or a drop of sweet oil (la « langue » du lexique est l'idiome, M-01 : le cercle dit « organe · serpent » ; « miel » manque : « nourriture » ; l'une ou l'autre matière : tous les mots, une seule valeur ; pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 21,
+   "texte": "Tout cela ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Injonction",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "écoute",
+      "compréhension",
+      "sans",
+      "mortvivant"
+     ],
+     "au_lancement": [
+      "vue",
+      "écoute",
+      "compréhension",
+      "sans",
+      "mortvivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "ordre",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "injonction"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Command. Level 1, enchantment. Casting time: 1 action. Range: 60 feet. Components: V. Duration: 1 round. Concentration: no. You speak a one-word command to a creature you can see within range. The target must succeed on a wisdom saving throw or follow the command on its next turn. The spell has no effect if the target is undead, if it doesn't understand your language, or if your command is directly harmful to it. Some typical commands and their effects follow. You might issue a command other than one described here. If you do so, the GM determines how the target behaves. If the target can't follow your command, the spell ends. ***Approach.*** The target moves toward you by the shortest and most direct route, ending its turn if it moves within 5 feet of you. ***Drop.*** The target drops whatever it is holding and then ends its turn. ***Flee.*** The target spends its turn moving away from you by the fastest available means. ***Grovel.*** The target falls prone and then ends its turn. ***Halt.*** The target doesn't move and takes no actions. A flying creature stays aloft, provided that it is able to do so. If it must move to stay aloft, it flies the minimum distance needed to remain in the air. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, you can affect one additional creature for each slot level above 1st. The creatures must be within 30 feet of each other when you target them.",
+ "ressenti": "Aucune matière à prévoir : ta voix suffit. Tu choisis un être que tu vois, à dix-huit mètres au plus, qui t'entend et qui comprend ta langue, et tu lui dis un ordre d'un seul mot. Cela te prend deux secondes. Le mot entre dans son esprit, et pendant les six secondes qui suivent il fait ce que tu as dit. Si tu dis « approche », il vient droit vers toi et s'arrête à deux mètres. Si tu dis « lâche », il laisse tomber ce qu'il tient et ne fait rien de plus. Si tu dis « fuis », il s'éloigne de toi aussi vite qu'il le peut. Si tu dis « à terre », il se jette au sol et ne fait rien d'autre. Si tu dis « halte », il ne bouge plus et ne fait plus rien ; s'il vole, il reste en l'air, et n'avance que de ce qu'il faut pour ne pas tomber. Tu peux choisir un autre mot, mais un ordre qui le blesserait directement n'a aucune prise sur lui, et un ordre qu'il ne peut pas suivre met fin au sort. Un mort-vivant ne t'obéira pas. S'il te résiste, il ne lui arrive rien. Ensuite, il est de nouveau maître de lui.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur dit un ordre d'un seul mot, qui prend l'esprit d'un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "ordre"
+   ],
+   "jeu": "You speak a one-word command to a creature"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur doit voir cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a creature you can see"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est à dix-huit mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 60 feet = 18 mètres"
+  },
+  {
+   "n": 4,
+   "texte": "L'être fait ce que dit l'ordre pendant les six secondes qui suivent.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre",
+    "duree"
+   ],
+   "jeu": "follow the command on its next turn ; H7, DG-52 : un acte simple, 5"
+  },
+  {
+   "n": 5,
+   "texte": "Il peut résister à l'ordre.",
+   "devenir": "écrite",
+   "cercles": [
+    "ordre"
+   ],
+   "jeu": "The target must succeed on a wisdom saving throw ; aucun angle"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort ne prend pas sur un mort-vivant.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "The spell has no effect if the target is undead"
+  },
+  {
+   "n": 7,
+   "texte": "L'être doit entendre le lanceur et comprendre sa langue.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "or if it doesn't understand your language ; X17 : deux conditions"
+  },
+  {
+   "n": 8,
+   "texte": "Un ordre qui blesserait directement l'être n'a pas de prise.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "or if your command is directly harmful to it ; le degré de l'injonction le dit"
+  },
+  {
+   "n": 9,
+   "texte": "Le mot de l'ordre est au choix du lanceur.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "Some typical commands and their effects follow. You might issue a command other than one described here."
+  },
+  {
+   "n": 10,
+   "texte": "Pour un autre mot, c'est le meneur qui décide de ce que fait l'être.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If you do so, the GM determines how the target behaves."
+  },
+  {
+   "n": 11,
+   "texte": "Si l'être ne peut pas suivre l'ordre, le sort finit.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "If the target can't follow your command, the spell ends."
+  },
+  {
+   "n": 12,
+   "texte": "« Approche » : l'être vient vers le lanceur par le chemin le plus court et s'arrête à deux mètres de lui.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "Approach. The target moves toward you by the shortest and most direct route, ending its turn if it moves within 5 feet of you (2 mètres)."
+  },
+  {
+   "n": 13,
+   "texte": "« Lâche » : l'être laisse tomber ce qu'il tient et ne fait rien de plus.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "Drop. The target drops whatever it is holding and then ends its turn."
+  },
+  {
+   "n": 14,
+   "texte": "« Fuis » : l'être s'éloigne du lanceur aussi vite qu'il le peut.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "Flee. The target spends its turn moving away from you by the fastest available means."
+  },
+  {
+   "n": 15,
+   "texte": "« À terre » : l'être se jette au sol et ne fait rien de plus.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "Grovel. The target falls prone and then ends its turn."
+  },
+  {
+   "n": 16,
+   "texte": "« Halte » : l'être ne bouge plus et n'agit plus.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "Halt. The target doesn't move and takes no actions."
+  },
+  {
+   "n": 17,
+   "texte": "Un être qui vole et à qui l'on dit « halte » reste en l'air, et n'avance que de ce qu'il faut pour ne pas tomber.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "A flying creature stays aloft, provided that it is able to do so. If it must move to stay aloft, it flies the minimum distance needed to remain in the air."
+  },
+  {
+   "n": 18,
+   "texte": "Le sort dure six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 round"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 21,
+   "texte": "Lancé plus fort, le sort commande d'autres êtres, proches les uns des autres.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 2nd level or higher, you can affect one additional creature for each slot level above 1st. The creatures must be within 30 feet of each other when you ta"
+  }
+ ]
+}

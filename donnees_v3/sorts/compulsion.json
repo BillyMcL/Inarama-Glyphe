@@ -1,0 +1,367 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Coercition",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "attirer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "epargne",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "sauf",
+        "immunité",
+        "charme"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue",
+      "écoute"
+     ],
+     "au_lancement": [
+      "vue",
+      "écoute"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "marche",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "injonction",
+      "direction"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Compulsion. Level 4, enchantment. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: Up to 1 minute. Concentration: yes. Creatures of your choice that you can see within range and that can hear you must make a wisdom saving throw. A target automatically succeeds on this saving throw if it can't be charmed. On a failed save, a target is affected by this spell. Until the spell ends, you can use a bonus action on each of your turns to designate a direction that is horizontal to you. Each affected target must use as much of its movement as possible to move in that direction on its next turn. It can take any action before it moves. After moving in this way, it can make another Wisdom save to try to end the effect. A target isn't compelled to move into an obviously deadly hazard, such as a fire or a pit, but it will provoke opportunity attacks to move in the designated direction.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule, en choisissant ceux dont tu veux prendre l'esprit : autant que tu veux, pourvu que tu les voies, qu'ils t'entendent et qu'ils soient à neuf mètres de toi au plus. Chacun peut te résister par sa volonté, et alors il ne lui arrive rien ; celui que rien ne peut charmer t'échappe toujours. Ensuite, toutes les six secondes, tu peux désigner une direction, toujours à l'horizontale, et chacun de ceux que tu tiens part de ce côté, aussi loin qu'il le peut. Avant de partir, il reste libre d'agir comme il l'entend. Il avance même si ses ennemis le frappent au passage, mais il ne se jette pas dans un feu ou dans une fosse qu'il voit bien. Après chaque marche, il lutte pour se reprendre, et s'il y arrive, le sort finit pour lui. Tu tiens les autres une minute au plus, tant que tu restes concentré ; après, chacun est de nouveau maître de ses pas.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort prend l'esprit d'autant d'êtres que le lanceur le veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "Creatures of your choice (Cible « psyché » ; « autant que tu veux » : Quantité plein, RC-10)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur doit les voir au moment où il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (« vue », au lancement seulement, RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Ils sont à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Il faut qu'ils puissent l'entendre à ce moment-là.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "and that can hear you (« écoute », CD-39 ; rien ne dit que le sort s'arrête ensuite)"
+  },
+  {
+   "n": 5,
+   "texte": "Chacun peut résister au sort par sa volonté ; s'il y parvient, il ne lui arrive rien.",
+   "devenir": "écrite",
+   "jeu": "must make a wisdom saving throw ; On a failed save, a target is affected by this spell (ni « assuré » ni « imparable », RA-16 ; le jet : NE-05)",
+   "cercles": [
+    "marche"
+   ]
+  },
+  {
+   "n": 6,
+   "texte": "Un être que rien ne peut charmer échappe toujours au sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "epargne"
+   ],
+   "jeu": "A target automatically succeeds on this saving throw if it can't be charmed (RL-15)"
+  },
+  {
+   "n": 7,
+   "texte": "Tant que le sort dure, le lanceur peut désigner une direction, et recommencer toutes les six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "marche",
+    "rythme"
+   ],
+   "jeu": "Until the spell ends, you can ... on each of your turns to designate a direction (chaque instant, S-26)"
+  },
+  {
+   "n": 8,
+   "texte": "Désigner la direction ne lui prend qu'un bref moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "use a bonus action"
+  },
+  {
+   "n": 9,
+   "texte": "Cette direction est toujours à l'horizontale.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a direction that is horizontal to you"
+  },
+  {
+   "n": 10,
+   "texte": "Chaque être pris doit alors aller dans cette direction, aussi loin qu'il le peut.",
+   "devenir": "écrite",
+   "cercles": [
+    "marche",
+    "cible"
+   ],
+   "jeu": "Each affected target must use as much of its movement as possible to move in that direction on its next turn"
+  },
+  {
+   "n": 11,
+   "texte": "Avant de marcher, il peut encore agir comme il l'entend.",
+   "devenir": "écrite",
+   "cercles": [
+    "marche"
+   ],
+   "jeu": "It can take any action before it moves (degré 5 : il agit encore à moitié, RD-04)"
+  },
+  {
+   "n": 12,
+   "texte": "Il peut lutter pour se reprendre ; s'il y parvient, le sort finit pour lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "it can make another Wisdom save to try to end the effect"
+  },
+  {
+   "n": 13,
+   "texte": "Il ne peut lutter ainsi qu'après avoir marché.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "After moving in this way (le rythme de la lutte)"
+  },
+  {
+   "n": 14,
+   "texte": "Rien ne l'oblige à se jeter dans un danger mortel qui saute aux yeux, comme un feu ou une fosse.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "A target isn't compelled to move into an obviously deadly hazard, such as a fire or a pit"
+  },
+  {
+   "n": 15,
+   "texte": "Il s'expose en revanche aux coups des ennemis dont il s'éloigne.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "but it will provoke opportunity attacks to move in the designated direction"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Détection des pièges",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "presence",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 2
+     },
+     "mots": [
+      "savoir",
+      "présence"
+     ]
+    },
+    {
+     "id": "lecture",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "savoir",
+      "lecture",
+      "danger"
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "sens",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "sens"
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "sens-portee",
+      "critere": "ampleur",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        9,
+        4
+       ],
+       "operation": "produit"
+      },
+      "mesure": "distance",
+      "unite": "mètres"
+     },
+     {
+      "type": "simple",
+      "id": "sens-vue",
+      "critere": "condition",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        1
+       ],
+       "operation": "somme"
+      },
+      "mots": [
+       "vue"
+      ]
+     },
+     {
+      "type": "simple",
+      "id": "sens-piege",
+      "critere": "cible",
+      "valeur": {
+       "sorte": "barrieres",
+       "formes": "plein"
+      },
+      "mots": [
+       "piège"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Find Traps. Level 2, divination. Casting time: 1 action. Range: 120 feet. Components: V, S. Duration: Instantaneous. Concentration: no. You sense the presence of any trap within range that is within line of sight. A trap, for the purpose of this spell, includes anything that would inflict a sudden or unexpected effect you consider harmful or undesirable, which was specifically intended as such by its creator. Thus, the spell would sense an area affected by the alarm spell, a glyph of warding, or a mechanical pit trap, but it would not reveal a natural weakness in the floor, an unstable ceiling, or a hidden sinkhole. This spell merely reveals that a trap is present. You don't learn the location of each trap, but you do learn the general nature of the danger posed by a trap you sense.",
+ "ressenti": "Tu n'as aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule. Un sens de plus s'ouvre alors en toi, le temps d'un instant, et il porte jusqu'à trente-six mètres. Tu sens s'il y a des pièges autour de toi, pourvu qu'ils soient dans ta ligne de vue ; derrière un mur ou une porte close, tu ne sauras rien. Pour ce sens, un piège est une chose que quelqu'un a préparée exprès pour causer, d'un coup ou par surprise, un effet que tu juges nuisible ou dont tu ne voudrais pas : une fosse à mécanisme, un glyphe de protection, un lieu gardé par une alarme. Un plancher pourri, un plafond qui menace ou un gouffre caché ne te diront rien, car personne ne les a préparés. De chaque piège que tu sens, tu connais aussi la sorte de danger, sans le détail. Mais tu ne sais pas où il est : à toi de chercher. Le sort s'éteint aussitôt, et il t'en reste ce que tu as appris.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "C'est le lanceur, et lui seul, qui reçoit ce savoir.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "You sense ; RC-06"
+  },
+  {
+   "n": 2,
+   "texte": "Ce sens part du lanceur et porte jusqu'à 36 m de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "sens",
+    "sens-portee"
+   ],
+   "jeu": "Range: 120 feet ; within range (V3, RE-01 : une portée de savoir, non une Localisation)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur sent la présence de tous les pièges à cette portée.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens",
+    "sens-piege",
+    "presence"
+   ],
+   "jeu": "You sense the presence of any trap within range ; This spell merely reveals that a trap is present"
+  },
+  {
+   "n": 4,
+   "texte": "Il ne sent que les pièges qui se trouvent dans sa ligne de vue.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens-vue"
+   ],
+   "jeu": "that is within line of sight"
+  },
+  {
+   "n": 5,
+   "texte": "Un piège est tout ce qui produit un effet soudain ou inattendu, nuisible ou indésirable aux yeux du lanceur, et que son auteur a voulu ainsi.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens-piege"
+   ],
+   "jeu": "A trap, for the purpose of this spell, includes anything that would inflict a sudden or unexpected effect you consider harmful or undesirable, which was specifically intended as such by its creator"
+  },
+  {
+   "n": 6,
+   "texte": "Un lieu gardé par un sort d'alarme, un glyphe de protection, une fosse à mécanisme : ce sont des pièges, et le lanceur les sent.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens-piege"
+   ],
+   "jeu": "Thus, the spell would sense an area affected by the alarm spell, a glyph of warding, or a mechanical pit trap"
+  },
+  {
+   "n": 7,
+   "texte": "Un plancher fragile, un plafond instable ou un gouffre caché ne se sentent pas : personne ne les a voulus.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "but it would not reveal a natural weakness in the floor, an unstable ceiling, or a hidden sinkhole"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur n'apprend pas où se trouve chaque piège.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "You don't learn the location of each trap : « présence », et non « direction »"
+  },
+  {
+   "n": 9,
+   "texte": "Il apprend de quelle sorte de danger il s'agit, sans le détail.",
+   "devenir": "écrite",
+   "cercles": [
+    "lecture"
+   ],
+   "jeu": "you do learn the general nature of the danger posed by a trap you sense (7 : X42, V7)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

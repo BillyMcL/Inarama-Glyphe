@@ -1,0 +1,437 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Contact avec un autre plan",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       3
+      ],
+      "operation": "produit"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "blessure-esprit",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "psyché"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "blessure-coup",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "folie",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "folie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "folie-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "folie-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "folie-fin",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "tantque",
+          "sans",
+          "repos"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reponse",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "savoir",
+      "réponse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reponse-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "questions",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "un-mot",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "mot"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "esprit-tenu",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sans",
+        "folie"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Contact Other Plane. Level 5, divination. Casting time: 1 minute. Range: Self. Components: V. Duration: 1 minute. Concentration: no. You mentally contact a demigod, the spirit of a long-dead sage, or some other mysterious entity from another plane. Contacting this extraplanar intelligence can strain or even break your mind. When you cast this spell, make a DC 15 intelligence saving throw. On a failure, you take 6d6 psychic damage and are insane until you finish a long rest. While insane, you can't take actions, can't understand what other creatures say, can't read, and speak only in gibberish. A greater restoration spell cast on you ends this effect. On a successful save, you can ask the entity up to five questions. You must ask your questions before the spell ends. The GM answers each question with one word, such as \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or \"unclear\" (if the entity doesn't know the answer to the question). If a one-word answer would be misleading, the GM might instead offer a short phrase as an answer.",
+ "ressenti": "Aucune matière à prévoir : ta voix suffit. Tu prononces la formule pendant une minute, et ton esprit va toucher celui d'un être d'un autre plan : un demi-dieu, l'esprit d'un sage mort depuis longtemps, ou quelque chose de plus mystérieux encore. Une telle rencontre met ta raison à l'épreuve. Si ton esprit tient, il ne t'arrive rien, et tu as une minute pour poser cinq questions au plus. L'être répond à chacune par un seul mot : oui, non, peut-être, jamais, sans rapport, ou pas clair quand il ne sait pas ; si un seul mot devait te tromper, il peut te donner une courte phrase à la place. Si ton esprit cède, tu n'apprends rien. Le contact te blesse d'un coup, dans ton esprit et non dans ton corps, et il te laisse fou : tu ne peux plus agir, tu ne comprends plus ce que disent les autres, tu ne sais plus lire, et il ne sort de ta bouche que du charabia. La fin du sort n'y change rien : pour retrouver la raison, il te faut une vraie nuit de repos, ou quelqu'un qui te lance une Restauration supérieure.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur entre en contact avec un être d'un autre plan.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You … contact … entity from another plane ; Range: Self (Cible 9 nue : V2 ; le contact part du lanceur, RC-17)"
+  },
+  {
+   "n": 2,
+   "texte": "Cet être peut être un demi-dieu, l'esprit d'un sage mort depuis longtemps ou une autre entité mystérieuse.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "a demigod, the spirit of a long-dead sage, or some other mysterious entity (trois exemples)"
+  },
+  {
+   "n": 3,
+   "texte": "Le contact se fait d'esprit à esprit.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "You mentally contact (X38 : ce qui passe en pensée ne s'écrit pas à part)"
+  },
+  {
+   "n": 4,
+   "texte": "Ce contact peut blesser l'esprit du lanceur, et même le briser.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "blessure-esprit",
+    "folie",
+    "folie-lanceur"
+   ],
+   "jeu": "Contacting this extraplanar intelligence can strain or even break your mind (deux Impacts sur le lanceur lui-même : satellites Cible 1, RL-13, V19)"
+  },
+  {
+   "n": 5,
+   "texte": "Son esprit peut résister ; il ne lui arrive alors rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "folie"
+   ],
+   "jeu": "make a DC 15 intelligence saving throw. On a failure (aucun angle : il peut y échapper tout à fait, EV-07 ; le jet et sa difficulté : NE-05)"
+  },
+  {
+   "n": 6,
+   "texte": "S'il cède, son esprit est blessé d'un seul coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "blessure-esprit",
+    "blessure-coup"
+   ],
+   "jeu": "On a failure, you take 6d6 psychic damage (moyenne 21 = 7 × 3 ; « psyché » sur la Cible, rien sur l'Impact ; un coup d'un instant dans un sort qui dure : Durée vide, RC-22)"
+  },
+  {
+   "n": 7,
+   "texte": "Il devient fou, et le reste jusqu'à ce qu'il ait pris un long repos.",
+   "devenir": "écrite",
+   "cercles": [
+    "folie",
+    "folie-lanceur",
+    "folie-duree",
+    "folie-fin"
+   ],
+   "jeu": "and are insane until you finish a long rest (« folie » 9, E23 ; Durée plein bornée par « tantque · sans · repos », V19)"
+  },
+  {
+   "n": 8,
+   "texte": "Fou, il ne peut plus agir, ne comprend plus ce que disent les autres, ne sait plus lire et ne parle plus qu'en charabia.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "While insane, you can't take actions, can't understand what other creatures say, can't read, and speak only in gibberish (la suite directe d'une raison brisée à 9)"
+  },
+  {
+   "n": 9,
+   "texte": "Une Restauration supérieure lancée sur lui met fin à cette folie.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "A greater restoration spell cast on you ends this effect"
+  },
+  {
+   "n": 10,
+   "texte": "Si son esprit tient, l'être répond à ses questions.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "reponse-lanceur",
+    "esprit-tenu"
+   ],
+   "jeu": "On a successful save, you can ask the entity … questions (« savoir · réponse » 5, X44 ; à condition d'être « sans · folie », RC-26, V19)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur peut lui poser cinq questions au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "questions"
+   ],
+   "jeu": "up to five questions (5, sans « plafond », RN-12)"
+  },
+  {
+   "n": 12,
+   "texte": "Il a une minute pour les poser.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "You must ask your questions before the spell ends"
+  },
+  {
+   "n": 13,
+   "texte": "Chaque réponse tient en un mot.",
+   "devenir": "écrite",
+   "cercles": [
+    "reponse",
+    "un-mot"
+   ],
+   "jeu": "The GM answers each question with one word (X45)"
+  },
+  {
+   "n": 14,
+   "texte": "Ce mot peut être « oui », « non », « peut-être », « jamais », « sans rapport », ou « pas clair » quand l'être ne sait pas.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "such as \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or \"unclear\" (if the entity doesn't know the answer to the question) (X51)"
+  },
+  {
+   "n": 15,
+   "texte": "Quand un seul mot tromperait le lanceur, la réponse peut être une courte phrase.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If a one-word answer would be misleading, the GM might instead offer a short phrase as an answer (au gré du meneur de jeu, X131)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

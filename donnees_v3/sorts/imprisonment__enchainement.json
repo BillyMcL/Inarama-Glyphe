@@ -1,0 +1,553 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Emprisonnement",
+ "jeu": "5e",
+ "forme": "Enchaînement",
+ "noyau": {
+  "verbe": "ancrer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "liberation",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "déclencheur",
+        "choix"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "effigie",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "portrait",
+      "parchemin",
+      "statuette"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "parchemin"
+       ],
+       "exact": "vélin"
+      }
+     ]
+    },
+    {
+     "id": "gage",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "chaîne",
+      "métal"
+     ],
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "métal"
+       ],
+       "exact": "métal précieux"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "gage-vie",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque",
+        "vie"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "gage-unique",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "prison"
+       ],
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "chaines",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "entrave",
+      "chaîne"
+     ]
+    },
+    {
+     "id": "immobile",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "mouvement",
+      "déplacement"
+     ]
+    },
+    {
+     "id": "sustentation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "étouffement",
+      "faim",
+      "soif",
+      "vieillesse"
+     ]
+    },
+    {
+     "id": "cache",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "garde-savoir",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "savoir",
+        "scrutation"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "immunise",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "prison"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "immunise-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "contre"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "resiste",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "chaîne"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Imprisonment. Level 9, abjuration. Casting time: 1 minute. Range: 30 feet. Components: V, S, M (A vellum depiction or a carved statuette in the likeness of the target, and a special component that varies according to the version of the spell you choose, worth at least 500gp per Hit Die of the target.). Duration: Until dispelled. Concentration: no. You create a magical restraint to hold a creature that you can see within range. The target must succeed on a wisdom saving throw or be bound by the spell; if it succeeds, it is immune to this spell if you cast it again. While affected by this spell, the creature doesn't need to breathe, eat, or drink, and it doesn't age. Divination spells can't locate or perceive the target. When you cast the spell, you choose one of the following forms of imprisonment. ***Burial.*** The target is entombed far beneath the earth in a sphere of magical force that is just large enough to contain the target. Nothing can pass through the sphere, nor can any creature teleport or use planar travel to get into or out of it. The special component for this version of the spell is a small mithral orb. ***Chaining.*** Heavy chains, firmly rooted in the ground, hold the target in place. The target is restrained until the spell ends, and it can't move or be moved by any means until then. The special component for this version of the spell is a fine chain of precious metal. ***Hedged Prison.*** The spell transports the target into a tiny demiplane that is warded against teleportation and planar travel. The demiplane can be a labyrinth, a cage, a tower, or any similar confined structure or area of your choice. The special component for this version of the spell is a miniature representation of the prison made from jade. ***Minimus Containment.*** The target shrinks to a height of 1 inch and is imprisoned inside a gemstone or similar object. Light can pass through the gemstone normally (allowing the target to see out and other creatures to see in), but nothing else can pass through, even by means of teleportation or planar travel. The gemstone can't be cut or broken while the spell remains in effect. The special component for this version of the spell is a large, transparent gemstone, such as a corundum, diamond, or ruby. ***Slumber.*** The target falls asleep and can't be awoken. The special component for this version of the spell consists of rare soporific herbs. ***Ending the Spell.*** During the casting of the spell, in any of its versions, you can specify a condition that will cause the spell to end and release the target. The condition can be as specific or as elaborate as you choose, but the GM must agree that the condition is reasonable and has a likelihood of coming to pass. The conditions can be based on a creature's name, identity, or deity but otherwise must be based on observable actions or qualities and not based on intangibles such as level, class, or hit points. A dispel magic spell can end the spell only if it is cast as a 9th-level spell, targeting either the prison or the special component used to create it. You can use a particular special component to create only one prison at a time. If you cast the spell again using the same component, the target of the first casting is immediately freed from its binding.",
+ "ressenti": "Il te faut deux choses. D'abord un portrait de l'être que tu veux enchaîner, sur vélin, ou une statuette à sa ressemblance : cela ne coûte presque rien. Ensuite un gage, une chaîne fine en métal précieux, et c'est elle qui coûte cher : cinquante pièces de platine au moins pour un être chétif, et bien davantage pour un être plein de vie. Le sort ne détruit ni l'un ni l'autre. Choisis ta victime ; il faut que tu la voies, à neuf mètres de toi au plus. Compte une minute : tu traces le glyphe et tu prononces la formule, et c'est là que tu peux fixer ce qui la libérera un jour ; sois aussi précis que tu veux, pourvu que cela ait une chance d'arriver et tienne à un nom, à un dieu, à un acte ou à un signe que l'on pourra constater. Elle peut résister ; si elle y parvient, rien ne la prend, et ce sort, venant de toi, ne pourra plus jamais rien sur elle. Sinon, de lourdes chaînes, solidement prises dans le sol, se referment sur elle. Elle ne peut plus s'en dégager ni bouger de là, et personne ne peut l'emporter, par aucun moyen. Elle n'a besoin ni d'air, ni de nourriture, ni d'eau, et elle ne vieillit pas. Aucune divination ne peut la trouver ni la percevoir. Cela dure pour toujours, à moins que ce que tu as fixé n'arrive. Garde bien ta petite chaîne : si tu t'en sers pour retenir quelqu'un d'autre, la première prisonnière est libre aussitôt ; et la dissipation la plus puissante, lancée sur les grandes chaînes ou sur la petite, défait le sort. Quatre autres glyphes retiennent un être autrement : l'ensevelissement, la prison close, le confinement minuscule et le sommeil.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur vise un être qu'il voit, à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "condition"
+   ],
+   "jeu": "hold a creature that you can see within range ; Range: 30 feet (voir est exigé pour lancer, et ne compte qu'au lancement, RC-25)"
+  },
+  {
+   "n": 2,
+   "texte": "C'est par la force de son esprit que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "wisdom saving throw"
+  },
+  {
+   "n": 3,
+   "texte": "S'il a résisté, ce sort, relancé par le même lanceur, ne peut plus rien sur lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "immunise",
+    "immunise-contre",
+    "resiste"
+   ],
+   "jeu": "if it succeeds, it is immune to this spell if you cast it again (E83, sans Durée : pour toujours)"
+  },
+  {
+   "n": 4,
+   "texte": "Tant que le sort le tient, il n'a besoin ni de respirer, ni de manger, ni de boire, et il ne vieillit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "sustentation"
+   ],
+   "jeu": "While affected by this spell, the creature doesn't need to breathe, eat, or drink, and it doesn't age"
+  },
+  {
+   "n": 5,
+   "texte": "Aucune divination ne peut le trouver ni le percevoir.",
+   "devenir": "écrite",
+   "cercles": [
+    "cache",
+    "garde-savoir"
+   ],
+   "jeu": "Divination spells can't locate or perceive the target (M108 : « savoir · scrutation » au plein, aucune)"
+  },
+  {
+   "n": 6,
+   "texte": "En lançant le sort, le lanceur choisit de quelle manière l'être est retenu : il y en a cinq, chacune a son glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "When you cast the spell, you choose one of the following forms of imprisonment"
+  },
+  {
+   "n": 7,
+   "texte": "En lançant le sort, le lanceur peut fixer un événement qui y mettra fin et libérera l'être.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "liberation"
+   ],
+   "jeu": "During the casting of the spell, in any of its versions, you can specify a condition that will cause the spell to end and release the target (« déclencheur · choix », X110 ; RE-04)"
+  },
+  {
+   "n": 8,
+   "texte": "Cet événement est aussi précis et aussi compliqué qu'il le veut.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "The condition can be as specific or as elaborate as you choose"
+  },
+  {
+   "n": 9,
+   "texte": "Il doit être raisonnable et pouvoir arriver un jour ; il peut tenir au nom d'un être, à ce qu'il est ou à son dieu, et sinon à des actes ou à des qualités que l'on peut constater.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "the GM must agree that the condition is reasonable and has a likelihood of coming to pass ; can be based on a creature's name, identity, or deity but otherwise must be based on observable actions or qualities and not based on intangibles such as level, class, or hit points"
+  },
+  {
+   "n": 10,
+   "texte": "Seule la dissipation la plus puissante, lancée sur ce qui retient l'être ou sur le gage, peut défaire le sort.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "A dispel magic spell can end the spell only if it is cast as a 9th-level spell, targeting either the prison or the special component used to create it"
+  },
+  {
+   "n": 11,
+   "texte": "Un même gage ne retient qu'un être à la fois.",
+   "devenir": "écrite",
+   "cercles": [
+    "gage",
+    "gage-unique"
+   ],
+   "jeu": "You can use a particular special component to create only one prison at a time (RE-22, RA-14)"
+  },
+  {
+   "n": 12,
+   "texte": "Si le lanceur se sert du même gage pour relancer le sort, le premier être est libre aussitôt.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "If you cast the spell again using the same component, the target of the first casting is immediately freed from its binding"
+  },
+  {
+   "n": 13,
+   "texte": "De lourdes chaînes, solidement prises dans le sol, retiennent l'être sur place.",
+   "devenir": "écrite",
+   "cercles": [
+    "chaines",
+    "cosmetique"
+   ],
+   "jeu": "Heavy chains, firmly rooted in the ground, hold the target in place (on les voit : 1 sens, CS-02)"
+  },
+  {
+   "n": 14,
+   "texte": "Il est entravé jusqu'à la fin du sort, et rien ne l'en dégage.",
+   "devenir": "écrite",
+   "cercles": [
+    "chaines",
+    "duree"
+   ],
+   "jeu": "The target is restrained until the spell ends (E27 : sans évasion possible, le plein)"
+  },
+  {
+   "n": 15,
+   "texte": "Il ne peut pas se déplacer, et rien ni personne ne peut le déplacer.",
+   "devenir": "écrite",
+   "cercles": [
+    "immobile"
+   ],
+   "jeu": "it can't move or be moved by any means until then"
+  },
+  {
+   "n": 16,
+   "texte": "L'être peut résister ; s'il y parvient, rien ne le retient.",
+   "devenir": "écrite",
+   "cercles": [
+    "chaines",
+    "immobile",
+    "sustentation",
+    "cache"
+   ],
+   "jeu": "The target must succeed on a wisdom saving throw or be bound by the spell (ni « assuré » ni « imparable » : on y échappe tout à fait, RA-16)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort tient pour toujours, tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut un portrait de l'être sur vélin, ou une statuette à sa ressemblance, et un gage : une chaîne fine en métal précieux ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "effigie",
+    "gage"
+   ],
+   "jeu": "M : A vellum depiction or a carved statuette in the likeness of the target, and a special component ; The special component for this version of the spell is a fine chain of precious metal"
+  },
+  {
+   "n": 21,
+   "texte": "Le portrait ne vaut presque rien. Le gage vaut au moins cinquante pièces de platine pour chaque part de vie que possède l'être : plus il en a, plus le gage coûte cher.",
+   "devenir": "écrite",
+   "cercles": [
+    "effigie",
+    "gage",
+    "gage-vie"
+   ],
+   "jeu": "worth at least 500gp per Hit Die of the target : 500 po = 50 platine (NB-61) ; un dé de vie = 5 points de vie (NB-52), « chaque · vie » ; le portrait est sans prix : 1 cuivre (RC-30)"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

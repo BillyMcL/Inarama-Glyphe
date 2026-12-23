@@ -1,0 +1,327 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Amitié avec les animaux",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "hostilité"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "bête",
+      "écoute",
+      "regard",
+      "sans",
+      "raison"
+     ],
+     "au_lancement": [
+      "vue",
+      "bête",
+      "écoute",
+      "regard",
+      "sans",
+      "raison"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "nourriture"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "charme",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "charme",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     },
+     "mots": [
+      "charme"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Animal Friendship. Level 1, enchantment. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A morsel of food.). Duration: 24 hours. Concentration: no. This spell lets you convince a beast that you mean it no harm. Choose a beast that you can see within range. It must see and hear you. If the beast's Intelligence is 4 or higher, the spell fails. Otherwise, the beast must succeed on a wisdom saving throw or be charmed by you for the spell's duration. If you or one of your companions harms the target, the spells ends.",
+ "ressenti": "Prends sur toi un petit morceau de nourriture, n'importe lequel : il ne vaut presque rien, et le sort ne le détruit pas. Choisis une bête que tu vois, à neuf mètres au plus, et assure-toi qu'elle te voit et qu'elle t'entend. En deux secondes, tu traces le glyphe et tu prononces la formule. Le sort lui prend l'esprit et la convainc que tu ne lui veux aucun mal : elle te tient dès lors pour un ami. Elle peut résister, et alors rien ne change pour elle. Ne l'essaie pas sur une bête assez fine pour raisonner : le sort échoue à coup sûr. Le charme tient vingt-quatre heures, sans que tu aies à t'en occuper. Mais si toi ou l'un de tes compagnons lui faites du mal, il se rompt aussitôt.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit une bête qu'il voit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "condition"
+   ],
+   "jeu": "Choose a beast that you can see (« bête » et « vue » : deux conditions, M1, CD-39)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle est à 9 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 3,
+   "texte": "La bête doit voir et entendre le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "It must see and hear you (« regard » et « écoute », H5)"
+  },
+  {
+   "n": 4,
+   "texte": "Si la bête a assez d'esprit pour raisonner, le sort échoue.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "If the beast's Intelligence is 4 or higher, the spell fails (« sans · raison », H4 : le chiffre est du jeu, l'esprit est réel)"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort prend l'esprit de la bête et la convainc que le lanceur ne lui veut aucun mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "charme"
+   ],
+   "jeu": "This spell lets you convince a beast that you mean it no harm"
+  },
+  {
+   "n": 6,
+   "texte": "Elle le tient pour un ami.",
+   "devenir": "écrite",
+   "cercles": [
+    "charme"
+   ],
+   "jeu": "be charmed by you (E13 : 4, en attente du barème)"
+  },
+  {
+   "n": 7,
+   "texte": "Elle reste sous ce charme aussi longtemps que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "charme"
+   ],
+   "jeu": "for the spell's duration"
+  },
+  {
+   "n": 8,
+   "texte": "Elle peut y résister ; il ne lui arrive alors rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "charme"
+   ],
+   "jeu": "Otherwise, the beast must succeed on a … saving throw or … (aucun angle : on y échappe tout à fait, EV-07)"
+  },
+  {
+   "n": 9,
+   "texte": "C'est par la force de son esprit que la bête s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "wisdom saving throw"
+  },
+  {
+   "n": 10,
+   "texte": "Si le lanceur ou l'un de ses compagnons lui fait du mal, le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "If you or one of your companions harms the target, the spells ends (E79, RE-04)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure vingt-quatre heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 24 hours"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut un petit morceau de nourriture ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A morsel of food (pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 15,
+   "texte": "Ce morceau ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,347 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Découverte du chemin",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "lieuconnu"
+     ],
+     "au_lancement": [
+      "lieuconnu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "osselets",
+      "objet",
+      "lieu"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "direction",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "savoir",
+      "direction",
+      "distance"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "direction-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mesure": "distance"
+      },
+      {
+       "type": "simple",
+       "id": "cherche",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "lieu"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chemin",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "savoir",
+      "réponse",
+      "chemin"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "chemin-voyage",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "voyage"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Find the Path. Level 6, divination. Casting time: 1 minute. Range: Self. Components: V, S, M (A set of divinatory tools--such as bones, ivory sticks, cards, teeth, or carved runes--worth 100gp and an object from the location you wish to find.). Duration: Up to 24 hours. Concentration: yes. This spell allows you to find the shortest, most direct physical route to a specific fixed location that you are familiar with on the same plane of existence. If you name a destination on another plane of existence, a destination that moves (such as a mobile fortress), or a destination that isn't specific (such as \"a green dragon's lair\"), the spell fails. For the duration, as long as you are on the same plane of existence as the destination, you know how far it is and in what direction it lies. While you are traveling there, whenever you are presented with a choice of paths along the way, you automatically determine which path is the shortest and most direct route (but not necessarily the safest route) to the destination.",
+ "ressenti": "Prépare tes outils de divination : des osselets, ou bien des bâtonnets d'ivoire, des cartes, des dents, des runes gravées, pour dix pièces de platine. Il te faut aussi un objet qui vient du lieu où tu veux aller. Le sort ne détruit rien de tout cela. Pendant une minute, tu traces le glyphe, tu prononces la formule et tu nommes ta destination. Choisis un lieu que tu connais, précis, qui ne bouge pas et qui se trouve sur le même plan que toi : pour une forteresse qui se déplace, pour « l'antre d'un dragon » sans dire lequel, ou pour un autre plan, le sort échoue. S'il prend, tu sais à quelle distance est ce lieu et de quel côté, aussi loin qu'il soit, tant que tu restes sur son plan. En route, à chaque croisée, tu n'hésites plus : tu sais tout de suite quel chemin est le plus court et le plus direct. Méfie-toi pourtant, il n'est pas toujours le plus sûr. Tu gardes ce savoir vingt-quatre heures au plus, tant que tu restes concentré ; ensuite, tu dois retrouver ton chemin seul.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "C'est le lanceur, et lui seul, qui reçoit ce savoir.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "This spell allows you to find ; RC-06"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort part du lanceur et reste sur lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Self"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur trouve la route la plus courte et la plus directe vers un lieu, une vraie route que l'on peut suivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "chemin"
+   ],
+   "jeu": "find the shortest, most direct physical route to a specific fixed location (« chemin » : celui qui mène au lieu ; ni « court » ni « direct » ne sont au lexique, et « proximité » dirait un chemin proche du lanceur)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur doit déjà connaître ce lieu, qui est précis et ne bouge pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a specific fixed location that you are familiar with"
+  },
+  {
+   "n": 5,
+   "texte": "Si le lieu se déplace, ou si le lanceur ne le désigne pas avec précision, le sort échoue.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "If you name … a destination that moves (such as a mobile fortress), or a destination that isn't specific (such as « a green dragon's lair »), the spell fails : « lieuconnu » dit connu, précis et fixe"
+  },
+  {
+   "n": 6,
+   "texte": "Le lieu peut être à n'importe quelle distance, mais sur le même plan que le lanceur ; vers un autre plan, le sort échoue.",
+   "devenir": "écrite",
+   "cercles": [
+    "direction-portee"
+   ],
+   "jeu": "on the same plane of existence ; If you name a destination on another plane of existence … the spell fails (M69, A-13 : le mot « plan » n'y est pas)"
+  },
+  {
+   "n": 7,
+   "texte": "Tant qu'il est sur le même plan que le lieu, le lanceur sait à quelle distance et dans quelle direction il se trouve.",
+   "devenir": "écrite",
+   "cercles": [
+    "direction",
+    "direction-portee",
+    "cherche"
+   ],
+   "jeu": "For the duration, as long as you are on the same plane of existence as the destination, you know how far it is and in what direction it lies"
+  },
+  {
+   "n": 8,
+   "texte": "Pendant qu'il voyage vers ce lieu, chaque fois que plusieurs chemins s'offrent à lui, il sait aussitôt lequel est le plus court et le plus direct.",
+   "devenir": "écrite",
+   "cercles": [
+    "chemin",
+    "chemin-voyage"
+   ],
+   "jeu": "While you are traveling there, whenever you are presented with a choice of paths along the way, you automatically determine which path is the shortest and most direct route"
+  },
+  {
+   "n": 9,
+   "texte": "Ce chemin n'est pas forcément le plus sûr.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "but not necessarily the safest route"
+  },
+  {
+   "n": 10,
+   "texte": "Des bâtonnets d'ivoire, des cartes, des dents ou des runes gravées conviennent aussi bien que des osselets.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "such as bones, ivory sticks, cards, teeth, or carved runes (V24)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure vingt-quatre heures au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 24 hours ; Concentration: yes"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut un jeu d'outils de divination, comme des osselets, et un objet qui vient du lieu cherché ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A set of divinatory tools--such as bones, ivory sticks, cards, teeth, or carved runes--worth 100gp and an object from the location you wish to find."
+  },
+  {
+   "n": 15,
+   "texte": "Les outils de divination valent dix pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "100 po = 10 = 5 + 5 platine (charte NB-61)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

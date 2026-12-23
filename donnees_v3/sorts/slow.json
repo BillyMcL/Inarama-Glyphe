@@ -1,0 +1,576 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Lenteur",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "corrompre"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "nourriture"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "nourriture"
+       ],
+       "exact": "mélasse"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur",
+      "temps"
+     ]
+    },
+    {
+     "id": "garde",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "garde-adresse",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "garde",
+        "adresse"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riposte",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "riposte"
+     ]
+    },
+    {
+     "id": "geste",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "lenteur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "lenteur",
+      "geste"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "une-attaque",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "attaque"
+       ],
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "retard",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sort",
+      "différé"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "retard-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chance",
+        "fractionné"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "retard-delai",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "délai"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Slow. Level 3, transmutation. Casting time: 1 action. Range: 120 feet. Components: V, S, M (A drop of molasses.). Duration: Up to 1 minute. Concentration: yes. You alter time around up to six creatures of your choice in a 40-foot cube within range. Each target must succeed on a wisdom saving throw or be affected by this spell for the duration. An affected target's speed is halved, it takes a -2 penalty to AC and dexterity saving throws, and it can't use reactions. On its turn, it can use either an action or a bonus action, not both. Regardless of the creature's abilities or magic items, it can't make more than one melee or ranged attack during its turn. If the creature attempts to cast a spell with a casting time of 1 action, roll a d20. On an 11 or higher, the spell doesn't take effect until the creature's next turn, and the creature must use its action on that turn to complete the spell. If it can't, the spell is wasted. A creature affected by this spell makes another wisdom saving throw at the end of its turn. On a successful save, the effect ends for it.",
+ "ressenti": "Il te faut une goutte de mélasse ; elle ne vaut presque rien, et le sort ne la détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, et tu choisis six êtres au plus, rassemblés dans un cube de douze mètres de côté, à trente-six mètres de toi ou moins. Autour d'eux, le temps ralentit. Chacun peut te résister par la volonté ; s'il y arrive, il ne lui arrive rien. Les autres semblent bouger dans de la mélasse : ils avancent deux fois moins vite, parent et esquivent un peu moins bien, et ne peuvent plus riposter. Là où ils auraient fait deux gestes, ils n'en font plus qu'un, et ils ne portent jamais plus d'une attaque à la fois, même ceux qui frappent d'habitude deux ou trois fois de suite, et même avec un objet magique. S'ils lancent un sort qui prend deux secondes, comme le tien, une fois sur deux il ne part que six secondes plus tard ; ils doivent continuer à s'en occuper jusque-là, sinon il est perdu. Chacun lutte sans arrêt, et celui qui s'arrache au sort retrouve aussitôt son allure, sans que les autres soient libérés. Cela dure une minute au plus, tant que tu restes concentré ; après, tous bougent comme avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort ralentit le temps autour des êtres qu'il prend.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur"
+   ],
+   "jeu": "You alter time around (« temps » en manière sur « lenteur »)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur vise six êtres de son choix.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "up to six creatures of your choice (Cible 3 : un sort qui nuit ; le nombre dit qu'il choisit)"
+  },
+  {
+   "n": 3,
+   "texte": "Il peut en viser moins de six.",
+   "devenir": "non écrite",
+   "regle": "RN-12",
+   "jeu": "up to six : le nombre s'écrit, sans « plafond »"
+  },
+  {
+   "n": 4,
+   "texte": "Ils se trouvent tous dans un même cube de douze mètres de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "in a 40-foot cube : 12 m"
+  },
+  {
+   "n": 5,
+   "texte": "Ce cube est à trente-six mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 120 feet"
+  },
+  {
+   "n": 6,
+   "texte": "Chacun peut résister au sort ; s'il y parvient, il ne lui arrive rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur",
+    "garde",
+    "riposte",
+    "geste",
+    "retard"
+   ],
+   "jeu": "Each target must succeed on a wisdom saving throw or be affected (ni « assuré » ni « imparable » : on y échappe tout à fait, RA-16, EV-07 ; le jet lui-même ne s'écrit pas, NE-05)"
+  },
+  {
+   "n": 7,
+   "texte": "Les autres restent pris tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "be affected by this spell for the duration (D-20 : pas de satellite)"
+  },
+  {
+   "n": 8,
+   "texte": "Un être pris se déplace deux fois moins vite.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur"
+   ],
+   "jeu": "An affected target's speed is halved (lenteur 5, RD-15)"
+  },
+  {
+   "n": 9,
+   "texte": "Il pare et il esquive un peu moins bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "garde",
+    "garde-adresse"
+   ],
+   "jeu": "it takes a -2 penalty to AC and dexterity saving throws (−2 : la moitié, 1)"
+  },
+  {
+   "n": 10,
+   "texte": "Il ne peut plus riposter.",
+   "devenir": "écrite",
+   "cercles": [
+    "riposte"
+   ],
+   "jeu": "it can't use reactions"
+  },
+  {
+   "n": 11,
+   "texte": "Ses gestes aussi sont ralentis : là où il en ferait deux, il n'en fait plus qu'un.",
+   "devenir": "écrite",
+   "cercles": [
+    "geste"
+   ],
+   "jeu": "On its turn, it can use either an action or a bonus action, not both (DG-36)"
+  },
+  {
+   "n": 12,
+   "texte": "Il ne porte pas plus d'une attaque à la fois, de près ou de loin, quels que soient ses dons ou ses objets magiques.",
+   "devenir": "écrite",
+   "cercles": [
+    "geste",
+    "une-attaque"
+   ],
+   "jeu": "Regardless of the creature's abilities or magic items, it can't make more than one melee or ranged attack during its turn (le plafond le dit, RA-14)"
+  },
+  {
+   "n": 13,
+   "texte": "Quand il lance un sort, une fois sur deux ce sort est retardé.",
+   "devenir": "écrite",
+   "cercles": [
+    "retard",
+    "retard-chance"
+   ],
+   "jeu": "If the creature attempts to cast a spell ..., roll a d20. On an 11 or higher (10 chances sur 20 : 2, RE-10)"
+  },
+  {
+   "n": 14,
+   "texte": "Cela n'arrive qu'aux sorts qui se lancent le temps d'une action, non à ceux qui vont plus vite ou plus lentement.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "with a casting time of 1 action (le compte des actions est du règlement)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort retardé ne part que six secondes plus tard.",
+   "devenir": "écrite",
+   "cercles": [
+    "retard",
+    "retard-delai"
+   ],
+   "jeu": "the spell doesn't take effect until the creature's next turn (délai 1 instant, D-42)"
+  },
+  {
+   "n": 16,
+   "texte": "Pendant ce temps, il doit encore s'occuper de son sort pour l'achever ; s'il ne le peut pas, le sort est perdu.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "the creature must use its action on that turn to complete the spell. If it can't, the spell is wasted"
+  },
+  {
+   "n": 17,
+   "texte": "Un être pris lutte sans cesse contre le sort ; s'il s'en arrache, le sort finit pour lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "A creature affected by this spell makes another wisdom saving throw. On a successful save, the effect ends for it (RE-04, RC-21)"
+  },
+  {
+   "n": 18,
+   "texte": "Il a une nouvelle chance de s'en arracher toutes les six secondes.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "at the end of its turn : le rythme de la lutte ne s'écrit pas"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut une goutte de mélasse ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A drop of molasses."
+  },
+  {
+   "n": 23,
+   "texte": "Une goutte de mélasse ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 24,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

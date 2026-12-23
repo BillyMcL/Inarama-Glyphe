@@ -1,0 +1,441 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Œil magique",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poil",
+      "chauvesouris"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "poil"
+       ],
+       "exact": "fourrure"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "oeil",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "capteur",
+      "vue"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "eloignement",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mesure": "distance"
+      },
+      {
+       "type": "simple",
+       "id": "nuit",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "vision",
+        "malgré",
+        "obscurité"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "nuit-portee",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "fente",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "traversée",
+        "fissure"
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "pas",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "pas-localisation",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "pas-duree",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "pas-impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "vol"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Arcane Eye. Level 4, divination. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A bit of bat fur.). Duration: Up to 1 hour. Concentration: yes. You create an invisible, magical eye within range that hovers in the air for the duration. You mentally receive visual information from the eye, which has normal vision and darkvision out to 30 feet. The eye can look in every direction. As an action, you can move the eye up to 30 feet in any direction. There is no limit to how far away from you the eye can move, but it can't enter another plane of existence. A solid barrier blocks the eye's movement, but the eye can pass through an opening as small as 1 inch in diameter.",
+ "ressenti": "Il te faut un peu de fourrure de chauve-souris, que le sort n'use pas. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule. Un œil invisible paraît là où tu le veux, à neuf mètres de toi au plus, et flotte en l'air. Ce qu'il voit t'arrive droit dans l'esprit. Il voit comme un œil ordinaire, il peut regarder de tous les côtés, et il voit même dans le noir jusqu'à neuf mètres. Quand tu t'y appliques, tu le fais voler de neuf mètres au plus toutes les six secondes, dans la direction que tu veux. Il peut s'éloigner de toi sans aucune limite, mais il ne quitte pas le plan où il est. Une paroi pleine l'arrête ; un trou de deux centimètres et demi lui suffit pour passer. Cela dure une heure au plus, tant que tu restes concentré ; quand le sort finit, l'œil disparaît, et il ne te reste que ce que tu as vu.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître un œil magique, à 9 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "oeil",
+    "localisation"
+   ],
+   "jeu": "You create an … magical eye within range (30 feet) ; la chose créée est un capteur (M100, I-116)"
+  },
+  {
+   "n": 2,
+   "texte": "L'œil est invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "invisible (E11, RC-39)"
+  },
+  {
+   "n": 3,
+   "texte": "L'œil flotte en l'air.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-impact"
+   ],
+   "jeu": "hovers in the air for the duration ; « vol » le dit"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur reçoit dans son esprit ce que voit l'œil.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "oeil"
+   ],
+   "jeu": "You mentally receive visual information from the eye (V1, RC-06)"
+  },
+  {
+   "n": 5,
+   "texte": "L'œil voit comme un œil ordinaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "oeil"
+   ],
+   "jeu": "which has normal vision"
+  },
+  {
+   "n": 6,
+   "texte": "Il voit aussi dans le noir, jusqu'à 9 m.",
+   "devenir": "écrite",
+   "cercles": [
+    "nuit",
+    "nuit-portee"
+   ],
+   "jeu": "and darkvision out to 30 feet (M94, M-58) ; vrai de l'œil et non du lanceur, donc en satellite (V14)"
+  },
+  {
+   "n": 7,
+   "texte": "Il peut regarder de tous les côtés.",
+   "devenir": "écrite",
+   "cercles": [
+    "oeil"
+   ],
+   "jeu": "The eye can look in every direction ; le capteur au plein"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut déplacer l'œil de 9 m au plus à chaque instant, dans la direction qu'il veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-localisation",
+    "pas-duree",
+    "pas-impact"
+   ],
+   "jeu": "you can move the eye up to 30 feet in any direction (M84)"
+  },
+  {
+   "n": 9,
+   "texte": "Déplacer l'œil occupe le lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As an action"
+  },
+  {
+   "n": 10,
+   "texte": "L'œil peut s'éloigner du lanceur autant que celui-ci le veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "eloignement"
+   ],
+   "jeu": "There is no limit to how far away from you the eye can move (M69, A-13)"
+  },
+  {
+   "n": 11,
+   "texte": "L'œil ne peut pas passer dans un autre plan.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "but it can't enter another plane of existence ; « plan » n'est pas sur l'Ampleur"
+  },
+  {
+   "n": 12,
+   "texte": "Une paroi pleine arrête l'œil, mais une ouverture de 2,5 cm lui suffit pour passer.",
+   "devenir": "écrite",
+   "cercles": [
+    "fente"
+   ],
+   "jeu": "A solid barrier blocks the eye's movement, but the eye can pass through an opening as small as 1 inch in diameter (M91)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut un peu de fourrure de chauve-souris ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of bat fur."
+  },
+  {
+   "n": 17,
+   "texte": "Cette fourrure ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

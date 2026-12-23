@@ -1,0 +1,568 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Modification de mémoire",
+ "jeu": "5e",
+ "forme": "Souvenir créé",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "blessure",
+        "sort"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue",
+      "écoute",
+      "compréhension"
+     ],
+     "au_lancement": [
+      "vue",
+      "écoute",
+      "compréhension"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "inertie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "geste"
+     ]
+    },
+    {
+     "id": "absence",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "perception"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "absence-sauf",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-resistance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vigueur-combat",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "combat"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "memoire",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "souvenir",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     },
+     "mots": [
+      "souvenir",
+      "création"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "prise",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt",
+        "sans",
+        "blessure",
+        "sort"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "toujours",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "age",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "passé"
+       ],
+       "unite": "jours"
+      },
+      {
+       "type": "simple",
+       "id": "longueur",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "souvenir"
+       ],
+       "unite": "minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Modify Memory. Level 5, enchantment. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: Up to 1 minute. Concentration: yes. You attempt to reshape another creature's memories. One creature that you can see must make a wisdom saving throw. If you are fighting the creature, it has advantage on the saving throw. On a failed save, the target becomes charmed by you for the duration. The charmed target is incapacitated and unaware of its surroundings, though it can still hear you. If it takes any damage or is targeted by another spell, this spell ends, and none of the target's memories are modified. While this charm lasts, you can affect the target's memory of an event that it experienced within the last 24 hours and that lasted no more than 10 minutes. You can permanently eliminate all memory of the event, allow the target to recall the event with perfect clarity and exacting detail, change its memory of the details of the event, or create a memory of some other event. You must speak to the target to describe how its memories are affected, and it must be able to understand your language for the modified memories to take root. Its mind fills in any gaps in the details of your description. If the spell ends before you have finished describing the modified memories, the creature's memory isn't altered. Otherwise, the modified memories take hold when the spell ends. A modified memory doesn't necessarily affect how a creature behaves, particularly if the memory contradicts the creature's natural inclinations, alignment, or beliefs. An illogical modified memory, such as implanting a memory of how much the creature enjoyed dousing itself in acid, is dismissed, perhaps as a bad dream. The GM might deem a modified memory too nonsensical to affect a creature in a significant manner. A remove curse or greater restoration spell cast on the target restores the creature's true memory. At higher levels: If you cast this spell using a spell slot of 6th level or higher, you can alter the target's memories of an event that took place up to 7 days ago (6th level), 30 days ago (7th level), 1 year ago (8th level), or any time in the creature's past (9th level).",
+ "ressenti": "Aucune matière à prévoir. Choisis un être que tu vois, à neuf mètres au plus, qui t'entend et qui comprend ta langue. En deux secondes, tu traces le glyphe et tu prononces la formule. Il peut te résister, et il y arrive mieux si tu es en train de le combattre ; s'il y parvient, il ne lui arrive rien. S'il cède, il reste là, incapable d'agir : tout ce qui l'entoure a disparu pour lui, sauf ta voix. Tu as une minute au plus, et il te faut rester concentré. Raconte-lui un événement de ton invention, dix minutes au plus, à la place d'un moment qu'il a vécu depuis moins d'un jour. Va jusqu'au bout de ton récit, sinon rien ne change ; les détails que tu laisses de côté, son esprit les invente. Si quelqu'un le blesse ou lance un autre sort sur lui, tout s'arrête et sa mémoire reste intacte. Quand le sort finit, il revient à lui et il se souvient de ce que tu as raconté comme s'il l'avait vécu, pour toujours. Il n'agira pas forcément autrement, surtout si ce souvenir va contre ses penchants, sa morale ou ses croyances ; s'il est absurde, il l'écarte comme un mauvais rêve. Seul un sort qui lève les malédictions, ou une restauration supérieure, lui rend sa vraie mémoire. Le glyphe a trois autres formes : l'oubli, le souvenir net et le souvenir changé.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort prend l'esprit d'un être et touche à sa mémoire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "memoire"
+   ],
+   "jeu": "You attempt to reshape another creature's memories (Cible 3 « psyché », H1 ; « another » : jamais soi)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit un être qu'il voit, à neuf mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "condition",
+    "localisation"
+   ],
+   "jeu": "One creature that you can see ; Range: 30 feet : 9 mètres"
+  },
+  {
+   "n": 3,
+   "texte": "L'être peut résister au sort ; il ne lui arrive alors rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "inertie",
+    "absence",
+    "memoire"
+   ],
+   "jeu": "must make a wisdom saving throw ; On a failed save (rien sur une réussite : ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 4,
+   "texte": "Il y résiste mieux si le lanceur est en train de le combattre.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-resistance",
+    "vigueur-combat"
+   ],
+   "jeu": "If you are fighting the creature, it has advantage on the saving throw (E52, RD-17)"
+  },
+  {
+   "n": 5,
+   "texte": "S'il cède, son esprit est sous l'emprise du lanceur aussi longtemps que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "inertie",
+    "absence",
+    "duree"
+   ],
+   "jeu": "the target becomes charmed by you for the duration ; While this charm lasts (« charmed » n'est que l'étiquette de ces effets : E14, H2)"
+  },
+  {
+   "n": 6,
+   "texte": "Il ne peut plus agir.",
+   "devenir": "écrite",
+   "cercles": [
+    "inertie"
+   ],
+   "jeu": "The charmed target is incapacitated (E37)"
+  },
+  {
+   "n": 7,
+   "texte": "Il ne se rend plus compte de ce qui l'entoure.",
+   "devenir": "écrite",
+   "cercles": [
+    "absence"
+   ],
+   "jeu": "and unaware of its surroundings (au plein, M-59)"
+  },
+  {
+   "n": 8,
+   "texte": "Il entend encore le lanceur, et lui seul.",
+   "devenir": "écrite",
+   "cercles": [
+    "absence",
+    "absence-sauf"
+   ],
+   "jeu": "though it can still hear you (S-52, H21)"
+  },
+  {
+   "n": 9,
+   "texte": "Si l'être est blessé, ou si un autre sort le vise, le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin"
+   ],
+   "jeu": "If it takes any damage or is targeted by another spell, this spell ends (E78, RE-04)"
+  },
+  {
+   "n": 10,
+   "texte": "Dans ce cas, sa mémoire reste intacte.",
+   "devenir": "écrite",
+   "cercles": [
+    "memoire",
+    "prise"
+   ],
+   "jeu": "and none of the target's memories are modified (« sans · blessure · sort » sur l'Impact : H22)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort touche au souvenir d'un événement vécu par l'être depuis moins d'un jour.",
+   "devenir": "écrite",
+   "cercles": [
+    "memoire",
+    "age"
+   ],
+   "jeu": "you can affect the target's memory of an event that it experienced within the last 24 hours (Durée 1 « passé · jours », RE-02)"
+  },
+  {
+   "n": 12,
+   "texte": "Cet événement n'a pas duré plus de dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "memoire",
+    "longueur"
+   ],
+   "jeu": "and that lasted no more than 10 minutes (Durée 10 « souvenir · minutes » ; un maximum s'écrit sans « plafond », RN-12)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur choisit avant de lancer ce qu'il fait de ce souvenir : l'effacer, le rendre net, le changer, ou en créer un autre.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You can permanently eliminate… , allow the target to recall… , change… , or create… (une forme par choix)"
+  },
+  {
+   "n": 14,
+   "texte": "L'être doit pouvoir entendre le lanceur et comprendre sa langue.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "You must speak to the target ; it must be able to understand your language for the modified memories to take root (« écoute », « compréhension » : CD-39)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur lui raconte à voix haute ce que devient son souvenir.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "You must speak to the target to describe how its memories are affected (« parole » et « écoute » disent la voix ; le récit est le contenu de l'effet)"
+  },
+  {
+   "n": 16,
+   "texte": "L'esprit de l'être comble de lui-même ce que le récit laisse de côté.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Its mind fills in any gaps in the details of your description"
+  },
+  {
+   "n": 17,
+   "texte": "Si le sort finit avant que le récit soit achevé, rien ne change dans sa mémoire.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If the spell ends before you have finished describing the modified memories, the creature's memory isn't altered"
+  },
+  {
+   "n": 18,
+   "texte": "La mémoire change au moment où le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "memoire",
+    "prise"
+   ],
+   "jeu": "Otherwise, the modified memories take hold when the spell ends (« déclencheur · arrêt » : RC-22, H22)"
+  },
+  {
+   "n": 19,
+   "texte": "Ce changement est là pour toujours.",
+   "devenir": "écrite",
+   "cercles": [
+    "memoire",
+    "toujours"
+   ],
+   "jeu": "permanently (X27, X28 : Durée plein sur l'Impact)"
+  },
+  {
+   "n": 20,
+   "texte": "L'être ne se conduit pas forcément autrement pour autant, surtout si le souvenir va contre ses penchants, sa morale ou ses croyances.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "A modified memory doesn't necessarily affect how a creature behaves, particularly if the memory contradicts the creature's natural inclinations, alignment, or beliefs (le sort touche la mémoire, aucun cercle ne touche la conduite)"
+  },
+  {
+   "n": 21,
+   "texte": "Un souvenir absurde est écarté, comme un mauvais rêve ; il peut rester sans grand effet.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "An illogical modified memory, such as implanting a memory of how much the creature enjoyed dousing itself in acid, is dismissed, perhaps as a bad dream. The GM might deem a modified memory too nonsensical to affect a creature in a significant manner."
+  },
+  {
+   "n": 22,
+   "texte": "Un sort qui lève les malédictions, ou une restauration supérieure, rend à l'être sa vraie mémoire.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "A remove curse or greater restoration spell cast on the target restores the creature's true memory"
+  },
+  {
+   "n": 23,
+   "texte": "L'être se souvient d'un autre événement, que le lanceur a créé de toutes pièces.",
+   "devenir": "écrite",
+   "cercles": [
+    "memoire"
+   ],
+   "jeu": "or create a memory of some other event (« souvenir · création », H22 ; X28)"
+  },
+  {
+   "n": 24,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 25,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 26,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 27,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 28,
+   "texte": "Lancé plus fort, le sort touche au souvenir d'un événement plus ancien : sept jours, trente jours, un an, ou n'importe quel moment de la vie de l'être.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "If you cast this spell using a spell slot of 6th level or higher, you can alter the target's memories of an event that took place up to 7 days ago (6th level), 30 days ago (7th level), 1 year ago (8th"
+  }
+ ]
+}

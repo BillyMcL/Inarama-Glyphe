@@ -1,0 +1,420 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Danse irrésistible",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déstabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "epargne",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "sauf",
+        "immunité",
+        "charme"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "danse",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "injonction",
+      "danse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "gene",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "gene-quoi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "attaque",
+        "résistance",
+        "adresse"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-attaque",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "attaque"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vigueur-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "vigueur-attaque",
+   "vers": "vigueur-contre",
+   "mot": "contre"
+  }
+ ],
+ "source": "Irresistible Dance. Level 6, enchantment. Casting time: 1 action. Range: 30 feet. Components: V. Duration: Up to 1 minute. Concentration: yes. Choose one creature that you can see within range. The target begins a comic dance in place: shuffling, tapping its feet, and capering for the duration. Creatures that can't be charmed are immune to this spell. A dancing creature must use all its movement to dance without leaving its space and has disadvantage on dexterity saving throws and attack rolls. While the target is affected by this spell, other creatures have advantage on attack rolls against it. As an action, a dancing creature makes a wisdom saving throw to regain control of itself. On a successful save, the spell ends.",
+ "ressenti": "Aucune matière à prévoir, et pas de geste non plus : ta voix suffit. En deux secondes, tu prononces la formule en regardant un être que tu as choisi, à neuf mètres de toi au plus, et aussitôt il se met à danser. Il ne peut pas l'éviter, sauf si rien ne peut le charmer : alors le sort ne lui fait rien. C'est une danse comique, sur place : il traîne les pieds, il tape du pied, il gambade. Tous ses pas y passent, si bien qu'il ne va plus nulle part. Il peut encore agir, mais ses attaques partent de travers, il esquive mal, et ceux qui le combattent le frappent plus facilement. Pour s'arrêter, il doit laisser là tout le reste et faire un effort de volonté ; s'il y arrive, le sort finit. Sinon il danse une minute au plus, tant que tu restes concentré, puis il redevient maître de son corps.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort prend l'esprit d'un seul être, que le lanceur choisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Choose one creature (Cible « psyché »)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur doit le voir au moment où il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (« vue », au lancement seulement, RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 4,
+   "texte": "L'être se met à danser, et il danse tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "danse",
+    "duree"
+   ],
+   "jeu": "The target begins a comic dance ... for the duration"
+  },
+  {
+   "n": 5,
+   "texte": "Rien ne lui permet d'éviter cette danse quand le sort le prend.",
+   "devenir": "écrite",
+   "cercles": [
+    "danse"
+   ],
+   "jeu": "la source ne donne aucun jet au départ : « imparable » (EV-07)"
+  },
+  {
+   "n": 6,
+   "texte": "Sa danse est comique : il traîne les pieds, il tape du pied, il gambade.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "comic ... shuffling, tapping its feet, and capering"
+  },
+  {
+   "n": 7,
+   "texte": "Un être que rien ne peut charmer échappe au sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "epargne"
+   ],
+   "jeu": "Creatures that can't be charmed are immune to this spell (RL-15)"
+  },
+  {
+   "n": 8,
+   "texte": "Il met tous ses pas dans la danse, mais il peut encore agir.",
+   "devenir": "écrite",
+   "cercles": [
+    "danse"
+   ],
+   "jeu": "A dancing creature must use all its movement to dance (degré 5 : il agit encore à moitié, RD-04)"
+  },
+  {
+   "n": 9,
+   "texte": "Il danse sur place, sans pouvoir aller ailleurs.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "in place ; without leaving its space : tous ses pas vont à la danse"
+  },
+  {
+   "n": 10,
+   "texte": "Ses attaques sont moins sûres.",
+   "devenir": "écrite",
+   "cercles": [
+    "gene",
+    "gene-quoi"
+   ],
+   "jeu": "has disadvantage on ... attack rolls (« faiblesse », RD-17)"
+  },
+  {
+   "n": 11,
+   "texte": "Il se garde moins bien de tout ce qui s'évite par l'adresse.",
+   "devenir": "écrite",
+   "cercles": [
+    "gene",
+    "gene-quoi"
+   ],
+   "jeu": "has disadvantage on dexterity saving throws"
+  },
+  {
+   "n": 12,
+   "texte": "Tant qu'il danse, les autres ont plus de facilité à le frapper.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-attaque",
+    "vigueur-contre"
+   ],
+   "jeu": "While the target is affected by this spell, other creatures have advantage on attack rolls against it (lien « contre », RL-08)"
+  },
+  {
+   "n": 13,
+   "texte": "Il peut lutter pour redevenir maître de lui ; s'il y parvient, le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "makes a wisdom saving throw to regain control of itself. On a successful save, the spell ends"
+  },
+  {
+   "n": 14,
+   "texte": "Cette lutte lui demande un effort, et il ne fait rien d'autre pendant ce temps.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "As an action (le rythme et le geste de la lutte)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

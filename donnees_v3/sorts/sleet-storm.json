@@ -1,0 +1,520 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Tempête de neige",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 9
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poussière",
+      "eau"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "obscurite",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "obscurité",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     },
+     "mots": [
+      "obscurité"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "extinction",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "extinction"
+     ],
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ]
+    },
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "chute",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "renversement",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "renversement",
+      "glissade"
+     ],
+     "symboles": [
+      {
+       "element": "Glace"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "chute-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "distraction",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "distraction"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "distraction-qui",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "concentration"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "distraction-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "pluie",
+      "grésil",
+      "glace"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Sleet Storm. Level 3, conjuration. Casting time: 1 action. Range: 150 feet. Components: V, S, M (A pinch of dust and a few drops of water.). Duration: Up to 1 minute. Concentration: yes. Until the spell ends, freezing rain and sleet fall in a 20-foot-tall cylinder with a 40-foot radius centered on a point you choose within range. The area is heavily obscured, and exposed flames in the area are doused. The ground in the area is covered with slick ice, making it difficult terrain. When a creature enters the spell's area for the first time on a turn or starts its turn there, it must make a dexterity saving throw. On a failed save, it falls prone. If a creature is concentrating in the spell's area, the creature must make a successful constitution saving throw against your spell save DC or lose concentration.",
+ "ressenti": "Il te faut une pincée de poussière et quelques gouttes d'eau : presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu choisis un point, à quarante-cinq mètres de toi au plus. Une pluie glacée mêlée de grésil se met à tomber autour de ce point, sur vingt-quatre mètres de large et six de haut. Elle est si épaisse qu'on n'y voit plus, et les flammes découvertes s'éteignent. Une glace glissante couvre le sol : on n'y avance qu'à la moitié de son allure. Celui qui se trouve là ou qui y entre glisse et tombe à terre, sauf s'il garde son équilibre, et le danger revient à chaque instant tant qu'il y reste. Celui qui se concentre là-dessous doit tenir bon, à chaque instant aussi, sinon il perd le fil. Tes amis n'y échappent pas plus que les autres, et toi non plus si tu y entres. La tempête reste où tu l'as mise, une minute au plus, tant que tu restes concentré ; puis la pluie, le grésil et la glace disparaissent.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une pluie glacée et du grésil tombent tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "duree"
+   ],
+   "jeu": "Until the spell ends, freezing rain and sleet fall (la vue seule : la source ne dit aucun bruit, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Ils tombent autour d'un point que le lanceur choisit, à 45 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point you choose within range ; Range: 150 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Ils emplissent un cylindre de 12 m de rayon et de 6 m de haut.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-hauteur",
+    "forme-largeur",
+    "ampleur"
+   ],
+   "jeu": "in a 20-foot-tall cylinder with a 40-foot radius (24 m de diamètre, 6 m de haut : 1 pour 4)"
+  },
+  {
+   "n": 4,
+   "texte": "On n'y voit plus, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "obscurite"
+   ],
+   "jeu": "The area is heavily obscured (M119 : DG-42 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 5,
+   "texte": "Les flammes découvertes s'y éteignent.",
+   "devenir": "écrite",
+   "cercles": [
+    "extinction"
+   ],
+   "jeu": "exposed flames in the area are doused (M126 : M-68, RC-36)"
+  },
+  {
+   "n": 6,
+   "texte": "Une glace glissante couvre le sol.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "chute"
+   ],
+   "jeu": "The ground in the area is covered with slick ice (le symbole Glace dit sur quoi l'on glisse)"
+  },
+  {
+   "n": 7,
+   "texte": "On n'y avance qu'à la moitié de son allure, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur"
+   ],
+   "jeu": "making it difficult terrain (la moitié : 5, RD-15 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 8,
+   "texte": "Tous ceux qui sont là peuvent glisser et tomber à terre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "chute"
+   ],
+   "jeu": "On a failed save, it falls prone (N10 : M-82)"
+  },
+  {
+   "n": 9,
+   "texte": "On risque la chute dès qu'on est dans la zone, puis à chaque instant qu'on y reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute",
+    "chute-rythme"
+   ],
+   "jeu": "When a creature enters the spell's area for the first time on a turn or starts its turn there (N3 : D-28 ; N10 : RC-24)"
+  },
+  {
+   "n": 10,
+   "texte": "Celui qui garde son équilibre reste debout.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute"
+   ],
+   "jeu": "it must make a dexterity saving throw (aucun angle : on peut y échapper tout à fait, RA-16)"
+  },
+  {
+   "n": 11,
+   "texte": "Celui qui se concentre dans la zone peut, à chaque instant, perdre sa concentration.",
+   "devenir": "écrite",
+   "cercles": [
+    "distraction",
+    "distraction-qui",
+    "distraction-rythme"
+   ],
+   "jeu": "If a creature is concentrating in the spell's area, the creature must … or lose concentration (N11)"
+  },
+  {
+   "n": 12,
+   "texte": "Celui qui tient bon garde sa concentration.",
+   "devenir": "écrite",
+   "cercles": [
+    "distraction"
+   ],
+   "jeu": "must make a successful constitution saving throw (aucun angle : on peut y échapper tout à fait, RA-16)"
+  },
+  {
+   "n": 13,
+   "texte": "C'est par son adresse que l'on reste debout, et par la solidité de son corps que l'on garde sa concentration.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a dexterity saving throw ; must make a successful constitution saving throw against your spell save DC"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 17,
+   "texte": "Il faut une pincée de poussière et quelques gouttes d'eau ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A pinch of dust and a few drops of water (la quantité infime ne s'écrit pas)"
+  },
+  {
+   "n": 18,
+   "texte": "Elles ne valent presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

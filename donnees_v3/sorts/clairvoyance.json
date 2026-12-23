@@ -1,0 +1,364 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Clairvoyance",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "hectomètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "lieuconnu"
+     ],
+     "au_lancement": [
+      "lieuconnu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "corne",
+      "gemme",
+      "œil",
+      "verre"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vue",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vue"
+     ]
+    },
+    {
+     "id": "ouie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "ouïe"
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "capteur",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "capteur"
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "intouchable",
+      "critere": "impact",
+      "valeur": {
+       "sorte": "plein",
+       "nature": "degre"
+      },
+      "mots": [
+       "intangible"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "vue",
+   "vers": "capteur",
+   "mot": "choix"
+  },
+  {
+   "de": "ouie",
+   "vers": "capteur",
+   "mot": "choix"
+  }
+ ],
+ "source": "Clairvoyance. Level 3, divination. Casting time: 10 minutes. Range: 1 mile. Components: V, S, M (A focus worth at least 100gp, either a jeweled horn for hearing or a glass eye for seeing.). Duration: Up to 10 minutes. Concentration: yes. You create an invisible sensor within range in a location familiar to you (a place you have visited or seen before) or in an obvious location that is unfamiliar to you (such as behind a door, around a corner, or in a grove of trees). The sensor remains in place for the duration, and it can't be attacked or otherwise interacted with. When you cast the spell, you choose seeing or hearing. You can use the chosen sense through the sensor as if you were in its space. As your action, you can switch between seeing and hearing. A creature that can see the sensor (such as a creature benefiting from see invisibility or truesight) sees a luminous, intangible orb about the size of your fist.",
+ "ressenti": "Il te faut un objet de prix, qui vaut au moins dix pièces de platine : une corne ornée de gemmes si tu veux entendre, un œil de verre si tu veux voir. Le sort ne l'use pas. Compte dix minutes pour tracer le glyphe et prononcer la formule. Choisis un lieu que tu connais, parce que tu y es allé ou que tu l'as déjà vu, à mille six cents mètres de toi au plus ; à défaut, un endroit évident fait l'affaire, comme l'autre côté d'une porte, ce qu'il y a passé un coin ou le milieu d'un bosquet. Un capteur invisible paraît là-bas et n'en bouge plus. Tu choisis de voir ou d'entendre, et tu vois ou tu entends comme si tu te tenais à sa place. Tu peux passer d'un sens à l'autre quand tu t'y appliques, mais tu n'as jamais les deux ensemble. Personne ne peut frapper le capteur ni agir sur lui. Méfie-toi seulement de ceux qui voient l'invisible : à cet endroit, ils voient un globe lumineux, sans corps, gros comme ton poing. Cela dure dix minutes au plus, tant que tu restes concentré ; quand le sort finit, le capteur disparaît.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître un capteur, à 1 600 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "capteur",
+    "localisation"
+   ],
+   "jeu": "You create an … sensor within range (1 mile) (M100, V15)"
+  },
+  {
+   "n": 2,
+   "texte": "Le capteur est invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "invisible (E11, RC-39)"
+  },
+  {
+   "n": 3,
+   "texte": "Il paraît dans un lieu que le lanceur connaît, pour y être allé ou l'avoir déjà vu.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "in a location familiar to you (a place you have visited or seen before) (M39, CD-39)"
+  },
+  {
+   "n": 4,
+   "texte": "Il peut aussi paraître dans un lieu inconnu mais évident : derrière une porte, passé un coin, dans un bosquet.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or in an obvious location that is unfamiliar to you (such as behind a door, around a corner, or in a grove of trees)"
+  },
+  {
+   "n": 5,
+   "texte": "Le capteur reste à sa place tant que dure le sort.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "The sensor remains in place for the duration ; rien ne dit qu'il bouge"
+  },
+  {
+   "n": 6,
+   "texte": "Personne ne peut attaquer le capteur, ni agir sur lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "intouchable"
+   ],
+   "jeu": "and it can't be attacked or otherwise interacted with ; vrai du capteur, donc en satellite (V14)"
+  },
+  {
+   "n": 7,
+   "texte": "En lançant le sort, le lanceur choisit de voir ou d'entendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "vue",
+    "ouie"
+   ],
+   "jeu": "When you cast the spell, you choose seeing or hearing ; un seul glyphe, car on peut changer en route (RS-17), et les liens « choix » (RE-08)"
+  },
+  {
+   "n": 8,
+   "texte": "Il voit ou entend par le capteur comme s'il se tenait à sa place.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "capteur",
+    "vue",
+    "ouie"
+   ],
+   "jeu": "You can use the chosen sense through the sensor as if you were in its space (V1, RC-06)"
+  },
+  {
+   "n": 9,
+   "texte": "Pendant que le sort dure, il peut passer de la vue à l'ouïe, et de l'ouïe à la vue.",
+   "devenir": "écrite",
+   "cercles": [
+    "vue",
+    "ouie",
+    "capteur"
+   ],
+   "jeu": "you can switch between seeing and hearing (V15, RE-07)"
+  },
+  {
+   "n": 10,
+   "texte": "Changer de sens occupe le lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As your action"
+  },
+  {
+   "n": 11,
+   "texte": "Un être qui voit l'invisible voit à sa place un globe lumineux et sans corps, gros comme le poing.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "A creature that can see the sensor (such as a creature benefiting from see invisibility or truesight) sees a luminous, intangible orb about the size of your fist (M102)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Il faut une corne ornée de gemmes pour entendre, ou un œil de verre pour voir ; le sort ne détruit pas l'objet.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A focus worth at least 100gp, either a jeweled horn for hearing or a glass eye for seeing."
+  },
+  {
+   "n": 16,
+   "texte": "L'objet vaut au moins 10 pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "100 po = 10 = 5 + 5 platine (charte NB-61)"
+  },
+  {
+   "n": 17,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  }
+ ]
+}

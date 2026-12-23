@@ -1,0 +1,587 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Confusion",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déstabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "coquilles",
+      "graine"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "graine"
+       ],
+       "exact": "noix"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "coquilles",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "errance",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "injonction",
+      "marche",
+      "hasard"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "errance-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chance",
+        "fractionné"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fige",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "geste",
+      "mouvement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fige-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chance",
+        "fractionné"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "attaque",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "injonction",
+      "attaque",
+      "hasard"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "attaque-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chance",
+        "fractionné"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "riposte",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "riposte"
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "confusion",
+    "valeur": {
+     "sorte": "degre",
+     "forme": 7
+    },
+    "mots": [
+     "confusion"
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "rythme",
+      "critere": "durée",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        1
+       ],
+       "operation": "somme"
+      },
+      "mots": [
+       "chaque"
+      ],
+      "unite": "instants"
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "errance",
+   "vers": "confusion",
+   "mot": "hasard"
+  },
+  {
+   "de": "fige",
+   "vers": "confusion",
+   "mot": "hasard"
+  },
+  {
+   "de": "attaque",
+   "vers": "confusion",
+   "mot": "hasard"
+  }
+ ],
+ "source": "Confusion. Level 4, enchantment. Casting time: 1 action. Range: 90 feet. Components: V, S, M (Three walnut shells.). Duration: Up to 1 minute. Concentration: yes. This spell assaults and twists creatures' minds, spawning delusions and provoking uncontrolled action. Each creature in a 10-foot-radius sphere centered on a point you choose within range must succeed on a Wisdom saving throw when you cast this spell or be affected by it. An affected target can't take reactions and must roll a d10 at the start of each of its turns to determine its behavior for that turn. | d10 | Behavior | |---|---| | 1 | The creature uses all its movement to move in a random direction. To determine the direction, roll a d8 and assign a direction to each die face. The creature doesn't take an action this turn. | | 2-6 | The creature doesn't move or take actions this turn. | | 7-8 | The creature uses its action to make a melee attack against a randomly determined creature within its reach. If there is no creature within its reach, the creature does nothing this turn. | | 9-10 | The creature can act and move normally. | At the end of each of its turns, an affected target can make a Wisdom saving throw. If it succeeds, this effect ends for that target. At higher levels: When you cast this spell using a spell slot of 5th level or higher, the radius of the sphere increases by 5 feet for each slot level above 4th.",
+ "ressenti": "Tu as sur toi trois coquilles de noix : elles ne valent presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu choisis un point, à vingt-sept mètres de toi ou moins. Tous ceux qui se trouvent autour de ce point, dans une sphère de six mètres de large, sentent le sort assaillir leur esprit et le tordre, les tiens comme les autres. Celui qui résiste à ce moment-là n'a rien. Chez les autres, des délires s'installent : ils ne ripostent plus aux coups, et toutes les six secondes le hasard décide pour eux. Le plus souvent, une fois sur deux, l'être reste planté là sans rien faire. Une fois sur dix, il part droit devant lui, n'importe où, aussi loin que ses jambes le portent. Deux fois sur dix, il frappe quelqu'un au hasard parmi ceux qu'il peut atteindre, ami ou non ; s'il n'y a personne, il ne fait rien. Et deux fois sur dix, il agit comme si de rien n'était : ne t'y fie pas, cela peut le reprendre l'instant d'après. Toi, tu n'as rien à lui ordonner et tu ne choisis pas ce qu'il fera. Chacun lutte de son côté, et celui qui se reprend est libre pour de bon. Le sort tient une minute au plus, tant que tu restes concentré ; après, les esprits redeviennent clairs.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un point, à vingt-sept mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point you choose within range ; Range: 90 feet"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort prend tous ceux qui se trouvent dans une sphère de six mètres de large autour de ce point.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "Each creature in a 10-foot-radius sphere"
+  },
+  {
+   "n": 3,
+   "texte": "Il assaille leur esprit et le tord.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "confusion"
+   ],
+   "jeu": "This spell assaults and twists creatures' minds"
+  },
+  {
+   "n": 4,
+   "texte": "Des délires leur viennent, et ils ne sont plus maîtres de ce qu'ils font.",
+   "devenir": "écrite",
+   "cercles": [
+    "confusion"
+   ],
+   "jeu": "spawning delusions and provoking uncontrolled action ; degré 7 (RD-07)"
+  },
+  {
+   "n": 5,
+   "texte": "Chacun peut résister au moment où le sort est lancé ; s'il y parvient, il ne lui arrive rien.",
+   "devenir": "écrite",
+   "jeu": "must succeed on a Wisdom saving throw when you cast this spell or be affected by it (ni « assuré » ni « imparable », RA-16 ; le jet : NE-05)",
+   "cercles": [
+    "confusion",
+    "errance",
+    "fige",
+    "attaque",
+    "riposte"
+   ]
+  },
+  {
+   "n": 6,
+   "texte": "L'être pris ne peut plus riposter.",
+   "devenir": "écrite",
+   "cercles": [
+    "riposte"
+   ],
+   "jeu": "An affected target can't take reactions ; vrai à chaque tour, donc sans lien « hasard »"
+  },
+  {
+   "n": 7,
+   "texte": "À chaque instant, le hasard décide de ce qu'il va faire.",
+   "devenir": "écrite",
+   "cercles": [
+    "confusion",
+    "rythme"
+   ],
+   "jeu": "must roll a d10 at the start of each of its turns to determine its behavior for that turn ; les trois liens « hasard » vont vers la confusion (RE-09), le rythme est sur l'ancrage (RE-12)"
+  },
+  {
+   "n": 8,
+   "texte": "Une fois sur dix, il marche au hasard, aussi loin qu'il le peut.",
+   "devenir": "écrite",
+   "cercles": [
+    "errance",
+    "errance-chance"
+   ],
+   "jeu": "1 : The creature uses all its movement to move in a random direction ; 1 sur 10 : chance fractionnée 10 (RE-10)"
+  },
+  {
+   "n": 9,
+   "texte": "Chaque direction a autant de chances que les autres.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "To determine the direction, roll a d8 and assign a direction to each die face"
+  },
+  {
+   "n": 10,
+   "texte": "Pendant qu'il erre, il ne fait rien d'autre.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The creature doesn't take an action this turn : tout son instant passe à marcher"
+  },
+  {
+   "n": 11,
+   "texte": "Une fois sur deux, il reste sur place et ne fait rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "fige",
+    "fige-chance"
+   ],
+   "jeu": "2-6 : The creature doesn't move or take actions this turn ; 5 sur 10 : chance fractionnée 2"
+  },
+  {
+   "n": 12,
+   "texte": "Deux fois sur dix, il frappe un être pris au hasard.",
+   "devenir": "écrite",
+   "cercles": [
+    "attaque",
+    "attaque-chance"
+   ],
+   "jeu": "7-8 : The creature uses its action to make a melee attack against a randomly determined creature ; 2 sur 10 : chance fractionnée 5"
+  },
+  {
+   "n": 13,
+   "texte": "Il frappe au corps à corps, et seulement un être assez proche pour qu'il l'atteigne.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "a melee attack … within its reach : le détail de ce que l'injonction lui fait faire"
+  },
+  {
+   "n": 14,
+   "texte": "S'il n'y a personne à sa portée, il ne fait rien.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If there is no creature within its reach, the creature does nothing this turn"
+  },
+  {
+   "n": 15,
+   "texte": "Le reste du temps, deux fois sur dix, il agit et se déplace comme à l'ordinaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "errance-chance",
+    "fige-chance",
+    "attaque-chance"
+   ],
+   "jeu": "9-10 : The creature can act and move normally ; les trois chances (1, 5 et 2 sur 10) laissent 2 sur 10"
+  },
+  {
+   "n": 16,
+   "texte": "S'il se reprend, le sort finit pour lui, et pour lui seul.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "can make a Wisdom saving throw. If it succeeds, this effect ends for that target (la fin vaut être par être, RE-04)"
+  },
+  {
+   "n": 17,
+   "texte": "Il peut tenter de se reprendre à chaque instant.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "At the end of each of its turns : le rythme de la lutte ne s'écrit pas"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut trois coquilles de noix ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "coquilles"
+   ],
+   "jeu": "M : Three walnut shells (« coquilles » est au lexique ; « noix » manque : « graine » le dit à peu près, LX-08 ; trois : satellite Quantité)"
+  },
+  {
+   "n": 22,
+   "texte": "Trois coquilles de noix ne valent presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 24,
+   "texte": "Lancé plus fort, le sort prend une sphère plus large.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 5th level or higher, the radius of the sphere increases by 5 feet for each slot level above 4th."
+  }
+ ]
+}

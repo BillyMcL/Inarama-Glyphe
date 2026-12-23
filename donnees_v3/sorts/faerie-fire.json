@@ -1,0 +1,403 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Lueurs féeriques",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-attaque",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "attaque"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vigueur-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "vigueur-vue",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "vue"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "visible",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "invisibilité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur",
+      "contour"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-ampleur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "vigueur-attaque",
+   "vers": "vigueur-contre",
+   "mot": "contre"
+  }
+ ],
+ "source": "Faerie Fire. Level 1, evocation. Casting time: 1 action. Range: 60 feet. Components: V. Duration: Up to 1 minute. Concentration: yes. Each object in a 20-foot cube within range is outlined in blue, green, or violet light (your choice). Any creature in the area when the spell is cast is also outlined in light if it fails a dexterity saving throw. For the duration, objects and affected creatures shed dim light in a 10-foot radius. Any attack roll against an affected creature or object has advantage if the attacker can see it, and the affected creature or object can't benefit from being invisible.",
+ "ressenti": "Aucune matière et aucun geste : ta voix suffit. Tu choisis un endroit à dix-huit mètres au plus, tu prononces la formule, et en deux secondes une lueur bleue, verte ou violette, à ton choix, vient dessiner le contour de tout ce qui se trouve dans un cube de six mètres de côté. Les choses sont prises d'office. Les êtres aussi, tes amis comme les autres, sauf ceux qui esquivent à temps : à ceux-là, le sort ne fait rien. Il ne prend que ce qui est là quand tu le lances ; qui entre ensuite ne craint rien. Tout ce qui luit éclaire faiblement à trois mètres à la ronde. Ce qui porte cette lueur, être ou chose, est plus facile à frapper, pour toi comme pour n'importe qui, à condition de le voir. Être invisible ne lui sert plus à rien : son contour le montre. La lueur tient une minute au plus, tant que tu restes concentré, puis elle s'éteint.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un endroit à 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 60 feet"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort prend un cube de 6 m de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "in a 20-foot cube"
+  },
+  {
+   "n": 3,
+   "texte": "Il agit sur toutes les choses et tous les êtres qui sont dans ce cube quand il est lancé.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each object in a 20-foot cube ; Any creature in the area when the spell is cast (Cible plein, sans rythme : N3)"
+  },
+  {
+   "n": 4,
+   "texte": "Une lueur suit leur contour.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "is outlined in … light ; is also outlined in light (la vue seule : 1, CS-02)"
+  },
+  {
+   "n": 5,
+   "texte": "Cette lueur est bleue, verte ou violette, au choix du lanceur.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "blue, green, or violet light (your choice)"
+  },
+  {
+   "n": 6,
+   "texte": "Un être peut esquiver la lueur ; alors le sort ne lui fait rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "vigueur",
+    "visible"
+   ],
+   "jeu": "if it fails a dexterity saving throw (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 7,
+   "texte": "C'est par son adresse que chacun s'en garde.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "a dexterity saving throw"
+  },
+  {
+   "n": 8,
+   "texte": "Ceux qui luisent éclairent faiblement autour d'eux, à 3 m à la ronde.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "lueur-ampleur"
+   ],
+   "jeu": "For the duration, objects and affected creatures shed dim light in a 10-foot radius (M116 : 3 m de rayon, 6 m de diamètre)"
+  },
+  {
+   "n": 9,
+   "texte": "Il est plus facile de frapper un être ou une chose qui luit.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-attaque",
+    "vigueur-contre"
+   ],
+   "jeu": "Any attack roll against an affected creature or object has advantage (F11 : RD-17, RL-08)"
+  },
+  {
+   "n": 10,
+   "texte": "Il faut pour cela que l'attaquant voie sa cible.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur-vue"
+   ],
+   "jeu": "if the attacker can see it (N27 : RL-16)"
+  },
+  {
+   "n": 11,
+   "texte": "L'être ou la chose qui luit ne peut plus se cacher en étant invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "visible"
+   ],
+   "jeu": "the affected creature or object can't benefit from being invisible (E12 : M-59)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Inversion de la gravité",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "repousser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 9
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "aimant",
+      "poudre",
+      "fer"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "poudre"
+       ],
+       "exact": "limaille"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "gravite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "gravité",
+      "inversion"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Reverse Gravity. Level 7, transmutation. Casting time: 1 action. Range: 100 feet. Components: V, S, M (A lodestone and iron filings.). Duration: Up to 1 minute. Concentration: yes. This spell reverses gravity in a 50-foot-radius, 100-foot high cylinder centered on a point within range. All creatures and objects that aren't somehow anchored to the ground in the area fall upward and reach the top of the area when you cast this spell. A creature can make a dexterity saving throw to grab onto a fixed object it can reach, thus avoiding the fall. If some solid object (such as a ceiling) is encountered in this fall, falling objects and creatures strike it just as they would during a normal downward fall. If an object or creature reaches the top of the area without striking anything, it remains there, oscillating slightly, for the duration. At the end of the duration, affected objects and creatures fall back down.",
+ "ressenti": "Il te faut un aimant et de la limaille de fer : presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu choisis un point, à trente mètres de toi au plus. Autour de ce point, sur trente mètres de large et trente de haut, la gravité se renverse. Tout ce qui n'est pas fixé au sol se met à tomber vers le haut, les êtres comme les choses, tes amis comme les autres. Celui qui s'agrippe à temps à un objet fixe, à portée de sa main, évite la chute. S'il y a un plafond, ceux qui tombent le heurtent, comme on heurte le sol au bout d'une chute. S'il n'y a rien, ils montent jusqu'au sommet de la zone et y restent en l'air, à se balancer un peu. Le sort dure une minute au plus, tant que tu restes concentré. Quand il finit, la gravité reprend son sens et tout retombe.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort renverse la gravité.",
+   "devenir": "écrite",
+   "cercles": [
+    "gravite"
+   ],
+   "jeu": "This spell reverses gravity (N16 : plein, RC-36)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle s'inverse dans un cylindre de 15 m de rayon et de 30 m de haut.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-hauteur",
+    "forme-largeur",
+    "ampleur"
+   ],
+   "jeu": "in a 50-foot-radius, 100-foot high cylinder (30 m de diamètre, 30 m de haut : 1 pour 1)"
+  },
+  {
+   "n": 3,
+   "texte": "Le cylindre est centré sur un point que le lanceur choisit, à 30 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point within range ; Range: 100 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Sont pris tous les êtres et toutes les choses qui sont dans le cylindre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "All creatures and objects … in the area"
+  },
+  {
+   "n": 5,
+   "texte": "Ce qui est fixé au sol ne bouge pas.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that aren't somehow anchored to the ground"
+  },
+  {
+   "n": 6,
+   "texte": "Dès que le sort est lancé, les êtres et les choses qui sont pris tombent vers le haut, jusqu'au sommet du cylindre.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "fall upward and reach the top of the area when you cast this spell (la suite de la gravité inversée)"
+  },
+  {
+   "n": 7,
+   "texte": "Celui qui s'agrippe à un objet fixe, à portée de sa main, évite la chute.",
+   "devenir": "écrite",
+   "cercles": [
+    "gravite"
+   ],
+   "jeu": "to grab onto a fixed object it can reach, thus avoiding the fall (aucun angle : on peut y échapper tout à fait, RA-16)"
+  },
+  {
+   "n": 8,
+   "texte": "C'est par son adresse qu'il y parvient.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "A creature can make a dexterity saving throw"
+  },
+  {
+   "n": 9,
+   "texte": "Ceux qui rencontrent un plafond ou un autre obstacle le heurtent, comme au bout d'une chute ordinaire.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If some solid object (such as a ceiling) is encountered in this fall, falling objects and creatures strike it just as they would during a normal downward fall"
+  },
+  {
+   "n": 10,
+   "texte": "Ceux qui atteignent le sommet sans rien heurter y restent en l'air et s'y balancent un peu, tant que le sort dure.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If an object or creature reaches the top of the area without striking anything, it remains there, oscillating slightly, for the duration"
+  },
+  {
+   "n": 11,
+   "texte": "Quand le sort finit, tout retombe.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "At the end of the duration, affected objects and creatures fall back down"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Il faut un aimant et de la limaille de fer ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A lodestone and iron filings (« poudre » : mot approché pour la limaille, RC-30, charte LX-08)"
+  },
+  {
+   "n": 16,
+   "texte": "Ils ne valent presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

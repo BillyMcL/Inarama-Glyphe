@@ -1,0 +1,391 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Graisse",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "huile"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "huile"
+       ],
+       "exact": "couenne"
+      },
+      {
+       "mots": [
+        "huile"
+       ],
+       "exact": "beurre"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "chute",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "renversement",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "renversement",
+      "glissade"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "chute-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "huile"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "huile"
+       ],
+       "exact": "graisse"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Grease. Level 1, conjuration. Casting time: 1 action. Range: 60 feet. Components: V, S, M (A bit of pork rind or butter.). Duration: 1 minute. Concentration: no. Slick grease covers the ground in a 10-foot square centered on a point within range and turns it into difficult terrain for the duration. When the grease appears, each creature standing in its area must succeed on a dexterity saving throw or fall prone. A creature that enters the area or ends its turn there must also succeed on a dexterity saving throw or fall prone.",
+ "ressenti": "Il te faut un peu de couenne de porc ou de beurre : presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu choisis un point, à dix-huit mètres de toi au plus. Une graisse glissante couvre aussitôt le sol autour de ce point, sur un carré de trois mètres de côté, bien visible. Ceux qui se tiennent là glissent et tombent à terre, sauf s'ils gardent leur équilibre. Il en va de même pour quiconque y met le pied ensuite, et pour ceux qui s'y attardent : à chaque instant, ils risquent de tomber, ou de retomber s'ils se sont relevés. Même debout, on n'y avance qu'à la moitié de son allure. La graisse ne choisit pas : tes amis y glissent comme les autres. Elle reste une minute, sans que tu aies à te concentrer, puis elle disparaît.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une graisse glissante couvre le sol.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "Slick grease covers the ground (on la voit ; ce qu'elle fait se lit sur les Impacts : N4)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle s'étale en un carré de 3 m de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "in a 10-foot square (3 m ; un carré au sol : cube [1], A-09)"
+  },
+  {
+   "n": 3,
+   "texte": "Le carré est centré sur un point que le lanceur choisit, à 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point within range ; Range: 60 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Tant que le sort dure, on n'y avance qu'à la moitié de son allure, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur",
+    "duree"
+   ],
+   "jeu": "turns it into difficult terrain for the duration (la moitié : 5, RD-15 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 5,
+   "texte": "Tous ceux qui sont là peuvent glisser et tomber à terre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "chute"
+   ],
+   "jeu": "each creature standing in its area must succeed on a dexterity saving throw or fall prone (N10 : M-82)"
+  },
+  {
+   "n": 6,
+   "texte": "On risque la chute dès que la graisse apparaît ou qu'on y entre, puis à chaque instant qu'on y reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute",
+    "chute-rythme"
+   ],
+   "jeu": "When the grease appears … A creature that enters the area or ends its turn there (N3 : D-28 ; N10 : RC-24)"
+  },
+  {
+   "n": 7,
+   "texte": "Celui qui garde son équilibre reste debout.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute"
+   ],
+   "jeu": "must succeed on a dexterity saving throw or fall prone (aucun angle : on peut y échapper tout à fait, RA-16)"
+  },
+  {
+   "n": 8,
+   "texte": "C'est par son adresse que chacun se tient debout.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must succeed on a dexterity saving throw ; must also succeed on a dexterity saving throw"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Il faut un peu de couenne de porc ou de beurre ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of pork rind or butter (« huile » : mot approché pour ces deux corps gras, RC-30, charte LX-08)"
+  },
+  {
+   "n": 13,
+   "texte": "Cela ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,684 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Antipathie/sympathie",
+ "jeu": "5e",
+ "forme": "Sympathie sur un lieu",
+ "noyau": {
+  "verbe": "attirer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "lieu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       4,
+       3
+      ],
+      "operation": "produit"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "lutte-loin",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           2
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "sans",
+          "regard",
+          "proximité"
+         ]
+        },
+        {
+         "type": "simple",
+         "id": "lutte-mal",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "déclencheur",
+          "hostilité"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "essai",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "jours"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "nourriture"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "nourriture"
+       ],
+       "exact": "miel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "attraction",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "attraction"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "attraction-qui",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "psyché"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "attraction-espece",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "espèce",
+        "raison"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "attraction-portee",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "regard",
+        "proximité"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "attraction-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9,
+           9
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "retenue",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "retenue-contact",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "contact"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "retenue-fuite",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "sans",
+            "fuite"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "immunite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "attraction"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "immunite-qui",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "psyché"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "immunite-apres",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "sursaut"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "immunite-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Antipathy/Sympathy. Level 8, enchantment. Casting time: 1 hour. Range: 60 feet. Components: V, S, M (Either a lump of alum soaked in vinegar for the antipathy effect or a drop of honey for the sympathy effect.). Duration: 10 days. Concentration: no. This spell attracts or repels creatures of your choice. You target something within range, either a Huge or smaller object or creature or an area that is no larger than a 200-foot cube. Then specify a kind of intelligent creature, such as red dragons, goblins, or vampires. You invest the target with an aura that either attracts or repels the specified creatures for the duration. Choose antipathy or sympathy as the aura's effect. ***Antipathy.*** The enchantment causes creatures of the kind you designated to feel an intense urge to leave the area and avoid the target. When such a creature can see the target or comes within 60 feet of it, the creature must succeed on a wisdom saving throw or become frightened. The creature remains frightened while it can see the target or is within 60 feet of it. While frightened by the target, the creature must use its movement to move to the nearest safe spot from which it can't see the target. If the creature moves more than 60 feet from the target and can't see it, the creature is no longer frightened, but the creature becomes frightened again if it regains sight of the target or moves within 60 feet of it. ***Sympathy.*** The enchantment causes the specified creatures to feel an intense urge to approach the target while within 60 feet of it or able to see it. When such a creature can see the target or comes within 60 feet of it, the creature must succeed on a wisdom saving throw or use its movement on each of its turns to enter the area or move within reach of the target. When the creature has done so, it can't willingly move away from the target. If the target damages or otherwise harms an affected creature, the affected creature can make a wisdom saving throw to end the effect, as described below. ***Ending the Effect.*** If an affected creature ends its turn while not within 60 feet of the target or able to see it, the creature makes a wisdom saving throw. On a successful save, the creature is no longer affected by the target and recognizes the feeling of repugnance or attraction as magical. In addition, a creature affected by the spell is allowed another wisdom saving throw every 24 hours while the spell persists. A creature that successfully saves against this effect is immune to it for 1 minute, after which time it can be affected again.",
+ "ressenti": "Il te faut une goutte de miel ; elle ne vaut presque rien, et le sort ne l'abîme pas. Prévois surtout du temps : tu passes une heure à tracer le glyphe et à dire la formule, à dix-huit mètres au plus du lieu que tu as choisi. Il peut être vaste : un cube de soixante mètres de côté, au plus. Tu nommes une seule sorte d'êtres doués de raison, par exemple les dragons rouges, les gobelins ou les vampires ; les autres ne sentiront rien. Pendant dix jours, le lieu porte une aura qui les attire. Dès que l'un d'eux voit le lieu, ou s'en approche à moins de dix-huit mètres, l'envie de le rejoindre le prend, à moins que son esprit ne soit assez fort pour l'écarter. Il va droit vers lui jusqu'à y entrer, et une fois dedans, il ne peut plus s'en éloigner de lui-même. Cette envie le tient tant qu'il voit le lieu ou qu'il en est à moins de dix-huit mètres. Il peut lutter pour se libérer si le lieu lui fait du mal, ou s'il se retrouve à plus de dix-huit mètres sans plus le voir ; où qu'il soit, il a aussi une chance chaque jour. S'il y parvient, il comprend que cet attrait venait d'un sort. Celui qui a résisté est à l'abri pendant une minute ; ensuite, l'aura peut le reprendre. La sympathie sur un objet, et l'antipathie, qui repousse, sur un objet ou sur un lieu, sont trois autres glyphes.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort vise un lieu, à dix-huit mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You target something within range ... an area ; Range: 60 feet = 18 m"
+  },
+  {
+   "n": 2,
+   "texte": "Ce lieu tient dans un cube de soixante mètres de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "no larger than a 200-foot cube (60 m ; « jusqu'à » : RN-12, sans « plafond »)"
+  },
+  {
+   "n": 3,
+   "texte": "Un objet peut recevoir le sort à la place d'un lieu : c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "either a Huge or smaller object or creature or an area"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort n'agit que sur une sorte d'êtres, que le lanceur nomme.",
+   "devenir": "écrite",
+   "cercles": [
+    "attraction-espece",
+    "attraction-qui"
+   ],
+   "jeu": "creatures of your choice ; Then specify a kind of ... creature (« espèce »)"
+  },
+  {
+   "n": 5,
+   "texte": "Ces êtres doivent être doués de raison.",
+   "devenir": "écrite",
+   "cercles": [
+    "attraction-espece"
+   ],
+   "jeu": "intelligent creature (« raison » : la seconde des deux conditions)"
+  },
+  {
+   "n": 6,
+   "texte": "Ce sont par exemple les dragons rouges, les gobelins ou les vampires.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "such as red dragons, goblins, or vampires"
+  },
+  {
+   "n": 7,
+   "texte": "Le lieu porte une aura qui attire ces êtres aussi longtemps que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "attraction",
+    "duree"
+   ],
+   "jeu": "You invest the target with an aura that either attracts ... the specified creatures for the duration"
+  },
+  {
+   "n": 8,
+   "texte": "L'aura qui repousse, l'antipathie, est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "either attracts or repels ; Choose antipathy or sympathy as the aura's effect"
+  },
+  {
+   "n": 9,
+   "texte": "L'être ne pense plus qu'à rejoindre le lieu, et il avance vers lui jusqu'à y être entré.",
+   "devenir": "écrite",
+   "cercles": [
+    "attraction",
+    "attraction-qui"
+   ],
+   "jeu": "feel an intense urge to approach the target ; use its movement on each of its turns to enter the area"
+  },
+  {
+   "n": 10,
+   "texte": "L'envie le prend dès qu'il voit le lieu ou qu'il s'en approche à moins de dix-huit mètres : l'un des deux suffit.",
+   "devenir": "écrite",
+   "cercles": [
+    "attraction-portee",
+    "attraction-distance"
+   ],
+   "jeu": "When such a creature can see the target or comes within 60 feet of it (Condition 2 : RC-25 compte les deux conditions citées ; l'une des deux suffit, question Q3-5)"
+  },
+  {
+   "n": 11,
+   "texte": "Elle le tient tant qu'il voit le lieu ou qu'il en est à moins de dix-huit mètres.",
+   "devenir": "écrite",
+   "cercles": [
+    "attraction-portee",
+    "attraction-distance"
+   ],
+   "jeu": "while within 60 feet of it or able to see it (« tantque »)"
+  },
+  {
+   "n": 12,
+   "texte": "Une fois dans le lieu, il ne peut plus s'en éloigner de lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "attraction",
+    "retenue",
+    "retenue-contact",
+    "retenue-fuite"
+   ],
+   "jeu": "When the creature has done so, it can't willingly move away from the target (« sans · fuite » : s'en aller de soi-même)"
+  },
+  {
+   "n": 13,
+   "texte": "Si le lieu lui fait du mal, il peut lutter pour se libérer.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin",
+    "lutte-mal"
+   ],
+   "jeu": "If the target damages or otherwise harms an affected creature, the affected creature can make a wisdom saving throw to end the effect"
+  },
+  {
+   "n": 14,
+   "texte": "L'être peut s'en défendre ; alors l'envie ne le prend pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "attraction",
+    "attraction-qui"
+   ],
+   "jeu": "must succeed on a wisdom saving throw or … (aucun angle, RA-16)"
+  },
+  {
+   "n": 15,
+   "texte": "C'est par la force de son esprit qu'il s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must succeed on a wisdom saving throw"
+  },
+  {
+   "n": 16,
+   "texte": "Quand il est à plus de dix-huit mètres du lieu et ne le voit plus, il peut lutter pour se libérer.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin",
+    "lutte-loin"
+   ],
+   "jeu": "If an affected creature ends its turn while not within 60 feet of the target or able to see it, the creature makes a wisdom saving throw (2 : il faut les deux)"
+  },
+  {
+   "n": 17,
+   "texte": "S'il y parvient, le lieu n'a plus de prise sur lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "On a successful save, the creature is no longer affected by the target"
+  },
+  {
+   "n": 18,
+   "texte": "Il comprend alors que cet attrait lui venait d'un sort.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "recognizes the feeling of repugnance or attraction as magical (son esprit lui revient)"
+  },
+  {
+   "n": 19,
+   "texte": "Où qu'il soit, il peut aussi lutter une fois par jour, tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin",
+    "essai",
+    "duree"
+   ],
+   "jeu": "is allowed another wisdom saving throw every 24 hours while the spell persists"
+  },
+  {
+   "n": 20,
+   "texte": "Celui qui a résisté est à l'abri du sort pendant une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "immunite",
+    "immunite-qui",
+    "immunite-apres",
+    "immunite-duree"
+   ],
+   "jeu": "A creature that successfully saves against this effect is immune to it for 1 minute"
+  },
+  {
+   "n": 21,
+   "texte": "Cette minute passée, le sort peut le reprendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "immunite-duree"
+   ],
+   "jeu": "after which time it can be affected again"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort dure dix jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 10 days"
+  },
+  {
+   "n": 23,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 24,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 25,
+   "texte": "Il faut une goutte de miel ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : a drop of honey for the sympathy effect (« miel » manque au lexique : « nourriture », LX-08 ; pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 26,
+   "texte": "Cette goutte ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 27,
+   "texte": "Il faut une heure pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 hour (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,579 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Toile d'araignée",
+ "jeu": "5e",
+ "forme": "Étalée",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion-1",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-proportion-2",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-proportion-3",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "appui"
+     ],
+     "tenue": [
+      "appui"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "toile",
+      "araignée"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "entrave",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "entrave",
+      "toile"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "tenu",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "zone",
+        "sans",
+        "sursaut"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "entrave-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "penombre",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "pénombre",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "pénombre"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "feu",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "embrasement"
+     ],
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "feu-cause",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "flamme"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "feu-morceau",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "côté",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "feu-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "secondes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "toile"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Web. Level 2, conjuration. Casting time: 1 action. Range: 60 feet. Components: V, S, M (A bit of spiderweb.). Duration: Up to 1 hour. Concentration: yes. You conjure a mass of thick, sticky webbing at a point of your choice within range. The webs fill a 20-foot cube from that point for the duration. The webs are difficult terrain and lightly obscure their area. If the webs aren't anchored between two solid masses (such as walls or trees) or layered across a floor, wall, or ceiling, the conjured web collapses on itself, and the spell ends at the start of your next turn. Webs layered over a flat surface have a depth of 5 feet. Each creature that starts its turn in the webs or that enters them during its turn must make a dexterity saving throw. On a failed save, the creature is restrained as long as it remains in the webs or until it breaks free. A creature restrained by the webs can use its action to make a Strength check against your spell save DC. If it succeeds, it is no longer restrained. The webs are flammable. Any 5-foot cube of webs exposed to fire burns away in 1 round, dealing 2d4 fire damage to any creature that starts its turn in the fire.",
+ "ressenti": "Il te faut un bout de toile d'araignée ; il ne vaut presque rien, et le sort ne le détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu choisis un point sur un sol, un mur ou un plafond, à dix-huit mètres au plus. Une toile épaisse et collante s'y étale : un carré de six mètres de côté, sur deux mètres d'épaisseur. Si rien ne la porte, elle s'effondre sur elle-même en quelques secondes, et le sort est perdu. Dans la toile, on voit mal et on n'avance qu'à la moitié de son allure, toi comme les autres. Quiconque y entre ou s'y trouve risque d'y rester collé : s'il est assez vif, il l'évite, mais il faut recommencer toutes les six secondes. Celui qui est pris reste tenu tant qu'il est dans la toile, à moins de s'en arracher de toutes ses forces. La toile brûle : le morceau que touche une flamme, deux mètres de côté, se consume en six secondes, et ceux qui s'y trouvent sont brûlés sans pouvoir s'en garder. Le sort dure une heure au plus, tant que tu restes concentré. Le même sort a une autre forme, la toile tendue entre deux masses solides.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un point, à dix-huit mètres au plus ; la toile part de là.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "at a point of your choice within range ; from that point ; Range: 60 feet = 18 m"
+  },
+  {
+   "n": 2,
+   "texte": "Une masse de toile paraît.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "You conjure a mass of … webbing (elle se voit : Cosmétique 1 ; ses effets sont les Impacts, RC-08)"
+  },
+  {
+   "n": 3,
+   "texte": "Tant que le sort dure, on n'y avance qu'à la moitié de son allure, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur",
+    "duree"
+   ],
+   "jeu": "for the duration ; The webs are difficult terrain (la moitié : 5, RD-15 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 4,
+   "texte": "La toile est épaisse : on y voit mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "penombre"
+   ],
+   "jeu": "thick ; lightly obscure their area (« pénombre » 2, en attente ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 5,
+   "texte": "La toile est collante : elle prend tout être qui y entre ou qui s'y trouve, et elle recommence à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "entrave",
+    "entrave-rythme"
+   ],
+   "jeu": "sticky ; Each creature that starts its turn in the webs or that enters them during its turn … is restrained (entrave 9, RD-07 ; « chaque · instants » dit les deux : D-28)"
+  },
+  {
+   "n": 6,
+   "texte": "Celui qui est assez vif ne s'y laisse pas prendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave"
+   ],
+   "jeu": "must make a Dexterity saving throw. On a failed save … (l'Impact ne porte pas « imparable » : NE-05)"
+  },
+  {
+   "n": 7,
+   "texte": "Il est tenu tant qu'il reste dans la toile et qu'il ne s'en est pas arraché.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave",
+    "tenu"
+   ],
+   "jeu": "as long as it remains in the webs or until it breaks free ; If it succeeds, it is no longer restrained (deux conditions ; lui seul est libre, le sort continue : RE-04)"
+  },
+  {
+   "n": 8,
+   "texte": "Pour s'arracher, il doit y mettre toute sa force, et ne rien faire d'autre pendant ce temps.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "can use its action to make a Strength check against your spell save DC (le geste de la lutte ne s'écrit pas)"
+  },
+  {
+   "n": 9,
+   "texte": "La toile brûle : tout morceau que touche une flamme prend feu.",
+   "devenir": "écrite",
+   "cercles": [
+    "feu",
+    "feu-cause"
+   ],
+   "jeu": "The webs are flammable. Any 5-foot cube of webs exposed to fire (« déclencheur · flamme » : RC-26)"
+  },
+  {
+   "n": 10,
+   "texte": "Un morceau de deux mètres de côté se consume en six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "feu-morceau",
+    "feu-duree"
+   ],
+   "jeu": "Any 5-foot cube of webs … burns away in 1 round (1,5 m, soit 2 m ; un tour : 6 secondes)"
+  },
+  {
+   "n": 11,
+   "texte": "Ce feu brûle tout être qui s'y trouve, et rien ne l'en protège.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "feu"
+   ],
+   "jeu": "dealing 2d4 fire damage to any creature that starts its turn in the fire (moyenne 5 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 12,
+   "texte": "Sans appui, la toile s'effondre sur elle-même, et le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "If the webs aren't anchored … or layered …, the conjured web collapses on itself, and the spell ends (« appui » tient le sort : RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Elle met quelques secondes à tomber.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "at the start of your next turn"
+  },
+  {
+   "n": 14,
+   "texte": "La toile couvre un carré de six mètres de côté, sur deux mètres d'épaisseur.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion-1",
+    "forme-proportion-2",
+    "forme-proportion-3",
+    "ampleur"
+   ],
+   "jeu": "The webs fill a 20-foot cube ; Webs layered over a flat surface have a depth of 5 feet (6 × 6 × 2 m : proportions 3, 3, 1)"
+  },
+  {
+   "n": 15,
+   "texte": "Elle est étalée sur un sol, un mur ou un plafond.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "layered across a floor, wall, or ceiling"
+  },
+  {
+   "n": 16,
+   "texte": "La toile tendue entre deux masses solides, des murs ou des arbres par exemple, est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "anchored between two solid masses (such as walls or trees)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut un bout de toile d'araignée ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of spiderweb"
+  },
+  {
+   "n": 21,
+   "texte": "Ce bout de toile ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

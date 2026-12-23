@@ -156,7 +156,15 @@
      "mots": [
       "minéral"
      ],
-     "unite": "cuivre"
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "minéral"
+       ],
+       "exact": "mica"
+      }
+     ]
     }
    ]
   },

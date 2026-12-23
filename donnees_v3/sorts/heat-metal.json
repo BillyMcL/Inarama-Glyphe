@@ -74,6 +74,9 @@
       "parole",
       "concentration",
       "vue"
+     ],
+     "au_lancement": [
+      "vue"
      ]
     }
    ]

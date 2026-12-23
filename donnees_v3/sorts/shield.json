@@ -69,6 +69,10 @@
       "parole",
       "déclencheur",
       "coup"
+     ],
+     "au_lancement": [
+      "déclencheur",
+      "coup"
      ]
     }
    ]

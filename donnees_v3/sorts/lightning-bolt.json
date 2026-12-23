@@ -152,7 +152,21 @@
       "cristal",
       "verre"
      ],
-     "unite": "cuivre"
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "poil"
+       ],
+       "exact": "fourrure"
+      },
+      {
+       "mots": [
+        "bâton"
+       ],
+       "exact": "baguette"
+      }
+     ]
     }
    ]
   },

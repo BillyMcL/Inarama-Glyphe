@@ -233,6 +233,14 @@
       "voile",
       "flamme",
       "grondement"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "voile"
+       ],
+       "exact": "nappe"
+      }
      ]
     }
    ]

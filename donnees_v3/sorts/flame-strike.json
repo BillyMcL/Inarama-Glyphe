@@ -138,6 +138,28 @@
       "incantation"
      ],
      "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "minéral"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "minéral"
+       ],
+       "exact": "soufre"
+      }
+     ]
     }
    ]
   },
@@ -345,12 +367,23 @@
   {
    "n": 13,
    "texte": "Il faut une pincée de soufre ; le sort ne la détruit pas.",
-   "devenir": "manque",
-   "jeu": "M : Pinch of sulfur",
-   "manque": "nom absent du lexique : « soufre » (RP-04). Sans mot qui la nomme, pas de composante ; sa valeur est réglée : 1 « cuivre » (RC-30)."
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Pinch of sulfur (« minéral » : mot approché pour le soufre, RC-30, charte LX-08)"
   },
   {
    "n": 14,
+   "texte": "Elle ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 15,
    "texte": "Le sort se lance le temps d'une action.",
    "devenir": "écrite",
    "cercles": [
@@ -359,7 +392,7 @@
    "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
   },
   {
-   "n": 15,
+   "n": 16,
    "texte": "Lancé plus fort, le sort blesse davantage, par son feu ou par sa lumière, au choix du lanceur.",
    "devenir": "non écrite",
    "regle": "RN-09",

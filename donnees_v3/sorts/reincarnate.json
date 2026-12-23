@@ -123,7 +123,16 @@
       "huile",
       "consommé"
      ],
-     "unite": "platine"
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "huile"
+       ],
+       "exact": "onguent",
+       "reste": true
+      }
+     ]
     }
    ]
   },
@@ -259,7 +268,7 @@
   }
  ],
  "source": "Reincarnate. Level 5, transmutation. Casting time: 1 hour. Range: Touch. Components: V, S, M (Rare oils and unguents worth at least 1,000 gp, which the spell consumes.). Duration: Instantaneous. Concentration: no. You touch a dead humanoid or a piece of a dead humanoid. Provided that the creature has been dead no longer than 10 days, the spell forms a new adult body for it and then calls the soul to enter that body. If the target's soul isn't free or willing to do so, the spell fails. The magic fashions a new body for the creature to inhabit, which likely causes the creature's race to change. The GM rolls a d 100 and consults the following table to determine what form the creature takes when restored to life, or the GM chooses a form. | d100 | Race | |---|---| | 01-04 | Dragonborn | | 05-13 | Dwarf, hill | | 14-21 | Dwarf, mountain | | 22-25 | Elf, dark | | 26-34 | Elf, high | | 35-42 | Elf, wood | | 43-46 | Gnome, forest | | 47-52 | Gnome, rock | | 53-56 | Half-elf | | 57-60 | Half-orc | | 61-68 | Halfling, lightfoot | | 69-76 | Halfling, stout | | 77-96 | Human | | 97-00 | Tiefling | The reincarnated creature recalls its former life and experiences. It retains the capabilities it had in its original form, except it exchanges its original race for the new one and changes its racial traits accordingly.",
- "ressenti": "Il te faut des huiles et des onguents rares, pour cent pièces de platine au moins, et le sort les détruit. Il te faut aussi le mort, ou seulement un morceau de son corps : un humanoïde, mort depuis dix jours au plus. Compte une heure pour tracer le glyphe et prononcer la formule, puis touche ces restes. Un corps se forme alors, neuf, entier, adulte, et le sort y appelle l'âme. Si elle est libre de revenir et qu'elle le veut, elle entre, et l'être se remet à vivre, sans une blessure ; sinon, le sort échoue. Tu ne choisis pas l'espèce de ce corps : c'est le hasard qui en décide, et le plus souvent ce n'est plus celle du mort. L'être en prend les traits et perd ceux d'autrefois. Pour le reste, il n'a pas changé : il se souvient de sa vie d'avant, de tout ce qu'il a vécu, et il sait encore faire ce qu'il savait faire. Ce corps est désormais le sien, pour toujours.",
+ "ressenti": "Il te faut des huiles et des onguents rares, pour cent pièces de platine au moins, et le sort les détruit. Il te faut aussi le mort, ou seulement un morceau de son corps : un humanoïde, mort depuis dix jours au plus. Compte une heure pour tracer le glyphe et prononcer la formule, puis touche ces restes. Un corps se forme alors, neuf, entier, adulte, et le sort y appelle l'âme. Si elle est libre de revenir et qu'elle le veut, elle entre, et l'être se remet à vivre, sans une blessure ; sinon, le sort échoue. Tu ne choisis pas l'espèce de ce corps : ce sera celui d'un peuple que le hasard choisit, et le plus souvent ce n'est plus celui du mort. L'être en prend les traits et perd ceux d'autrefois. Pour le reste, il n'a pas changé : il se souvient de sa vie d'avant, de tout ce qu'il a vécu, et il sait encore faire ce qu'il savait faire. Ce corps est désormais le sien, pour toujours.",
  "clauses": [
   {
    "n": 1,
@@ -302,6 +311,9 @@
    "n": 5,
    "texte": "Ce corps est celui d'un adulte.",
    "devenir": "manque",
+   "absents": [
+    "adulte"
+   ],
    "manque": "mot absent du lexique : « adulte » ; « jeunesse » dirait autre chose",
    "jeu": "a new adult body"
   },

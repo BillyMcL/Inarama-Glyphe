@@ -209,6 +209,37 @@
       "incantation"
      ],
      "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "terre",
+      "chauvesouris",
+      "minéral"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "terre",
+        "chauvesouris"
+       ],
+       "exact": "guano"
+      },
+      {
+       "mots": [
+        "minéral"
+       ],
+       "exact": "soufre"
+      }
+     ]
     }
    ]
   },
@@ -623,12 +654,23 @@
   {
    "n": 25,
    "texte": "Il faut une petite boule de guano de chauve-souris et de soufre, que le sort ne détruit pas.",
-   "devenir": "manque",
-   "jeu": "M : A tiny ball of bat guano and sulfur.",
-   "manque": "noms absents du lexique : ni « guano » ni « soufre » n'y sont (comme Boule de feu)"
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A tiny ball of bat guano and sulfur (mots approchés : « terre · chauvesouris » pour le guano, « minéral » pour le soufre, RC-30, charte LX-08, comme Boule de feu)"
   },
   {
    "n": 26,
+   "texte": "Elle ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 27,
    "texte": "Le sort se lance le temps d'une action.",
    "devenir": "écrite",
    "cercles": [
@@ -637,7 +679,7 @@
    "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
   },
   {
-   "n": 27,
+   "n": 28,
    "texte": "Lancé plus fort, le sort brûle davantage.",
    "devenir": "non écrite",
    "regle": "RN-09",

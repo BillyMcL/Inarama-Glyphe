@@ -213,7 +213,22 @@
       "graine",
       "pierre"
      ],
-     "unite": "cuivre"
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "graine"
+       ],
+       "exact": "ménisperme",
+       "reste": true
+      },
+      {
+       "mots": [
+        "pierre"
+       ],
+       "exact": "feldspath"
+      }
+     ]
     }
    ]
   },

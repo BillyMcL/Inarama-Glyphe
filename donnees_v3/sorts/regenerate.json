@@ -104,7 +104,16 @@
       "instrument",
       "foi"
      ],
-     "unite": "or"
+     "unite": "or",
+     "approches": [
+      {
+       "mots": [
+        "instrument",
+        "foi"
+       ],
+       "exact": "moulin à prières"
+      }
+     ]
     }
    ]
   },

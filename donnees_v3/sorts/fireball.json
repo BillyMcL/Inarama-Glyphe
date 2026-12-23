@@ -129,6 +129,37 @@
       "incantation"
      ],
      "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "terre",
+      "chauvesouris",
+      "minéral"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "terre",
+        "chauvesouris"
+       ],
+       "exact": "guano"
+      },
+      {
+       "mots": [
+        "minéral"
+       ],
+       "exact": "soufre"
+      }
+     ]
     }
    ]
   },
@@ -332,13 +363,24 @@
   },
   {
    "n": 16,
-   "texte": "Il faut une petite boule de guano de chauve-souris et de soufre.",
-   "devenir": "manque",
-   "manque": "noms absents du lexique : ni « guano » ni « soufre » n'y sont (RP-04) ; « chauvesouris » y est, mais ne nomme pas la matière. Sans mot qui la nomme, pas de composante (charte CP-01) : elle reste en manque jusqu'à la refonte du lexique, et l'incantation reste seule dans la pile (RC-29). Sa valeur, elle, est réglée : 1 « cuivre » pour toute la composante, qui n'a pas de prix dans la liste d'équipement (RC-30).",
-   "jeu": "M : A tiny ball of bat guano and sulfur"
+   "texte": "Il faut une petite boule de guano de chauve-souris et de soufre ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "jeu": "M : A tiny ball of bat guano and sulfur (mots approchés : « terre · chauvesouris » pour le guano, « minéral » pour le soufre, RC-30, charte LX-08)",
+   "cercles": [
+    "matiere"
+   ]
   },
   {
    "n": 17,
+   "texte": "Elle ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ni dans la liste : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 18,
    "texte": "Le sort se lance le temps d'une action.",
    "devenir": "écrite",
    "cercles": [
@@ -347,7 +389,7 @@
    "jeu": "1 action"
   },
   {
-   "n": 18,
+   "n": 19,
    "texte": "Lancé plus fort, le sort brûle davantage.",
    "devenir": "non écrite",
    "regle": "RN-09",

@@ -112,6 +112,9 @@
       "parole",
       "ciel",
       "concentration"
+     ],
+     "tenue": [
+      "ciel"
      ]
     }
    ]
@@ -577,7 +580,11 @@
    "texte": "L'encens brûle ; la terre et le bois sont mêlés à l'eau.",
    "devenir": "manque",
    "manque": "mot qui manque : le lexique n'a aucun mot pour « mêlé à » ; pour l'encens qui brûle, « allumage » et « braise » y sont, mais ne le disent pas exactement ; et rien ne dit comment écrire l'état d'une matière sur une Composante",
-   "jeu": "Burning incense and bits of earth and wood mixed in water"
+   "jeu": "Burning incense and bits of earth and wood mixed in water",
+   "absents": [
+    "mêlé",
+    "allumé"
+   ]
   },
   {
    "n": 21,

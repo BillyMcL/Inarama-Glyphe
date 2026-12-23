@@ -169,6 +169,27 @@
         "operation": "somme"
        }
       }
+     ],
+     "approches": [
+      {
+       "mots": [
+        "récipient"
+       ],
+       "exact": "pot"
+      },
+      {
+       "mots": [
+        "terre"
+       ],
+       "exact": "argile",
+       "reste": true
+      },
+      {
+       "mots": [
+        "sel"
+       ],
+       "exact": "saumâtre"
+      }
      ]
     },
     {
@@ -406,9 +427,11 @@
   {
    "n": 24,
    "texte": "Les deux pots sont en argile.",
-   "devenir": "manque",
-   "manque": "mot qui manque : « argile » n'est pas au lexique ; « terre », qui la dit à peu près (charte LX-08, comme dans Débilité), nomme déjà ici ce que contient le premier pot, et un tracé n'a qu'un usage (RP-07)",
-   "jeu": "clay pot"
+   "devenir": "écrite",
+   "jeu": "clay pot (« terre » : mot approché pour l'argile, comme dans Débilité ; il dit aussi la terre de la tombe ; RC-30, charte LX-08)",
+   "cercles": [
+    "matiere"
+   ]
   },
   {
    "n": 25,

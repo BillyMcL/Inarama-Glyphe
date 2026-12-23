@@ -145,9 +145,30 @@
      },
      "mots": [
       "graine",
-      "huile"
+      "huile",
+      "nourriture"
      ],
-     "unite": "cuivre"
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "graine"
+       ],
+       "exact": "céréale"
+      },
+      {
+       "mots": [
+        "huile"
+       ],
+       "exact": "graisse"
+      },
+      {
+       "mots": [
+        "nourriture"
+       ],
+       "exact": "sucre"
+      }
+     ]
     }
    ]
   },
@@ -369,9 +390,11 @@
   {
    "n": 11,
    "texte": "Il faut aussi quelques grains de sucre.",
-   "devenir": "manque",
-   "manque": "nom absent du lexique : « sucre »",
-   "jeu": "A few grains of sugar"
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "A few grains of sugar (« nourriture » : mot approché, RC-30, charte LX-08)"
   },
   {
    "n": 12,

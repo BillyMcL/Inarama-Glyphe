@@ -250,9 +250,24 @@
      "mots": [
       "poudre",
       "fer",
-      "huile"
+      "huile",
+      "minéral"
      ],
-     "unite": "cuivre"
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "huile"
+       ],
+       "exact": "suif"
+      },
+      {
+       "mots": [
+        "minéral"
+       ],
+       "exact": "soufre"
+      }
+     ]
     }
    ]
   },
@@ -577,9 +592,11 @@
   {
    "n": 19,
    "texte": "Il faut aussi une pincée de soufre.",
-   "devenir": "manque",
-   "manque": "nom absent du lexique : « soufre »",
-   "jeu": "M : a pinch of brimstone"
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : a pinch of brimstone (« minéral » : mot approché, RC-30, charte LX-08)"
   },
   {
    "n": 20,

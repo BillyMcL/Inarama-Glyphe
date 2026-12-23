@@ -183,7 +183,15 @@
       "symbole",
       "foi"
      ],
-     "unite": "or"
+     "unite": "or",
+     "approches": [
+      {
+       "mots": [
+        "foi"
+       ],
+       "exact": "sacré"
+      }
+     ]
     }
    ]
   },

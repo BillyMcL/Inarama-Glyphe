@@ -323,7 +323,16 @@
      "mots": [
       "graine"
      ],
-     "unite": "cuivre"
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "graine"
+       ],
+       "exact": "légumineuse",
+       "reste": true
+      }
+     ]
     },
     {
      "id": "incantation",
@@ -562,9 +571,11 @@
   {
    "n": 20,
    "texte": "C'est une graine de légumineuse.",
-   "devenir": "manque",
-   "manque": "mot qui manque : ni « légume », ni « légumineuse », ni « pois », ni « fève » ne sont au lexique ; le jour venu, le mot ira à côté de « graine »",
-   "jeu": "legume seed"
+   "devenir": "écrite",
+   "jeu": "legume seed (« graine » : mot approché, RC-30, charte LX-08)",
+   "cercles": [
+    "matiere"
+   ]
   },
   {
    "n": 21,

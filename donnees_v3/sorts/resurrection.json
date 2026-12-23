@@ -565,8 +565,8 @@
   {
    "n": 17,
    "texte": "Cette gêne s'allège un peu à chaque nuit de repos.",
-   "devenir": "manque",
-   "manque": "une règle : un effet qui faiblit par étapes",
+   "devenir": "non écrite",
+   "regle": "RC-24",
    "jeu": "Every time the target finishes a long rest, the penalty is reduced by 1"
   },
   {

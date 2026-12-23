@@ -188,7 +188,10 @@
    "texte": "Il porte sur les suites d'une action précise, que le lanceur compte mener dans ce temps.",
    "devenir": "manque",
    "manque": "mot qui manque : ni « action », ni « entreprise », ni « projet » ne sont au lexique (« but » dit ce qu'on cherche, « tâche » un travail à faire : ni l'un ni l'autre ne dit ce qu'on compte faire) ; le jour venu, le mot irait dans un satellite Cible 1 sur le présage",
-   "jeu": "the results of a specific course of action that you plan to take (quelle action : fixé au lancement, sans signe, charte G-49)"
+   "jeu": "the results of a specific course of action that you plan to take (quelle action : fixé au lancement, sans signe, charte G-49)",
+   "absents": [
+    "entreprise"
+   ]
   },
   {
    "n": 5,

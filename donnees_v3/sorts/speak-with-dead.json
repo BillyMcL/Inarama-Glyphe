@@ -74,6 +74,11 @@
       "bouche",
       "sans",
       "mortvivant"
+     ],
+     "au_lancement": [
+      "bouche",
+      "sans",
+      "mortvivant"
      ]
     }
    ]
@@ -360,7 +365,10 @@
    "texte": "Cet encens brûle.",
    "devenir": "manque",
    "manque": "mot qui manque, comme dans Contrôle du climat : « allumage » et « braise » sont au lexique, mais ne le disent pas exactement ; et rien ne dit comment écrire l'état d'une matière sur une Composante",
-   "jeu": "Burning incense"
+   "jeu": "Burning incense",
+   "absents": [
+    "allumé"
+   ]
   },
   {
    "n": 20,

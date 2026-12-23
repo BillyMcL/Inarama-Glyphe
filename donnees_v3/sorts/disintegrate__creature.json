@@ -354,7 +354,10 @@
    "texte": "Tout ce que l'être porte sur lui et avec lui tombe en poussière comme lui.",
    "devenir": "manque",
    "manque": "mot à trouver : « ce qu'il porte » (annexe B ; « port » désigne la charge). Sa place est prête : un satellite Cible sur « destruction »",
-   "jeu": "everything it is wearing and carrying"
+   "jeu": "everything it is wearing and carrying",
+   "absents": [
+    "ce qu'il porte"
+   ]
   },
   {
    "n": 14,

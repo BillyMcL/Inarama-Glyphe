@@ -196,6 +196,14 @@
      "mots": [
       "voile",
       "flamme"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "voile"
+       ],
+       "exact": "nappe"
+      }
      ]
     }
    ]

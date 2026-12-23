@@ -105,6 +105,9 @@
      "mots": [
       "parole",
       "vue"
+     ],
+     "au_lancement": [
+      "vue"
      ]
     }
    ]
@@ -225,6 +228,14 @@
          }
         }
        ]
+      }
+     ],
+     "approches": [
+      {
+       "mots": [
+        "terre"
+       ],
+       "exact": "argile"
       }
      ]
     }

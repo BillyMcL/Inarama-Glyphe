@@ -57,7 +57,9 @@ def _virgule(x):
 
 
 # Les champs permis de chaque objet. Un champ qui commence par « _ » est un commentaire, ignoré.
-_CERCLE = {"id", "valeur", "mots", "unite", "mesure", "symboles", "angles", "satellites"}
+# « approches » : un mot du lexique dit la chose à peu près, avec le mot exact attendu (RC-30, charte LX-08)
+# « au_lancement », « tenue » : les mots d'une Condition qui ne valent qu'au lancement, ou tout le long du sort (RC-25)
+_CERCLE = {"id", "valeur", "mots", "unite", "mesure", "symboles", "angles", "satellites", "approches", "au_lancement", "tenue"}
 CHAMPS = {
     "glyphe": {"format", "sort", "jeu", "forme", "noyau", "etages", "source", "ressenti", "clauses", "liens", "sous_glyphes", "indications"},
     "noyau": {"verbe", "a_trier"},
@@ -74,7 +76,7 @@ CHAMPS = {
     "glyphe_du_sous_glyphe": {"noyau", "etages", "liens"},
     "lien_du_sous_glyphe": {"de", "mot"},
     "indication": {"id", "place"},
-    "clause": {"n", "texte", "devenir", "cercles", "regle", "manque", "jeu"},
+    "clause": {"n", "texte", "devenir", "cercles", "regle", "manque", "absents", "jeu"},
 }
 CHAMPS_DE_VALEUR = {
     "vide": {"nature"}, "plein": {"nature"}, "degre": {"forme"}, "nombre": {"formes", "operation", "exception"},
@@ -566,12 +568,37 @@ class Controle:
         ns = [self.un_mot(m, ch, "mots") for m in mots]
         if all(x in ns for x in T.ANCRAGE_SENS):
             self.add(PROV, "annexe B", ch, "« sens · psyché » : le mot de l'ancrage d'un sens, à choisir")
+        self.marques(o, ns)
         if "unite" in d:
             self.un_mot(d["unite"], ch, "unité")
         if "mesure" in d:
             n = self.un_mot(d["mesure"], ch, "mesure")
             if n is not None and n not in T.MESURES:
                 self.add(AVERT, "RC-13", ch, f"mesure « {d['mesure']} » hors de la liste du format (diamètre, côté, longueur, distance, hauteur) : RC-13 admet « une autre mesure si besoin »")
+
+    def marques(self, o, ns):
+        """Les marques que lisent les programmes : mots approchés (RC-30, LX-08), portée d'une Condition (RC-25)."""
+        d, ch = o.donnees, o.chemin
+        for a in self.doit_etre_liste(d, "approches", "RC-30, charte LX-08", ch, nom="un mot approché"):
+            if not isinstance(a, dict):
+                continue
+            exact, mots = a.get("exact"), a.get("mots")
+            if set(a) - {"reste"} != {"mots", "exact"} or not isinstance(mots, list) or not mots or not isinstance(exact, str) or not exact.strip():
+                self.add(REFUS, "RC-30, charte LX-08", ch, "un mot approché s'écrit {\"mots\": [les mots du cercle], \"exact\": \"le mot attendu\"}, avec \"reste\": true si le mot écrit reste vrai à côté du mot exact")
+                continue
+            for m in mots:
+                if T.norm(m) not in ns:
+                    self.add(REFUS, "RC-30, charte LX-08", ch, f"mot approché « {m} » : il n'est pas dans les mots du cercle")
+            if T.norm(exact) in T.LEXIQUE:
+                self.add(REFUS, "RC-30, charte LX-08", ch, f"mot approché : le mot exact « {exact} » est au lexique, il faut l'écrire")
+        for champ in ("au_lancement", "tenue"):
+            if champ not in d:
+                continue
+            if o.critere != "condition":
+                self.add(REFUS, "RC-25", ch, f"« {champ} » ne se dit que d'une Condition")
+            for m in self.doit_etre_liste(d, champ, "RC-25", ch, objets=False):
+                if not isinstance(m, str) or T.norm(m) not in ns:
+                    self.add(REFUS, "RC-25", ch, f"« {champ} » cite « {m} », qui n'est pas dans les mots du cercle")
 
     # ------------------------------------------------------------ les symboles (RX-01 à RX-06, charte SY-23)
     def symboles(self, o):
@@ -764,6 +791,11 @@ class Controle:
                     self.add(REFUS, "format 2.11", ch, "clause « manque » sans dire ce qui empêche de l'écrire")
                 else:
                     self.add(AVERT, "RM-07 (Q25)", ch, f"clause non écrite faute de moyen : {c['manque']}")
+                for m in self.doit_etre_liste(c, "absents", "RC-30", ch, objets=False):
+                    if not isinstance(m, str) or not m.strip():
+                        self.add(REFUS, "RC-30", ch, f"« absents » : {m!r} n'est pas un mot")
+                    elif T.norm(m) in T.LEXIQUE:
+                        self.add(REFUS, "RC-30", ch, f"« absents » : « {m} » est au lexique")
         for n_, fois in numeros.items():
             if fois > 1:
                 self.add(REFUS, "format 2.11", "clauses", f"le numéro {n_} est donné à {fois} clauses")

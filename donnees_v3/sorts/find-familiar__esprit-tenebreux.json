@@ -85,11 +85,20 @@
       "operation": "somme"
      },
      "mots": [
+      "braise",
       "encens",
       "herbe",
       "consommé"
      ],
-     "unite": "platine"
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "braise"
+       ],
+       "exact": "charbon"
+      }
+     ]
     },
     {
      "id": "brasero",
@@ -105,7 +114,22 @@
       "braise",
       "métal"
      ],
-     "unite": "cuivre"
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "récipient",
+        "braise"
+       ],
+       "exact": "brasero"
+      },
+      {
+       "mots": [
+        "métal"
+       ],
+       "exact": "laiton"
+      }
+     ]
     },
     {
      "id": "incantation",
@@ -757,9 +781,11 @@
   {
    "n": 35,
    "texte": "Il faut aussi du charbon.",
-   "devenir": "manque",
-   "manque": "mot qui manque : « charbon » n'est pas au lexique (« braise » dit le charbon déjà en feu) ; le jour venu, il irait avec « encens » et « herbe »",
-   "jeu": "charcoal (sa valeur est comptée dans la pièce de platine)"
+   "devenir": "écrite",
+   "jeu": "charcoal (« braise » : mot approché, le charbon déjà en feu ; sa valeur est comptée dans la pièce de platine ; RC-30, charte LX-08)",
+   "cercles": [
+    "matiere"
+   ]
   },
   {
    "n": 36,
@@ -773,9 +799,11 @@
   {
    "n": 37,
    "texte": "Ce brasero est de laiton.",
-   "devenir": "manque",
-   "manque": "mot qui manque : « laiton » n'est pas au lexique ; le jour venu, il prendrait la place de « métal »",
-   "jeu": "a brass brazier"
+   "devenir": "écrite",
+   "jeu": "a brass brazier (« métal » : mot approché, RC-30, charte LX-08)",
+   "cercles": [
+    "brasero"
+   ]
   },
   {
    "n": 38,

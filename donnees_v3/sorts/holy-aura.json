@@ -325,7 +325,21 @@
      "mots": [
       "talisman"
      ],
-     "unite": "platine"
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "talisman"
+       ],
+       "exact": "reliquaire"
+      },
+      {
+       "mots": [
+        "talisman"
+       ],
+       "exact": "relique"
+      }
+     ]
     }
    ]
   },
@@ -598,9 +612,11 @@
   {
    "n": 20,
    "texte": "Il renferme une relique sacrée, par exemple un bout de la robe d'un saint ou un morceau d'un texte religieux.",
-   "devenir": "manque",
-   "manque": "le mot « relique », absent du lexique ; le jour venu, il s'ajoutera à « talisman »",
-   "jeu": "containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text"
+   "devenir": "écrite",
+   "jeu": "containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text (« talisman » dit aussi, à peu près, la relique : RC-30, charte LX-08)",
+   "cercles": [
+    "matiere"
+   ]
   },
   {
    "n": 21,

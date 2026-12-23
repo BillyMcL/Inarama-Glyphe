@@ -103,7 +103,15 @@
       "gemme",
       "consommé"
      ],
-     "unite": "platine"
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "récipient"
+       ],
+       "exact": "coupe"
+      }
+     ]
     },
     {
      "id": "incantation",
@@ -372,7 +380,10 @@
    "texte": "Les mets et les boissons sont magnifiques.",
    "devenir": "manque",
    "manque": "mot qui manque : ni « splendeur », ni « magnificence », ni « faste » ne sont au lexique ; le jour venu, le mot irait sur la Cosmétique, à la place de « festin »",
-   "jeu": "magnificent food and drink"
+   "jeu": "magnificent food and drink",
+   "absents": [
+    "magnificence"
+   ]
   },
   {
    "n": 5,

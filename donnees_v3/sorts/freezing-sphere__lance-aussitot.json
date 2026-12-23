@@ -440,6 +440,14 @@
      "mots": [
       "perle",
       "givre"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "perle"
+       ],
+       "exact": "globe"
+      }
      ]
     }
    ]

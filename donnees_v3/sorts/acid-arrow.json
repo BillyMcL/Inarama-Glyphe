@@ -100,7 +100,27 @@
       "organe",
       "serpent"
      ],
-     "unite": "cuivre"
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "plante"
+       ],
+       "exact": "rhubarbe"
+      },
+      {
+       "mots": [
+        "organe"
+       ],
+       "exact": "estomac"
+      },
+      {
+       "mots": [
+        "serpent"
+       ],
+       "exact": "vipère"
+      }
+     ]
     }
    ]
   },

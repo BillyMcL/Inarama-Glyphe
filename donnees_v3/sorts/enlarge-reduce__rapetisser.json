@@ -69,6 +69,9 @@
       "parole",
       "concentration",
       "vue"
+     ],
+     "au_lancement": [
+      "vue"
      ]
     }
    ]
@@ -209,7 +212,10 @@
    "texte": "Tout ce que l'être a sur lui, ses vêtements comme ses armes, rapetisse avec lui.",
    "devenir": "manque",
    "manque": "un mot pour « ce qu'il porte » (annexe B : « port » désigne la charge) ; le jour venu, il ira en satellite Cible sur « stature »",
-   "jeu": "everything it is wearing and carrying changes size with it ; The target's weapons also shrink to match its new size"
+   "jeu": "everything it is wearing and carrying changes size with it ; The target's weapons also shrink to match its new size",
+   "absents": [
+    "ce qu'il porte"
+   ]
   },
   {
    "n": 9,

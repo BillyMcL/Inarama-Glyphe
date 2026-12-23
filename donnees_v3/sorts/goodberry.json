@@ -82,7 +82,15 @@
      "mots": [
       "plante"
      ],
-     "unite": "cuivre"
+     "unite": "or",
+     "approches": [
+      {
+       "mots": [
+        "plante"
+       ],
+       "exact": "gui"
+      }
+     ]
     }
    ]
   },
@@ -390,12 +398,12 @@
   },
   {
    "n": 14,
-   "texte": "Ce que vaut un brin de gui : presque rien.",
+   "texte": "Un brin de gui vaut une pièce d'or.",
    "devenir": "écrite",
    "cercles": [
     "matiere"
    ],
-   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+   "jeu": "liste d'équipement du SRD 5.1 : Sprig of mistletoe = 1 gp (RC-30)"
   },
   {
    "n": 15,

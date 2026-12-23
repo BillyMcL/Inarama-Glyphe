@@ -11,9 +11,11 @@ Résumé :
   noyau       = {verbe, a_trier?}                                   un des 24 verbes d'Arcane
   etage       = {critere, cercles, ancrage?}                        un cercle : la pile ; plusieurs : une orbite (RS-03)
                                                                     ancrage : l'Impact d'ancrage qui reste dans la pile (RE-07)
-  cercle      = {id, valeur, mots?, unite?, mesure?, symboles?, angles?, satellites?}
+  cercle      = {id, valeur, mots?, unite?, mesure?, symboles?, angles?, satellites?, approches?, au_lancement?, tenue?}
               | {id, noyau, etages}                                 médaillon d'orbite à Noyau propre (RS-09)
               | {id, etages}                                        petite pile sans Noyau, en orbite (RS-09)
+                approches : [{mots, exact, reste?}]                 un mot dit la chose à peu près, avec le mot exact attendu (RC-30, LX-08 ; outil_lexique.py)
+                au_lancement, tenue : [mots]                        une Condition qui ne vaut qu'au lancement, ou tout le long du sort (RC-25)
   valeur      = {sorte: vide|plein, nature: degre|nombre}
               | {sorte: degre, forme}                               une forme première (RD-01)
               | {sorte: nombre, formes, operation: somme|produit, exception?: {forme, mot: ajout|fois}}
@@ -30,7 +32,7 @@ Résumé :
   lien        = {de, vers, mot, egaux?}
   sous_glyphe = {id, lien: {de, mot}, glyphe: {noyau, etages, liens?}}   (RS-12 à RS-14)
   indication  = {id, place}                                         dernier recours, toujours signalée
-  clause      = {n, texte, devenir: écrite|non écrite|manque, cercles?, regle?, manque?, jeu?}
+  clause      = {n, texte, devenir: écrite|non écrite|manque, cercles?, regle?, manque?, absents?, jeu?}   absents : les mots exacts qui manquent au lexique
 """
 from dataclasses import dataclass, field
 

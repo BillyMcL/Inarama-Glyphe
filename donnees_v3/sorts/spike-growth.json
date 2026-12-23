@@ -247,6 +247,14 @@
         "operation": "somme"
        }
       }
+     ],
+     "approches": [
+      {
+       "mots": [
+        "bois"
+       ],
+       "exact": "brindille"
+      }
      ]
     },
     {
@@ -422,9 +430,11 @@
   {
    "n": 14,
    "texte": "Ces bouts de bois sont des brindilles.",
-   "devenir": "manque",
-   "manque": "mot qui manque : « brindille » (ni « branche » ni « rameau » ne sont au lexique). Le jour venu, il remplacera « bois »",
-   "jeu": "twigs"
+   "devenir": "écrite",
+   "jeu": "twigs (« bois » : mot approché, RC-30, charte LX-08)",
+   "cercles": [
+    "matiere"
+   ]
   },
   {
    "n": 15,

@@ -1,0 +1,299 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Flamme éternelle",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poussière",
+      "rubis",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "lueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "inextinguible",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "immunité",
+        "extinction"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "flamme"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Continual Flame. Level 2, evocation. Casting time: 1 action. Range: Touch. Components: V, S, M (Ruby dust worth 50 gp, which the spell consumes.). Duration: Until dispelled. Concentration: no. A flame, equivalent in brightness to a torch, springs forth from an object that you touch. The effect looks like a regular flame, but it creates no heat and doesn't use oxygen. A continual flame can be covered or hidden but not smothered or quenched.",
+ "ressenti": "Il te faut de la poussière de rubis, pour cinq pièces de platine ; le sort la détruit. Tu touches un objet, tu traces le glyphe et tu prononces la formule. Au bout de deux secondes, une flamme jaillit de l'objet. On dirait une flamme ordinaire, et elle éclaire autant qu'une torche, mais elle ne chauffe pas et elle brûle sans air. Tu peux la couvrir ou la cacher quand elle te gêne ; tu ne peux ni l'étouffer ni l'éteindre, et personne d'autre non plus. Elle reste sur l'objet pour toujours, à moins qu'un autre sort ne vienne la défaire.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un objet, et une flamme en jaillit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "cosmetique"
+   ],
+   "jeu": "A flame … springs forth from an object that you touch ; Range: Touch (T1 : la flamme sort d'un objet, Cible 1 « objet » ; 2 m, charte L-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle éclaire autant qu'une torche.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur"
+   ],
+   "jeu": "equivalent in brightness to a torch (M117 : « lueur » 2, en attente du barème, sans diamètre : la source n'en donne pas)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle a l'air d'une flamme ordinaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "The effect looks like a regular flame (vue seule = 1, CS-02)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle ne donne aucune chaleur.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "but it creates no heat (aucun symbole de feu, aucune blessure : le glyphe ne fait que de la lumière)"
+  },
+  {
+   "n": 5,
+   "texte": "Elle ne consomme pas d'air.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "and doesn't use oxygen"
+  },
+  {
+   "n": 6,
+   "texte": "On peut la couvrir ou la cacher.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "A continual flame can be covered or hidden (M121)"
+  },
+  {
+   "n": 7,
+   "texte": "On ne peut ni l'étouffer ni l'éteindre.",
+   "devenir": "écrite",
+   "cercles": [
+    "inextinguible"
+   ],
+   "jeu": "but not smothered or quenched (« immunité · extinction » plein sur la lueur, X85, M-50)"
+  },
+  {
+   "n": 8,
+   "texte": "Seul un autre sort peut la défaire.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "Duration: Until dispelled (X119)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort tient pour toujours, tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Il faut de la poussière de rubis ; le sort la détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Ruby dust …, which the spell consumes"
+  },
+  {
+   "n": 13,
+   "texte": "Cette poussière vaut cinq pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth 50 gp (50 po = 5 platine, NB-61)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

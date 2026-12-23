@@ -1,0 +1,506 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Glyphe de garde",
+ "jeu": "5e",
+ "forme": "Runes de froid",
+ "noyau": {
+  "verbe": "stabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "mots": [
+      "explosion"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "surface"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "encens",
+      "poudre",
+      "diamant",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "gel",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       7,
+       7
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Glace"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "choix",
+        "espèce"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "passe",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "sauf",
+          "secret"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "usage",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "usage"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "trace",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     },
+     "mots": [
+      "glyphe"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "trace-ampleur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres",
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Glyph of Warding. Level 3, abjuration. Casting time: 1 hour. Range: Touch. Components: V, S, M (Incense and powdered diamond worth at least 200 gp, which the spell consumes.). Duration: Until dispelled. Concentration: no. When you cast this spell, you inscribe a glyph that harms other creatures, either upon a surface (such as a table or a section of floor or wall) or within an object that can be closed (such as a book, a scroll, or a treasure chest) to conceal the glyph. If you choose a surface, the glyph can cover an area of the surface no larger than 10 feet in diameter. If you choose an object, that object must remain in its place; if the object is moved more than 10 feet from where you cast this spell, the glyph is broken, and the spell ends without being triggered. The glyph is nearly invisible and requires a successful Intelligence (Investigation) check against your spell save DC to be found. You decide what triggers the glyph when you cast the spell. For glyphs inscribed on a surface, the most typical triggers include touching or standing on the glyph, removing another object covering the glyph, approaching within a certain distance of the glyph, or manipulating the object on which the glyph is inscribed. For glyphs inscribed within an object, the most common triggers include opening that object, approaching within a certain distance of the object, or seeing or reading the glyph. Once a glyph is triggered, this spell ends. You can further refine the trigger so the spell activates only under certain circumstances or according to physical characteristics (such as height or weight), creature kind (for example, the ward could be set to affect aberrations or drow), or alignment. You can also set conditions for creatures that don't trigger the glyph, such as those who say a certain password. When you inscribe the glyph, choose *explosive runes* or a *spell glyph*. ***Explosive Runes.*** When triggered, the glyph erupts with magical energy in a 20-foot-radius sphere centered on the glyph. The sphere spreads around corners. Each creature in the area must make a Dexterity saving throw. A creature takes 5d8 acid, cold, fire, lightning, or thunder damage on a failed saving throw (your choice when you create the glyph), or half as much damage on a successful one. ***Spell Glyph.*** You can store a prepared spell of 3rd level or lower in the glyph by casting it as part of creating the glyph. The spell must target a single creature or an area. The spell being stored has no immediate effect when cast in this way. When the glyph is triggered, the stored spell is cast. If the spell has a target, it targets the creature that triggered the glyph. If the spell affects an area, the area is centered on that creature. If the spell summons hostile creatures or creates harmful objects or traps, they appear as close as possible to the intruder and attack it. If the spell requires concentration, it lasts until the end of its full duration. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the damage of an explosive runes glyph increases by 1d8 for each slot level above 3rd. If you create a spell glyph, you can store any spell of up to the same level as the slot you use for the glyph of warding.",
+ "ressenti": "Il te faut de l'encens et de la poudre de diamant, pour vingt pièces de platine au moins ; le sort les détruit. Compte une heure : tu prononces la formule et tu traces le glyphe à même la surface que tu touches, une table, un pan de sol ou de mur, sans dépasser trois mètres de large. Pendant ce temps, tu décides de ce qui déclenchera le glyphe : qu'on le touche, qu'on marche dessus, qu'on s'en approche, qu'on ôte la chose qui le couvre, qu'on manie ce qui le porte. Tu peux le réserver à une espèce, à une taille, à un poids, à des gens d'une certaine morale, ou à certaines circonstances ; tu peux aussi dire qui ne le déclenchera pas, par exemple celui qui prononce un mot de passe. Le tracé se voit à peine, et il faut bien chercher pour le trouver. Il attend ensuite aussi longtemps qu'il le faut, sans que tu aies à y penser. Quand quelqu'un fait ce que tu as prévu, le glyphe éclate : le froid emplit une boule de douze mètres de large, dont il est le centre, jusque derrière les obstacles, et il blesse tous ceux qui s'y trouvent. Celui qui esquive n'est blessé qu'à moitié. Souviens-t'en : le mot de passe évite de déclencher le glyphe, il ne protège pas de l'explosion. Après cela, le glyphe a servi, et le sort finit. D'autres glyphes donnent des runes de feu, d'acide, d'éclair ou de tonnerre, gardent un sort au lieu de runes, ou se gravent dans un objet qui se ferme.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur grave un glyphe sur une surface qu'il touche : une table, un pan de sol ou de mur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "trace"
+   ],
+   "jeu": "you inscribe a glyph ... upon a surface (such as a table or a section of floor or wall) ; Range: Touch"
+  },
+  {
+   "n": 2,
+   "texte": "Le tracé couvre au plus 3 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "trace-ampleur"
+   ],
+   "jeu": "the glyph can cover an area of the surface no larger than 10 feet in diameter (« plafond », RC-13)"
+  },
+  {
+   "n": 3,
+   "texte": "Le glyphe se voit à peine.",
+   "devenir": "écrite",
+   "cercles": [
+    "trace"
+   ],
+   "jeu": "The glyph is nearly invisible (Cosmétique vide, RC-39)"
+  },
+  {
+   "n": 4,
+   "texte": "C'est par la force de son esprit que l'on arrive à le trouver.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "requires a successful Intelligence (Investigation) check against your spell save DC to be found"
+  },
+  {
+   "n": 5,
+   "texte": "En lançant le sort, le lanceur décide de ce qui déclenche le glyphe.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur"
+   ],
+   "jeu": "You decide what triggers the glyph when you cast the spell (« déclencheur · choix », X110)"
+  },
+  {
+   "n": 6,
+   "texte": "Ce peut être de toucher le glyphe, de marcher dessus, d'ôter la chose qui le couvre, de s'en approcher, ou de manier ce qui le porte.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "the most typical triggers include touching or standing on the glyph, removing another object covering the glyph, approaching within a certain distance of the glyph, or manipulating the object on which the glyph is inscribed"
+  },
+  {
+   "n": 7,
+   "texte": "Il peut le réserver à une espèce, à une taille, à un poids, à une morale, ou à certaines circonstances.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur"
+   ],
+   "jeu": "You can further refine the trigger so the spell activates only under certain circumstances or according to physical characteristics (such as height or weight), creature kind (for example, the ward could be set to affect aberrations or drow), or alignment (« choix » et « espèce », deux conditions, RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Il peut aussi dire qui ne le déclenche pas, par exemple celui qui prononce un mot de passe.",
+   "devenir": "écrite",
+   "cercles": [
+    "passe"
+   ],
+   "jeu": "You can also set conditions for creatures that don't trigger the glyph, such as those who say a certain password (l'exception est sur le déclencheur, S-52)"
+  },
+  {
+   "n": 9,
+   "texte": "Une fois déclenché, le glyphe a servi, et le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "usage"
+   ],
+   "jeu": "Once a glyph is triggered, this spell ends (« usage », D-26)"
+  },
+  {
+   "n": 10,
+   "texte": "Le glyphe est fait pour nuire : quand on le déclenche, il éclate en une sphère de 6 m de rayon, dont il est le centre.",
+   "devenir": "écrite",
+   "cercles": [
+    "gel",
+    "declencheur",
+    "localisation",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "a glyph that harms other creatures ; When triggered, the glyph erupts with magical energy in a 20-foot-radius sphere centered on the glyph (12 m de diamètre)"
+  },
+  {
+   "n": 11,
+   "texte": "L'explosion gagne aussi derrière les obstacles.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The sphere spreads around corners"
+  },
+  {
+   "n": 12,
+   "texte": "Sont touchés tous les êtres qui sont dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in the area"
+  },
+  {
+   "n": 13,
+   "texte": "Le froid les blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "gel"
+   ],
+   "jeu": "A creature takes 5d8 cold damage on a failed saving throw (moyenne 22,5, soit 23)"
+  },
+  {
+   "n": 14,
+   "texte": "Celui qui esquive n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "gel"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 15,
+   "texte": "C'est par son adresse que l'être s'en garde.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a Dexterity saving throw"
+  },
+  {
+   "n": 16,
+   "texte": "Au lieu de runes de froid, le lanceur peut graver des runes de feu, d'acide, d'éclair ou de tonnerre : ce sont d'autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "acid, cold, fire, lightning, or thunder damage ... (your choice when you create the glyph)"
+  },
+  {
+   "n": 17,
+   "texte": "Il peut aussi y garder un sort, au lieu de runes : c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "When you inscribe the glyph, choose explosive runes or a spell glyph"
+  },
+  {
+   "n": 18,
+   "texte": "Il peut aussi le graver dans un objet qui se ferme.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "either upon a surface ... or within an object that can be closed"
+  },
+  {
+   "n": 19,
+   "texte": "Le glyphe attend pour toujours, tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut de l'encens et de la poudre de diamant, que le sort détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Incense and powdered diamond worth at least 200 gp, which the spell consumes"
+  },
+  {
+   "n": 23,
+   "texte": "Ils valent ensemble vingt pièces de platine au moins.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 200 gp (20 platine)"
+  },
+  {
+   "n": 24,
+   "texte": "Il faut une heure pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 hour (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 25,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "the damage of an explosive runes glyph increases by 1d8 for each slot level above 3rd"
+  }
+ ]
+}

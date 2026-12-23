@@ -1,0 +1,669 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Projection astrale",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "scinder"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin-mourant",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "mourant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    },
+    {
+     "id": "jacinthe",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "jacinthe",
+      "consommé"
+     ],
+     "unite": "platine",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "jacinthe-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lingot",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "argent",
+      "consommé"
+     ],
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "argent"
+       ],
+       "exact": "lingot",
+       "reste": true
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lingot-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "double",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "double",
+      "astral"
+     ]
+    },
+    {
+     "id": "passage",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "passage",
+      "plan",
+      "astral"
+     ]
+    },
+    {
+     "id": "stase",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "stase"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "stase-corps",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "corps"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lien",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "lien",
+      "corps"
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "coupure",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "coupure-condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "déclencheur",
+            "déchirure"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "coupure-impact",
+           "valeur": {
+            "sorte": "degre",
+            "forme": 9
+           },
+           "mots": [
+            "mort"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rappel",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "rappel"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rappel-corps",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "corps"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "rappel-plan",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "plan"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "corde",
+      "argent"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Astral Projection. Level 9, necromancy. Casting time: 1 hour. Range: 10 feet. Components: V, S, M (For each creature you affect with this spell, you must provide one jacinth worth at least 1,000gp and one ornately carved bar of silver worth at least 100gp, all of which the spell consumes.). Duration: Special. Concentration: no. You and up to eight willing creatures within range project your astral bodies into the Astral Plane (the spell fails and the casting is wasted if you are already on that plane). The material body you leave behind is unconscious and in a state of suspended animation; it doesn't need food or air and doesn't age. Your astral body resembles your mortal form in almost every way, replicating your game statistics and possessions. The principal difference is the addition of a silvery cord that extends from between your shoulder blades and trails behind you, fading to invisibility after 1 foot. This cord is your tether to your material body. As long as the tether remains intact, you can find your way home. If the cord is cut--something that can happen only when an effect specifically states that it does--your soul and body are separated, killing you instantly. Your astral form can freely travel through the Astral Plane and can pass through portals there leading to any other plane. If you enter a new plane or return to the plane you were on when casting this spell, your body and possessions are transported along the silver cord, allowing you to re-enter your body as you enter the new plane. Your astral form is a separate incarnation. Any damage or other effects that apply to it have no effect on your physical body, nor do they persist when you return to it. The spell ends for you and your companions when you use your action to dismiss it. When the spell ends, the affected creature returns to its physical body, and it awakens. The spell might also end early for you or one of your companions. A successful dispel magic spell used against an astral or physical body ends the spell for that creature. If a creature's original body or its astral form drops to 0 hit points, the spell ends for that creature. If the spell ends and the silver cord is intact, the cord pulls the creature's astral form back to its body, ending its state of suspended animation. If you are returned to your body prematurely, your companions remain in their astral forms and must find their own way back to their bodies, usually by dropping to 0 hit points.",
+ "ressenti": "Pour chacun de ceux qui partent, toi compris, il te faut une jacinthe qui vaut au moins cent pièces de platine et un lingot d'argent finement sculpté qui en vaut au moins dix ; le sort détruit tout. Réunis à trois mètres de toi au plus ceux qui veulent bien te suivre, huit au plus. Pendant une heure, tu traces le glyphe et tu prononces la formule. Ne le fais pas si tu es déjà sur le plan astral : le sort échouerait, et tu aurais tout perdu. À la fin de cette heure, chacun de vous se dédouble, et vos corps astraux passent dans le plan astral. Vos corps de chair restent où ils sont, sans conscience, la vie suspendue : ils n'ont besoin ni de manger ni de respirer, et ils ne vieillissent pas. Là-bas, tu te retrouves tel que tu es, avec tes forces, tes pouvoirs et une copie de ce que tu portes. Une seule chose change : une corde d'argent part d'entre tes omoplates et traîne derrière toi ; au bout d'une trentaine de centimètres, on ne la voit plus. C'est elle qui te rattache à ton corps, et tant qu'elle tient, tu peux retrouver ton chemin. Seul un pouvoir fait pour cela peut la trancher ; si cela arrive, ton âme et ton corps sont séparés, et tu meurs sur-le-champ. Tu vas où tu veux dans le plan astral, et tu peux y franchir les portails qui mènent ailleurs. Dès que tu entres dans un autre plan, ou que tu reviens dans celui d'où tu es parti, ton corps de chair te rejoint le long de la corde avec ce qu'il porte, et tu y rentres en arrivant. Ce que ton corps astral subit n'atteint pas l'autre, et il ne t'en reste rien au retour. Le sort n'a pas de terme. Tu peux y mettre fin quand tu le veux, pour toi et pour tous tes compagnons ; cela te demande un court moment. Il finit aussi, mais pour un seul d'entre vous, quand son corps de chair ou son corps astral tombe à bout de vie, ou quand quelqu'un réussit à dissiper le sort sur l'un des deux. Quand le sort finit et que la corde est intacte, elle ramène le corps astral à son corps, qui se réveille. Si tu rentres ainsi avant les autres, tes compagnons restent là-bas sous leur forme astrale, et ils doivent retrouver seuls le chemin de leur corps ; le plus souvent, ils n'y reviennent qu'en tombant à bout de vie.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort emporte le lanceur et huit êtres avec lui, s'ils le veulent bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-nombre"
+   ],
+   "jeu": "You and up to eight willing creatures (8 + 1 = 9, M32, Q-13 ; RN-12)"
+  },
+  {
+   "n": 2,
+   "texte": "Ils se tiennent à 3 m au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range (10 pieds = 3 m ; où se tiennent les voyageurs, P1)"
+  },
+  {
+   "n": 3,
+   "texte": "Chacun se dédouble : un corps astral sort de son corps de chair.",
+   "devenir": "écrite",
+   "cercles": [
+    "double"
+   ],
+   "jeu": "project your astral bodies ; Your astral form is a separate incarnation (« double · astral » 9, P26)"
+  },
+  {
+   "n": 4,
+   "texte": "Ces doubles passent dans le plan astral.",
+   "devenir": "écrite",
+   "cercles": [
+    "passage"
+   ],
+   "jeu": "into the Astral Plane (M53)"
+  },
+  {
+   "n": 5,
+   "texte": "Si le lanceur se trouve déjà sur le plan astral, le sort échoue et tout ce qu'il a coûté est perdu.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "the spell fails and the casting is wasted if you are already on that plane (M57)"
+  },
+  {
+   "n": 6,
+   "texte": "Le corps de chair reste où il est, sans conscience, et sa vie est suspendue.",
+   "devenir": "écrite",
+   "cercles": [
+    "stase",
+    "stase-corps"
+   ],
+   "jeu": "The material body you leave behind is unconscious and in a state of suspended animation (un seul Impact pour tout l'état, M93, RM-06)"
+  },
+  {
+   "n": 7,
+   "texte": "Ce corps n'a besoin ni de manger ni de respirer, et il ne vieillit pas.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "it doesn't need food or air and doesn't age (la suite de la stase, M93)"
+  },
+  {
+   "n": 8,
+   "texte": "Le corps astral ressemble au corps de chair en presque tout.",
+   "devenir": "écrite",
+   "cercles": [
+    "double"
+   ],
+   "jeu": "Your astral body resembles your mortal form in almost every way"
+  },
+  {
+   "n": 9,
+   "texte": "Il a la même force, la même adresse et les mêmes pouvoirs.",
+   "devenir": "écrite",
+   "cercles": [
+    "double"
+   ],
+   "jeu": "replicating your game statistics (« double » le dit, comme Clone ; NE-08 ne vaut que pour un être appelé)"
+  },
+  {
+   "n": 10,
+   "texte": "Ce que chacun porte est copié avec lui.",
+   "devenir": "manque",
+   "manque": "aucun mot du lexique ne dit « ce qu'il porte » (M50, comme Agrandissement)",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "and possessions"
+  },
+  {
+   "n": 11,
+   "texte": "Une corde d'argent traîne derrière chaque corps astral.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "The principal difference is the addition of a silvery cord that … trails behind you (vue seule : 1, CS-02)"
+  },
+  {
+   "n": 12,
+   "texte": "Elle part d'entre les omoplates, et l'œil la perd au bout d'une trentaine de centimètres.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "that extends from between your shoulder blades … fading to invisibility after 1 foot (0,3 m : infime, sans écriture conforme)"
+  },
+  {
+   "n": 13,
+   "texte": "Cette corde rattache le corps astral au corps de chair : tant qu'elle tient, on peut retrouver le chemin du retour.",
+   "devenir": "écrite",
+   "cercles": [
+    "lien"
+   ],
+   "jeu": "This cord is your tether to your material body. As long as the tether remains intact, you can find your way home"
+  },
+  {
+   "n": 14,
+   "texte": "Si la corde est tranchée, l'âme et le corps sont séparés, et l'être meurt sur-le-champ.",
+   "devenir": "écrite",
+   "cercles": [
+    "coupure",
+    "coupure-condition",
+    "coupure-impact"
+   ],
+   "jeu": "If the cord is cut … your soul and body are separated, killing you instantly (mort 9, DG-48, RE-17 ; sans angle : cela n'atteint que le lanceur et les siens, RA-13)"
+  },
+  {
+   "n": 15,
+   "texte": "Seul un pouvoir fait pour cela peut la trancher.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "something that can happen only when an effect specifically states that it does"
+  },
+  {
+   "n": 16,
+   "texte": "Le corps astral va librement dans tout le plan astral.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Your astral form can freely travel through the Astral Plane (la suite du passage)"
+  },
+  {
+   "n": 17,
+   "texte": "Il peut y franchir les portails qui mènent aux autres plans.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "and can pass through portals there leading to any other plane (ces portails sont là sans le sort)"
+  },
+  {
+   "n": 18,
+   "texte": "Quand il entre dans un nouveau plan, ou revient dans celui d'où il est parti, son corps de chair l'y rejoint le long de la corde, et il y rentre au moment où il arrive.",
+   "devenir": "écrite",
+   "cercles": [
+    "rappel",
+    "rappel-corps",
+    "rappel-plan"
+   ],
+   "jeu": "If you enter a new plane or return to the plane you were on when casting this spell, your body … transported along the silver cord, allowing you to re-enter your body as you enter the new plane"
+  },
+  {
+   "n": 19,
+   "texte": "Ce que le corps de chair porte le suit.",
+   "devenir": "manque",
+   "manque": "aucun mot du lexique ne dit « ce qu'il porte » (M50, comme Agrandissement)",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "your body and possessions are transported"
+  },
+  {
+   "n": 20,
+   "texte": "Ce qui blesse ou frappe le corps astral ne fait rien au corps de chair.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "Any damage or other effects that apply to it have no effect on your physical body (aucun « partage · blessure », E68)"
+  },
+  {
+   "n": 21,
+   "texte": "Il n'en reste rien non plus quand l'être rentre dans son corps.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "nor do they persist when you return to it"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur peut mettre fin au sort quand il le veut, pour lui et pour tous ses compagnons.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "The spell ends for you and your companions when you use your action to dismiss it (E82)"
+  },
+  {
+   "n": 23,
+   "texte": "Quand le sort finit et que la corde est intacte, elle ramène chaque corps astral à son corps, qui se réveille.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "the affected creature returns to its physical body, and it awakens ; the cord pulls the creature's astral form back to its body, ending its state of suspended animation"
+  },
+  {
+   "n": 24,
+   "texte": "Le sort finit plus tôt pour celui dont le corps de chair ou le corps astral tombe, à bout de vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin-mourant"
+   ],
+   "jeu": "The spell might also end early for you or one of your companions ; If a creature's original body or its astral form drops to 0 hit points, the spell ends for that creature (E81, RE-04)"
+  },
+  {
+   "n": 25,
+   "texte": "Un sort de dissipation réussi contre l'un des deux corps le fait finir aussi pour cet être.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "A successful dispel magic spell used against an astral or physical body ends the spell for that creature"
+  },
+  {
+   "n": 26,
+   "texte": "Si le lanceur rentre ainsi avant les autres, ses compagnons restent dans leur corps astral.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If you are returned to your body prematurely, your companions remain in their astral forms (la suite de la fin, qui vaut pour chacun à part)"
+  },
+  {
+   "n": 27,
+   "texte": "Ils doivent alors retrouver seuls le chemin de leur corps, le plus souvent en tombant à bout de vie.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "and must find their own way back to their bodies, usually by dropping to 0 hit points (la même fin, déjà écrite)"
+  },
+  {
+   "n": 28,
+   "texte": "Le sort n'a pas de terme : il dure tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Special (au plein, avec sa fin en Condition, X119, RC-22)"
+  },
+  {
+   "n": 29,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 30,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 31,
+   "texte": "Il faut, pour chacun de ceux qui partent, une jacinthe et un lingot d'argent finement sculpté ; le sort les détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "jacinthe",
+    "jacinthe-nombre",
+    "lingot",
+    "lingot-nombre"
+   ],
+   "jeu": "For each creature you affect with this spell, you must provide one jacinth … and one ornately carved bar of silver …, all of which the spell consumes (neuf êtres : Quantité 9 ; « lingot » n'est pas au lexique : « argent » dit la matière, LX-08)"
+  },
+  {
+   "n": 32,
+   "texte": "Chaque jacinthe vaut au moins 100 pièces de platine, et chaque lingot au moins 10.",
+   "devenir": "écrite",
+   "cercles": [
+    "jacinthe",
+    "jacinthe-nombre",
+    "lingot",
+    "lingot-nombre"
+   ],
+   "jeu": "worth at least 1,000gp : 100 platine ; worth at least 100gp : 10 platine (charte NB-61)"
+  },
+  {
+   "n": 33,
+   "texte": "Il faut une heure pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 hour (charte NB-54 ; RC-28)"
+  }
+ ]
+}

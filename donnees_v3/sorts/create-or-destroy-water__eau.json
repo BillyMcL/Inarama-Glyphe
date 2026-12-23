@@ -1,0 +1,260 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Création ou destruction d'eau",
+ "jeu": "5e",
+ "forme": "Eau",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "récipient",
+      "ouverture"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "eau"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "eau",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création"
+     ],
+     "symboles": [
+      {
+       "element": "eau",
+       "maniere": "pureté"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "eau-quantite",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         4,
+         2
+        ],
+        "operation": "produit",
+        "exception": {
+         "forme": 2,
+         "mot": "ajout"
+        }
+       },
+       "unite": "litres"
+      },
+      {
+       "type": "simple",
+       "id": "eau-reste",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Create or Destroy Water. Level 1, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A drop of water if creating water, or a few grains of sand if destroying it.). Duration: Instantaneous. Concentration: no. You either create or destroy water. ***Create Water.*** You create up to 10 gallons of clean water within range in an open container. Alternatively, the water falls as rain in a 30-foot cube within range. ***Destroy Water.*** You destroy up to 10 gallons of water in an open container within range. Alternatively, you destroy fog in a 30-foot cube within range. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, you create or destroy 10 additional gallons of water, or the size of the cube increases by 5 feet, for each slot level above 1st.",
+ "ressenti": "Il te faut une goutte d'eau : elle ne vaut presque rien, et le sort ne la détruit pas. Tu choisis un récipient ouvert, à neuf mètres de toi au plus. Tu traces le glyphe, tu prononces la formule, et en deux secondes de l'eau propre paraît dans le récipient, trente-huit litres au plus. Le sort finit aussitôt, et l'eau reste. Avec d'autres glyphes, tu fais tomber cette eau en pluie, tu détruis l'eau d'un récipient, ou tu détruis du brouillard.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort crée de l'eau propre, 38 litres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "eau",
+    "eau-quantite"
+   ],
+   "jeu": "You create up to 10 gallons of clean water (10 gallons : 38 litres, T3 ; « up to » : RN-12)"
+  },
+  {
+   "n": 2,
+   "texte": "L'eau paraît dans un récipient ouvert, à 9 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range in an open container ; Range: 30 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort est fini, et l'eau reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "eau-reste"
+   ],
+   "jeu": "Duration: Instantaneous (une chose créée pour de bon, RC-19)"
+  },
+  {
+   "n": 4,
+   "texte": "Faire tomber l'eau en pluie, détruire de l'eau ou du brouillard, ce sont d'autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You either create or destroy water ; Alternatively, … (T7)"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut une goutte d'eau ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A drop of water if creating water"
+  },
+  {
+   "n": 9,
+   "texte": "Cette goutte d'eau ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ; valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 11,
+   "texte": "Lancé plus fort, le sort crée davantage d'eau.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "you create … 10 additional gallons of water … for each slot level above 1st"
+  }
+ ]
+}

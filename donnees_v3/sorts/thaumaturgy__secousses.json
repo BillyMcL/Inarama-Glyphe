@@ -1,0 +1,239 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Thaumaturgie",
+ "jeu": "5e",
+ "forme": "Secousses",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "sol"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "secousse",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "secousse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     },
+     "mots": [
+      "secousse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "trois",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Thaumaturgy. Level 0, transmutation. Casting time: 1 action. Range: 30 feet. Components: V. Duration: 1 minute. Concentration: no. You manifest a minor wonder, a sign of supernatural power, within range. You create one of the following magical effects within range. - Your voice booms up to three times as loud as normal for 1 minute. - You cause flames to flicker, brighten, dim, or change color for 1 minute. - You cause harmless tremors in the ground for 1 minute. - You create an instantaneous sound that originates from a point of your choice within range, such as a rumble of thunder, the cry of a raven, or ominous whispers. - You instantaneously cause an unlocked door or window to fly open or slam shut. - You alter the appearance of your eyes for 1 minute. If you cast this spell multiple times, you can have up to three of its 1-minute effects active at a time, and you can dismiss such an effect as an action.",
+ "ressenti": "Aucune matière à prévoir, et deux secondes te suffisent : tu prononces la formule, rien de plus, en visant le sol à neuf mètres de toi au plus. Pendant une minute, il tremble. On le sent sous les pieds, mais les secousses sont sans danger. C'est un petit prodige, comme le signe d'un pouvoir surnaturel. Tu peux relancer le sort pour en ajouter d'autres, et garder ensemble jusqu'à trois de ces effets d'une minute. Tu peux aussi y mettre fin avant l'heure. Quand le sort finit, le sol redevient calme. D'autres glyphes du même sort font tonner ta voix, changent l'allure des flammes, font naître un son, ouvrent une porte, la claquent, ou changent tes yeux.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "C'est un petit prodige, le signe d'un pouvoir qui dépasse la nature.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "You manifest a minor wonder, a sign of supernatural power"
+  },
+  {
+   "n": 2,
+   "texte": "Le sol tremble légèrement.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "secousse"
+   ],
+   "jeu": "You cause ... tremors in the ground (1 : on le sent, rien ne change, RD-05)"
+  },
+  {
+   "n": 3,
+   "texte": "Il tremble à 9 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range (30 feet : 9 m)"
+  },
+  {
+   "n": 4,
+   "texte": "Ces secousses ne font aucun dégât.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "harmless"
+  },
+  {
+   "n": 5,
+   "texte": "S'il relance le sort, il peut garder ensemble trois de ces effets d'une minute, pas davantage.",
+   "devenir": "écrite",
+   "cercles": [
+    "trois"
+   ],
+   "jeu": "If you cast this spell multiple times, you can have up to three of its 1-minute effects active at a time (RA-14)"
+  },
+  {
+   "n": 6,
+   "texte": "Il peut y mettre fin quand il veut.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "you can dismiss such an effect as an action"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur peut vouloir un autre prodige : une voix qui tonne, des flammes qui changent, un son, une porte qui s'ouvre ou qui claque, d'autres yeux. Ce sont les autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You create one of the following magical effects"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

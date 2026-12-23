@@ -1,0 +1,512 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Portail",
+ "jeu": "5e",
+ "forme": "Être nommé",
+ "noyau": {
+  "verbe": "invoquer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue",
+      "nom"
+     ],
+     "au_lancement": [
+      "vue",
+      "nom"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "diamant"
+     ],
+     "unite": "platine",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "matiere-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "portail",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "portail",
+      "plan"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "passants",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "ouverture",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "face",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "côté"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "etre",
+     "etages": [
+      {
+       "critere": "durée",
+       "cercles": [
+        {
+         "id": "sejour",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "puissance",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "puissance",
+          "mesure"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "appel",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "appel"
+         ],
+         "angles": [
+          {
+           "mot": "imparable",
+           "porte": "cercle"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Gate. Level 9, conjuration. Casting time: 1 action. Range: 60 feet. Components: V, S, M (A diamond worth at least 5,000gp.). Duration: Up to 1 minute. Concentration: yes. You conjure a portal linking an unoccupied space you can see within range to a precise location on a different plane of existence. The portal is a circular opening, which you can make 5 to 20 feet in diameter. You can orient the portal in any direction you choose. The portal lasts for the duration. The portal has a front and a back on each plane where it appears. Travel through the portal is possible only by moving through its front. Anything that does so is instantly transported to the other plane, appearing in the unoccupied space nearest to the portal. Deities and other planar rulers can prevent portals created by this spell from opening in their presence or anywhere within their domains. When you cast this spell, you can speak the name of a specific creature (a pseudonym, title, or nickname doesn't work). If that creature is on a plane other than the one you are on, the portal opens in the named creature's immediate vicinity and draws the creature through it to the nearest unoccupied space on your side of the portal. You gain no special power over the creature, and it is free to act as the GM deems appropriate. It might leave, attack you, or help you.",
+ "ressenti": "Il te faut un diamant d'au moins cinq cents pièces de platine ; le sort ne le détruit pas. Il te faut aussi le vrai nom de l'être que tu veux faire venir : un titre, un surnom ou un nom d'emprunt ne marche pas. Et il faut que cet être soit sur un autre plan que toi. Choisis un endroit libre que tu vois, à dix-huit mètres de toi au plus. En deux secondes, tu traces le glyphe, tu prononces la formule et tu dis ce nom. Un portail s'ouvre à cet endroit ; là-bas, sur l'autre plan, il s'ouvre tout près de l'être nommé. L'être est tiré à travers, sans pouvoir s'y opposer, et le voilà de ton côté, juste devant le portail, avec toute la puissance qui est la sienne. Réfléchis bien avant : tu n'as aucun pouvoir sur lui. Il peut s'en aller, t'attaquer ou t'aider, comme il lui plaît, et la fin du sort ne le renvoie pas chez lui. Le portail, lui, est une ouverture ronde de six mètres de large ; tu peux la faire plus petite, jusqu'à un mètre et demi, et la tourner dans le sens que tu veux. Il reste ouvert une minute au plus, tant que tu restes concentré. Il a un devant et un dos, ici comme là-bas ; tout ce qui y entre par le devant est aussitôt sur l'autre plan, tout près du portail. Un dieu, ou un autre maître des plans, peut empêcher ton portail de s'ouvrir devant lui ou dans son domaine. Pour ouvrir un passage vers un lieu, sans nommer personne, c'est un autre glyphe.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur ouvre un portail à un endroit qu'il voit, à 18 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "portail",
+    "localisation",
+    "condition"
+   ],
+   "jeu": "You conjure a portal … you can see within range ; Range: 60 feet (« vue » compte une condition, au lancement seulement, RC-25)"
+  },
+  {
+   "n": 2,
+   "texte": "Il faut que l'endroit soit libre.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "an unoccupied space (M51)"
+  },
+  {
+   "n": 3,
+   "texte": "En lançant le sort, il prononce le nom d'un être précis.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "When you cast this spell, you can speak the name of a specific creature (« nom » compte une condition, au lancement seulement, P24)"
+  },
+  {
+   "n": 4,
+   "texte": "Il faut le vrai nom : un titre, un surnom ou un nom d'emprunt ne marche pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a pseudonym, title, or nickname doesn't work (la Condition dit « nom »)"
+  },
+  {
+   "n": 5,
+   "texte": "Il faut que l'être soit sur un autre plan que le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "portail"
+   ],
+   "jeu": "If that creature is on a plane other than the one you are on (Cible 9 : un être d'un autre plan ; « portail · plan »)"
+  },
+  {
+   "n": 6,
+   "texte": "Le portail relie l'endroit choisi à cet autre plan, et s'y ouvre tout près de l'être nommé.",
+   "devenir": "écrite",
+   "cercles": [
+    "portail",
+    "condition"
+   ],
+   "jeu": "linking … to a precise location on a different plane of existence ; the portal opens in the named creature's immediate vicinity (M66 : le nom dit où)"
+  },
+  {
+   "n": 7,
+   "texte": "Au même moment, il tire l'être de ce côté-ci.",
+   "devenir": "écrite",
+   "cercles": [
+    "etre",
+    "appel",
+    "portail"
+   ],
+   "jeu": "and draws the creature through it … (portail et appel en orbite : en même temps, RS-03, P24)"
+  },
+  {
+   "n": 8,
+   "texte": "L'être ne peut pas s'y opposer.",
+   "devenir": "écrite",
+   "cercles": [
+    "appel"
+   ],
+   "jeu": "aucun jet dans la source : « imparable » (EV-07, P24)"
+  },
+  {
+   "n": 9,
+   "texte": "Il paraît à la place libre la plus proche.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "to the nearest unoccupied space on your side of the portal (M63)"
+  },
+  {
+   "n": 10,
+   "texte": "L'être vient tel qu'il est, avec toute la puissance qui est la sienne.",
+   "devenir": "écrite",
+   "cercles": [
+    "puissance"
+   ],
+   "jeu": "a specific creature : la puissance est à la mesure de l'être (S-41)"
+  },
+  {
+   "n": 11,
+   "texte": "Une fois venu, il reste : la fin du sort ne le renvoie pas chez lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "sejour",
+    "etre"
+   ],
+   "jeu": "draws the creature through it : il est passé pour de bon. Une invocation disparaît sinon à la fin du sort (RE-22) ; premier anneau de la pile, comme Appel de destrier (S-35, RC-22, RN-14)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur n'a aucun pouvoir sur lui.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "You gain no special power over the creature (pas d'« injonction » : l'absence le dit, P24)"
+  },
+  {
+   "n": 13,
+   "texte": "L'être fait ce qu'il veut : il peut s'en aller, attaquer le lanceur ou l'aider.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "it is free to act as the GM deems appropriate. It might leave, attack you, or help you"
+  },
+  {
+   "n": 14,
+   "texte": "L'ouverture est ronde et mesure 6 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "ouverture"
+   ],
+   "jeu": "The portal is a circular opening, which you can make 5 to 20 feet in diameter : 20 feet = 6 m (P11, RC-12)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur peut la faire plus petite, jusqu'à 1,5 m.",
+   "devenir": "non écrite",
+   "regle": "RN-12",
+   "jeu": "5 to 20 feet : faire moins, c'est ne pas tout employer"
+  },
+  {
+   "n": 16,
+   "texte": "Il tourne le portail comme il veut.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "You can orient the portal in any direction you choose"
+  },
+  {
+   "n": 17,
+   "texte": "Le portail reste ouvert tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "portail",
+    "duree"
+   ],
+   "jeu": "The portal lasts for the duration (D-20 : pas de satellite)"
+  },
+  {
+   "n": 18,
+   "texte": "Sur chaque plan, il a un devant et un dos, et l'on n'y entre que par le devant.",
+   "devenir": "écrite",
+   "cercles": [
+    "face"
+   ],
+   "jeu": "The portal has a front and a back on each plane where it appears. Travel through the portal is possible only by moving through its front (P13)"
+  },
+  {
+   "n": 19,
+   "texte": "Tout ce qui passe par le devant est aussitôt sur l'autre plan.",
+   "devenir": "écrite",
+   "cercles": [
+    "passants",
+    "portail"
+   ],
+   "jeu": "Anything that does so is instantly transported to the other plane (la Cible du sort est l'être nommé : ce qui passe va en satellite sur le portail, P12, RL-12)"
+  },
+  {
+   "n": 20,
+   "texte": "On en sort à la place libre la plus proche du portail.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "appearing in the unoccupied space nearest to the portal (M63)"
+  },
+  {
+   "n": 21,
+   "texte": "Les dieux et les autres maîtres des plans peuvent empêcher le portail de s'ouvrir devant eux ou dans leur domaine.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "Deities and other planar rulers can prevent portals created by this spell from opening in their presence or anywhere within their domains"
+  },
+  {
+   "n": 22,
+   "texte": "Ouvrir un portail vers un lieu, sans nommer personne, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "a precise location on a different plane of existence : un choix fait en lançant (P10)"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 24,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 25,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 26,
+   "texte": "Il faut un diamant ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-nombre"
+   ],
+   "jeu": "M : A diamond (pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 27,
+   "texte": "Ce diamant vaut au moins cinq cents pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-nombre"
+   ],
+   "jeu": "worth at least 5,000gp : 500 platine, sans tracé conforme (NB-06) ; écrit 5 parts de 100 platine, produit exact (RC-30, RF-05)"
+  },
+  {
+   "n": 28,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

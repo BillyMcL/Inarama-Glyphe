@@ -1,0 +1,353 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Création",
+ "jeu": "5e",
+ "forme": "Gemme",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vu"
+     ],
+     "au_lancement": [
+      "vu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "gemme"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "creation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "objet",
+      "gemme"
+     ],
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "bloc",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "côté",
+       "unite": "mètres",
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "bloc-forme",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 4
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "bloc-forme-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "ombre"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Creation. Level 5, illusion. Casting time: 1 minute. Range: 30 feet. Components: V, S, M (A tiny piece of matter of the same type of the item you plan to create.). Duration: Special. Concentration: no. You pull wisps of shadow material from the Shadowfell to create a nonliving object of vegetable matter within range: soft goods, rope, wood, or something similar. You can also use this spell to create mineral objects such as stone, crystal, or metal. The object created must be no larger than a 5-foot cube, and the object must be of a form and material that you have seen before. The duration depends on the object's material. If the object is composed of multiple materials, use the shortest duration. | Material | Duration | |---|---| | Vegetable matter | 1 day | | Stone or crystal | 12 hours | | Precious metals | 1 hour | | Gems | 10 minutes | | Adamantine or mithral | 1 minute | Using any material created by this spell as another spell's material component causes that spell to fail. At higher levels: When you cast this spell using a spell slot of 6th level or higher, the cube increases by 5 feet for each slot level above 5th.",
+ "ressenti": "Prends sur toi un tout petit éclat de la gemme que tu veux faire paraître. Un si petit éclat ne vaut presque rien et le sort ne le détruit pas. Il faut aussi que tu aies déjà vu un objet de cette forme, et la matière dont il est fait. Tu traces le glyphe et tu prononces la formule ; cela te prend une minute. Tu tires à toi des filets d'ombre, venus du plan de l'ombre, et ils prennent la forme de l'objet, tout en gemme, à neuf mètres de toi au plus. C'est une chose sans vie, jamais un être, et elle tient tout entière dans un cube de deux mètres de côté. Tu n'as rien à tenir : l'objet dure dix minutes. Quand le sort finit, il disparaît. Ne t'en sers pas comme matière pour un autre sort, cet autre sort échouerait. Si ton objet mêle plusieurs matières, il ne dure que le temps de la moins durable : trace la forme de celle-là. Le glyphe a quatre autres formes : la matière végétale, la pierre et le cristal, le métal précieux, l'adamantium et le mithral.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur tire à lui des filets d'ombre, venus du plan de l'ombre, et il en fait un objet.",
+   "devenir": "écrite",
+   "cercles": [
+    "creation",
+    "cosmetique"
+   ],
+   "jeu": "You pull wisps of shadow material from the Shadowfell to create a … object (création au plein, RC-36 ; le symbole ténébreux dit de quoi l'objet est tiré, RX-05 ; les filets d'ombre se voient, un sens : 1, CS-02 ; pas de Cible sous Créer, RC-07)"
+  },
+  {
+   "n": 2,
+   "texte": "C'est une chose, jamais un être vivant.",
+   "devenir": "écrite",
+   "cercles": [
+    "creation"
+   ],
+   "jeu": "a nonliving object (« création · objet »)"
+  },
+  {
+   "n": 3,
+   "texte": "L'objet paraît à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 4,
+   "texte": "L'objet tient tout entier dans un cube de deux mètres de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "creation",
+    "bloc",
+    "bloc-forme",
+    "bloc-forme-proportion"
+   ],
+   "jeu": "The object created must be no larger than a 5-foot cube (5 pieds = 2 m ; la taille de ce qui est fait est un satellite de l'Impact)"
+  },
+  {
+   "n": 5,
+   "texte": "Il faut que le lanceur ait déjà vu un objet de cette forme, et la matière dont il est fait.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "the object must be of a form and material that you have seen before (« vu » : une condition de plus, au lancement seulement, RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "L'objet dure plus ou moins longtemps selon sa matière : le lanceur choisit avant de lancer, et chaque sorte de matière a son glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "The duration depends on the object's material (une forme par ligne du tableau ; Duration: Special)"
+  },
+  {
+   "n": 7,
+   "texte": "Un objet fait de plusieurs matières ne dure que le temps de la moins durable : le lanceur trace alors le glyphe de celle-là.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "If the object is composed of multiple materials, use the shortest duration"
+  },
+  {
+   "n": 8,
+   "texte": "Quand le sort finit, l'objet disparaît.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "la suite de « Duration » : rien ne reste de ce que le sort a fait"
+  },
+  {
+   "n": 9,
+   "texte": "Un autre sort qui se sert de cette matière comme composante échoue.",
+   "devenir": "non écrite",
+   "regle": "RN-07",
+   "jeu": "Using any material created by this spell as another spell's material component causes that spell to fail"
+  },
+  {
+   "n": 10,
+   "texte": "L'objet est fait de gemme.",
+   "devenir": "écrite",
+   "cercles": [
+    "creation"
+   ],
+   "jeu": "You can also use this spell to create mineral objects ; Gems"
+  },
+  {
+   "n": 11,
+   "texte": "L'objet dure dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Gems | 10 minutes (la durée du sort, sur l'anneau, RC-19)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut un tout petit éclat de la même gemme ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A tiny piece of matter of the same type of the item you plan to create"
+  },
+  {
+   "n": 15,
+   "texte": "Cet éclat ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 17,
+   "texte": "Lancé plus fort, le sort fait un objet plus grand.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "the cube increases by 5 feet for each slot level above 5th"
+  }
+ ]
+}

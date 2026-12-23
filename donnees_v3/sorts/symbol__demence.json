@@ -1,0 +1,638 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Symbole",
+ "jeu": "5e",
+ "forme": "Démence",
+ "noyau": {
+  "verbe": "déstabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "surface"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "déclencheur"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "fin-delai",
+         "critere": "durée",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           5
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "délai"
+         ],
+         "unite": "minutes"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "mercure",
+      "phosphore",
+      "poudre",
+      "diamant",
+      "opale",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "folie",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "folie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      },
+      {
+       "type": "simple",
+       "id": "tenue",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      },
+      {
+       "type": "simple",
+       "id": "declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "choix",
+        "espèce"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "passe",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "sauf",
+          "secret"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "trace",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     },
+     "mots": [
+      "glyphe"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "trace-largeur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres",
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-eveil",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Symbol. Level 7, abjuration. Casting time: 1 minute. Range: Touch. Components: V, S, M (Mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000 gp, which the spell consumes.). Duration: Until dispelled. Concentration: no. When you cast this spell, you inscribe a harmful glyph either on a surface (such as a section of floor, a wall, or a table) or within an object that can be closed to conceal the glyph (such as a book, a scroll, or a treasure chest). If you choose a surface, the glyph can cover an area of the surface no larger than 10 feet in diameter. If you choose an object, that object must remain in its place; if the object is moved more than 10 feet from where you cast this spell, the glyph is broken, and the spell ends without being triggered. The glyph is nearly invisible, requiring an Intelligence (Investigation) check against your spell save DC to find it. You decide what triggers the glyph when you cast the spell. For glyphs inscribed on a surface, the most typical triggers include touching or stepping on the glyph, removing another object covering it, approaching within a certain distance of it, or manipulating the object that holds it. For glyphs inscribed within an object, the most common triggers are opening the object, approaching within a certain distance of it, or seeing or reading the glyph. You can further refine the trigger so the spell is activated only under certain circumstances or according to a creature's physical characteristics (such as height or weight), or physical kind (for example, the ward could be set to affect hags or shapechangers). You can also specify creatures that don't trigger the glyph, such as those who say a certain password. When you inscribe the glyph, choose one of the options below for its effect. Once triggered, the glyph glows, filling a 60-foot-radius sphere with dim light for 10 minutes, after which time the spell ends. Each creature in the sphere when the glyph activates is targeted by its effect, as is a creature that enters the sphere for the first time on a turn or ends its turn there. ***Death.*** Each target must make a constitution saving throw, taking 10d 10 necrotic damage on a failed save, or half as much damage on a successful save. ***Discord.*** Each target must make a constitution saving throw. On a failed save, a target bickers and argues with other creatures for 1 minute. During this time, it is incapable of meaningful communication and has disadvantage on attack rolls and ability checks. ***Fear.*** Each target must make a wisdom saving throw and becomes frightened for 1 minute on a failed save. While frightened, the target drops whatever it is holding and must move at least 30 feet away from the glyph on each of its turns, if able. ***Hopelessness.*** Each target must make a charisma saving throw. On a failed save, the target is overwhelmed with despair for 1 minute. During this time, it can't attack or target any creature with harmful abilities, spells, or other magical effects. ***Insanity.*** Each target must make an intelligence saving throw. On a failed save, the target is driven insane for 1 minute. An insane creature can't take actions, can't understand what other creatures say, can't read, and speaks only in gibberish. The GM controls its movement, which is erratic. ***Pain.*** Each target must make a constitution saving throw and becomes incapacitated with excruciating pain for 1 minute on a failed save. ***Sleep.*** Each target must make a wisdom saving throw and falls unconscious for 10 minutes on a failed save. A creature awakens if it takes damage or if someone uses an action to shake or slap it awake. ***Stunning.*** Each target must make a wisdom saving throw and becomes stunned for 1 minute on a failed save.",
+ "ressenti": "Prépare du mercure, du phosphore, et de la poudre de diamant et d'opale, pour cent pièces de platine au moins : le sort les détruit. Pendant une minute, tu prononces la formule et tu traces le glyphe à même une surface que tu touches, un pan de sol, un mur, une table, sans dépasser trois mètres de large. En le gravant, tu décides de ce qui l'éveillera : qu'on le touche, qu'on marche dessus, qu'on ôte ce qui le couvre, qu'on s'en approche, qu'on manie ce qui le porte. Tu peux le réserver à une espèce d'êtres, à une taille, à un poids, à certaines circonstances, et nommer ceux qui passeront sans l'éveiller, celui qui dit un mot de passe par exemple. Une fois gravé, le glyphe est presque invisible : il faut le chercher avec grande attention pour le trouver. Il attend aussi longtemps qu'il le faut, à moins qu'un sort ne vienne le dissiper. Quand le glyphe s'éveille, il se met à luire et emplit d'une lumière faible une sphère de trente-six mètres de diamètre, pendant dix minutes ; puis le sort finit. L'effet vise tous ceux qui s'y trouvent à ce moment-là, puis ceux qui y entrent, et de nouveau, toutes les six secondes, ceux qui y restent. Celui dont l'esprit résiste n'a rien. Les autres deviennent fous pendant une minute : ils ne peuvent plus agir, ne comprennent plus ce qu'on leur dit, ne savent plus lire, ne parlent plus qu'en charabia et errent au hasard. Le glyphe a huit autres formes, et tu choisis avant de graver : la mort, la discorde, la peur, le désespoir, la douleur, le sommeil, l'étourdissement, et une où il se cache dans un objet qui se ferme.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur grave un glyphe malfaisant sur une surface qu'il touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "trace"
+   ],
+   "jeu": "Range: Touch ; you inscribe a harmful glyph … on a surface (K17, X114)"
+  },
+  {
+   "n": 2,
+   "texte": "Cette surface peut être un pan de sol, un mur, une table.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "such as a section of floor, a wall, or a table"
+  },
+  {
+   "n": 3,
+   "texte": "Le tracé a trois mètres de large au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "trace",
+    "trace-largeur"
+   ],
+   "jeu": "the glyph can cover an area of the surface no larger than 10 feet in diameter (« plafond », RC-13)"
+  },
+  {
+   "n": 4,
+   "texte": "Une fois gravé, le glyphe est presque invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "trace"
+   ],
+   "jeu": "The glyph is nearly invisible (Cosmétique vide, RC-39)"
+  },
+  {
+   "n": 5,
+   "texte": "Il faut le chercher avec toute l'attention de son esprit pour le trouver.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "requiring an Intelligence (Investigation) check against your spell save DC to find it"
+  },
+  {
+   "n": 6,
+   "texte": "En le gravant, le lanceur décide de ce qui l'éveillera.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur"
+   ],
+   "jeu": "You decide what triggers the glyph when you cast the spell (« déclencheur · choix », X110)"
+  },
+  {
+   "n": 7,
+   "texte": "Sur une surface, c'est le plus souvent toucher le glyphe ou marcher dessus, ôter ce qui le couvre, s'en approcher, ou manier l'objet qui le porte.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "the most typical triggers include touching or stepping on the glyph, removing another object covering it, approaching within a certain distance of it, or manipulating the object that holds it"
+  },
+  {
+   "n": 8,
+   "texte": "Dans un objet, c'est le plus souvent ouvrir l'objet, s'en approcher, voir ou lire le glyphe.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "the most common triggers are opening the object, approaching within a certain distance of it, or seeing or reading the glyph"
+  },
+  {
+   "n": 9,
+   "texte": "Il peut préciser davantage : seulement dans certaines circonstances, seulement pour un être de telle taille ou de tel poids.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur"
+   ],
+   "jeu": "You can further refine the trigger so the spell is activated only under certain circumstances or according to a creature's physical characteristics (such as height or weight) (« choix »)"
+  },
+  {
+   "n": 10,
+   "texte": "Il peut aussi réserver le glyphe à une espèce d'êtres.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur"
+   ],
+   "jeu": "or physical kind (for example, the ward could be set to affect hags or shapechangers) (« espèce », M14, C-30)"
+  },
+  {
+   "n": 11,
+   "texte": "Il peut nommer ceux qui ne l'éveillent pas, celui qui dit un mot de passe par exemple.",
+   "devenir": "écrite",
+   "cercles": [
+    "passe",
+    "declencheur"
+   ],
+   "jeu": "You can also specify creatures that don't trigger the glyph, such as those who say a certain password (« sauf · secret », sur le déclencheur : S-52, K16)"
+  },
+  {
+   "n": 12,
+   "texte": "Il choisit l'effet du glyphe en le gravant : mort, discorde, peur, désespoir, démence, douleur, sommeil ou étourdissement.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "When you inscribe the glyph, choose one of the options below for its effect : une forme par effet"
+  },
+  {
+   "n": 13,
+   "texte": "Quand il s'éveille, le glyphe se met à luire et emplit d'une lumière faible une sphère de trente-six mètres de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "lueur-eveil",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "Once triggered, the glyph glows, filling a 60-foot-radius sphere with dim light : 36 m = 9 × 4"
+  },
+  {
+   "n": 14,
+   "texte": "Il luit dix minutes, puis le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin",
+    "fin-delai"
+   ],
+   "jeu": "for 10 minutes, after which time the spell ends (K22, D-42)"
+  },
+  {
+   "n": 15,
+   "texte": "Un sort fait pour dissiper la magie peut lever le glyphe.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "Until dispelled (X119)"
+  },
+  {
+   "n": 16,
+   "texte": "Tout être qui se trouve dans la sphère au moment où le glyphe s'éveille en subit l'effet.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "forme-proportion",
+    "ampleur",
+    "declencheur"
+   ],
+   "jeu": "Each creature in the sphere when the glyph activates is targeted by its effect"
+  },
+  {
+   "n": 17,
+   "texte": "Celui qui y entre ensuite le subit à son tour, et celui qui y reste, d'instant en instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "rythme"
+   ],
+   "jeu": "as is a creature that enters the sphere for the first time on a turn or ends its turn there (« chaque · instants » dit les deux, X117, D-28)"
+  },
+  {
+   "n": 18,
+   "texte": "Il peut résister ; alors il ne lui arrive rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "folie"
+   ],
+   "jeu": "On a failed save (aucun angle : on peut y échapper tout à fait, RA-16)"
+  },
+  {
+   "n": 19,
+   "texte": "C'est par la force de son esprit que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "***Insanity.*** Each target must make an intelligence saving throw"
+  },
+  {
+   "n": 20,
+   "texte": "Sinon, il devient fou pendant une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "folie",
+    "tenue"
+   ],
+   "jeu": "the target is driven insane for 1 minute (« folie » 9, E23)"
+  },
+  {
+   "n": 21,
+   "texte": "Un fou ne peut plus agir.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "An insane creature can't take actions (« folie » le dit)"
+  },
+  {
+   "n": 22,
+   "texte": "Il ne comprend plus ce que disent les autres, ne sait plus lire et ne parle plus qu'en charabia.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "can't understand what other creatures say, can't read, and speaks only in gibberish"
+  },
+  {
+   "n": 23,
+   "texte": "Il erre au hasard.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The GM controls its movement, which is erratic"
+  },
+  {
+   "n": 24,
+   "texte": "Il peut aussi le graver dans un objet qui se ferme et le cache, un livre, un rouleau, un coffre.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or within an object that can be closed to conceal the glyph (such as a book, a scroll, or a treasure chest) : la forme « Dans un objet »"
+  },
+  {
+   "n": 25,
+   "texte": "Un glyphe caché dans un objet se brise, sans s'éveiller, si l'on emporte l'objet à plus de trois mètres de là.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "that object must remain in its place ; if the object is moved more than 10 feet from where you cast this spell, the glyph is broken, and the spell ends without being triggered : la forme « Dans un objet »"
+  },
+  {
+   "n": 26,
+   "texte": "Le glyphe attend aussi longtemps qu'il le faut, tant que rien ne l'éveille ni ne le lève.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 27,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 28,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 29,
+   "texte": "Il faut du mercure, du phosphore, et de la poudre de diamant et d'opale ; le sort les détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000 gp, which the spell consumes."
+  },
+  {
+   "n": 30,
+   "texte": "Le tout vaut au moins cent pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "with a total value of at least 1,000 gp : 1000 po = 100 = 5 × 5 × 4 platine (charte NB-61)"
+  },
+  {
+   "n": 31,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

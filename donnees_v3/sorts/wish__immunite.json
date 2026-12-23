@@ -1,0 +1,561 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Souhait",
+ "jeu": "5e",
+ "forme": "Immunité",
+ "noyau": {
+  "verbe": "invoquer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "immunite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "sort",
+      "choix"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "un-seul",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "immunite-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4,
+         4
+        ],
+        "operation": "somme"
+       },
+       "unite": "heures"
+      }
+     ]
+    },
+    {
+     "id": "usure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "usure-soi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "usure-sort",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "sort"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "usure-repos",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "repos"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "usure-mesure",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "mesure",
+        "sort"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "affaiblissement",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "affaiblissement-force",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "force"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "affaiblissement-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       },
+       "unite": "jours"
+      }
+     ]
+    },
+    {
+     "id": "interdit",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "souhait"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "interdit-soi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "interdit-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chance",
+        "fractionné"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "interdit-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Wish. Level 9, conjuration. Casting time: 1 action. Range: Self. Components: V. Duration: Instantaneous. Concentration: no. Wish is the mightiest spell a mortal creature can cast. By simply speaking aloud, you can alter the very foundations of reality in accord with your desires. The basic use of this spell is to duplicate any other spell of 8th level or lower. You don't need to meet any requirements in that spell, including costly components. The spell simply takes effect. Alternatively, you can create one of the following effects of your choice: - You create one object of up to 25,000 gp in value that isn't a magic item. The object can be no more than 300 feet in any dimension, and it appears in an unoccupied space you can see on the ground. - You allow up to twenty creatures that you can see to regain all hit points, and you end all effects on them described in the greater restoration spell. - You grant up to ten creatures that you can see resistance to a damage type you choose. - You grant up to ten creatures you can see immunity to a single spell or other magical effect for 8 hours. For instance, you could make yourself and all your companions immune to a lich's life drain attack. - You undo a single recent event by forcing a reroll of any roll made within the last round (including your last turn). Reality reshapes itself to accommodate the new result. For example, a wish spell could undo an opponent's successful save, a foe's critical hit, or a friend's failed save. You can force the reroll to be made with advantage or disadvantage, and you can choose whether to use the reroll or the original roll. You might be able to achieve something beyond the scope of the above examples. State your wish to the GM as precisely as possible. The GM has great latitude in ruling what occurs in such an instance; the greater the wish, the greater the likelihood that something goes wrong. This spell might simply fail, the effect you desire might only be partly achieved, or you might suffer some unforeseen consequence as a result of how you worded the wish. For example, wishing that a villain were dead might propel you forward in time to a period when that villain is no longer alive, effectively removing you from the game. Similarly, wishing for a legendary magic item or artifact might instantly transport you to the presence of the item's current owner. The stress of casting this spell to produce any effect other than duplicating another spell weakens you. After enduring that stress, each time you cast a spell until you finish a long rest, you take 1d10 necrotic damage per level of that spell. This damage can't be reduced or prevented in any way. In addition, your Strength drops to 3, if it isn't 3 or lower already, for 2d4 days. For each of those days that you spend resting and doing nothing more than light activity, your remaining recovery time decreases by 2 days. Finally, there is a 33 percent chance that you are unable to cast wish ever again if you suffer this stress.",
+ "ressenti": "Aucune matière, aucun geste : ta voix suffit. Tu choisis jusqu'à dix êtres que tu vois, toi compris si tu veux, et tu nommes à voix haute un sort, ou un autre effet magique, un seul. En deux secondes, ils en sont à l'abri : pendant huit heures, il ne peut plus rien contre eux. Tu peux ainsi vous garder, toi et tous tes compagnons, du coup par lequel une liche aspire la vie. Mais un tel vœu se paie. Ta force s'en va : elle tombe presque à rien, pour cinq jours, et chaque jour où tu ne fais que te reposer t'en épargne deux. Jusqu'à ce que tu aies pris un vrai repos, chaque sort que tu lances te blesse d'une force de mort, d'autant plus que le sort est grand, et rien ne peut l'adoucir ni l'empêcher. Et il y a une chance sur trois que tu ne puisses plus jamais souhaiter. Le glyphe a six autres formes : copier un sort, créer un objet, guérir, donner une résistance, défaire un instant et faire un vœu libre.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "C'est le plus puissant des sorts qu'un mortel puisse lancer.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "Wish is the mightiest spell a mortal creature can cast"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort part du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Self (Localisation vide, RC-17)"
+  },
+  {
+   "n": 3,
+   "texte": "Il suffit au lanceur de parler à voix haute pour changer le réel selon son désir.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "immunite"
+   ],
+   "jeu": "By simply speaking aloud, you can alter the very foundations of reality in accord with your desires"
+  },
+  {
+   "n": 4,
+   "texte": "Avant de lancer, le lanceur choisit ce qu'il demande : copier un sort, créer un objet, guérir, donner une résistance, mettre à l'abri d'un sort, défaire un instant, ou tout autre vœu.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "The basic use of this spell is to duplicate any other spell … Alternatively, you can create one of the following effects of your choice … (une forme par usage)"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort profite à dix êtres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "You grant up to ten creatures (« up to », RN-12)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur voit ces êtres.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur peut se compter parmi eux.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "up to … creatures ; you could make yourself and all your companions immune"
+  },
+  {
+   "n": 8,
+   "texte": "Un sort, au choix du lanceur, ne peut plus rien contre eux.",
+   "devenir": "écrite",
+   "cercles": [
+    "immunite"
+   ],
+   "jeu": "immunity to a single spell (« immunité · sort · choix » au plein, RC-36)"
+  },
+  {
+   "n": 9,
+   "texte": "Il n'en choisit qu'un seul.",
+   "devenir": "écrite",
+   "cercles": [
+    "un-seul"
+   ],
+   "jeu": "a single spell (Quantité 1)"
+  },
+  {
+   "n": 10,
+   "texte": "Au lieu d'un sort, il peut nommer un autre effet magique, un seul aussi.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or other magical effect (le glyphe montre l'usage courant, un sort)"
+  },
+  {
+   "n": 11,
+   "texte": "Cette protection dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "immunite-duree"
+   ],
+   "jeu": "for 8 hours (le sort est instantané, l'effet a sa durée, RC-22)"
+  },
+  {
+   "n": 12,
+   "texte": "Il peut ainsi se garder, lui et tous ses compagnons, du coup par lequel une liche aspire la vie.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "For instance, you could make yourself and all your companions immune to a lich's life drain attack (un exemple)"
+  },
+  {
+   "n": 13,
+   "texte": "Un tel vœu, qui n'est pas la copie d'un autre sort, use le lanceur et l'affaiblit.",
+   "devenir": "écrite",
+   "cercles": [
+    "usure",
+    "affaiblissement",
+    "interdit",
+    "usure-soi",
+    "interdit-soi"
+   ],
+   "jeu": "The stress of casting this spell to produce any effect other than duplicating another spell weakens you (trois Impacts, chacun sur le lanceur : Cible 1, RL-13)"
+  },
+  {
+   "n": 14,
+   "texte": "Ensuite, chaque sort qu'il lance le blesse d'une force de mort.",
+   "devenir": "écrite",
+   "cercles": [
+    "usure",
+    "usure-sort",
+    "usure-soi"
+   ],
+   "jeu": "After enduring that stress, each time you cast a spell … you take 1d10 necrotic damage (moyenne 6 ; la face ténébreuse, RC-37)"
+  },
+  {
+   "n": 15,
+   "texte": "Plus ce sort est puissant, plus il le blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "usure",
+    "usure-mesure"
+   ],
+   "jeu": "per level of that spell (« mesure · sort », le montant vaut pour chaque niveau du sort, comme « puissance · mesure », X95)"
+  },
+  {
+   "n": 16,
+   "texte": "Cela dure jusqu'à ce qu'il ait pris un vrai repos.",
+   "devenir": "écrite",
+   "cercles": [
+    "usure",
+    "usure-repos"
+   ],
+   "jeu": "until you finish a long rest (« tantque · sans · repos », RE-04)"
+  },
+  {
+   "n": 17,
+   "texte": "Rien ne peut réduire cette blessure ni l'empêcher.",
+   "devenir": "écrite",
+   "cercles": [
+    "usure"
+   ],
+   "jeu": "This damage can't be reduced or prevented in any way (imparable, RA-13)"
+  },
+  {
+   "n": 18,
+   "texte": "Sa force tombe presque à rien pendant cinq jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "affaiblissement",
+    "affaiblissement-force",
+    "affaiblissement-duree"
+   ],
+   "jeu": "In addition, your Strength drops to 3 … for 2d4 days (moyenne 5 ; le degré 7 en attente du barème)"
+  },
+  {
+   "n": 19,
+   "texte": "Si sa force était déjà aussi basse, elle ne baisse pas davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "if it isn't 3 or lower already"
+  },
+  {
+   "n": 20,
+   "texte": "Chaque jour qu'il passe à se reposer, sans rien faire de fatigant, abrège de deux jours ce qu'il lui reste à attendre.",
+   "devenir": "non écrite",
+   "regle": "RC-24",
+   "jeu": "For each of those days that you spend resting and doing nothing more than light activity, your remaining recovery time decreases by 2 days (l'allègement se dit au ressenti)"
+  },
+  {
+   "n": 21,
+   "texte": "Il y a une chance sur trois qu'il ne puisse plus jamais lancer Souhait.",
+   "devenir": "écrite",
+   "cercles": [
+    "interdit",
+    "interdit-soi",
+    "interdit-chance",
+    "interdit-duree"
+   ],
+   "jeu": "Finally, there is a 33 percent chance that you are unable to cast wish ever again if you suffer this stress (une chance sur trois, RE-10 ; pour toujours, Durée plein)"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 23,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 24,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

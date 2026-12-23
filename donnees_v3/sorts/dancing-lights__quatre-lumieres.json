@@ -1,0 +1,442 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Lumières dansantes",
+ "jeu": "5e",
+ "forme": "Quatre lumières",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "phosphore",
+      "bois",
+      "insecte"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "bois"
+       ],
+       "exact": "orme"
+      },
+      {
+       "mots": [
+        "insecte"
+       ],
+       "exact": "ver luisant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "lueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "ecart",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           3,
+           3
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "proche",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "proximité"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "proche-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9,
+           4
+          ],
+          "operation": "produit"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "pas",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "pas-localisation",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9,
+             9
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "pas-duree",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "pas-impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "vol"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Dancing Lights. Level 0, evocation. Casting time: 1 action. Range: 120 feet. Components: V, S, M (A bit of phosphorus or wychwood, or a glowworm.). Duration: Up to 1 minute. Concentration: yes. You create up to four torch-sized lights within range, making them appear as torches, lanterns, or glowing orbs that hover in the air for the duration. You can also combine the four lights into one glowing vaguely humanoid form of Medium size. Whichever form you choose, each light sheds dim light in a 10-foot radius. As a bonus action on your turn, you can move the lights up to 60 feet to a new spot within range. A light must be within 20 feet of another light created by this spell, and a light winks out if it exceeds the spell's range.",
+ "ressenti": "Prends un peu de phosphore, un bout d'orme ou un ver luisant, l'un des trois suffit : cela ne coûte presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, et quatre lumières paraissent, ou moins si tu préfères, à trente-six mètres de toi au plus. Elles ont la taille d'une torche ; tu leur donnes l'allure de torches, de lanternes ou de boules lumineuses, et elles flottent en l'air. Chacune jette une lueur faible à trois mètres autour d'elle. Toutes les six secondes, tu peux les déplacer de dix-huit mètres au plus ; cela te prend à peine un moment. Garde chacune à six mètres d'une autre au plus, et n'en laisse aucune filer à plus de trente-six mètres de toi : celle-là s'éteindrait, et les autres resteraient. Cela dure une minute au plus, tant que tu restes concentré ; quand le sort finit, il ne reste rien des lumières. Un autre glyphe, la Silhouette, les réunit en une seule forme, à peu près humaine.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître quatre lumières, ou moins.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "nombre"
+   ],
+   "jeu": "You create up to four … lights (Quantité 4, sans « plafond » : RN-12 ; pas de Cible, RC-07, T1)"
+  },
+  {
+   "n": 2,
+   "texte": "Chacune a la taille d'une torche.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur"
+   ],
+   "jeu": "torch-sized (« lueur » 2 : la clarté d'une torche)"
+  },
+  {
+   "n": 3,
+   "texte": "Elles paraissent à 36 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 120 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur leur donne l'allure de torches, de lanternes ou de boules lumineuses.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "making them appear as torches, lanterns, or glowing orbs (X129 : au choix, sans effet)"
+  },
+  {
+   "n": 5,
+   "texte": "Elles flottent en l'air tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-impact",
+    "duree"
+   ],
+   "jeu": "that hover in the air for the duration (M84 : elles se déplacent, « vol » le dit)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur peut aussi réunir les quatre lumières en une seule silhouette : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You can also combine the four lights into one … form ; Whichever form you choose (l'autre forme, « Silhouette »)"
+  },
+  {
+   "n": 7,
+   "texte": "Chaque lumière jette une lueur faible à 3 m autour d'elle, soit 6 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "lueur-etendue"
+   ],
+   "jeu": "each light sheds dim light in a 10-foot radius (M116 ; le sort sert à éclairer : un Impact, I-117)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut déplacer les lumières de 18 m au plus à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-localisation",
+    "pas-duree",
+    "pas-impact"
+   ],
+   "jeu": "on your turn, you can move the lights up to 60 feet to a new spot within range (M84)"
+  },
+  {
+   "n": 9,
+   "texte": "Les déplacer lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As a bonus action"
+  },
+  {
+   "n": 10,
+   "texte": "Chaque lumière reste à 6 m d'une autre au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "nombre",
+    "ecart"
+   ],
+   "jeu": "A light must be within 20 feet of another light created by this spell (6 m, une distance de l'une à l'autre : RC-16, T24)"
+  },
+  {
+   "n": 11,
+   "texte": "Une lumière qui se trouve à plus de 36 m du lanceur s'éteint, et elle seule.",
+   "devenir": "écrite",
+   "cercles": [
+    "proche",
+    "proche-distance"
+   ],
+   "jeu": "and a light winks out if it exceeds the spell's range (« tantque proximité » sur la lueur et non sur la Durée : les autres restent, T24, M89)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Il faut un peu de phosphore, un bout d'orme ou un ver luisant, au choix ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of phosphorus or wychwood, or a glowworm (au choix : les trois mots, une seule valeur ; « orme » et « ver luisant » manquent au lexique : « bois » et « insecte » les disent à peu près, LX-08)"
+  },
+  {
+   "n": 16,
+   "texte": "Chacune de ces matières ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Porte dimensionnelle",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-quantite",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "teleportation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "téléportation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "teleportation-ampleur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5,
+         3,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "teleportation-condition",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "place"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rejet",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       7
+      ],
+      "operation": "somme"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rejet-condition",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sans",
+        "place"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Dimension Door. Level 4, conjuration. Casting time: 1 action. Range: 500 feet. Components: V. Duration: Instantaneous. Concentration: no. You teleport yourself from your current location to any other spot within range. You arrive at exactly the spot desired. It can be a place you can see, one you can visualize, or one you can describe by stating distance and direction, such as \"200 feet straight downward\" or \"upward to the northwest at a 45-degree angle, 300 feet.\" You can bring along objects as long as their weight doesn't exceed what you can carry. You can also bring one willing creature of your size or smaller who is carrying gear up to its carrying capacity. The creature must be within 5 feet of you when you cast this spell. If you would arrive in a place already occupied by an object or a creature, you and any creature traveling with you each take 4d6 force damage, and the spell fails to teleport you.",
+ "ressenti": "La voix suffit, et tu n'as aucune matière à prévoir. Tu choisis l'endroit où tu veux être, à 150 mètres au plus. Tu peux le voir, l'imaginer, ou seulement en dire la distance et la direction : soixante mètres droit vers le bas, par exemple. Tu prononces la formule, cela te prend deux secondes, et tu te trouves exactement là où tu voulais. Ce que tu portes vient avec toi, tant que tu es capable de le porter. Tu peux aussi emmener un être qui le veut bien, pas plus grand que toi, avec ce qu'il porte : il doit se tenir à 2 mètres de toi au plus quand tu parles. Méfie-toi de l'arrivée. Si une chose ou un être occupe déjà la place, tu ne pars pas : tu restes où tu étais, et une force te blesse, toi et celui que tu emmenais.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur quitte l'endroit où il est et se trouve aussitôt ailleurs.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "teleportation"
+   ],
+   "jeu": "« You teleport yourself from your current location to any other spot » (M80, M81)"
+  },
+  {
+   "n": 2,
+   "texte": "L'endroit où il arrive est à 150 mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "teleportation-ampleur"
+   ],
+   "jeu": "« within range » : Range 500 feet, 150 m ; la longueur du voyage va sur l'Impact (P1, L-11)"
+  },
+  {
+   "n": 3,
+   "texte": "Il arrive exactement à l'endroit voulu.",
+   "devenir": "écrite",
+   "cercles": [
+    "teleportation"
+   ],
+   "jeu": "« You arrive at exactly the spot desired » : aucun écart (P6)"
+  },
+  {
+   "n": 4,
+   "texte": "Il n'a pas besoin de voir cet endroit : il lui suffit de l'imaginer, ou d'en dire la distance et la direction.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« a place you can see, one you can visualize, or one you can describe by stating distance and direction » : pas de « vue » en Condition (P3)"
+  },
+  {
+   "n": 5,
+   "texte": "Il peut dire, par exemple, soixante mètres droit vers le bas, ou quatre-vingt-dix mètres en montant vers le nord-ouest.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "« 200 feet straight downward », « upward to the northwest at a 45-degree angle, 300 feet » : de simples exemples"
+  },
+  {
+   "n": 6,
+   "texte": "Il peut emmener avec lui un être qui le veut bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-quantite"
+   ],
+   "jeu": "« You can also bring one willing creature » : toi et lui, 2 (P2, Q-13)"
+  },
+  {
+   "n": 7,
+   "texte": "Cet être n'est pas plus grand que lui.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« of your size or smaller » (M43)"
+  },
+  {
+   "n": 8,
+   "texte": "Cet être se tient à 2 mètres au plus du lanceur quand le sort est lancé.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "« within 5 feet of you when you cast this spell » (P1)"
+  },
+  {
+   "n": 9,
+   "texte": "Ce que le lanceur et son compagnon portent part avec eux.",
+   "devenir": "manque",
+   "manque": "aucun mot du lexique ne dit « ce qu'il porte » (M50)",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "« You can bring along objects » ; « who is carrying gear » : de même pour l'être emmené"
+  },
+  {
+   "n": 10,
+   "texte": "Chacun n'emporte que ce qu'il est capable de porter.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« as long as their weight doesn't exceed what you can carry » ; « up to its carrying capacity »"
+  },
+  {
+   "n": 11,
+   "texte": "Si une chose ou un être occupe déjà la place, personne ne part.",
+   "devenir": "écrite",
+   "cercles": [
+    "teleportation-condition"
+   ],
+   "jeu": "« If you would arrive in a place already occupied…, the spell fails to teleport you » : la téléportation veut une place (P9)"
+  },
+  {
+   "n": 12,
+   "texte": "Alors une force magique blesse le lanceur et celui qui voyage avec lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "rejet",
+    "rejet-condition"
+   ],
+   "jeu": "« you and any creature traveling with you each take 4d6 force damage » : moyenne 14 (M64, sans angle)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

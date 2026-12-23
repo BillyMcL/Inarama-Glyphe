@@ -1,0 +1,1011 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Manoir somptueux",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "miniature",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "portail",
+      "ivoire",
+      "minuscule"
+     ],
+     "unite": "or"
+    },
+    {
+     "id": "marbre",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "pierre"
+     ],
+     "unite": "or",
+     "approches": [
+      {
+       "mots": [
+        "pierre"
+       ],
+       "exact": "marbre"
+      }
+     ]
+    },
+    {
+     "id": "cuillere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "outil",
+      "argent"
+     ],
+     "unite": "or",
+     "approches": [
+      {
+       "mots": [
+        "outil"
+       ],
+       "exact": "cuillère"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "manoir",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "demiplan",
+      "manoir"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "manoir-cube",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "côté",
+       "unite": "mètres",
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "manoir-cubes",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           5,
+           2
+          ],
+          "operation": "produit"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "porte",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "portail",
+      "demiplan"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "entree",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 4
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "entree-hauteur",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           2
+          ],
+          "operation": "somme"
+         }
+        },
+        {
+         "type": "simple",
+         "id": "entree-largeur",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "entree-mesure",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "hauteur",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "entrants",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "entrants-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "fermeture",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "gre",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             2
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "choix",
+            "proximité"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "gre-distance",
+             "critere": "ampleur",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               9
+              ],
+              "operation": "somme"
+             },
+             "mesure": "distance",
+             "unite": "mètres"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "porte-close",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "sans",
+            "ouverture"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "cosmétique",
+         "cercles": [
+          {
+           "id": "porte-cachee",
+           "valeur": {
+            "sorte": "vide",
+            "nature": "nombre"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "serviteurs",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "obeissance",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "domination",
+          "parole"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "service",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "création",
+          "serviteur"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "serviteurs-nombre",
+           "critere": "quantité",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             5,
+             5,
+             4
+            ],
+            "operation": "produit"
+           }
+          },
+          {
+           "type": "simple",
+           "id": "sans-mal",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             2
+            ]
+           },
+           "mots": [
+            "sauf",
+            "attaque",
+            "hostilité"
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "service-lieu",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "tantque",
+            "demeure"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "festin",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "festin"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "festin-mets",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "mets"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "convives",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "convives-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           5,
+           4
+          ],
+          "operation": "produit"
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "festin-lieu",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "demeure"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "decor",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "décor",
+      "objet"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "objet"
+       ],
+       "exact": "meuble",
+       "reste": true
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "decor-lieu",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "demeure"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "air",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "chaleur"
+     ],
+     "symboles": [
+      {
+       "element": "air",
+       "maniere": "pureté"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur",
+      "chatoiement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-porte",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "portail"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "transparence",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "transparence"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "transparence-qui",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "serviteur"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fumee",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "fumée"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fumee-objets",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "objet"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "fumee-dehors",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sans",
+        "demeure"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Magnificent Mansion. Level 7, conjuration. Casting time: 1 minute. Range: 300 feet. Components: V, S, M (A miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon, each item worth at least 5 gp.). Duration: 24 hours. Concentration: no. You conjure an extradimensional dwelling in range that lasts for the duration. You choose where its one entrance is located. The entrance shimmers faintly and is 5 feet wide and 10 feet tall. You and any creature you designate when you cast the spell can enter the extradimensional dwelling as long as the portal remains open. You can open or close the portal if you are within 30 feet of it. While closed, the portal is invisible. Beyond the portal is a magnificent foyer with numerous chambers beyond. The atmosphere is clean, fresh, and warm. You can create any floor plan you like, but the space can't exceed 50 cubes, each cube being 10 feet on each side. The place is furnished and decorated as you choose. It contains sufficient food to serve a nine course banquet for up to 100 people. A staff of 100 near-transparent servants attends all who enter. You decide the visual appearance of these servants and their attire. They are completely obedient to your orders. Each servant can perform any task a normal human servant could perform, but they can't attack or take any action that would directly harm another creature. Thus the servants can fetch things, clean, mend, fold clothes, light fires, serve food, pour wine, and so on. The servants can go anywhere in the mansion but can't leave it. Furnishings and other objects created by this spell dissipate into smoke if removed from the mansion. When the spell ends, any creatures inside the extradimensional space are expelled into the open spaces nearest to the entrance.",
+ "ressenti": "Il te faut trois objets, de cinq pièces d'or chacun au moins : un portail miniature sculpté dans l'ivoire, un petit morceau de marbre poli et une toute petite cuillère en argent. Le sort te les laisse. Pendant une minute, tu traces le glyphe et tu prononces la formule, et tu désignes ceux qui pourront entrer. Une porte paraît alors à l'endroit que tu as choisi, à quatre-vingt-dix mètres de toi au plus. Elle brille faiblement ; elle a un mètre et demi de large et trois mètres de haut. Toi et ceux que tu as désignés, aussi nombreux que tu veux, vous pouvez entrer tant qu'elle est ouverte ; les autres ne passent pas. Quand tu es à neuf mètres d'elle ou moins, tu la fermes et tu la rouvres à ton gré ; fermée, elle ne se voit plus. Derrière, il y a un manoir hors du monde : une entrée magnifique, puis de nombreuses pièces, où l'air est propre, frais à respirer et tiède. Tu en as dessiné le plan, les meubles et le décor comme tu voulais, sans dépasser la place de cinquante cubes de trois mètres de côté. Il y a de quoi servir un banquet de neuf plats à cent personnes. Cent serviteurs presque transparents, dont tu as choisi l'allure et les habits, s'occupent de tous ceux qui entrent. Ils t'obéissent en tout et font tout ce que ferait un serviteur humain : aller chercher une chose, nettoyer, raccommoder, plier du linge, allumer un feu, servir un plat, verser du vin. Mais ils ne peuvent ni attaquer, ni rien faire qui blesse directement quelqu'un. Ils vont partout dans le manoir et ne peuvent pas en sortir. Un meuble ou un autre objet fait par le sort s'en va en fumée si on l'emporte dehors. Le manoir dure vingt-quatre heures. Quand le sort finit, ceux qui sont encore dedans se retrouvent dehors, tout près de l'entrée.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître un manoir hors du monde.",
+   "devenir": "écrite",
+   "cercles": [
+    "manoir"
+   ],
+   "jeu": "« You conjure an extradimensional dwelling » ; M65, P16 : « création · demiplan », et « manoir » dit de quelle sorte."
+  },
+  {
+   "n": 2,
+   "texte": "Le manoir disparaît quand le sort finit.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "« that lasts for the duration » ; la durée du sort suffit, pas de satellite Durée (P16)."
+  },
+  {
+   "n": 3,
+   "texte": "On y entre par une seule porte, que le lanceur place où il veut, à 90 mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "porte",
+    "localisation"
+   ],
+   "jeu": "« in range », « You choose where its one entrance is located » ; 300 feet : 90 m ; P16."
+  },
+  {
+   "n": 4,
+   "texte": "La porte brille faiblement.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "lueur-porte"
+   ],
+   "jeu": "« The entrance shimmers faintly » ; vue seule, 1 (CS-02)."
+  },
+  {
+   "n": 5,
+   "texte": "Elle a 1,5 mètre de large et 3 mètres de haut.",
+   "devenir": "écrite",
+   "cercles": [
+    "entree",
+    "entree-hauteur",
+    "entree-largeur",
+    "entree-mesure"
+   ],
+   "jeu": "« 5 feet wide and 10 feet tall » ; P11 : hauteur 3 m, deux fois la largeur."
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur et tous ceux qu'il désigne en lançant le sort peuvent entrer, et eux seuls.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrants",
+    "entrants-nombre"
+   ],
+   "jeu": "« You and any creature you designate when you cast the spell can enter » ; X108, P12 : « choix », Quantité plein."
+  },
+  {
+   "n": 7,
+   "texte": "On n'entre que tant que la porte est ouverte.",
+   "devenir": "écrite",
+   "cercles": [
+    "porte",
+    "fermeture",
+    "porte-close"
+   ],
+   "jeu": "« as long as the portal remains open » ; fermée : « sans · ouverture » au plein (M-59, RC-36)."
+  },
+  {
+   "n": 8,
+   "texte": "À 9 mètres d'elle ou moins, le lanceur la ferme ou la rouvre à son gré.",
+   "devenir": "écrite",
+   "cercles": [
+    "fermeture",
+    "gre",
+    "gre-distance",
+    "porte-close"
+   ],
+   "jeu": "« You can open or close the portal if you are within 30 feet of it » : 9 m ; RE-17, X110 (« choix »), M89 (« proximité » et son Ampleur)."
+  },
+  {
+   "n": 9,
+   "texte": "Fermée, la porte ne se voit plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "fermeture",
+    "porte-cachee"
+   ],
+   "jeu": "« While closed, the portal is invisible » ; E11, M102, RC-39 : la Cosmétique vide."
+  },
+  {
+   "n": 10,
+   "texte": "Derrière la porte, il y a une entrée, puis de nombreuses pièces.",
+   "devenir": "écrite",
+   "cercles": [
+    "manoir"
+   ],
+   "jeu": "« Beyond the portal is a … foyer with numerous chambers beyond » ; « manoir » dit la grande maison (RC-34)."
+  },
+  {
+   "n": 11,
+   "texte": "Cette entrée est magnifique.",
+   "devenir": "manque",
+   "absents": [
+    "magnificence"
+   ],
+   "manque": "mot qui manque, comme dans Festin des héros : ni « splendeur », ni « magnificence », ni « faste » ne sont au lexique ; le jour venu, il ira à côté de « manoir »",
+   "jeu": "« magnificent »"
+  },
+  {
+   "n": 12,
+   "texte": "L'air y est propre, frais à respirer et tiède.",
+   "devenir": "écrite",
+   "cercles": [
+    "air"
+   ],
+   "jeu": "« The atmosphere is clean, fresh, and warm » ; P23 : « chaleur » 5, tiède (RD-14) ; « clean, fresh » : la manière « pureté » du symbole de l'air (RX-02, RX-03, comme l'eau pure de Création de nourriture et d'eau)."
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur dessine les lieux comme il veut.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« You can create any floor plan you like » ; X129."
+  },
+  {
+   "n": 14,
+   "texte": "Le manoir ne dépasse pas la place de cinquante cubes de 3 mètres de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "manoir-cube",
+    "manoir-cubes"
+   ],
+   "jeu": "« can't exceed 50 cubes, each cube being 10 feet on each side » ; P17 ; RN-12 : 50, sans « plafond »."
+  },
+  {
+   "n": 15,
+   "texte": "Il est meublé et décoré.",
+   "devenir": "écrite",
+   "cercles": [
+    "decor"
+   ],
+   "jeu": "« The place is furnished and decorated » ; X100 ; « meuble » manque au lexique : « objet »."
+  },
+  {
+   "n": 16,
+   "texte": "Les meubles et le décor sont au goût du lanceur.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« as you choose » ; X129."
+  },
+  {
+   "n": 17,
+   "texte": "Il y a de quoi servir un banquet de neuf plats à cent personnes.",
+   "devenir": "écrite",
+   "cercles": [
+    "festin",
+    "festin-mets",
+    "convives",
+    "convives-nombre"
+   ],
+   "jeu": "« sufficient food to serve a nine course banquet for up to 100 people » ; P17, RL-12 ; « jusqu'à » : RN-12."
+  },
+  {
+   "n": 18,
+   "texte": "Cent serviteurs servent tous ceux qui entrent.",
+   "devenir": "écrite",
+   "cercles": [
+    "serviteurs",
+    "service",
+    "serviteurs-nombre"
+   ],
+   "jeu": "« A staff of 100 near-transparent servants attends all who enter » ; M25, X86."
+  },
+  {
+   "n": 19,
+   "texte": "Ils sont presque transparents.",
+   "devenir": "écrite",
+   "cercles": [
+    "transparence",
+    "transparence-qui"
+   ],
+   "jeu": "« near-transparent » ; vue seule, 1 (CS-02)."
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur choisit leur allure et leurs habits.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« You decide the visual appearance of these servants and their attire » ; X129."
+  },
+  {
+   "n": 21,
+   "texte": "Ils obéissent en tout à ses ordres.",
+   "devenir": "écrite",
+   "cercles": [
+    "serviteurs",
+    "obeissance"
+   ],
+   "jeu": "« They are completely obedient to your orders » ; M20, RE-23."
+  },
+  {
+   "n": 22,
+   "texte": "Ils font tout ce que ferait un serviteur humain : aller chercher une chose, nettoyer, raccommoder, plier du linge, allumer un feu, servir un plat, verser du vin.",
+   "devenir": "non écrite",
+   "regle": "RE-24",
+   "jeu": "« Each servant can perform any task a normal human servant could perform », « fetch things, clean, mend, fold clothes, light fires, serve food, pour wine, and so on » ; X13, X91."
+  },
+  {
+   "n": 23,
+   "texte": "Ils ne peuvent ni attaquer, ni rien faire qui blesse directement un autre être.",
+   "devenir": "écrite",
+   "cercles": [
+    "sans-mal"
+   ],
+   "jeu": "« they can't attack or take any action that would directly harm another creature » ; X81, RL-15 ; « hostilité » : le mot de E79 pour « anything harmful »."
+  },
+  {
+   "n": 24,
+   "texte": "Ils vont partout dans le manoir.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« The servants can go anywhere in the mansion » : aucune borne, l'absence du cercle le dit."
+  },
+  {
+   "n": 25,
+   "texte": "Ils ne peuvent pas en sortir.",
+   "devenir": "écrite",
+   "cercles": [
+    "service-lieu"
+   ],
+   "jeu": "« but can't leave it » ; P18 : « tantque · demeure »."
+  },
+  {
+   "n": 26,
+   "texte": "Les meubles, les vivres et les autres objets faits par le sort se défont si on les sort du manoir.",
+   "devenir": "écrite",
+   "cercles": [
+    "decor-lieu",
+    "festin-lieu"
+   ],
+   "jeu": "« Furnishings and other objects created by this spell dissipate … if removed from the mansion » ; P18, CD-37, RC-26."
+  },
+  {
+   "n": 27,
+   "texte": "Ils s'en vont alors en fumée.",
+   "devenir": "écrite",
+   "cercles": [
+    "fumee",
+    "fumee-objets",
+    "fumee-dehors"
+   ],
+   "jeu": "« into smoke » ; RC-40, comme la bouffée de fumée du Coursier fantôme ; la vue seule, 1 (CS-02)."
+  },
+  {
+   "n": 28,
+   "texte": "Quand le sort finit, ceux qui sont encore dedans sont rejetés dehors, là où il y a la place, au plus près de l'entrée.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« When the spell ends, any creatures inside the extradimensional space are expelled into the open spaces nearest to the entrance » ; P28, M63."
+  },
+  {
+   "n": 29,
+   "texte": "Le sort dure vingt-quatre heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 24 hours"
+  },
+  {
+   "n": 30,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 31,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 32,
+   "texte": "Il faut un portail miniature sculpté dans l'ivoire, un petit morceau de marbre poli et une toute petite cuillère en argent ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "miniature",
+    "marbre",
+    "cuillere"
+   ],
+   "jeu": "« A miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon » ; « marbre » et « cuillère » n'ont pas de mot au lexique : « pierre » et « outil · argent » (LX-08)."
+  },
+  {
+   "n": 33,
+   "texte": "Chacun de ces trois objets vaut au moins cinq pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "miniature",
+    "marbre",
+    "cuillere"
+   ],
+   "jeu": "« each item worth at least 5 gp » : 5 or par objet, une matière par cercle (RC-30, NB-61)."
+  },
+  {
+   "n": 34,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

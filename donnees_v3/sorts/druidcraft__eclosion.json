@@ -1,0 +1,212 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Druidisme",
+ "jeu": "5e",
+ "forme": "Éclosion",
+ "noyau": {
+  "verbe": "transformer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "fleur",
+      "graine",
+      "plante"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "graine"
+       ],
+       "exact": "cosse"
+      },
+      {
+       "mots": [
+        "plante"
+       ],
+       "exact": "bourgeon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "eclosion",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "floraison"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Druidcraft. Level 0, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: Instantaneous. Concentration: no. Whispering to the spirits of nature, you create one of the following effects within 'range': - You create a tiny, harmless sensory effect that predicts what the weather will be at your location for the next 24 hours. The effect might manifest as a golden orb for clear skies, a cloud for rain, falling snowflakes for snow, and so on. This effect persists for 1 round. - You instantly make a flower bloom, a seed pod open, or a leaf bud bloom. - You create an instantaneous, harmless sensory effect, such as falling leaves, a puff of wind, the sound of a small animal, or the faint order of skunk. The effect must fit in a 5-foot cube. - You instantly light or snuff out a candle, a torch, or a small campfire.",
+ "ressenti": "Aucune matière à prévoir, et deux secondes te suffisent : tu traces le glyphe et tu prononces la formule tout bas, comme on murmure aux esprits de la nature. Tu vises une fleur, une cosse ou un bourgeon, à neuf mètres de toi au plus. Aussitôt la fleur s'épanouit, la cosse s'ouvre ou le bourgeon déplie sa feuille, d'un seul coup. Le sort est déjà fini, et la plante reste ouverte. D'autres glyphes du même sort annoncent le temps qui vient, font naître un petit effet pour les sens, allument une flamme ou l'éteignent.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur murmure aux esprits de la nature.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "Whispering to the spirits of nature (un habillage : la parole est déjà dans la Condition)"
+  },
+  {
+   "n": 2,
+   "texte": "Une fleur s'épanouit, une cosse s'ouvre ou un bourgeon de feuille se déplie, d'un seul coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "eclosion"
+   ],
+   "jeu": "You instantly make a flower bloom, a seed pod open, or a leaf bud bloom (une seule chose, un même effet : elle s'ouvre ; « graine » pour la cosse, « plante » pour le bourgeon, LX-08)"
+  },
+  {
+   "n": 3,
+   "texte": "La plante est à 9 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range (30 feet : 9 m)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur peut vouloir autre chose : connaître le temps qui vient, faire naître un petit effet, allumer ou éteindre une flamme. Ce sont les autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "you create one of the following effects"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

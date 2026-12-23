@@ -1,0 +1,500 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Fusion dans la pierre",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "fusionner"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "pierre"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "place"
+     ],
+     "tenue": [
+      "place"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "fusion",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "fusion"
+     ]
+    },
+    {
+     "id": "dissimulation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "dissimulation",
+      "sens",
+      "ordinaire"
+     ]
+    },
+    {
+     "id": "aveugle",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "aveuglement"
+     ]
+    },
+    {
+     "id": "ouie",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ouie-perception",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "perception",
+        "ouïe"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "immobile",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "mouvement"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "coup-brisure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       3
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "choc"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "brisure",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "fêlure",
+        "façonnage"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "brisure-instant",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "coup-destruction",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "choc"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "destruction",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "destruction",
+        "transmutation"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "destruction-instant",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "renversement",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "renversement",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "renversement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "renversement-instant",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Meld Into Stone. Level 3, transmutation. Casting time: 1 action. Range: Touch. Components: V, S. Duration: 8 hours. Concentration: no. You step into a stone object or surface large enough to fully contain your body, melding yourself and all the equipment you carry with the stone for the duration. Using your movement, you step into the stone at a point you can touch. Nothing of your presence remains visible or otherwise detectable by nonmagical senses. While merged with the stone, you can't see what occurs outside it, and any Wisdom (Perception) checks you make to hear sounds outside it are made with disadvantage. You remain aware of the passage of time and can cast spells on yourself while merged in the stone. You can use your movement to leave the stone where you entered it, which ends the spell. You otherwise can't move. Minor physical damage to the stone doesn't harm you, but its partial destruction or a change in its shape (to the extent that you no longer fit within it) expels you and deals 6d6 bludgeoning damage to you. The stone's complete destruction (or transmutation into a different substance) expels you and deals 50 bludgeoning damage to you. If expelled, you fall prone in an unoccupied space closest to where you first entered.",
+ "ressenti": "Aucune matière à prévoir, mais il te faut une pierre à portée de main, un rocher ou une paroi, assez grande pour contenir tout ton corps. En deux secondes, tu traces le glyphe et tu prononces la formule, puis tu poses la main sur la pierre et tu y entres d'un pas. Ton corps ne fait plus qu'un avec elle, et tout ce que tu portes s'y fond avec toi. Du dehors, plus rien ne te trahit, ni à l'œil, ni à l'oreille, ni autrement ; seule la magie peut encore te trouver. Dedans, tu ne vois rien de ce qui se passe à l'extérieur, et les bruits t'arrivent mal. Tu gardes le sens du temps, et tu peux encore lancer des sorts sur toi-même, mais tu ne peux plus bouger, sinon pour ressortir par où tu es entré, ce qui rompt le sort. Tu tiens huit heures, sans avoir à te concentrer. Une pierre éraflée ne te fait aucun mal. Mais si elle se brise en partie, ou si on la façonne au point que tu n'y tiens plus, elle te rejette et le choc te blesse durement. Si elle est détruite tout entière, ou changée en une autre matière, elle te rejette aussi, et le choc te blesse bien plus. Dans les deux cas, le sort finit et tu te retrouves à terre, tout près de l'endroit où tu étais entré.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur lance le sort sur lui-même : il entre dans une chose ou une paroi de pierre, à un endroit qu'il touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You step into a stone object or surface… at a point you can touch ; Range: Touch"
+  },
+  {
+   "n": 2,
+   "texte": "Il lui faut faire le pas pour y entrer.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "Using your movement, you step into the stone"
+  },
+  {
+   "n": 3,
+   "texte": "La pierre doit être assez grande pour contenir tout son corps.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "large enough to fully contain your body (« place » : il faut qu'il y tienne ; la condition tient le sort, RC-25)"
+  },
+  {
+   "n": 4,
+   "texte": "Son corps ne fait plus qu'un avec la pierre tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "fusion",
+    "duree"
+   ],
+   "jeu": "melding yourself… with the stone for the duration"
+  },
+  {
+   "n": 5,
+   "texte": "Tout ce qu'il porte se fond avec lui dans la pierre.",
+   "devenir": "manque",
+   "manque": "aucun mot du lexique ne dit « ce que l'on porte sur soi »",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "and all the equipment you carry (M50)"
+  },
+  {
+   "n": 6,
+   "texte": "Rien de sa présence ne se voit ni ne se laisse sentir, sauf par la magie.",
+   "devenir": "écrite",
+   "cercles": [
+    "dissimulation"
+   ],
+   "jeu": "Nothing of your presence remains visible or otherwise detectable by nonmagical senses (« nonmagical » : « ordinaire », annexe F bis)"
+  },
+  {
+   "n": 7,
+   "texte": "Dans la pierre, il ne voit rien de ce qui se passe au-dehors.",
+   "devenir": "écrite",
+   "cercles": [
+    "aveugle"
+   ],
+   "jeu": "While merged with the stone, you can't see what occurs outside it (E5)"
+  },
+  {
+   "n": 8,
+   "texte": "Il entend moins bien les bruits du dehors.",
+   "devenir": "écrite",
+   "cercles": [
+    "ouie",
+    "ouie-perception"
+   ],
+   "jeu": "any Wisdom (Perception) checks you make to hear sounds outside it are made with disadvantage (E53, RD-17)"
+  },
+  {
+   "n": 9,
+   "texte": "Il garde le sens du temps qui passe, et il peut encore lancer des sorts sur lui-même.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "You remain aware of the passage of time and can cast spells on yourself while merged in the stone (ce que le sort ne lui ôte pas)"
+  },
+  {
+   "n": 10,
+   "texte": "Il peut ressortir quand il le veut, par où il est entré, et le sort finit alors.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "You can use your movement to leave the stone where you entered it, which ends the spell"
+  },
+  {
+   "n": 11,
+   "texte": "À part cela, il ne peut pas bouger.",
+   "devenir": "écrite",
+   "cercles": [
+    "immobile"
+   ],
+   "jeu": "You otherwise can't move (E38)"
+  },
+  {
+   "n": 12,
+   "texte": "Une pierre éraflée ou écornée ne lui fait aucun mal.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "Minor physical damage to the stone doesn't harm you"
+  },
+  {
+   "n": 13,
+   "texte": "Si la pierre se brise en partie, ou si elle change de forme au point qu'il n'y tient plus, elle le rejette, le sort finit et le choc le blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "coup-brisure",
+    "brisure",
+    "brisure-instant"
+   ],
+   "jeu": "its partial destruction or a change in its shape (to the extent that you no longer fit within it) expels you and deals 6d6 bludgeoning damage to you (6d6 : 21 ; le rejet : la condition « place » n'est plus remplie, RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Si la pierre est détruite tout entière, ou changée en une autre matière, elle le rejette aussi, et le choc le blesse bien plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "coup-destruction",
+    "destruction",
+    "destruction-instant"
+   ],
+   "jeu": "The stone's complete destruction (or transmutation into a different substance) expels you and deals 50 bludgeoning damage to you (50, tel quel ; la pierre n'est plus là : il n'y a plus de place où tenir, la condition n'est plus remplie, RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Rejeté ainsi, il tombe à terre.",
+   "devenir": "écrite",
+   "cercles": [
+    "renversement",
+    "renversement-instant"
+   ],
+   "jeu": "If expelled, you fall prone (« puis » : seulement après l'un des deux chocs, RS-01)"
+  },
+  {
+   "n": 16,
+   "texte": "Il tombe à la place libre la plus proche de l'endroit où il est entré.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in an unoccupied space closest to where you first entered"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 8 hours"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

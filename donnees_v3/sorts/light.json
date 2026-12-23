@@ -1,0 +1,366 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Lumière",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "taille",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "côté",
+       "unite": "mètres",
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "insecte",
+      "plante"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "insecte"
+       ],
+       "exact": "luciole"
+      },
+      {
+       "mots": [
+        "plante"
+       ],
+       "exact": "mousse phosphorescente"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lumiere",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "lumière",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "lumière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lumiere-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         7,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "lueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4,
+         3,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Light. Level 0, evocation. Casting time: 1 action. Range: Touch. Components: V, M (A firefly or phosphorescent moss.). Duration: 1 hour. Concentration: no. You touch one object that is no larger than 10 feet in any dimension. Until the spell ends, the object sheds bright light in a 20-foot radius and dim light for an additional 20 feet. The light can be colored as you like. Completely covering the object with something opaque blocks the light. The spell ends if you cast it again or dismiss it as an action. If you target an object held or worn by a hostile creature, that creature must succeed on a dexterity saving throw to avoid the spell.",
+ "ressenti": "Prends une luciole ou un peu de mousse phosphorescente, l'une ou l'autre : cela ne coûte presque rien, et le sort ne les détruit pas. Tu touches un objet, qui ne dépasse trois mètres dans aucun sens, et tu prononces la formule ; deux secondes suffisent, et seule ta voix travaille. L'objet se met à éclairer, dans la couleur que tu veux. On y voit bien jusqu'à six mètres autour de lui, et plus faiblement sur six mètres encore. Si tu veux cacher cette lumière, couvre tout l'objet d'une chose opaque : rien n'en sort plus. Tu peux aussi viser une chose qu'un ennemi tient ou porte ; s'il est assez vif pour l'écarter de ta main, elle n'éclaire pas. Cela dure une heure, ou moins : tu éteins l'objet quand tu veux, et si tu relances le sort, la première lumière s'éteint. Quand le sort finit, l'objet redevient ce qu'il était.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un objet.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You touch one object ; Range: Touch (M40 ; 2 m, charte L-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Aucun côté de l'objet ne dépasse 3 m.",
+   "devenir": "écrite",
+   "cercles": [
+    "taille"
+   ],
+   "jeu": "that is no larger than 10 feet in any dimension (M41, RC-13)"
+  },
+  {
+   "n": 3,
+   "texte": "Tant que dure le sort, l'objet éclaire vivement à 6 m autour de lui, soit 12 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "lumiere",
+    "lumiere-etendue",
+    "duree"
+   ],
+   "jeu": "Until the spell ends, the object sheds bright light in a 20-foot radius (M114 ; le sort sert à éclairer : un Impact, I-117)"
+  },
+  {
+   "n": 4,
+   "texte": "Une lueur faible va 6 m plus loin, soit 24 m de diamètre en tout.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "lueur-etendue"
+   ],
+   "jeu": "and dim light for an additional 20 feet (6 + 6 = 12 m de rayon)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur donne à la lumière la couleur qu'il veut.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "The light can be colored as you like (X129 : au choix, sans effet)"
+  },
+  {
+   "n": 6,
+   "texte": "Si l'on couvre entièrement l'objet d'une chose opaque, on ne voit plus sa lumière.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Completely covering the object with something opaque blocks the light (M121)"
+  },
+  {
+   "n": 7,
+   "texte": "Si le lanceur lance le sort de nouveau, la première lumière s'éteint.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "The spell ends if you cast it again (X120, comme Flammes)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut éteindre la lumière quand il le veut.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "or dismiss it as an action (E82)"
+  },
+  {
+   "n": 9,
+   "texte": "Un ennemi qui tient ou porte l'objet peut le mettre hors d'atteinte ; alors l'objet n'éclaire pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "lumiere",
+    "lueur"
+   ],
+   "jeu": "If you target an object held or worn by a hostile creature, that creature must succeed on a … saving throw to avoid the spell (aucun angle sur les Impacts : on peut y échapper tout à fait, RA-16)"
+  },
+  {
+   "n": 10,
+   "texte": "C'est par son adresse que l'ennemi s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "a dexterity saving throw"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut une luciole ou un peu de mousse phosphorescente, au choix ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A firefly or phosphorescent moss (au choix : les deux mots, une seule valeur ; « luciole » et « mousse » manquent au lexique : « insecte » et « plante » les disent à peu près, LX-08)"
+  },
+  {
+   "n": 14,
+   "texte": "L'une ou l'autre ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

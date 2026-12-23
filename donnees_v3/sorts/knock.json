@@ -1,0 +1,350 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Déblocage",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "ouverture",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "ouverture"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "verrou-banal",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "verrou",
+        "ordinaire"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "un-verrou",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "suspension",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "suspension"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "verrou-magique",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "verrou",
+        "sort"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "suspension-temps",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "fracas"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fracas-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         5,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Knock. Level 2, transmutation. Casting time: 1 action. Range: 60 feet. Components: V. Duration: Instantaneous. Concentration: no. Choose an object that you can see within range. The object can be a door, a box, a chest, a set of manacles, a padlock, or another object that contains a mundane or magical means that prevents access. A target that is held shut by a mundane lock or that is stuck or barred becomes unlocked, unstuck, or unbarred. If the object has multiple locks, only one of them is unlocked. If you choose a target that is held shut with arcane lock, that spell is suppressed for 10 minutes, during which time the target can be opened and shut normally. When you cast the spell, a loud knock, audible from as far away as 300 feet, emanates from the target object.",
+ "ressenti": "Aucune matière à prévoir : ta voix suffit. Tu regardes une chose fermée, à 18 mètres de toi au plus : une porte, une boîte, un coffre, des menottes, un cadenas. Tu prononces la formule, ce qui te prend deux secondes. Un grand coup part de la chose et s'entend jusqu'à 90 mètres. Si un verrou banal la tenait, il s'ouvre ; si elle était coincée ou barrée, elle se dégage. Quand elle a plusieurs verrous, un seul cède. Si c'est un sort de verrou qui la ferme, tu ne le détruis pas : tu le suspends pendant dix minutes, et l'on ouvre et ferme alors la chose comme n'importe quelle autre. Ce temps passé, le verrou magique la tient de nouveau.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur vise une chose qu'il voit, à 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "condition"
+   ],
+   "jeu": "« Choose an object that you can see within range », Range: 60 feet = 18 m ; voir est exigé pour lancer (RC-25)."
+  },
+  {
+   "n": 2,
+   "texte": "Un verrou, banal ou magique, en défend l'accès.",
+   "devenir": "écrite",
+   "cercles": [
+    "verrou-banal",
+    "verrou-magique"
+   ],
+   "jeu": "« another object that contains a mundane or magical means that prevents access » (T17)."
+  },
+  {
+   "n": 3,
+   "texte": "Ce peut être une porte, une boîte, un coffre, des menottes, un cadenas.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« a door, a box, a chest, a set of manacles, a padlock » : des exemples."
+  },
+  {
+   "n": 4,
+   "texte": "Si un verrou banal la tient fermée, il s'ouvre.",
+   "devenir": "écrite",
+   "cercles": [
+    "ouverture",
+    "verrou-banal"
+   ],
+   "jeu": "« held shut by a mundane lock… becomes unlocked » (X104, T17)."
+  },
+  {
+   "n": 5,
+   "texte": "Si elle est coincée ou barrée, elle se dégage de même.",
+   "devenir": "écrite",
+   "cercles": [
+    "ouverture"
+   ],
+   "jeu": "« or that is stuck or barred becomes… unstuck, or unbarred » : la même ouverture (T17)."
+  },
+  {
+   "n": 6,
+   "texte": "Si elle a plusieurs verrous, un seul s'ouvre.",
+   "devenir": "écrite",
+   "cercles": [
+    "un-verrou"
+   ],
+   "jeu": "« If the object has multiple locks, only one of them is unlocked » ; satellite Quantité 1 (T17)."
+  },
+  {
+   "n": 7,
+   "texte": "Si un sort de verrou la tient fermée, ce sort est suspendu pendant dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "suspension",
+    "verrou-magique",
+    "suspension-temps"
+   ],
+   "jeu": "« held shut with arcane lock, that spell is suppressed for 10 minutes » (X104, T17, RC-22)."
+  },
+  {
+   "n": 8,
+   "texte": "Pendant ce temps, on l'ouvre et on la ferme comme d'habitude.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« during which time the target can be opened and shut normally » : la suite directe de la suspension."
+  },
+  {
+   "n": 9,
+   "texte": "Un grand coup part de la chose et s'entend jusqu'à 90 m.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "fracas-etendue",
+    "cible"
+   ],
+   "jeu": "« a loud knock, audible from as far away as 300 feet, emanates from the target object » ; 300 feet = 90 m (M113) ; un cercle seul ne porte pas de satellite Cible (RC-41 bis)."
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

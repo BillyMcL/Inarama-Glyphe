@@ -1,0 +1,286 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Prestidigitation",
+ "jeu": "5e",
+ "forme": "Rafraîchir",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "matière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cube",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "fractionné"
+       ],
+       "mesure": "côté",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "sans",
+      "vivant"
+     ],
+     "au_lancement": [
+      "sans",
+      "vivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "fraicheur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 3
+     },
+     "mots": [
+      "chaleur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "trois",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Prestidigitation. Level 0, transmutation. Casting time: 1 action. Range: 10 feet. Components: V, S. Duration: 1 hour. Concentration: no. This spell is a minor magical trick that novice spellcasters use for practice. You create one of the following magical effects within 'range': You create an instantaneous, harmless sensory effect, such as a shower of sparks, a puff of wind, faint musical notes, or an odd odor. You instantaneously light or snuff out a candle, a torch, or a small campfire. You instantaneously clean or soil an object no larger than 1 cubic foot. You chill, warm, or flavor up to 1 cubic foot of nonliving material for 1 hour. You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour. You create a nonmagical trinket or an illusory image that can fit in your hand and that lasts until the end of your next turn. If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time, and you can dismiss such an effect as an action.",
+ "ressenti": "C'est un petit tour, de ceux sur lesquels on s'exerce quand on débute. Aucune matière à prévoir. Tu choisis ce que tu veux rafraîchir, à trois mètres de toi au plus : une matière qui n'est pas vivante, un cube de trente centimètres de côté au plus. Tu traces le glyphe, tu prononces la formule, et au bout de deux secondes la voilà fraîche. Elle le reste une heure, sans que tu aies à te concentrer. En relançant ce tour, tu peux garder ensemble jusqu'à trois de ses effets qui durent, et faire cesser l'un d'eux quand tu veux. Avec d'autres glyphes, tu réchauffes cette matière ou tu lui donnes du goût, tu produis un petit effet, tu allumes ou tu éteins un petit feu, tu nettoies ou tu salis un objet, tu fais paraître une marque, une babiole ou une image.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "C'est un petit tour, sur lequel s'exercent ceux qui débutent.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "This spell is a minor magical trick that novice spellcasters use for practice"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit un seul effet avant de tracer : un petit effet, allumer, éteindre, nettoyer, salir, rafraîchir, réchauffer, donner du goût, une marque, une babiole ou une image. Chacun est un glyphe à part.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You create one of the following magical effects (K1)"
+  },
+  {
+   "n": 3,
+   "texte": "L'effet se produit à 3 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 10 feet = 3 m"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort rafraîchit de la matière, et elle reste fraîche une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "fraicheur",
+    "cible",
+    "duree"
+   ],
+   "jeu": "You chill … material for 1 hour (K9, RD-14 : 3, frais)"
+  },
+  {
+   "n": 5,
+   "texte": "Il en prend un cube de 30 cm de côté au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cube"
+   ],
+   "jeu": "up to 1 cubic foot = un cube d'un tiers de mètre de côté (K7 ; « up to » : RN-12, sans « plafond »)"
+  },
+  {
+   "n": 6,
+   "texte": "Cette matière ne doit pas être vivante.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "nonliving (K9 ; au lancement seulement, RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "La réchauffer ou lui donner du goût, ce sont d'autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "chill, warm, or flavor (K1)"
+  },
+  {
+   "n": 8,
+   "texte": "Si le lanceur relance le sort, trois de ses effets qui durent peuvent tenir à la fois, pas davantage.",
+   "devenir": "écrite",
+   "cercles": [
+    "trois"
+   ],
+   "jeu": "If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time (K15, X120)"
+  },
+  {
+   "n": 9,
+   "texte": "Il peut faire cesser un tel effet quand il le veut.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "and you can dismiss such an effect as an action (E82)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

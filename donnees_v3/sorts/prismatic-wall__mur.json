@@ -1,0 +1,1854 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mur prismatique",
+ "jeu": "5e",
+ "forme": "Mur",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sauf-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "sauf-choisis",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "sauf",
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "sauf-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "mots": [
+      "paroi"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-longueur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "mesure": "longueur",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "couche-rouge",
+     "etages": [
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "rouge-fin",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "tantque",
+          "sans",
+          "blessure"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "rouge-froid",
+           "critere": "impact",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             5,
+             5
+            ],
+            "operation": "produit"
+           },
+           "symboles": [
+            {
+             "element": "Glace"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "rouge-feu",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "produit"
+         },
+         "symboles": [
+          {
+           "element": "feu"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "cercle"
+          }
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "rouge-traversee",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "déclencheur",
+            "traversée"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "rouge-couleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "rouge"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "couche-orange",
+     "etages": [
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "orange-fin",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "tantque",
+          "sans",
+          "vent"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "orange-vent",
+           "critere": "impact",
+           "valeur": {
+            "sorte": "degre",
+            "forme": 4
+           },
+           "mots": [
+            "climat"
+           ],
+           "symboles": [
+            {
+             "element": "air",
+             "maniere": "vent"
+            }
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "orange-rang",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "sans",
+            "rouge"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "orange-acide",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "produit"
+         },
+         "symboles": [
+          {
+           "element": "Acide sulfurique"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "cercle"
+          }
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "orange-traversee",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "déclencheur",
+            "traversée"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "orange-couleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "orange"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "couche-jaune",
+     "etages": [
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "jaune-fin",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "tantque",
+          "sans",
+          "blessure"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "jaune-force",
+           "critere": "impact",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             5,
+             4,
+             3
+            ],
+            "operation": "produit"
+           }
+          },
+          {
+           "type": "simple",
+           "id": "jaune-rang",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "sans",
+            "orange"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "jaune-eclair",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "produit"
+         },
+         "symboles": [
+          {
+           "element": "Éclair"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "cercle"
+          }
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "jaune-traversee",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "déclencheur",
+            "traversée"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "jaune-couleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "jaune"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "couche-verte",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "vert-poison",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "produit"
+         },
+         "symboles": [
+          {
+           "element": "Ammoniac"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "cercle"
+          }
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "vert-traversee",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "déclencheur",
+            "traversée"
+           ]
+          }
+         ],
+         "_en_attente": "B062"
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "vert-couleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "vert"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "couche-bleue",
+     "etages": [
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "bleu-fin",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "tantque",
+          "sans",
+          "blessure"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "bleu-feu",
+           "critere": "impact",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             5,
+             5
+            ],
+            "operation": "produit"
+           },
+           "symboles": [
+            {
+             "element": "feu"
+            }
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "bleu-rang",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "sans",
+            "vert"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "bleu-froid",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "produit"
+         },
+         "symboles": [
+          {
+           "element": "Glace"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "assuré",
+           "porte": "cercle"
+          }
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "bleu-traversee",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "déclencheur",
+            "traversée"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "bleu-couleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "bleu"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "couche-indigo",
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "indigo-entrave",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 9
+         },
+         "mots": [
+          "entrave"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "indigo-traversee",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "déclencheur",
+            "traversée"
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "indigo-sursaut",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "tantque",
+            "sans",
+            "sursaut"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "indigo-pierre",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "pétrification"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "indigo-delai",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "délai"
+           ],
+           "unite": "instants"
+          },
+          {
+           "type": "simple",
+           "id": "indigo-toujours",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "nombre"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "indigo-couleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "indigo"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "couche-violette",
+     "noyau": {
+      "verbe": "bannir"
+     },
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "violet-aveuglement",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "aveuglement"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "violet-traversee",
+           "critere": "condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "déclencheur",
+            "traversée"
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "violet-instant",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "unite": "instants"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "violet-exil",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "exil",
+          "plan"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "violet-delai",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "délai"
+           ],
+           "unite": "instants"
+          },
+          {
+           "type": "simple",
+           "id": "violet-toujours",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "nombre"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "violet-couleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "violet"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ecran",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "vue"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ]
+    },
+    {
+     "id": "traits",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "traits-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "contre",
+        "projectile",
+        "ordinaire"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "traits-tant",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "rouge"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "traits-magie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "traits-magie-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "contre",
+        "projectile",
+        "tout",
+        "énergie"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "traits-magie-tant",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "orange"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sorts",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "sort"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sorts-tant",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "indigo"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "eblouissement",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "aveuglement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "eblouissement-pres",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "proximité",
+        "regard"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "eblouissement-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           3,
+           3
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "eblouissement-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      },
+      {
+       "type": "simple",
+       "id": "eblouissement-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "lumiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lumière",
+      "chatoiement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lumiere-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         3,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4,
+         3
+        ],
+        "operation": "produit"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Prismatic Wall. Level 9, abjuration. Casting time: 1 action. Range: 60 feet. Components: V, S. Duration: 10 minutes. Concentration: no. A shimmering, multicolored plane of light forms a vertical opaque wall--up to 90 feet long, 30 feet high, and 1 inch thick--centered on a point you can see within range. Alternatively, you can shape the wall into a sphere up to 30 feet in diameter centered on a point you choose within range. The wall remains in place for the duration. If you position the wall so that it passes through a space occupied by a creature, the spell fails, and your action and the spell slot are wasted. The wall sheds bright light out to a range of 100 feet and dim light for an additional 100 feet. You and creatures you designate at the time you cast the spell can pass through and remain near the wall without harm. If another creature that can see the wall moves to within 20 feet of it or starts its turn there, the creature must succeed on a constitution saving throw or become blinded for 1 minute. The wall consists of seven layers, each with a different color. When a creature attempts to reach into or pass through the wall, it does so one layer at a time through all the wall's layers. As it passes or reaches through each layer, the creature must make a dexterity saving throw or be affected by that layer's properties as described below. The wall can be destroyed, also one layer at a time, in order from red to violet, by means specific to each layer. Once a layer is destroyed, it remains so for the duration of the spell. A rod of cancellation destroys a prismatic wall, but an antimagic field has no effect on it. ***1. Red.*** The creature takes 10d6 fire damage on a failed save, or half as much damage on a successful one. While this layer is in place, nonmagical ranged attacks can't pass through the wall. The layer can be destroyed by dealing at least 25 cold damage to it. ***2. Orange.*** The creature takes 10d6 acid damage on a failed save, or half as much damage on a successful one. While this layer is in place, magical ranged attacks can't pass through the wall. The layer is destroyed by a strong wind. ***3. Yellow.*** The creature takes 10d6 lightning damage on a failed save, or half as much damage on a successful one. This layer can be destroyed by dealing at least 60 force damage to it. ***4. Green.*** The creature takes 10d6 poison damage on a failed save, or half as much damage on a successful one. A passwall spell, or another spell of equal or greater level that can open a portal on a solid surface, destroys this layer. ***5. Blue.*** The creature takes 10d6 cold damage on a failed save, or half as much damage on a successful one. This layer can be destroyed by dealing at least 25 fire damage to it. ***6. Indigo.*** On a failed save, the creature is restrained. It must then make a constitution saving throw at the end of each of its turns. If it successfully saves three times, the spell ends. If it fails its save three times, it permanently turns to stone and is subjected to the petrified condition. The successes and failures don't need to be consecutive; keep track of both until the creature collects three of a kind. While this layer is in place, spells can't be cast through the wall. The layer is destroyed by bright light shed by a daylight spell or a similar spell of equal or higher level. ***7. Violet.*** On a failed save, the creature is blinded. It must then make a wisdom saving throw at the start of your next turn. A successful save ends the blindness. If it fails that save, the creature is transported to another plane of the GM's choosing and is no longer blinded. (Typically, a creature that is on a plane that isn't its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes.) This layer is destroyed by a dispel magic spell or a similar spell of equal or higher level that can end spells and magical effects.",
+ "ressenti": "Aucune matière à prévoir. Décide d'abord qui le mur épargnera : toi, tu l'es toujours, et avec toi tous ceux que tu choisis en lançant le sort. Regarde ensuite le point où tu le veux, à dix-huit mètres de toi au plus. Tu traces le glyphe, tu prononces la formule, et en deux secondes une paroi de lumière se dresse, toute droite, avec ce point en son milieu : vingt-sept mètres de long et neuf de haut au plus, et deux centimètres et demi d'épaisseur. Veille à ce qu'elle ne passe sur personne, sinon le sort échoue et tu l'as lancé pour rien. Elle chatoie de toutes les couleurs et l'on ne voit pas au travers. Elle éclaire vivement jusqu'à trente mètres, et jette encore une faible lueur jusqu'à soixante. Ceux que tu as choisis passent au travers et se tiennent à côté sans aucun mal. Les autres, s'ils la voient et s'en approchent à six mètres ou moins, sont aveuglés pour une minute, sauf si leur corps tient bon ; et cela recommence toutes les six secondes tant qu'ils y restent. Elle est faite de sept couches, une par couleur, et celui qui la traverse, ou qui y plonge seulement la main, les subit toutes. La rouge le brûle, l'orange le ronge comme un acide, la jaune le frappe d'une décharge électrique, la verte l'empoisonne, la bleue le glace : pour ces cinq-là, même s'il s'en garde, il est blessé à moitié. Les deux dernières ne lui font rien s'il s'en garde. Sinon, l'indigo l'entrave : il lutte, et s'il s'en arrache, il est délivré ; s'il n'y parvient pas, il est changé en pierre, pour toujours, trois instants plus tard au plus tôt. La violette l'aveugle, et il doit alors résister une seconde fois, par l'esprit : un instant plus tard, ou bien il retrouve la vue, ou bien il est jeté sur un autre plan, que tu ne choisis pas. D'ordinaire, celui qui n'est pas chez lui y retourne, et les autres finissent sur le plan astral ou sur le plan éthéré. Le mur arrête aussi ce qu'on lance : les projectiles ordinaires tant que la rouge tient, les projectiles magiques tant que l'orange tient, et les sorts tant que l'indigo tient. On peut le détruire, mais couche par couche, dans l'ordre, du rouge au violet, et une couche tombée ne revient pas. La rouge cède à un grand froid, l'orange à un vent fort, la jaune à un coup très violent de force magique, la bleue à un grand feu. Les trois autres ne cèdent qu'à un autre sort : la verte à celui qui ouvre un passage dans un mur, l'indigo à celui qui donne la clarté du jour, la violette à celui qui dissipe la magie. Un bâton d'annulation emporte le tout, mais un champ qui éteint la magie n'y fait rien. Le mur tient dix minutes, sans que tu aies à rester concentré. Quand le sort finit, il s'efface ; ceux qu'il a changés en pierre le restent, et ceux qu'il a jetés ailleurs n'en reviennent pas pour autant. Avec un autre glyphe, tu en fais une sphère.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une paroi de lumière chatoyante, de toutes les couleurs, paraît.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "lumiere",
+    "rouge-couleur",
+    "orange-couleur",
+    "jaune-couleur",
+    "vert-couleur",
+    "bleu-couleur",
+    "indigo-couleur",
+    "violet-couleur"
+   ],
+   "jeu": "A shimmering, multicolored plane of light forms (« paroi » sur la Forme ; un mur de lumière n'est pas une chose : pas de « création · mur », U8)"
+  },
+  {
+   "n": 2,
+   "texte": "On ne voit pas au travers.",
+   "devenir": "écrite",
+   "cercles": [
+    "ecran"
+   ],
+   "jeu": "opaque wall (« barrière · vue », M107)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle reste en place tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "The wall remains in place for the duration"
+  },
+  {
+   "n": 4,
+   "texte": "Elle ne peut pas se dresser à travers un être : le sort échoue alors, et il est perdu.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If you position the wall so that it passes through a space occupied by a creature, the spell fails, and your action and the spell slot are wasted"
+  },
+  {
+   "n": 5,
+   "texte": "Elle éclaire vivement jusqu'à 30 m autour d'elle.",
+   "devenir": "écrite",
+   "cercles": [
+    "lumiere",
+    "lumiere-portee"
+   ],
+   "jeu": "sheds bright light out to a range of 100 feet (compté depuis le mur : distance, M115)"
+  },
+  {
+   "n": 6,
+   "texte": "Elle jette encore une faible lueur 30 m plus loin.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "lueur-portee"
+   ],
+   "jeu": "and dim light for an additional 100 feet (30 + 30 = 60 m depuis le mur, M115)"
+  },
+  {
+   "n": 7,
+   "texte": "Le mur atteint tous ceux qui le traversent ou s'en approchent.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "When a creature attempts to reach into or pass through the wall ; another creature that … moves to within 20 feet (Cible plein, U7)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur, lui, le traverse et reste auprès sans aucun mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf-lanceur"
+   ],
+   "jeu": "You … can pass through and remain near the wall without harm (« sauf », RL-15)"
+  },
+  {
+   "n": 9,
+   "texte": "Il en va de même pour tous les êtres qu'il a choisis en lançant le sort, autant qu'il en veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf-choisis",
+    "sauf-nombre"
+   ],
+   "jeu": "and creatures you designate at the time you cast the spell (M34)"
+  },
+  {
+   "n": 10,
+   "texte": "Un autre être qui voit le mur est aveuglé pendant une minute dès qu'il s'en approche à 6 m ou moins, et cela recommence à chaque instant tant qu'il y reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "eblouissement",
+    "eblouissement-pres",
+    "eblouissement-distance",
+    "eblouissement-rythme",
+    "eblouissement-duree"
+   ],
+   "jeu": "If another creature that can see the wall moves to within 20 feet of it or starts its turn there … become blinded for 1 minute (deux conditions : être près, voir le mur, RC-25 ; « chaque · instants » dit l'approche et chaque tour, X117)"
+  },
+  {
+   "n": 11,
+   "texte": "Il peut tenir bon ; alors il garde la vue.",
+   "devenir": "écrite",
+   "cercles": [
+    "eblouissement"
+   ],
+   "jeu": "must succeed on a constitution saving throw or … (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 12,
+   "texte": "C'est son corps qui doit tenir bon.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "constitution saving throw"
+  },
+  {
+   "n": 13,
+   "texte": "Le mur est fait de sept couches, et chacune a sa couleur.",
+   "devenir": "écrite",
+   "cercles": [
+    "couche-rouge",
+    "couche-orange",
+    "couche-jaune",
+    "couche-verte",
+    "couche-bleue",
+    "couche-indigo",
+    "couche-violette",
+    "rouge-couleur",
+    "orange-couleur",
+    "jaune-couleur",
+    "vert-couleur",
+    "bleu-couleur",
+    "indigo-couleur",
+    "violet-couleur"
+   ],
+   "jeu": "The wall consists of seven layers, each with a different color"
+  },
+  {
+   "n": 14,
+   "texte": "Celui qui traverse le mur, ou qui y plonge seulement la main, passe par toutes les couches.",
+   "devenir": "écrite",
+   "cercles": [
+    "couche-rouge",
+    "couche-orange",
+    "couche-jaune",
+    "couche-verte",
+    "couche-bleue",
+    "couche-indigo",
+    "couche-violette",
+    "rouge-traversee",
+    "orange-traversee",
+    "jaune-traversee",
+    "vert-traversee",
+    "bleu-traversee",
+    "indigo-traversee",
+    "violet-traversee"
+   ],
+   "jeu": "When a creature attempts to reach into or pass through the wall, it does so … through all the wall's layers (en orbite, sans lien : il les subit toutes, RS-03)"
+  },
+  {
+   "n": 15,
+   "texte": "Il les passe une à une.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "one layer at a time (l'ordre dans lequel on règle un même passage ; les empiler ferait dépendre chaque couche de l'échec contre la précédente, RS-01)"
+  },
+  {
+   "n": 16,
+   "texte": "Il peut se garder de chaque couche, l'une sans l'autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "rouge-feu",
+    "orange-acide",
+    "jaune-eclair",
+    "vert-poison",
+    "bleu-froid",
+    "indigo-entrave",
+    "violet-aveuglement"
+   ],
+   "jeu": "As it passes or reaches through each layer, the creature must make a … saving throw or be affected (la moitié pour les cinq premières, « assuré », RA-12 ; rien pour l'indigo et le violet, RA-16)"
+  },
+  {
+   "n": 17,
+   "texte": "C'est par son adresse que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "dexterity saving throw"
+  },
+  {
+   "n": 18,
+   "texte": "On peut détruire le mur, une couche après l'autre, et chaque couche a sa faiblesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "rouge-fin",
+    "orange-fin",
+    "jaune-fin",
+    "bleu-fin"
+   ],
+   "jeu": "The wall can be destroyed, also one layer at a time … by means specific to each layer (« tantque · sans », U24 ; vert, indigo, violet : leur fin vient d'un autre sort, plus bas)"
+  },
+  {
+   "n": 19,
+   "texte": "Elles ne cèdent que dans l'ordre, du rouge au violet : il faut que celle d'avant soit tombée.",
+   "devenir": "écrite",
+   "cercles": [
+    "orange-rang",
+    "jaune-rang",
+    "bleu-rang"
+   ],
+   "jeu": "in order from red to violet (« sans · rouge », « sans · orange », « sans · vert » ; le rang des trois autres suit leur fin, qui ne s'écrit pas, RN-10)"
+  },
+  {
+   "n": 20,
+   "texte": "Une couche détruite ne revient pas.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Once a layer is destroyed, it remains so for the duration of the spell"
+  },
+  {
+   "n": 21,
+   "texte": "Un bâton d'annulation détruit tout le mur ; un champ qui éteint la magie n'y fait rien.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "A rod of cancellation destroys a prismatic wall, but an antimagic field has no effect on it"
+  },
+  {
+   "n": 22,
+   "texte": "La couche rouge brûle l'être par le feu ; même s'il s'en garde, il en subit la moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "couche-rouge",
+    "rouge-feu",
+    "rouge-traversee",
+    "rouge-couleur"
+   ],
+   "jeu": "10d6 fire damage on a failed save (35), or half as much on a successful one"
+  },
+  {
+   "n": 23,
+   "texte": "Tant qu'elle tient, aucun projectile ordinaire ne passe le mur.",
+   "devenir": "écrite",
+   "cercles": [
+    "traits",
+    "traits-contre",
+    "traits-tant"
+   ],
+   "jeu": "While this layer is in place, nonmagical ranged attacks can't pass through the wall (U14, U25)"
+  },
+  {
+   "n": 24,
+   "texte": "Un grand froid la détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "rouge-fin",
+    "rouge-froid"
+   ],
+   "jeu": "The layer can be destroyed by dealing at least 25 cold damage to it"
+  },
+  {
+   "n": 25,
+   "texte": "La couche orange ronge l'être comme un acide ; même s'il s'en garde, il en subit la moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "couche-orange",
+    "orange-acide",
+    "orange-traversee",
+    "orange-couleur"
+   ],
+   "jeu": "10d6 acid damage on a failed save (35), or half as much on a successful one"
+  },
+  {
+   "n": 26,
+   "texte": "Tant qu'elle tient, aucun projectile magique ne passe le mur.",
+   "devenir": "écrite",
+   "cercles": [
+    "traits-magie",
+    "traits-magie-contre",
+    "traits-magie-tant"
+   ],
+   "jeu": "While this layer is in place, magical ranged attacks can't pass through the wall (« tout · énergie », annexe F bis)"
+  },
+  {
+   "n": 27,
+   "texte": "Un vent fort la détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "orange-fin",
+    "orange-vent"
+   ],
+   "jeu": "The layer is destroyed by a strong wind (vent fort : 4, comme Z16)"
+  },
+  {
+   "n": 28,
+   "texte": "La couche jaune frappe l'être d'une décharge électrique ; même s'il s'en garde, il en subit la moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "couche-jaune",
+    "jaune-eclair",
+    "jaune-traversee",
+    "jaune-couleur"
+   ],
+   "jeu": "10d6 lightning damage on a failed save (35), or half as much on a successful one (« Éclair », RX-01)"
+  },
+  {
+   "n": 29,
+   "texte": "Un coup très violent de force magique la détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "jaune-fin",
+    "jaune-force"
+   ],
+   "jeu": "This layer can be destroyed by dealing at least 60 force damage to it (force : ni mot ni symbole, RC-37)"
+  },
+  {
+   "n": 30,
+   "texte": "La couche verte empoisonne l'être ; même s'il s'en garde, il en subit la moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "couche-verte",
+    "vert-poison",
+    "vert-traversee",
+    "vert-couleur"
+   ],
+   "jeu": "10d6 poison damage on a failed save (35), or half as much on a successful one"
+  },
+  {
+   "n": 31,
+   "texte": "Un sort qui ouvre un passage dans une paroi solide la détruit.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "A passwall spell, or another spell of equal or greater level that can open a portal on a solid surface, destroys this layer"
+  },
+  {
+   "n": 32,
+   "texte": "La couche bleue glace l'être ; même s'il s'en garde, il en subit la moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "couche-bleue",
+    "bleu-froid",
+    "bleu-traversee",
+    "bleu-couleur"
+   ],
+   "jeu": "10d6 cold damage on a failed save (35), or half as much on a successful one"
+  },
+  {
+   "n": 33,
+   "texte": "Un grand feu la détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "bleu-fin",
+    "bleu-feu"
+   ],
+   "jeu": "This layer can be destroyed by dealing at least 25 fire damage to it"
+  },
+  {
+   "n": 34,
+   "texte": "La couche indigo entrave l'être, sauf s'il s'en garde.",
+   "devenir": "écrite",
+   "cercles": [
+    "couche-indigo",
+    "indigo-entrave",
+    "indigo-traversee",
+    "indigo-couleur"
+   ],
+   "jeu": "On a failed save, the creature is restrained"
+  },
+  {
+   "n": 35,
+   "texte": "L'être entravé lutte à chaque instant, et c'est son corps qui doit tenir bon.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "It must then make a constitution saving throw at the end of each of its turns"
+  },
+  {
+   "n": 36,
+   "texte": "S'il s'en arrache, il est délivré.",
+   "devenir": "écrite",
+   "cercles": [
+    "indigo-sursaut"
+   ],
+   "jeu": "If it successfully saves three times, the spell ends (ce qui finit est l'effet sur lui, non le mur)"
+  },
+  {
+   "n": 37,
+   "texte": "S'il n'y parvient pas, il est changé en pierre, pour toujours ; cela vient trois instants plus tard.",
+   "devenir": "écrite",
+   "cercles": [
+    "indigo-pierre",
+    "indigo-delai",
+    "indigo-toujours"
+   ],
+   "jeu": "If it fails its save three times, it permanently turns to stone and is subjected to the petrified condition (trois instants au plus tôt : le délai le plus court, E86, D-42)"
+  },
+  {
+   "n": 38,
+   "texte": "Ses réussites et ses échecs n'ont pas à se suivre : on compte jusqu'à trois d'une même sorte.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The successes and failures don't need to be consecutive; keep track of both until the creature collects three of a kind"
+  },
+  {
+   "n": 39,
+   "texte": "Tant que la couche indigo tient, aucun sort ne passe à travers le mur.",
+   "devenir": "écrite",
+   "cercles": [
+    "sorts",
+    "sorts-tant"
+   ],
+   "jeu": "While this layer is in place, spells can't be cast through the wall (« barrière · sort », I-113)"
+  },
+  {
+   "n": 40,
+   "texte": "Un sort qui donne la clarté du jour la détruit.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "The layer is destroyed by bright light shed by a daylight spell or a similar spell of equal or higher level"
+  },
+  {
+   "n": 41,
+   "texte": "La couche violette aveugle l'être un instant, sauf s'il s'en garde.",
+   "devenir": "écrite",
+   "cercles": [
+    "couche-violette",
+    "violet-aveuglement",
+    "violet-traversee",
+    "violet-instant",
+    "violet-couleur"
+   ],
+   "jeu": "On a failed save, the creature is blinded … at the start of your next turn"
+  },
+  {
+   "n": 42,
+   "texte": "Il doit alors résister une seconde fois, par la force de son esprit.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "It must then make a wisdom saving throw"
+  },
+  {
+   "n": 43,
+   "texte": "S'il y parvient, il retrouve la vue, et rien de plus ne lui arrive.",
+   "devenir": "écrite",
+   "cercles": [
+    "violet-exil",
+    "violet-instant"
+   ],
+   "jeu": "A successful save ends the blindness (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 44,
+   "texte": "Sinon, il est jeté sur un autre plan un instant plus tard, et il n'est plus aveugle.",
+   "devenir": "écrite",
+   "cercles": [
+    "violet-exil",
+    "violet-delai",
+    "violet-instant"
+   ],
+   "jeu": "If it fails that save, the creature is transported to another plane … and is no longer blinded (M60, M61)"
+  },
+  {
+   "n": 45,
+   "texte": "Il y reste : la fin du sort ne l'en ramène pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "violet-exil",
+    "violet-toujours"
+   ],
+   "jeu": "the creature is transported to another plane (pour de bon, dans un sort qui dure dix minutes : Durée plein, RC-22, comme Dissipation du bien et du mal ; sans elle, l'exil finirait avec le mur, D-20)"
+  },
+  {
+   "n": 46,
+   "texte": "Ce plan ne dépend pas du sort : d'ordinaire, l'être qui n'est pas chez lui y retourne, et les autres sont jetés sur le plan astral ou éthéré.",
+   "devenir": "non écrite",
+   "regle": "RN-13",
+   "jeu": "another plane of the GM's choosing ; Typically, a creature that is on a plane that isn't its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes"
+  },
+  {
+   "n": 47,
+   "texte": "Un sort qui dissipe la magie détruit la couche violette.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "This layer is destroyed by a dispel magic spell or a similar spell of equal or higher level that can end spells and magical effects"
+  },
+  {
+   "n": 48,
+   "texte": "Le mur est droit et dressé : 27 m de long et 9 m de haut au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-longueur",
+    "forme-hauteur",
+    "ampleur"
+   ],
+   "jeu": "a vertical … wall--up to 90 feet long, 30 feet high (rapports 3, 1 : U5 ; « up to » : RN-12)"
+  },
+  {
+   "n": 49,
+   "texte": "Il est très mince : 2,5 cm.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme"
+   ],
+   "jeu": "and 1 inch thick (« paroi », sans rapport d'épaisseur, U5)"
+  },
+  {
+   "n": 50,
+   "texte": "Son milieu est un point que le lanceur choisit, à 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point … within range ; Range: 60 feet"
+  },
+  {
+   "n": 51,
+   "texte": "Ce point, le lanceur doit le voir.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a point you can see (« vue », au lancement seulement)"
+  },
+  {
+   "n": 52,
+   "texte": "Une sphère, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Alternatively, you can shape the wall into a sphere"
+  },
+  {
+   "n": 53,
+   "texte": "Le sort dure dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 10 minutes"
+  },
+  {
+   "n": 54,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 55,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 56,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

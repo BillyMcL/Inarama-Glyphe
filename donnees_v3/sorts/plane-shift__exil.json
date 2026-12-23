@@ -1,0 +1,265 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Changement de plan",
+ "jeu": "5e",
+ "forme": "Chasser un être",
+ "noyau": {
+  "verbe": "bannir",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "diapason",
+      "métal",
+      "accord",
+      "plan"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "exil",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "exil",
+      "plan"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Plane Shift. Level 7, conjuration. Casting time: 1 action. Range: Touch. Components: V, S, M (A forked, metal rod worth at least 250 gp, attuned to a particular plane of existence.). Duration: Instantaneous. Concentration: no. You and up to eight willing creatures who link hands in a circle are transported to a different plane of existence. You can specify a target destination in general terms, such as the City of Brass on the Elemental Plane of Fire or the palace of Dispater on the second level of the Nine Hells, and you appear in or near that destination. If you are trying to reach the City of Brass, for example, you might arrive in its Street of Steel, before its Gate of Ashes, or looking at the city from across the Sea of Fire, at the GM's discretion. Alternatively, if you know the sigil sequence of a teleportation circle on another plane of existence, this spell can take you to that circle. If the teleportation circle is too small to hold all the creatures you transported, they appear in the closest unoccupied spaces next to the circle. You can use this spell to banish an unwilling creature to another plane. Choose a creature within your reach and make a melee spell attack against it. On a hit, the creature must make a charisma saving throw. If the creature fails this save, it is transported to a random location on the plane of existence you specify. A creature so transported must find its own way back to your current plane of existence.",
+ "ressenti": "Il te faut une tige de métal fourchue, accordée au plan où tu veux envoyer l'être. Elle vaut au moins vingt-cinq pièces de platine, et le sort ne la détruit pas. Approche-toi assez pour toucher celui que tu veux chasser. En deux secondes, tu traces le glyphe, tu prononces la formule et tu portes la main sur lui. S'il esquive, il ne lui arrive rien. Si tu le touches, il lui reste encore la force de son caractère pour résister ; s'il tient bon, il ne lui arrive rien non plus. S'il cède, il disparaît aussitôt : il est sur l'autre plan, à un endroit que ni toi ni lui n'avez choisi. Le sort est fini, et rien ne le ramènera : c'est à lui de trouver comment revenir. Pour partir toi-même vers un autre plan avec les tiens, vers un lieu que tu désignes en gros ou vers un cercle dont tu connais les signes, ce sont d'autres glyphes.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur s'en prend à un être à portée de sa main, qui ne veut pas partir.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "to banish an unwilling creature … Choose a creature within your reach ; Range: Touch"
+  },
+  {
+   "n": 2,
+   "texte": "Il faut que le coup porte.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "make a melee spell attack against it"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est chassé vers un autre plan, celui que le lanceur a désigné.",
+   "devenir": "écrite",
+   "cercles": [
+    "exil",
+    "matiere"
+   ],
+   "jeu": "it is transported to … the plane of existence you specify (P25, M60 ; la tige est accordée à ce plan)"
+  },
+  {
+   "n": 4,
+   "texte": "Il peut esquiver le coup, ou y résister ; alors il ne lui arrive rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "exil"
+   ],
+   "jeu": "On a hit, the creature must make a charisma saving throw. If the creature fails this save … (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 5,
+   "texte": "C'est par la force de son caractère que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "charisma saving throw"
+  },
+  {
+   "n": 6,
+   "texte": "Il arrive n'importe où sur ce plan ; personne ne choisit l'endroit.",
+   "devenir": "non écrite",
+   "regle": "RN-13",
+   "jeu": "a random location on the plane of existence you specify (M60)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort ne le ramène pas : à lui de trouver comment revenir.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "A creature so transported must find its own way back to your current plane of existence"
+  },
+  {
+   "n": 8,
+   "texte": "Voyager soi-même vers un autre plan, avec les siens, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You and up to eight willing creatures who link hands … ; Alternatively, if you know the sigil sequence … : un choix fait avant de lancer (P10)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Il faut une tige de métal fourchue, accordée au plan où mène le sort ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A forked, metal rod …, attuned to a particular plane of existence (« diapason » : la tige fourchue et accordée ; « accord · plan » : à quel plan elle est accordée ; pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 13,
+   "texte": "Cette tige vaut au moins vingt-cinq pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 250 gp : 25 platine (NB-61)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

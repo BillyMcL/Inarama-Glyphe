@@ -1,0 +1,340 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Arrêt du temps",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "ancrer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "temps"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sauf-soi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "arret",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "arrêt"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "instants-soi",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       },
+       "unite": "instants"
+      },
+      {
+       "type": "simple",
+       "id": "fin-influence",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "influence"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "autrui",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           4
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "fin-distance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "proximité"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "eloignement",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           5,
+           4,
+           3
+          ],
+          "operation": "produit"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Time Stop. Level 9, transmutation. Casting time: 1 action. Range: Self. Components: V. Duration: Instantaneous. Concentration: no. You briefly stop the flow of time for everyone but yourself. No time passes for other creatures, while you take 1d4 + 1 turns in a row, during which you can use actions and move as normal. This spell ends if one of the actions you use during this period, or any effects that you create during this period, affects a creature other than you or an object being worn or carried by someone other than you. In addition, the spell ends if you move to a place more than 1,000 feet from the location where you cast it.",
+ "ressenti": "Aucune matière à prévoir : ta voix suffit. En deux secondes, tu prononces la formule, et le cours du temps s'arrête pour tous les êtres, sauf pour toi. Personne ne peut s'en garder. Tu as alors quatre instants de suite, soit vingt-quatre secondes, pour agir et te déplacer comme d'habitude. Pour les autres, il ne se passe pas même un instant. Fais attention à ce que tu touches : si l'un de tes actes, ou un effet que tu crées pendant l'arrêt, atteint un autre être que toi, ou une chose qu'un autre porte ou tient, le temps reprend aussitôt. Il reprend aussi si tu t'éloignes de plus de trois cents mètres de l'endroit où tu as lancé le sort. Sinon, il reprend de lui-même au bout de tes quatre instants.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort part du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "« Range: Self » (RC-17)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur arrête un court moment le cours du temps, pour tous les êtres ; aucun ne peut s'en garder.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "arret"
+   ],
+   "jeu": "« You briefly stop the flow of time for everyone » ; ni jet ni attaque : imparable (EV-07)."
+  },
+  {
+   "n": 3,
+   "texte": "Pour lui seul, le temps continue.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf-soi"
+   ],
+   "jeu": "« but yourself » (RL-15)"
+  },
+  {
+   "n": 4,
+   "texte": "Pour les autres, il ne se passe pas même un instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "arret",
+    "duree"
+   ],
+   "jeu": "« No time passes for other creatures » : la Durée du sort reste vide."
+  },
+  {
+   "n": 5,
+   "texte": "Pendant cet arrêt, le lanceur vit quatre instants de suite, soit vingt-quatre secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "instants-soi"
+   ],
+   "jeu": "« while you take 1d4 + 1 turns in a row » : moyenne 3,5, soit 4 ; un instant = 6 secondes."
+  },
+  {
+   "n": 6,
+   "texte": "Il peut y agir et s'y déplacer comme d'habitude.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« during which you can use actions and move as normal »"
+  },
+  {
+   "n": 7,
+   "texte": "Le temps reprend dès qu'un acte du lanceur, ou un effet qu'il crée pendant l'arrêt, touche un autre être que lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin-influence",
+    "autrui"
+   ],
+   "jeu": "« This spell ends if one of the actions you use during this period, or any effects that you create during this period, affects a creature other than you »"
+  },
+  {
+   "n": 8,
+   "texte": "Il reprend aussi dès que cela touche une chose qu'un autre que lui porte ou tient.",
+   "devenir": "manque",
+   "manque": "aucun mot ne dit la chose qu'un être porte ou tient",
+   "absents": [
+    "ce qu'il porte"
+   ],
+   "jeu": "« or an object being worn or carried by someone other than you » (M50)"
+  },
+  {
+   "n": 9,
+   "texte": "Il reprend enfin si le lanceur s'éloigne de plus de 300 mètres de l'endroit où il a lancé le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin-distance",
+    "eloignement"
+   ],
+   "jeu": "« the spell ends if you move to a place more than 1,000 feet from the location where you cast it » : 300 mètres (M89)."
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

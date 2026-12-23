@@ -1,0 +1,601 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mur de pierre",
+ "jeu": "5e",
+ "forme": "Grands panneaux",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-longueur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4,
+         4
+        ],
+        "operation": "produit"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4,
+         2
+        ],
+        "operation": "produit"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-epaisseur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "panneaux",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "contact"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "longueur",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "pierre"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "roche"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "roche"
+       ],
+       "exact": "granite"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "mur",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "mur",
+      "ordinaire"
+     ],
+     "symboles": [
+      {
+       "element": "Roche"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reserve",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         5,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mots": [
+        "réserve"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "garde",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "attente",
+        "mot": "seuil",
+        "ancienne": {
+         "sorte": "degre",
+         "forme": 3
+        }
+       },
+       "mots": [
+        "seuil"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "garde-quoi",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           1
+          ]
+         },
+         "mots": [
+          "garde"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "reste",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "reste-condition",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "concentration"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ecart",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "recul"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ecart-qui",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "ecart-instant",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Wall of Stone. Level 5, evocation. Casting time: 1 action. Range: 120 feet. Components: V, S, M (A small block of granite.). Duration: Up to 10 minutes. Concentration: yes. A nonmagical wall of solid stone springs into existence at a point you choose within range. The wall is 6 inches thick and is composed of ten 10-foot-by-10-foot panels. Each panel must be contiguous with at least one other panel. Alternatively, you can create 10-foot-by-20-foot panels that are only 3 inches thick. If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (your choice). If a creature would be surrounded on all sides by the wall (or the wall and another solid surface), that creature can make a dexterity saving throw. On a success, it can use its reaction to move up to its speed so that it is no longer enclosed by the wall. The wall can have any shape you desire, though it can't occupy the same space as a creature or object. The wall doesn't need to be vertical or rest on any firm foundation. It must, however, merge with and be solidly supported by existing stone. Thus, you can use this spell to bridge a chasm or create a ramp. If you create a span greater than 20 feet in length, you must halve the size of each panel to create supports. You can crudely shape the wall to create crenellations, battlements, and so on. The wall is an object made of stone that can be damaged and thus breached. Each panel has AC 15 and 30 hit points per inch of thickness. Reducing a panel to 0 hit points destroys it and might cause connected panels to collapse at the GM's discretion. If you maintain your concentration on this spell for its whole duration, the wall becomes permanent and can't be dispelled. Otherwise, the wall disappears when the spell ends.",
+ "ressenti": "Il te faut un petit bloc de granite ; il ne vaut presque rien, et le sort ne le détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule : un mur de pierre massive paraît d'un coup à l'endroit que tu as choisi, à trente-six mètres de toi au plus. Il y faut déjà de la pierre : le mur fait corps avec elle, et c'est elle qui le porte. Il est fait de dix grands panneaux, de six mètres sur trois, épais de sept centimètres et demi seulement, et chacun en touche au moins un autre. Tu lui donnes l'allure que tu veux, sans prendre la place d'un être ni d'un objet : il peut pencher, enjamber un gouffre, monter en rampe, porter des créneaux taillés grossièrement. Au-dessus d'un vide de plus de six mètres, fais les panneaux deux fois plus petits, pour avoir de quoi l'étayer. S'il paraît en travers de quelqu'un, celui-ci est poussé du côté que tu veux, sans pouvoir l'éviter ; celui que le mur va enfermer de tous côtés peut encore bondir dehors, s'il est assez adroit. C'est de la pierre ordinaire. On peut donc l'abîmer et y ouvrir une brèche ; elle est dure à entamer, mais, minces comme ils sont, ces panneaux supportent moins de coups que des panneaux épais. Un panneau détruit peut faire tomber ceux qui le touchent. Le sort dure dix minutes au plus. Si tu restes concentré jusqu'au bout, le mur est là pour toujours, et plus rien ne le dissipe ; sinon, il disparaît quand le sort finit. Avec un autre glyphe, tu fais les panneaux deux fois plus petits et deux fois plus épais.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un mur de pierre massive paraît d'un coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "mur"
+   ],
+   "jeu": "wall of solid stone springs into existence ; The wall is an object made of stone (U8)"
+  },
+  {
+   "n": 2,
+   "texte": "C'est de la pierre ordinaire, sans rien de magique.",
+   "devenir": "écrite",
+   "cercles": [
+    "mur"
+   ],
+   "jeu": "nonmagical (« ordinaire », annexe F bis)"
+  },
+  {
+   "n": 3,
+   "texte": "Il paraît à l'endroit que le lanceur choisit, à 36 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "at a point you choose within range ; Range: 120 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Il faut qu'il y ait déjà là de la pierre : le mur fait corps avec elle, et c'est elle qui le porte.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "It must, however, merge with and be solidly supported by existing stone (« pierre », U6)"
+  },
+  {
+   "n": 5,
+   "texte": "S'il paraît en travers d'un être, celui-ci est poussé d'un côté du mur, sur le moment, sans pouvoir l'éviter.",
+   "devenir": "écrite",
+   "cercles": [
+    "ecart",
+    "ecart-qui",
+    "ecart-instant"
+   ],
+   "jeu": "If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (U11 ; aucun jet : imparable, EV-07)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur choisit de quel côté.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "your choice"
+  },
+  {
+   "n": 7,
+   "texte": "Celui que le mur va enfermer de tous côtés peut bondir dehors à temps, s'il est assez adroit.",
+   "devenir": "non écrite",
+   "regle": "NE-06",
+   "jeu": "If a creature would be surrounded on all sides by the wall (or the wall and another solid surface), that creature can make a dexterity saving throw. On a success, it can use its reaction to move up to its speed so that it is no longer enclosed by the wall (ce que fait un être face au sort)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur donne au mur l'allure qu'il veut.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "The wall can have any shape you desire"
+  },
+  {
+   "n": 9,
+   "texte": "Le mur ne prend pas la place d'un être ni d'un objet.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "though it can't occupy the same space as a creature or object"
+  },
+  {
+   "n": 10,
+   "texte": "Il peut pencher et se passer de fondations.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "The wall doesn't need to be vertical or rest on any firm foundation"
+  },
+  {
+   "n": 11,
+   "texte": "Il peut ainsi faire un pont au-dessus d'un gouffre, ou une rampe.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "Thus, you can use this spell to bridge a chasm or create a ramp"
+  },
+  {
+   "n": 12,
+   "texte": "Au-dessus d'un vide de plus de 6 m, il faut des panneaux deux fois plus petits, pour faire des étais.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "If you create a span greater than 20 feet in length, you must halve the size of each panel to create supports"
+  },
+  {
+   "n": 13,
+   "texte": "On peut le tailler grossièrement en créneaux ou en remparts.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "You can crudely shape the wall to create crenellations, battlements, and so on"
+  },
+  {
+   "n": 14,
+   "texte": "On peut l'abîmer, et y ouvrir ainsi une brèche.",
+   "devenir": "écrite",
+   "cercles": [
+    "reserve"
+   ],
+   "jeu": "that can be damaged and thus breached"
+  },
+  {
+   "n": 15,
+   "texte": "Il est dur à entamer : un coup mal porté ne lui fait rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "garde",
+    "garde-quoi"
+   ],
+   "jeu": "Each panel has AC 15 (5 au-dessus de 10 : 3, X83)"
+  },
+  {
+   "n": 16,
+   "texte": "Un panneau détruit peut faire tomber ceux qui le touchent.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "and might cause connected panels to collapse at the GM's discretion"
+  },
+  {
+   "n": 17,
+   "texte": "Si le lanceur reste concentré jusqu'au bout, le mur est là pour toujours.",
+   "devenir": "écrite",
+   "cercles": [
+    "reste",
+    "reste-condition"
+   ],
+   "jeu": "If you maintain your concentration on this spell for its whole duration, the wall becomes permanent (X122)"
+  },
+  {
+   "n": 18,
+   "texte": "Alors, aucun sort qui dissipe la magie ne peut plus rien contre lui.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "and can't be dispelled"
+  },
+  {
+   "n": 19,
+   "texte": "Sinon, il disparaît quand le sort finit.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "Otherwise, the wall disappears when the spell ends"
+  },
+  {
+   "n": 20,
+   "texte": "Le mur est fait de dix panneaux, de 6 m sur 3 m et de 7,5 cm d'épaisseur.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-longueur",
+    "forme-hauteur",
+    "forme-epaisseur",
+    "ampleur",
+    "panneaux"
+   ],
+   "jeu": "composed of ten … panels ; Alternatively, you can create 10-foot-by-20-foot panels that are only 3 inches thick (rapports 80, 40, 1 : U3, RC-12)"
+  },
+  {
+   "n": 21,
+   "texte": "Chaque panneau en touche au moins un autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "panneaux"
+   ],
+   "jeu": "Each panel must be contiguous with at least one other panel (« contact », U3)"
+  },
+  {
+   "n": 22,
+   "texte": "Chaque panneau est détruit à part, quand il a pris assez de coups.",
+   "devenir": "écrite",
+   "cercles": [
+    "reserve"
+   ],
+   "jeu": "30 hit points per inch of thickness (3 pouces : 90) ; Reducing a panel to 0 hit points destroys it"
+  },
+  {
+   "n": 23,
+   "texte": "Des panneaux deux fois plus petits et deux fois plus épais, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "The wall is 6 inches thick and is composed of ten 10-foot-by-10-foot panels"
+  },
+  {
+   "n": 24,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 25,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 26,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 27,
+   "texte": "Il faut un petit bloc de granite ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small block of granite."
+  },
+  {
+   "n": 28,
+   "texte": "Il ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 29,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

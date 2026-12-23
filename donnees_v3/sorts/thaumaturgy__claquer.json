@@ -1,0 +1,250 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Thaumaturgie",
+ "jeu": "5e",
+ "forme": "Claquer",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "porte"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "porte"
+       ],
+       "exact": "fenêtre",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "sans",
+      "verrou"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "fermeture",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "ouverture"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "claquement",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "claquement"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Thaumaturgy. Level 0, transmutation. Casting time: 1 action. Range: 30 feet. Components: V. Duration: 1 minute. Concentration: no. You manifest a minor wonder, a sign of supernatural power, within range. You create one of the following magical effects within range. - Your voice booms up to three times as loud as normal for 1 minute. - You cause flames to flicker, brighten, dim, or change color for 1 minute. - You cause harmless tremors in the ground for 1 minute. - You create an instantaneous sound that originates from a point of your choice within range, such as a rumble of thunder, the cry of a raven, or ominous whispers. - You instantaneously cause an unlocked door or window to fly open or slam shut. - You alter the appearance of your eyes for 1 minute. If you cast this spell multiple times, you can have up to three of its 1-minute effects active at a time, and you can dismiss such an effect as an action.",
+ "ressenti": "Aucune matière à prévoir, et deux secondes te suffisent : tu prononces la formule, rien de plus, en visant une porte ou une fenêtre ouverte, à neuf mètres de toi au plus. Elle se ferme aussitôt et claque. C'est un petit prodige, comme le signe d'un pouvoir surnaturel. Si le verrou est mis, le sort ne marche pas. Une fois la porte fermée, le sort est déjà fini. D'autres glyphes du même sort ouvrent la porte, font tonner ta voix, changent l'allure des flammes, font trembler le sol, font naître un son ou changent tes yeux.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "C'est un petit prodige, le signe d'un pouvoir qui dépasse la nature.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "You manifest a minor wonder, a sign of supernatural power"
+  },
+  {
+   "n": 2,
+   "texte": "Une porte ou une fenêtre se ferme d'un coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "fermeture"
+   ],
+   "jeu": "You ... cause a ... door or window to ... slam shut (« sans ouverture », M-59)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle claque.",
+   "devenir": "écrite",
+   "cercles": [
+    "claquement"
+   ],
+   "jeu": "slam (l'ouïe, donc 1, CS-02)"
+  },
+  {
+   "n": 4,
+   "texte": "Il faut qu'elle ne soit pas verrouillée.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "unlocked (« sans verrou », RC-25)"
+  },
+  {
+   "n": 5,
+   "texte": "Elle est à 9 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range (30 feet : 9 m)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur peut vouloir l'ouvrir au lieu de la claquer : c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "fly open or slam shut"
+  },
+  {
+   "n": 7,
+   "texte": "Les effets qui durent une minute peuvent tenir à trois ensemble, et le lanceur peut y mettre fin ; ce sont d'autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "If you cast this spell multiple times, you can have up to three of its 1-minute effects active at a time, and you can dismiss such an effect as an action (celui-ci est instantané)"
+  },
+  {
+   "n": 8,
+   "texte": "Il peut aussi vouloir un autre prodige : une voix qui tonne, des flammes qui changent, le sol qui tremble, un son, d'autres yeux. Ce sont les autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You create one of the following magical effects"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "You instantaneously cause ... (la minute de l'en-tête vaut pour les autres effets ; RC-19, RC-20)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

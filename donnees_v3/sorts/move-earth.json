@@ -1,0 +1,468 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Façonnage de la terre",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "terre",
+      "sable"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "terre"
+       ],
+       "exact": "argile",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "choix"
+     ],
+     "unite": "mètres",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lame",
+      "fer",
+      "récipient",
+      "terre",
+      "sable"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "récipient"
+       ],
+       "exact": "sac"
+      },
+      {
+       "mots": [
+        "terre"
+       ],
+       "exact": "argile",
+       "reste": true
+      },
+      {
+       "mots": [
+        "terre"
+       ],
+       "exact": "limon",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "facon",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "façonnage"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "hauteur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "hauteur",
+       "unite": "mètres",
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "cercle"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "temps",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "délai"
+       ],
+       "unite": "minutes"
+      },
+      {
+       "type": "simple",
+       "id": "reste",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Move Earth. Level 6, transmutation. Casting time: 1 action. Range: 120 feet. Components: V, S, M (An iron blade and a small bag containing a mixture of soils--clay, loam, and sand.). Duration: Up to 2 hours. Concentration: yes. Choose an area of terrain no larger than 40 feet on a side within range. You can reshape dirt, sand, or clay in the area in any manner you choose for the duration. You can raise or lower the area's elevation, create or fill in a trench, erect or flatten a wall, or form a pillar. The extent of any such changes can't exceed half the area's largest dimension. So, if you affect a 40-foot square, you can create a pillar up to 20 feet high, raise or lower the square's elevation by up to 20 feet, dig a trench up to 20 feet deep, and so on. It takes 10 minutes for these changes to complete. At the end of every 10 minutes you spend concentrating on the spell, you can choose a new area of terrain to affect. Because the terrain's transformation occurs slowly, creatures in the area can't usually be trapped or injured by the ground's movement. This spell can't manipulate natural stone or stone construction. Rocks and structures shift to accommodate the new terrain. If the way you shape the terrain would make a structure unstable, it might collapse. Similarly, this spell doesn't directly affect plant growth. The moved earth carries any plants along with it.",
+ "ressenti": "Il te faut une lame de fer et un petit sac où tu as mêlé de l'argile, du limon et du sable : presque rien, et le sort ne les détruit pas. Tu traces le glyphe et tu prononces la formule, deux secondes, puis tu choisis un terrain de douze mètres de côté au plus, à trente-six mètres de toi au plus. La terre, le sable et l'argile qui s'y trouvent prennent la forme que tu veux : tu élèves le sol ou tu l'abaisses, tu creuses un fossé ou tu le combles, tu dresses un mur ou tu l'aplatis, tu fais monter un pilier. Rien de tout cela ne dépasse la moitié du côté de ton terrain : six mètres de haut ou de fond pour douze mètres de côté. C'est lent : il faut dix minutes pour que le changement s'achève, et d'ordinaire personne n'y est pris ni blessé. La pierre, celle du sol comme celle des bâtisses, ne t'obéit pas ; les rochers et les maisons se déplacent avec le terrain, et une maison que tu laisses mal assise peut s'écrouler. Les plantes non plus ne t'obéissent pas, mais la terre les emporte avec elle. Tu peux garder le sort deux heures au plus, tant que tu restes concentré, et toutes les dix minutes choisir un nouveau terrain. Quand le sort finit, ce que tu as achevé reste.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit une zone de terrain de 12 m de côté au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "Choose an area of terrain no larger than 40 feet on a side : 12 m ; « no larger than » : RN-12"
+  },
+  {
+   "n": 2,
+   "texte": "La zone est à 36 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 120 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Il remodèle comme il veut la terre, le sable et l'argile de cette zone.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "facon"
+   ],
+   "jeu": "You can reshape dirt, sand, or clay in the area in any manner you choose for the duration (X101, RC-36)"
+  },
+  {
+   "n": 4,
+   "texte": "Il peut élever ou abaisser le sol, creuser ou combler un fossé, dresser ou abattre un mur, former un pilier.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "You can raise or lower the area's elevation, create or fill in a trench, erect or flatten a wall, or form a pillar : au choix du lanceur"
+  },
+  {
+   "n": 5,
+   "texte": "Aucun changement ne dépasse 6 m en hauteur ou en profondeur, la moitié du côté de la zone.",
+   "devenir": "écrite",
+   "cercles": [
+    "facon",
+    "hauteur"
+   ],
+   "jeu": "The extent of any such changes can't exceed half the area's largest dimension ; a pillar up to 20 feet high, … a trench up to 20 feet deep : 6 m pour 12 m de côté"
+  },
+  {
+   "n": 6,
+   "texte": "Le changement met dix minutes à s'achever.",
+   "devenir": "écrite",
+   "cercles": [
+    "temps"
+   ],
+   "jeu": "It takes 10 minutes for these changes to complete (D-42)"
+  },
+  {
+   "n": 7,
+   "texte": "Le terrain achevé reste comme il est, même quand le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "reste"
+   ],
+   "jeu": "for these changes to complete : la terre déplacée ne revient pas (RC-22, D-24)"
+  },
+  {
+   "n": 8,
+   "texte": "Toutes les dix minutes, le lanceur peut choisir une nouvelle zone.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "rythme"
+   ],
+   "jeu": "At the end of every 10 minutes you spend concentrating on the spell, you can choose a new area of terrain to affect (RF-09, RC-24)"
+  },
+  {
+   "n": 9,
+   "texte": "Le terrain bouge lentement : d'ordinaire, aucun être n'y est pris ni blessé.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Because the terrain's transformation occurs slowly, creatures in the area can't usually be trapped or injured by the ground's movement : la suite des dix minutes"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort n'agit ni sur la pierre naturelle ni sur les ouvrages de pierre.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "This spell can't manipulate natural stone or stone construction"
+  },
+  {
+   "n": 11,
+   "texte": "Les rochers et les bâtisses suivent le nouveau terrain.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Rocks and structures shift to accommodate the new terrain"
+  },
+  {
+   "n": 12,
+   "texte": "Une bâtisse que le nouveau terrain rend instable peut s'écrouler.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "If the way you shape the terrain would make a structure unstable, it might collapse"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort n'agit pas sur les plantes elles-mêmes.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "Similarly, this spell doesn't directly affect plant growth"
+  },
+  {
+   "n": 14,
+   "texte": "La terre qui bouge emporte les plantes qu'elle porte.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The moved earth carries any plants along with it"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure 2 heures au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 2 hours ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut une lame de fer et un petit sac de terres mêlées, argile, limon et sable ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : An iron blade and a small bag containing a mixture of soils--clay, loam, and sand."
+  },
+  {
+   "n": 19,
+   "texte": "L'ensemble ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

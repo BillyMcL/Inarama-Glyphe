@@ -1,0 +1,487 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Téléportation",
+ "jeu": "5e",
+ "forme": "Lieu familier",
+ "noyau": {
+  "verbe": "déplacer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "voyageurs",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "lieuconnu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5,
+       3
+      ],
+      "operation": "somme"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "blessure-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4
+        ],
+        "operation": "produit"
+       },
+       "mots": [
+        "chance",
+        "fractionné"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "semblable",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "écart",
+      "lieu",
+      "semblable"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "semblable-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4,
+         4
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chance"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "semblable-chance-cent",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           5,
+           4
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "fractionné"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ecart",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "écart"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ecart-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         7,
+         4
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chance"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "ecart-chance-cent",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           5,
+           4
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "fractionné"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "teleportation",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "téléportation"
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "distance",
+      "critere": "ampleur",
+      "valeur": {
+       "sorte": "plein",
+       "nature": "nombre"
+      },
+      "mesure": "distance"
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "blessure",
+   "vers": "teleportation",
+   "mot": "hasard"
+  },
+  {
+   "de": "semblable",
+   "vers": "teleportation",
+   "mot": "hasard"
+  },
+  {
+   "de": "ecart",
+   "vers": "teleportation",
+   "mot": "hasard"
+  }
+ ],
+ "source": "Teleport. Level 7, conjuration. Casting time: 1 action. Range: 10 feet. Components: V. Duration: Instantaneous. Concentration: no. This spell instantly transports you and up to eight willing creatures of your choice that you can see within range, or a single object that you can see within range, to a destination you select. If you target an object, it must be able to fit entirely inside a 10-foot cube, and it can't be held or carried by an unwilling creature. The destination you choose must be known to you, and it must be on the same plane of existence as you. Your familiarity with the destination determines whether you arrive there successfully. The GM rolls d100 and consults the table. | Familiarity | Mishap | Similar Area | Off Target | On Target | |---|---|---|---|---| | Permanent circle | -- | -- | -- | 01-100 | | Associated object | -- | -- | -- | 01-100 | | Very familiar | 01-05 | 06-13 | 14-24 | 25-100 | | Seen casually | 01-33 | 34-43 | 44-53 | 54-100 | | Viewed once | 01-43 | 44-53 | 54-73 | 74-100 | | Description | 01-43 | 44-53 | 54-73 | 74-100 | | False destination | 01-50 | 51-100 | -- | -- | ***Familiarity.*** \"Permanent circle\" means a permanent teleportation circle whose sigil sequence you know. \"Associated object\" means that you possess an object taken from the desired destination within the last six months, such as a book from a wizard's library, bed linen from a royal suite, or a chunk of marble from a lich's secret tomb. \"Very familiar\" is a place you have been very often, a place you have carefully studied, or a place you can see when you cast the spell. \"Seen casually\" is someplace you have seen more than once but with which you aren't very familiar. \"Viewed once\" is a place you have seen once, possibly using magic. \"Description\" is a place whose location and appearance you know through someone else's description, perhaps from a map. \"False destination\" is a place that doesn't exist. Perhaps you tried to scry an enemy's sanctum but instead viewed an illusion, or you are attempting to teleport to a familiar location that no longer exists. ***On Target.*** You and your group (or the target object) appear where you want to. ***Off Target.*** You and your group (or the target object) appear a random distance away from the destination in a random direction. Distance off target is 1d10 x 1d10 percent of the distance that was to be traveled. For example, if you tried to travel 120 miles, landed off target, and rolled a 5 and 3 on the two d10s, then you would be off target by 15 percent, or 18 miles. The GM determines the direction off target randomly by rolling a d8 and designating 1 as north, 2 as northeast, 3 as east, and so on around the points of the compass.  If you were teleporting to a coastal city and wound up 18 miles out at sea, you could be in trouble. ***Similar Area.*** You and your group (or the target object) wind up in a different area that's visually or thematically similar to the target area. If you are heading for your home laboratory, for example, you might wind up in another wizard's laboratory or in an alchemical supply shop that has many of the same tools and implements as your laboratory. Generally, you appear in the closest similar place, but since the spell has no range limit, you could conceivably wind up anywhere on the plane. ***Mishap.*** The spell's unpredictable magic results in a difficult journey. Each teleporting creature (or the target object) takes 3d10 force damage, and the GM rerolls on the table to see where you wind up (multiple mishaps can occur, dealing damage each time).",
+ "ressenti": "Aucune matière à prévoir, et deux secondes te suffisent : tu prononces la formule. Choisis un lieu du même plan que toi que tu connais très bien : tu y es allé très souvent, tu l'as étudié avec soin, ou tu le vois en ce moment même. Tu peux emmener jusqu'à huit êtres avec toi : ils doivent le vouloir, se tenir à trois mètres de toi au plus, et tu dois les voir. Tu peux aussi envoyer à votre place un seul objet que tu vois tout près de toi, s'il tient dans un cube de trois mètres de côté et si personne ne le retient. La formule dite, vous n'êtes plus là, et au même instant vous êtes ailleurs, si loin que ce soit. Songe bien aux risques avant de partir. Cinq fois sur cent, le voyage tourne mal : une force vous blesse tous, puis le hasard décide à nouveau de l'endroit où vous sortez, et cela peut recommencer. Huit fois sur cent, vous arrivez dans un autre lieu qui ressemble au tien, un autre laboratoire au lieu de ton laboratoire, souvent le plus proche, mais parfois n'importe où sur le plan. Onze fois sur cent, vous sortez à côté, d'un côté que personne ne choisit, et d'autant plus loin que le voyage était long : pour une ville de la côte, ce peut être la pleine mer. Les autres fois, soixante-seize sur cent, vous êtes là où tu le voulais. L'objet que tu enverrais à votre place court les mêmes risques. Et si le lieu n'existe pas, ou n'existe plus, le voyage ne peut que vous blesser ou vous mener à un lieu qui lui ressemble. Le sort est fini aussitôt. Les autres formes : vers un cercle permanent ou avec un objet du lieu, sans aucun risque ; vers un lieu peu connu, vers un lieu entrevu ou décrit, avec plus de risques.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort transporte d'un coup le lanceur, et avec lui jusqu'à huit êtres de son choix qui le veulent bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "voyageurs",
+    "teleportation"
+   ],
+   "jeu": "This spell instantly transports you and up to eight willing creatures of your choice (8 + 1 = 9, Q-13 ; « jusqu'à » : RN-12)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur voit ces êtres, et ils se tiennent à trois mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "localisation"
+   ],
+   "jeu": "that you can see within range ; Range: 10 feet"
+  },
+  {
+   "n": 3,
+   "texte": "À leur place, il peut envoyer un seul objet, qu'il voit à trois mètres de lui au plus.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or a single object that you can see within range ; (or the target object) partout dans la suite"
+  },
+  {
+   "n": 4,
+   "texte": "Cet objet tient tout entier dans un cube de trois mètres de côté.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "If you target an object, it must be able to fit entirely inside a 10-foot cube"
+  },
+  {
+   "n": 5,
+   "texte": "Un être qui ne le veut pas ne porte ni ne tient cet objet.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "and it can't be held or carried by an unwilling creature"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur choisit le lieu où il veut aller, et ce lieu lui est connu.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "teleportation"
+   ],
+   "jeu": "to a destination you select ; The destination you choose must be known to you"
+  },
+  {
+   "n": 7,
+   "texte": "Ce lieu est sur le même plan que lui, à n'importe quelle distance.",
+   "devenir": "écrite",
+   "cercles": [
+    "distance"
+   ],
+   "jeu": "it must be on the same plane of existence as you ; the spell has no range limit (A-13 : sans le mot « plan »)"
+  },
+  {
+   "n": 8,
+   "texte": "Ce qu'il sait du lieu décide de ses chances d'y arriver ; chaque cas est une forme du sort.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Your familiarity with the destination determines whether you arrive there successfully. The GM rolls d100 and consults the table"
+  },
+  {
+   "n": 9,
+   "texte": "Un lieu qui n'existe pas, ou qui n'existe plus, ne peut pas être atteint : le voyage blesse, ou mène à un lieu semblable.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "\"False destination\" is a place that doesn't exist. Perhaps you tried to scry an enemy's sanctum but instead viewed an illusion, or you are attempting to teleport to a familiar location that no longer exists ; Mishap 01-50, Similar Area 51-100"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur connaît très bien le lieu : il y est allé très souvent, ou il l'a étudié avec soin.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "\"Very familiar\" is a place you have been very often, a place you have carefully studied (les chances disent combien il le connaît)"
+  },
+  {
+   "n": 11,
+   "texte": "Un lieu qu'il voit au moment de lancer le sort convient aussi bien.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or a place you can see when you cast the spell"
+  },
+  {
+   "n": 12,
+   "texte": "Cinq fois sur cent, le voyage tourne mal, et une force pure blesse chacun des voyageurs.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "blessure-chance"
+   ],
+   "jeu": "Mishap 01-05 ; The spell's unpredictable magic results in a difficult journey. Each teleporting creature takes 3d10 force damage (17 ; force : aucun mot, aucun symbole, RC-37 ; sans angle : elle ne touche que le lanceur et les siens, EV-07) ; 5 sur 100 : une chance sur 20, « chance · fractionné » 20 (RE-10)"
+  },
+  {
+   "n": 13,
+   "texte": "Après une telle blessure, le hasard décide de nouveau de l'arrivée, et le mal peut se répéter.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "and the GM rerolls on the table to see where you wind up (multiple mishaps can occur, dealing damage each time)"
+  },
+  {
+   "n": 14,
+   "texte": "Huit fois sur cent, ils arrivent dans un autre lieu, qui ressemble à celui que le lanceur voulait.",
+   "devenir": "écrite",
+   "cercles": [
+    "semblable",
+    "semblable-chance",
+    "semblable-chance-cent"
+   ],
+   "jeu": "Similar Area 06-13 ; You and your group wind up in a different area that's visually or thematically similar to the target area ; 8 sur 100 : 100 ne se divise pas par 8, donc 8 « chance » et un satellite Quantité 100 « fractionné », sans arrondir (Q-20, RF-05)"
+  },
+  {
+   "n": 15,
+   "texte": "C'est le plus souvent le lieu semblable le plus proche, mais il peut se trouver n'importe où sur le plan.",
+   "devenir": "non écrite",
+   "regle": "RN-13",
+   "jeu": "Generally, you appear in the closest similar place, but since the spell has no range limit, you could conceivably wind up anywhere on the plane ; exemple : another wizard's laboratory, an alchemical supply shop"
+  },
+  {
+   "n": 16,
+   "texte": "Onze fois sur cent, ils arrivent à l'écart du lieu voulu.",
+   "devenir": "écrite",
+   "cercles": [
+    "ecart",
+    "ecart-chance",
+    "ecart-chance-cent"
+   ],
+   "jeu": "Off Target 14-24 ; You and your group appear a random distance away from the destination in a random direction ; 11 sur 100 : 100 ne se divise pas par 11, donc 11 « chance » et un satellite Quantité 100 « fractionné », sans arrondir (Q-20, RF-05)"
+  },
+  {
+   "n": 17,
+   "texte": "Le hasard seul décide de quel côté et de combien, et l'écart grandit avec la longueur du voyage.",
+   "devenir": "non écrite",
+   "regle": "RN-13",
+   "jeu": "Distance off target is 1d10 x 1d10 percent of the distance that was to be traveled … direction : d8 ; exemple : 120 miles, 15 percent, 18 miles, out at sea"
+  },
+  {
+   "n": 18,
+   "texte": "Le reste du temps, soixante-seize fois sur cent, ils arrivent où le lanceur le voulait.",
+   "devenir": "écrite",
+   "cercles": [
+    "teleportation",
+    "blessure-chance",
+    "semblable-chance",
+    "semblable-chance-cent",
+    "ecart-chance",
+    "ecart-chance-cent"
+   ],
+   "jeu": "On Target 25-100 ; les trois chances laissent 76 sur 100 : pas de cercle pour elles (P7)"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

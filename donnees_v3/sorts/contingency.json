@@ -1,0 +1,417 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Contingence",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "stabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "statuette-portee",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "contact",
+        "statuette"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "statuette",
+      "portrait",
+      "ivoire",
+      "gemme"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "sort-garde",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sort",
+      "différé"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "choix"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "usage",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "usage"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "un-seul",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Contingency. Level 6, evocation. Casting time: 10 minutes. Range: Self. Components: V, S, M (A statuette of yourself carved from ivory and decorated with gems worth at least 1,500 gp.). Duration: 10 days. Concentration: no. Choose a spell of 5th level or lower that you can cast, that has a casting time of 1 action, and that can target you. You cast that spell--called the contingent spell--as part of casting contingency, expending spell slots for both, but the contingent spell doesn't come into effect. Instead, it takes effect when a certain circumstance occurs. You describe that circumstance when you cast the two spells. For example, a contingency cast with water breathing might stipulate that water breathing comes into effect when you are engulfed in water or a similar liquid. The contingent spell takes effect immediately after the circumstance is met for the first time, whether or not you want it to. and then contingency ends. The contingent spell takes effect only on you, even if it can normally target others. You can use only one contingency spell at a time. If you cast this spell again, the effect of another contingency spell on you ends. Also, contingency ends on you if its material component is ever not on your person.",
+ "ressenti": "Il te faut une statuette à ton image, taillée dans l'ivoire et ornée de gemmes, qui vaut au moins cent cinquante pièces de platine. Le sort ne la détruit pas. Choisis d'abord un autre de tes sorts : pas l'un des plus puissants, mais un sort qui se lance en deux secondes et qui peut agir sur toi. Pendant dix minutes, tu traces le glyphe, tu prononces la formule, et tu lances ce second sort dans le même temps. Tu y mets la force des deux, pourtant le second n'agit pas encore : il attend. C'est à ce moment que tu fixes la circonstance qui le réveillera. Si tu gardes un sort qui fait respirer sous l'eau, par exemple, tu peux dire qu'il viendra quand l'eau t'engloutira. L'attente peut durer dix jours. La première fois que la circonstance se présente, le sort gardé agit aussitôt, que tu le veuilles ou non, et sur toi seul, même s'il peut d'ordinaire viser d'autres êtres. Il ne sert qu'une fois, et la contingence est finie. Garde bien la statuette sur toi : dès qu'elle n'y est plus, tout s'arrête. Et tu n'as qu'une contingence à la fois : si tu en lances une autre, la première prend fin.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort part du lanceur, et c'est lui qu'il vise.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "cible"
+   ],
+   "jeu": "« Range: Self » (RC-17)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit un autre sort, qu'il sait lancer et qui peut agir sur lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "sort-garde",
+    "cible"
+   ],
+   "jeu": "« Choose a spell … that you can cast … and that can target you. »"
+  },
+  {
+   "n": 3,
+   "texte": "Cet autre sort ne peut pas être des plus puissants.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "« of 5th level or lower » (X113)"
+  },
+  {
+   "n": 4,
+   "texte": "Il doit être de ceux qui se lancent en deux secondes.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« that has a casting time of 1 action »"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur le lance en même temps que la contingence.",
+   "devenir": "écrite",
+   "cercles": [
+    "sort-garde"
+   ],
+   "jeu": "« You cast that spell--called the contingent spell--as part of casting contingency »"
+  },
+  {
+   "n": 6,
+   "texte": "Les deux sorts lui coûtent chacun leur force.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« expending spell slots for both »"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort choisi n'agit pas encore : il attend.",
+   "devenir": "écrite",
+   "cercles": [
+    "sort-garde"
+   ],
+   "jeu": "« but the contingent spell doesn't come into effect » : « différé »."
+  },
+  {
+   "n": 8,
+   "texte": "Il agira quand une certaine circonstance se présentera.",
+   "devenir": "écrite",
+   "cercles": [
+    "sort-garde",
+    "declencheur"
+   ],
+   "jeu": "« Instead, it takes effect when a certain circumstance occurs. »"
+  },
+  {
+   "n": 9,
+   "texte": "C'est le lanceur qui fixe cette circonstance, au moment où il lance les deux sorts.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur"
+   ],
+   "jeu": "« You describe that circumstance when you cast the two spells. » : « déclencheur · choix » (X110)."
+  },
+  {
+   "n": 10,
+   "texte": "Par exemple, un sort qui fait respirer sous l'eau peut attendre que le lanceur soit englouti par l'eau ou par un liquide semblable.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "« For example, a contingency cast with water breathing … »"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort gardé agit aussitôt, la première fois que la circonstance se présente.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur",
+    "usage"
+   ],
+   "jeu": "« takes effect immediately after the circumstance is met for the first time »"
+  },
+  {
+   "n": 12,
+   "texte": "Il agit alors, que le lanceur le veuille ou non.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur"
+   ],
+   "jeu": "« whether or not you want it to » : seule la circonstance décide."
+  },
+  {
+   "n": 13,
+   "texte": "Il ne sert qu'une fois, et la contingence prend fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "usage"
+   ],
+   "jeu": "« and then contingency ends » (X112)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort gardé n'agit que sur le lanceur, même s'il peut d'ordinaire viser d'autres êtres.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "« takes effect only on you, even if it can normally target others »"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur ne peut avoir qu'une contingence à la fois.",
+   "devenir": "écrite",
+   "cercles": [
+    "un-seul"
+   ],
+   "jeu": "« You can use only one contingency spell at a time. » (X120)"
+  },
+  {
+   "n": 16,
+   "texte": "S'il en lance une autre, la première prend fin.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "« If you cast this spell again, the effect of another contingency spell on you ends. » (X120)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort prend fin dès que la statuette n'est plus sur le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "statuette-portee"
+   ],
+   "jeu": "« contingency ends on you if its material component is ever not on your person » (K21)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort dure dix jours.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 10 days"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut une statuette à l'image du lanceur, taillée dans l'ivoire et ornée de gemmes ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "« A statuette of yourself carved from ivory and decorated with gems » ; la source ne dit pas « consumed »."
+  },
+  {
+   "n": 22,
+   "texte": "La statuette vaut au moins 150 pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "« worth at least 1,500 gp » : 1500 po = 150 platine."
+  },
+  {
+   "n": 23,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  }
+ ]
+}

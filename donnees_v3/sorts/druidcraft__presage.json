@@ -1,0 +1,288 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Druidisme",
+ "jeu": "5e",
+ "forme": "Présage du temps",
+ "noyau": {
+  "verbe": "révéler",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "presage",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "savoir",
+      "réponse",
+      "climat"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "presage-jour",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "avenir"
+       ],
+       "unite": "jours"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "signe",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "signe",
+      "climat"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "signe-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "secondes"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Druidcraft. Level 0, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: Instantaneous. Concentration: no. Whispering to the spirits of nature, you create one of the following effects within 'range': - You create a tiny, harmless sensory effect that predicts what the weather will be at your location for the next 24 hours. The effect might manifest as a golden orb for clear skies, a cloud for rain, falling snowflakes for snow, and so on. This effect persists for 1 round. - You instantly make a flower bloom, a seed pod open, or a leaf bud bloom. - You create an instantaneous, harmless sensory effect, such as falling leaves, a puff of wind, the sound of a small animal, or the faint order of skunk. The effect must fit in a 5-foot cube. - You instantly light or snuff out a candle, a torch, or a small campfire.",
+ "ressenti": "Aucune matière à prévoir, et deux secondes te suffisent : tu traces le glyphe et tu prononces la formule tout bas, comme on murmure aux esprits de la nature. Un petit signe paraît, à neuf mètres de toi au plus, et te dit le temps qu'il fera là où tu te trouves, pendant les vingt-quatre heures qui viennent. Ce peut être une boule dorée pour un ciel clair, un nuage pour la pluie, des flocons qui tombent pour la neige. Le signe ne fait de mal à personne. Il reste six secondes, puis il s'efface. D'autres glyphes du même sort ouvrent une fleur, font naître un petit effet pour les sens, allument une flamme ou l'éteignent.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur murmure aux esprits de la nature.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "Whispering to the spirits of nature (un habillage : la parole est déjà dans la Condition)"
+  },
+  {
+   "n": 2,
+   "texte": "Un signe paraît, à 9 m du lanceur au plus, et annonce le temps qu'il va faire.",
+   "devenir": "écrite",
+   "cercles": [
+    "presage",
+    "signe",
+    "localisation"
+   ],
+   "jeu": "within range (30 feet : 9 m) ; You create a ... sensory effect that predicts what the weather will be"
+  },
+  {
+   "n": 3,
+   "texte": "Le temps annoncé est celui de l'endroit où se trouve le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "at your location (Cible 1)"
+  },
+  {
+   "n": 4,
+   "texte": "L'annonce vaut pour les vingt-quatre heures qui viennent.",
+   "devenir": "écrite",
+   "cercles": [
+    "presage-jour"
+   ],
+   "jeu": "for the next 24 hours (« avenir », 1 jour, RE-02)"
+  },
+  {
+   "n": 5,
+   "texte": "Le signe reste six secondes, puis il s'efface.",
+   "devenir": "écrite",
+   "cercles": [
+    "signe-duree"
+   ],
+   "jeu": "This effect persists for 1 round (6 secondes, D-19)"
+  },
+  {
+   "n": 6,
+   "texte": "Le signe est tout petit.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "tiny (sans mesure ; une façon de dire que le signe est modeste, comme « minor »)"
+  },
+  {
+   "n": 7,
+   "texte": "Il ne fait de mal à personne.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "harmless (signe)"
+  },
+  {
+   "n": 8,
+   "texte": "Son allure suit le temps annoncé : par exemple une boule dorée pour un ciel clair, un nuage pour la pluie, des flocons pour la neige.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "The effect might manifest as a golden orb for clear skies, a cloud for rain, falling snowflakes for snow, and so on (des exemples)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur peut vouloir autre chose : ouvrir une fleur, faire naître un petit effet, allumer ou éteindre une flamme. Ce sont les autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "you create one of the following effects"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

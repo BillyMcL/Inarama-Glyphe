@@ -1,0 +1,478 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Barrière de lames",
+ "jeu": "5e",
+ "forme": "Mur en anneau",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 9
+     },
+     "mots": [
+      "anneau"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         7,
+         5
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-epaisseur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4,
+       5
+      ],
+      "operation": "produit",
+      "exception": {
+       "forme": 5,
+       "mot": "ajout"
+      }
+     },
+     "mots": [
+      "tranchant"
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "blessure-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "couvert",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "protection",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "protection"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "couvert-quoi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "garde",
+        "adresse"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "couvert-travers",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "traversée"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lame"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Blade Barrier. Level 6, evocation. Casting time: 1 action. Range: 90 feet. Components: V, S. Duration: Up to 10 minutes. Concentration: yes. You create a vertical wall of whirling, razor-sharp blades made of magical energy. The wall appears within range and lasts for the duration. You can make a straight wall up to 100 feet long, 20 feet high, and 5 feet thick, or a ringed wall up to 60 feet in diameter, 20 feet high, and 5 feet thick. The wall provides three-quarters cover to creatures behind it, and its space is difficult terrain. When a creature enters the wall's area for the first time on a turn or starts its turn there, the creature must make a dexterity saving throw. On a failed save, the creature takes 6d10 slashing damage. On a successful save, the creature takes half as much damage.",
+ "ressenti": "Aucune matière à prévoir. Tu traces le glyphe, tu prononces la formule, et en deux secondes un mur de lames se dresse en rond là où tu l'as voulu, à vingt-sept mètres de toi au plus. L'anneau a dix-huit mètres de diamètre, six mètres de haut et un mètre cinquante d'épaisseur au plus ; au milieu, il n'y a pas de lames. Les lames ne sont pas en métal, elles sont faites d'énergie ; mais elles coupent comme des rasoirs, et tu les vois tournoyer. Elles tailladent quiconque entre dans le mur ou s'y trouve déjà, tes amis comme les autres, et elles recommencent à chaque instant tant qu'il y reste ; celui qui est assez adroit n'est blessé qu'à moitié. Là-dedans, on n'avance qu'à la moitié de son allure. De l'autre côté du mur, on est en bonne partie à l'abri : un coup ou un trait qui doit passer entre les lames porte bien plus mal, et l'on esquive mieux ce qui passe au travers. Le mur tient dix minutes au plus, tant que tu restes concentré. Quand le sort finit, les lames disparaissent, et il ne reste que les blessures. Avec un autre glyphe, tu dresses le même mur tout droit.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un mur de lames paraît.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "You create a … wall of whirling … blades ; The wall appears (la vue seule : la source ne dit aucun bruit, CS-02 ; pas de « création · mur » : ce n'est pas une chose, U8)"
+  },
+  {
+   "n": 2,
+   "texte": "Les lames tournoient.",
+   "devenir": "manque",
+   "absents": [
+    "tournoiement"
+   ],
+   "manque": "mot qui manque : ni « tournoiement » ni « tourbillon » ne sont au lexique ; le jour venu, il ira sur la Cosmétique, à côté de « lame » (comme « bouillonne » dans Tempête vengeresse)",
+   "jeu": "whirling"
+  },
+  {
+   "n": 3,
+   "texte": "Elles coupent comme des rasoirs.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "razor-sharp ; slashing damage (« tranchant », RC-37)"
+  },
+  {
+   "n": 4,
+   "texte": "Elles sont faites d'énergie magique, sans autre nature.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "made of magical energy (aucun symbole : ni métal, ni élément, RC-37)"
+  },
+  {
+   "n": 5,
+   "texte": "Le mur se dresse là où le lanceur le choisit, à 27 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "The wall appears within range ; Range: 90 feet"
+  },
+  {
+   "n": 6,
+   "texte": "Il reste tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "and lasts for the duration"
+  },
+  {
+   "n": 7,
+   "texte": "Il touche tous ceux qui sont dedans, amis comme ennemis.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a creature … the wall's area (Z1)"
+  },
+  {
+   "n": 8,
+   "texte": "Il blesse celui qui y entre ou qui s'y trouve, et recommence à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "blessure-rythme"
+   ],
+   "jeu": "When a creature enters the wall's area for the first time on a turn or starts its turn there ; takes 6d10 slashing damage (moyenne 33 ; Z8, D-28)"
+  },
+  {
+   "n": 9,
+   "texte": "C'est par son adresse que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "the creature must make a dexterity saving throw"
+  },
+  {
+   "n": 10,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "On a successful save, the creature takes half as much damage (assuré, RA-12)"
+  },
+  {
+   "n": 11,
+   "texte": "Dans le mur, on avance deux fois moins vite, et rien ne permet d'y échapper.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur"
+   ],
+   "jeu": "its space is difficult terrain (Z13 ; aucun jet : imparable, EV-07)"
+  },
+  {
+   "n": 12,
+   "texte": "Le mur couvre aux trois quarts ceux qui sont derrière : un coup qui doit le traverser les atteint bien plus mal, et ils esquivent mieux ce qui passe au travers.",
+   "devenir": "écrite",
+   "cercles": [
+    "couvert",
+    "couvert-quoi",
+    "couvert-travers"
+   ],
+   "jeu": "The wall provides three-quarters cover to creatures behind it (+5 à la garde et aux sauvegardes d'adresse : 3, U16 ; le couvert vient du sort, il s'écrit)"
+  },
+  {
+   "n": 13,
+   "texte": "Le mur est vertical et forme un anneau, vide au milieu : 18 m de diamètre, 6 m de haut et 1,5 m d'épaisseur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-hauteur",
+    "forme-largeur",
+    "forme-epaisseur",
+    "ampleur"
+   ],
+   "jeu": "a vertical wall ; a ringed wall up to 60 feet in diameter, 20 feet high, and 5 feet thick (rapports 4, 12, 1 : U2, RC-12 ; « up to » : RN-12)"
+  },
+  {
+   "n": 14,
+   "texte": "Un mur droit, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You can make a straight wall … or a ringed wall"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

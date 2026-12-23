@@ -1,0 +1,366 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Création de nourriture et d'eau",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vivres",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "nourriture"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vivres-poids",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4
+        ],
+        "operation": "produit"
+       },
+       "unite": "kilo"
+      },
+      {
+       "type": "simple",
+       "id": "vivres-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "jours"
+      },
+      {
+       "type": "simple",
+       "id": "nourris",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         3
+        ],
+        "operation": "produit"
+       },
+       "mots": [
+        "nourriture"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "eau",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création"
+     ],
+     "symboles": [
+      {
+       "element": "eau",
+       "maniere": "pureté"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "eau-volume",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         7,
+         5,
+         3,
+         9
+        ],
+        "operation": "produit",
+        "exception": {
+         "forme": 9,
+         "mot": "ajout"
+        }
+       },
+       "unite": "litres"
+      },
+      {
+       "type": "simple",
+       "id": "eau-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "sans",
+      "goût"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "sans",
+        "goût"
+       ],
+       "exact": "fade"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Create Food and Water. Level 3, conjuration. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: Instantaneous. Concentration: no. You create 45 pounds of food and 30 gallons of water on the ground or in containers within range, enough to sustain up to fifteen humanoids or five steeds for 24 hours. The food is bland but nourishing, and spoils if uneaten after 24 hours. The water is clean and doesn't go bad.",
+ "ressenti": "Aucune matière à prévoir. Tu traces le glyphe et tu prononces la formule ; en deux secondes, des vivres et de l'eau paraissent à l'endroit que tu veux, à neuf mètres de toi au plus : vingt kilos de vivres, cent quatorze litres d'eau. Tu les fais paraître par terre ou dans des récipients, comme tu veux. Le sort est aussitôt fini, tu n'as rien à tenir, et tout ce qui a paru reste là. Il y a de quoi nourrir et faire boire quinze personnes pendant un jour, ou cinq montures. Les vivres sont fades, mais ils nourrissent bien. Tu as un jour entier pour les manger ; après, ce qui en reste est gâté. L'eau, elle, est pure et ne se gâte pas : tu peux la garder.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître vingt kilos de vivres.",
+   "devenir": "écrite",
+   "cercles": [
+    "vivres",
+    "vivres-poids"
+   ],
+   "jeu": "You create 45 pounds of food (45 livres = 20 kilos ; création au plein, RC-36 ; pas de Cible sous Créer, RC-07)"
+  },
+  {
+   "n": 2,
+   "texte": "Il fait paraître en même temps cent quatorze litres d'eau.",
+   "devenir": "écrite",
+   "cercles": [
+    "eau",
+    "eau-volume"
+   ],
+   "jeu": "and 30 gallons of water (30 gallons = 114 litres ; en même temps : en orbite, RS-03)"
+  },
+  {
+   "n": 3,
+   "texte": "Les vivres et l'eau paraissent à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Ils paraissent par terre ou dans des récipients, comme il le veut.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "on the ground or in containers (fixé au moment de lancer)"
+  },
+  {
+   "n": 5,
+   "texte": "Il y a là de quoi nourrir et faire boire quinze personnes pendant un jour.",
+   "devenir": "écrite",
+   "cercles": [
+    "vivres",
+    "nourris",
+    "eau"
+   ],
+   "jeu": "enough to sustain up to fifteen humanoids for 24 hours (le nombre d'êtres nourris pour un jour, DG-66 ; « jusqu'à N » : N s'écrit, RN-12)"
+  },
+  {
+   "n": 6,
+   "texte": "Ou bien, à la place, cela suffit à cinq montures pendant un jour.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or five steeds for 24 hours (l'usage courant seul s'écrit)"
+  },
+  {
+   "n": 7,
+   "texte": "Les vivres sont fades.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "The food is bland (un sens touché, le goût : 1, CS-02 ; « fade » manque au lexique : « sans · goût », LX-08)"
+  },
+  {
+   "n": 8,
+   "texte": "Ils nourrissent quand même.",
+   "devenir": "écrite",
+   "cercles": [
+    "vivres",
+    "nourris"
+   ],
+   "jeu": "but nourishing"
+  },
+  {
+   "n": 9,
+   "texte": "Ceux qu'on n'a pas mangés se gâtent au bout d'un jour.",
+   "devenir": "écrite",
+   "cercles": [
+    "vivres-duree"
+   ],
+   "jeu": "and spoils if uneaten after 24 hours (24 heures = 1 jour ; ce que le sort crée porte sa propre durée, RC-19)"
+  },
+  {
+   "n": 10,
+   "texte": "L'eau est pure.",
+   "devenir": "écrite",
+   "cercles": [
+    "eau"
+   ],
+   "jeu": "The water is clean (la manière « pureté » du symbole, RX-02)"
+  },
+  {
+   "n": 11,
+   "texte": "Elle ne se gâte jamais.",
+   "devenir": "écrite",
+   "cercles": [
+    "eau-duree"
+   ],
+   "jeu": "and doesn't go bad (Durée plein sur la création : l'anneau reste vide, RC-19)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

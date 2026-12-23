@@ -1,0 +1,518 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Cage de force",
+ "jeu": "5e",
+ "forme": "Boîte",
+ "noyau": {
+  "verbe": "ancrer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "poussière",
+      "rubis"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "prison",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "prison"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "evasion",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "degre",
+        "forme": 9
+       },
+       "mots": [
+        "téléportation",
+        "passage",
+        "plan"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "ether",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "passage",
+        "plan",
+        "immatériel"
+       ],
+       "approches": [
+        {
+         "mots": [
+          "immatériel"
+         ],
+         "exact": "éthéré"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "barriere",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "sort"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "barriere-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "contre",
+        "matière"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ecart",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "recul"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ecart-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "ecart-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Forcecage. Level 7, evocation. Casting time: 1 action. Range: 100 feet. Components: V, S, M (Ruby dust worth 1,500 gp.). Duration: 1 hour. Concentration: no. An immobile, invisible, cube-shaped prison composed of magical force springs into existence around an area you choose within range. The prison can be a cage or a solid box, as you choose. A prison in the shape of a cage can be up to 20 feet on a side and is made from 1/2-inch diameter bars spaced 1/2 inch apart. A prison in the shape of a box can be up to 10 feet on a side, creating a solid barrier that prevents any matter from passing through it and blocking any spells cast into or out from the area. When you cast the spell, any creature that is completely inside the cage's area is trapped. Creatures only partially within the area, or those too large to fit inside the area, are pushed away from the center of the area until they are completely outside the area. A creature inside the cage can't leave it by nonmagical means. If the creature tries to use teleportation or interplanar travel to leave the cage, it must first make a charisma saving throw. On a success, the creature can use that magic to exit the cage. On a failure, the creature can't exit the cage and wastes the use of the spell or effect. The cage also extends into the Ethereal Plane, blocking ethereal travel. This spell can't be dispelled by dispel magic.",
+ "ressenti": "Il te faut de la poussière de rubis, pour 150 pièces de platine ; le sort ne la détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu choisis un endroit, à trente mètres de toi au plus. Une boîte de force y surgit d'un coup : un cube fermé de tous côtés, qui peut avoir jusqu'à trois mètres de côté. Elle est invisible, et elle ne bouge plus de là. Ceux qui se trouvaient tout entiers à l'intérieur sont pris, sans rien pouvoir y faire. Ceux qui n'étaient qu'en partie dedans, ou trop grands pour y tenir, sont repoussés du milieu vers l'extérieur jusqu'à être tout à fait dehors. Les parois sont pleines : aucune matière ne les traverse, et aucun sort non plus, ni du dehors vers le dedans, ni du dedans vers le dehors. Sans magie, on n'en sort pas. Celui qui veut se téléporter ou passer sur un autre plan doit d'abord forcer la boîte, par la force de son caractère, et c'est très difficile ; s'il y arrive, sa magie l'emmène dehors ; sinon, il reste là et cette magie est perdue. Le plan éthéré n'aide pas davantage, car la boîte y existe aussi. Le sort qui dissipe la magie ne la défait pas non plus. Elle tient une heure sans que tu aies à te concentrer ; quand le sort finit, les parois ne sont plus là et chacun est libre. L'autre forme, la Cage, est plus grande et faite de barreaux.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une prison de force magique surgit d'un coup autour d'un endroit que le lanceur choisit, à trente mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "prison",
+    "localisation"
+   ],
+   "jeu": "prison composed of magical force springs into existence around an area you choose within range ; la force n'est pas une matière : ni mot ni symbole (U8)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle ne bouge plus de là.",
+   "devenir": "écrite",
+   "cercles": [
+    "prison"
+   ],
+   "jeu": "immobile : le verbe ancrer et « prison » le disent (RE-20)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle est invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "invisible ; RC-39"
+  },
+  {
+   "n": 4,
+   "texte": "Tous les êtres qui s'y trouvent tout entiers quand elle paraît y sont pris ; rien ne leur permet de l'éviter.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "prison"
+   ],
+   "jeu": "any creature that is completely inside the cage's area is trapped ; aucun jet : imparable"
+  },
+  {
+   "n": 5,
+   "texte": "Ceux qui ne sont qu'en partie dedans sont poussés du milieu vers l'extérieur, une seule fois, jusqu'à être tout à fait dehors.",
+   "devenir": "écrite",
+   "cercles": [
+    "ecart",
+    "ecart-cible",
+    "ecart-duree"
+   ],
+   "jeu": "Creatures only partially within the area are pushed away from the center until they are completely outside ; U11"
+  },
+  {
+   "n": 6,
+   "texte": "Ceux qui sont trop grands pour y tenir sont poussés dehors de la même façon.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "or those too large to fit inside the area ; M43"
+  },
+  {
+   "n": 7,
+   "texte": "Sans magie, un être pris dedans ne peut pas en sortir.",
+   "devenir": "écrite",
+   "cercles": [
+    "prison"
+   ],
+   "jeu": "can't leave it by nonmagical means ; plein (RD-04)"
+  },
+  {
+   "n": 8,
+   "texte": "S'il cherche à en sortir en se téléportant ou en passant sur un autre plan, il doit d'abord forcer la prison ; c'est très difficile, mais alors sa magie l'emmène dehors.",
+   "devenir": "écrite",
+   "cercles": [
+    "evasion"
+   ],
+   "jeu": "teleportation or interplanar travel … On a success, the creature can use that magic to exit ; 9 : il reste une échappatoire (RD-04)"
+  },
+  {
+   "n": 9,
+   "texte": "C'est par la force de son caractère que l'être y parvient.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "charisma saving throw"
+  },
+  {
+   "n": 10,
+   "texte": "S'il n'y parvient pas, il reste dedans, et la magie qu'il a employée est perdue.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "On a failure, the creature can't exit the cage and wastes the use of the spell or effect"
+  },
+  {
+   "n": 11,
+   "texte": "La prison existe aussi dans le plan éthéré : on ne s'en échappe pas non plus par là.",
+   "devenir": "écrite",
+   "cercles": [
+    "ether"
+   ],
+   "jeu": "also extends into the Ethereal Plane, blocking ethereal travel"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort qui dissipe la magie ne la défait pas.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "can't be dispelled by dispel magic"
+  },
+  {
+   "n": 13,
+   "texte": "La boîte est un cube de trois mètres de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "cube-shaped ; up to 10 feet on a side"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur peut la faire plus petite.",
+   "devenir": "non écrite",
+   "regle": "RN-12",
+   "jeu": "up to 10 feet"
+  },
+  {
+   "n": 15,
+   "texte": "Ses parois sont pleines : aucune matière ne les traverse.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "barriere-cible"
+   ],
+   "jeu": "a solid barrier that prevents any matter from passing through it"
+  },
+  {
+   "n": 16,
+   "texte": "Aucun sort lancé du dehors n'y entre, aucun sort lancé du dedans n'en sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere"
+   ],
+   "jeu": "blocking any spells cast into or out from the area"
+  },
+  {
+   "n": 17,
+   "texte": "Une cage à barreaux, plus grande, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "a cage or a solid box, as you choose"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut de la poussière de rubis ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M (Ruby dust worth 1,500 gp)"
+  },
+  {
+   "n": 22,
+   "texte": "Cette poussière vaut 150 pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "1,500 gp = 150 platine"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

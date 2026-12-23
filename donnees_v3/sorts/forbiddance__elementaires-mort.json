@@ -1,0 +1,540 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Interdiction",
+ "jeu": "5e",
+ "forme": "Élémentaires, force de mort",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-longueur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4
+        ],
+        "operation": "produit"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4
+        ],
+        "operation": "produit"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       4,
+       3
+      ],
+      "operation": "produit"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "sol"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "eau",
+      "bénite",
+      "encens",
+      "poudre",
+      "rubis"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "barriere",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "téléportation",
+      "portail",
+      "passage",
+      "plan"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "barriere-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "contre"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4
+      ],
+      "operation": "produit"
+     },
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sorte",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         9
+        ]
+       },
+       "mots": [
+        "élémentaire"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "mot-de-passe",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sauf",
+        "secret"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "rythme-blessure",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Forbiddance. Level 6, abjuration. Casting time: 10 minutes. Range: Touch. Components: V, S, M (A sprinkling of holy water, rare incense, and powdered ruby worth at least 1,000 gp.). Duration: 24 hours. Concentration: no. You create a ward against magical travel that protects up to 40,000 square feet of floor space to a height of 30 feet above the floor. For the duration, creatures can't teleport into the area or use portals, such as those created by the gate spell, to enter the area. The spell proofs the area against planar travel, and therefore prevents creatures from accessing the area by way of the Astral Plane, Ethereal Plane, Feywild, Shadowfell, or the plane shift spell. In addition, the spell damages types of creatures that you choose when you cast it. Choose one or more of the following: celestials, elementals, fey, fiends, and undead. When a chosen creature enters the spell's area for the first time on a turn or starts its turn there, the creature takes 5d10 radiant or necrotic damage (your choice when you cast this spell). When you cast this spell, you can designate a password. A creature that speaks the password as it enters the area takes no damage from the spell. The spell's area can't overlap with the area of another forbiddance spell. If you cast forbiddance every day for 30 days in the same location, the spell lasts until it is dispelled, and the material components are consumed on the last casting.",
+ "ressenti": "Prépare de l'eau bénite, de l'encens rare et du rubis en poudre ; la poudre à elle seule vaut au moins cent pièces de platine, mais le sort ne détruit rien. Il te faut dix minutes : tu touches le lieu que tu veux garder, tu traces le glyphe et tu prononces la formule. Le sort garde alors un carré de soixante mètres de côté, ou moins si tu préfères, jusqu'à neuf mètres au-dessus du sol. Personne ne peut plus s'y téléporter, ni y entrer par un portail, ni y arriver d'un autre plan. Le plan astral, le plan éthéré, le monde des fées et celui des ombres n'y mènent plus, pas plus que le sort qui fait passer d'un plan à l'autre. Aucun être ne peut forcer cette garde. De plus, le lieu fait du mal aux élémentaires. Dès que l'un d'eux y entre, une force de mort le blesse, et cela recommence toutes les six secondes tant qu'il y reste, sans qu'il puisse s'en garder. En lançant le sort, tu peux fixer un mot de passe : celui qui le dit en entrant n'est pas blessé, mais ce mot n'ouvre pas la garde aux portails ni à la téléportation. Ne cherche pas à poser deux Interdictions l'une sur l'autre : leurs lieux ne peuvent pas se recouvrir. Le sort tient vingt-quatre heures, sans que tu aies à rester concentré. Quand il finit, le lieu redevient un lieu comme les autres. Tu as choisi avant de lancer, car le glyphe a dix autres formes. La même garde peut blesser les élémentaires par une force de lumière, ou, par l'une ou l'autre de ces forces, les êtres de plan de la lumière, les êtres de plan des ténèbres, les fées et les morts-vivants ; tu peux aussi viser plusieurs sortes d'êtres à la fois. Et si tu relances le sort au même endroit, chaque jour pendant trente jours, la garde ne finit plus, mais le dernier lancer détruit ta matière : c'est la forme « Pour toujours ».",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort garde tout un lieu contre les voyages par magie.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "barriere"
+   ],
+   "jeu": "You create a ward against magical travel that protects … ; la Cible est ce qui est dans l'enceinte (U7, RC-08)"
+  },
+  {
+   "n": 2,
+   "texte": "Ce lieu est un carré de 60 m de côté, sur 9 m de haut à partir du sol.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-longueur",
+    "forme-largeur",
+    "forme-hauteur",
+    "ampleur",
+    "localisation"
+   ],
+   "jeu": "40,000 square feet of floor space to a height of 30 feet above the floor : 200 pieds de côté, 60 m ; 9 m de haut ; rapports 20, 20 et 3 (U20) ; « sol » (U6)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur peut garder un lieu plus petit.",
+   "devenir": "non écrite",
+   "regle": "RN-12",
+   "jeu": "up to 40,000 square feet : le plus grand s'écrit, sans « plafond »"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur touche le lieu qu'il veut garder.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Touch : 2 m (charte L-02)"
+  },
+  {
+   "n": 5,
+   "texte": "Personne ne peut se téléporter dans ce lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "barriere-contre"
+   ],
+   "jeu": "creatures can't teleport into the area : tous les êtres, pas seulement la sorte choisie ; du dehors seulement : « contre » plein (RE-20, RL-14)"
+  },
+  {
+   "n": 6,
+   "texte": "Personne ne peut y entrer par un portail, même ouvert par un autre sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "barriere-contre"
+   ],
+   "jeu": "or use portals, such as those created by the gate spell, to enter the area"
+  },
+  {
+   "n": 7,
+   "texte": "Personne ne peut y arriver d'un autre plan.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "barriere-contre"
+   ],
+   "jeu": "The spell proofs the area against planar travel, and therefore prevents creatures from accessing the area (« passage · plan », M67)"
+  },
+  {
+   "n": 8,
+   "texte": "Ni le plan astral, ni le plan éthéré, ni le monde des fées, ni celui des ombres n'y mènent, pas plus que le sort qui fait passer d'un plan à l'autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere"
+   ],
+   "jeu": "by way of the Astral Plane, Ethereal Plane, Feywild, Shadowfell, or the plane shift spell : « passage · plan » les dit tous"
+  },
+  {
+   "n": 9,
+   "texte": "Aucun être ne peut forcer cette garde.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere"
+   ],
+   "jeu": "aucun jet dans la source : plein et imparable (EV-07, I-36)"
+  },
+  {
+   "n": 10,
+   "texte": "En lançant le sort, le lanceur peut fixer un mot de passe : celui qui le dit en entrant n'est pas blessé.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "mot-de-passe"
+   ],
+   "jeu": "When you cast this spell, you can designate a password. A creature that speaks the password as it enters the area takes no damage from the spell (M35, S-52) ; sur la blessure seule : le mot n'ouvre pas la barrière"
+  },
+  {
+   "n": 11,
+   "texte": "Le lieu ne peut pas en recouvrir un autre que le même sort garde déjà.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The spell's area can't overlap with the area of another forbiddance spell"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort blesse une sorte d'êtres, que le lanceur choisit avant de lancer : ici, les élémentaires.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "sorte"
+   ],
+   "jeu": "the spell damages types of creatures that you choose when you cast it. Choose one or more of the following : ici elementals (M6)"
+  },
+  {
+   "n": 13,
+   "texte": "Une autre sorte d'êtres, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "celestials, elementals, fey, fiends, and undead : cinq sortes (M9)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur peut aussi en choisir plusieurs sortes à la fois.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "one or more : chaque forme dit une seule sorte, l'usage courant, comme Cercle magique"
+  },
+  {
+   "n": 15,
+   "texte": "Un élémentaire est blessé dès qu'il entre dans le lieu, puis toutes les six secondes tant qu'il y reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "sorte",
+    "rythme-blessure"
+   ],
+   "jeu": "When a chosen creature enters the spell's area for the first time on a turn or starts its turn there ; 5d10 : moyenne 27,5, soit 28 (RF-05) ; « chaque · instants » dit les deux (X117, D-28)"
+  },
+  {
+   "n": 16,
+   "texte": "C'est une force de mort qui le blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "necrotic damage (your choice when you cast this spell) : symbole ténébreux (RX-02, RX-05)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur peut choisir une force de lumière à la place : c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "radiant or necrotic damage (your choice when you cast this spell) : l'autre forme, radiant"
+  },
+  {
+   "n": 18,
+   "texte": "Il ne peut rien faire pour s'en garder.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "aucun jet dans la source : imparable (RA-13, EV-07)"
+  },
+  {
+   "n": 19,
+   "texte": "Lancé chaque jour au même endroit pendant trente jours, le sort ne finit plus, et le dernier lancer détruit la matière : c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "If you cast forbiddance every day for 30 days in the same location, the spell lasts until it is dispelled, and the material components are consumed on the last casting (l'autre forme, « Pour toujours »)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort dure vingt-quatre heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 24 hours"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 23,
+   "texte": "Il faut un peu d'eau bénite, de l'encens rare et du rubis en poudre ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A sprinkling of holy water, rare incense, and powdered ruby (« rare » n'a pas de mot au lexique)"
+  },
+  {
+   "n": 24,
+   "texte": "La poudre de rubis vaut au moins 100 pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 1,000 gp : 1 000 po = 100 platine = 5 × 5 × 4 (charte NB-61)"
+  },
+  {
+   "n": 25,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Passe-muraille",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "paroi",
+      "bois",
+      "pierre",
+      "minéral"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "minéral"
+       ],
+       "exact": "plâtre"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-profondeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4
+        ],
+        "operation": "produit"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4,
+         4
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "longueur",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "graine"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "graine"
+       ],
+       "exact": "sésame",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "passage",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "passage"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Passwall. Level 5, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A pinch of sesame seeds.). Duration: 1 hour. Concentration: no. A passage appears at a point of your choice that you can see on a wooden, plaster, or stone surface (such as a wall, a ceiling, or a floor) within range, and lasts for the duration. You choose the opening's dimensions: up to 5 feet wide, 8 feet tall, and 20 feet deep. The passage creates no instability in a structure surrounding it. When the opening disappears, any creatures or objects still in the passage created by the spell are safely ejected to an unoccupied space nearest to the surface on which you cast the spell.",
+ "ressenti": "Prends une pincée de graines de sésame ; le sort ne les détruit pas. Choisis un endroit que tu vois, à neuf mètres au plus, sur un mur, un plafond ou un sol de bois, de plâtre ou de pierre. En deux secondes, tu traces le glyphe et tu prononces la formule : un passage s'ouvre là, aux mesures que tu veux, jusqu'à un mètre et demi de large, deux mètres quarante de haut et six mètres de profondeur. Ce qui l'entoure n'en est pas affaibli. Le passage reste ouvert une heure. Quand le sort finit, il se referme, et les êtres comme les choses qui s'y trouvent encore sont rejetés sans mal, à l'endroit libre le plus proche de la surface où tu l'as lancé.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un passage s'ouvre à l'endroit que le lanceur choisit, à 9 mètres au plus de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "passage",
+    "localisation"
+   ],
+   "jeu": "A passage appears at a point of your choice… within range (30 feet)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur voit cet endroit quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see : au lancement seulement (RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Le passage perce une paroi de bois, de plâtre ou de pierre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "on a wooden, plaster, or stone surface"
+  },
+  {
+   "n": 4,
+   "texte": "Ce peut être un mur, un plafond ou un sol.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "such as a wall, a ceiling, or a floor : des exemples"
+  },
+  {
+   "n": 5,
+   "texte": "L'ouverture a 1,5 mètre de large, 2,4 mètres de haut et 6 mètres de profondeur.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-profondeur",
+    "forme-hauteur",
+    "forme-largeur",
+    "ampleur"
+   ],
+   "jeu": "5 feet wide, 8 feet tall, and 20 feet deep : les rapports de la source, 20, 8 et 5 (F-02, comme les murs, U1) ; 6 mètres de profondeur"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur peut la vouloir plus petite.",
+   "devenir": "non écrite",
+   "regle": "RN-12",
+   "jeu": "You choose the opening's dimensions: up to…"
+  },
+  {
+   "n": 7,
+   "texte": "Le passage ne fragilise pas ce qui l'entoure.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "The passage creates no instability in a structure surrounding it"
+  },
+  {
+   "n": 8,
+   "texte": "Quand le sort finit, la paroi se referme.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "When the opening disappears"
+  },
+  {
+   "n": 9,
+   "texte": "Les êtres et les choses encore dans le passage sont alors rejetés sans mal, à l'endroit libre le plus proche de la surface où le sort a été lancé.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "any creatures or objects still in the passage… are safely ejected to an unoccupied space nearest to the surface on which you cast the spell"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut une pincée de graines de sésame ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A pinch of sesame seeds (pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 14,
+   "texte": "Ces graines ne valent presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

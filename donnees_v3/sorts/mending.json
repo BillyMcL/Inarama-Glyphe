@@ -1,0 +1,344 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Réparation",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "stabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet",
+      "golem"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "golem"
+       ],
+       "exact": "créature artificielle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "aimant"
+     ],
+     "unite": "cuivre",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "paire",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "reparation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "réparation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reste",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "une-cassure",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "cassure-longueur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "fractionné"
+       ],
+       "mesure": "longueur",
+       "unite": "mètres",
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "forme"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Mending. Level 0, transmutation. Casting time: 1 minute. Range: Touch. Components: V, S, M (Two lodestones.). Duration: Instantaneous. Concentration: no. This spell repairs a single break or tear in an object you touch, such as a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no longer than 1 foot in any dimension, you mend it, leaving no trace of the former damage. This spell can physically repair a magic item or construct, but the spell can't restore magic to such an object.",
+ "ressenti": "Tu prends deux pierres d'aimant, qui valent ensemble une pièce de cuivre et que le sort ne détruit pas. Pendant une minute, tu traces le glyphe et tu prononces la formule, la main sur la chose abîmée : une clé cassée, un manteau déchiré, une outre percée. La cassure ou la déchirure se referme, et rien ne montre plus qu'il y en a eu une. Tu n'en répares qu'une seule à la fois, et elle ne doit pas dépasser un tiers de mètre. Cela marche aussi sur un objet enchanté ou sur un être fabriqué, mais seulement pour ce qui est brisé en eux : si l'objet a perdu sa magie, tu ne la lui rends pas. Le sort s'achève aussitôt, et la chose reste réparée.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche une chose abîmée.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "« an object you touch », Range: Touch (M40, L-02)."
+  },
+  {
+   "n": 2,
+   "texte": "Le sort répare cette chose.",
+   "devenir": "écrite",
+   "cercles": [
+    "reparation"
+   ],
+   "jeu": "« This spell repairs », « you mend it » ; plein (X102, RC-36)."
+  },
+  {
+   "n": 3,
+   "texte": "Il ne répare qu'une seule cassure ou une seule déchirure.",
+   "devenir": "écrite",
+   "cercles": [
+    "une-cassure"
+   ],
+   "jeu": "« a single break or tear » ; satellite Quantité 1 (T16)."
+  },
+  {
+   "n": 4,
+   "texte": "Ce peut être une clé cassée, un manteau déchiré, une outre percée.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "« such as a broken key, a torn cloak, or a leaking wineskin » : des exemples."
+  },
+  {
+   "n": 5,
+   "texte": "La cassure ou la déchirure ne doit dépasser un tiers de mètre dans aucun sens.",
+   "devenir": "écrite",
+   "cercles": [
+    "cassure-longueur"
+   ],
+   "jeu": "« no longer than 1 foot in any dimension » ; 30 cm, écrits 3 « fractionné » en mètres, plafond (T16, RF-11, RE-14)."
+  },
+  {
+   "n": 6,
+   "texte": "Il ne reste aucune trace du dommage.",
+   "devenir": "écrite",
+   "cercles": [
+    "reparation"
+   ],
+   "jeu": "« leaving no trace of the former damage » ; le plein le dit (T16)."
+  },
+  {
+   "n": 7,
+   "texte": "La chose reste réparée une fois le sort fini.",
+   "devenir": "écrite",
+   "cercles": [
+    "reste"
+   ],
+   "jeu": "Duration: Instantaneous ; satellite Durée plein sur la réparation (RC-19, X102)."
+  },
+  {
+   "n": 8,
+   "texte": "Le sort répare aussi le corps d'un objet enchanté ou d'un être fabriqué.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "reparation"
+   ],
+   "jeu": "« can physically repair a magic item or construct » ; « golem » est approché (M13) ; « objet » sans « ordinaire » couvre l'objet enchanté."
+  },
+  {
+   "n": 9,
+   "texte": "Il ne rend pas sa magie à une chose qui l'a perdue.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« the spell can't restore magic to such an object »."
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut deux pierres d'aimant ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "paire"
+   ],
+   "jeu": "« Two lodestones. » Satellite Quantité 2 ; rien ne dit qu'elles sont consommées."
+  },
+  {
+   "n": 14,
+   "texte": "Les deux pierres valent ensemble une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "paire"
+   ],
+   "jeu": "Aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)."
+  },
+  {
+   "n": 15,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

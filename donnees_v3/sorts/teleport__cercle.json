@@ -1,0 +1,281 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Téléportation",
+ "jeu": "5e",
+ "forme": "Cercle permanent",
+ "noyau": {
+  "verbe": "déplacer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "voyageurs",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "rune",
+      "connu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "teleportation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "téléportation",
+      "cercle"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "distance",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mesure": "distance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Teleport. Level 7, conjuration. Casting time: 1 action. Range: 10 feet. Components: V. Duration: Instantaneous. Concentration: no. This spell instantly transports you and up to eight willing creatures of your choice that you can see within range, or a single object that you can see within range, to a destination you select. If you target an object, it must be able to fit entirely inside a 10-foot cube, and it can't be held or carried by an unwilling creature. The destination you choose must be known to you, and it must be on the same plane of existence as you. Your familiarity with the destination determines whether you arrive there successfully. The GM rolls d100 and consults the table. | Familiarity | Mishap | Similar Area | Off Target | On Target | |---|---|---|---|---| | Permanent circle | -- | -- | -- | 01-100 | | Associated object | -- | -- | -- | 01-100 | | Very familiar | 01-05 | 06-13 | 14-24 | 25-100 | | Seen casually | 01-33 | 34-43 | 44-53 | 54-100 | | Viewed once | 01-43 | 44-53 | 54-73 | 74-100 | | Description | 01-43 | 44-53 | 54-73 | 74-100 | | False destination | 01-50 | 51-100 | -- | -- | ***Familiarity.*** \"Permanent circle\" means a permanent teleportation circle whose sigil sequence you know. \"Associated object\" means that you possess an object taken from the desired destination within the last six months, such as a book from a wizard's library, bed linen from a royal suite, or a chunk of marble from a lich's secret tomb. \"Very familiar\" is a place you have been very often, a place you have carefully studied, or a place you can see when you cast the spell. \"Seen casually\" is someplace you have seen more than once but with which you aren't very familiar. \"Viewed once\" is a place you have seen once, possibly using magic. \"Description\" is a place whose location and appearance you know through someone else's description, perhaps from a map. \"False destination\" is a place that doesn't exist. Perhaps you tried to scry an enemy's sanctum but instead viewed an illusion, or you are attempting to teleport to a familiar location that no longer exists. ***On Target.*** You and your group (or the target object) appear where you want to. ***Off Target.*** You and your group (or the target object) appear a random distance away from the destination in a random direction. Distance off target is 1d10 x 1d10 percent of the distance that was to be traveled. For example, if you tried to travel 120 miles, landed off target, and rolled a 5 and 3 on the two d10s, then you would be off target by 15 percent, or 18 miles. The GM determines the direction off target randomly by rolling a d8 and designating 1 as north, 2 as northeast, 3 as east, and so on around the points of the compass.  If you were teleporting to a coastal city and wound up 18 miles out at sea, you could be in trouble. ***Similar Area.*** You and your group (or the target object) wind up in a different area that's visually or thematically similar to the target area. If you are heading for your home laboratory, for example, you might wind up in another wizard's laboratory or in an alchemical supply shop that has many of the same tools and implements as your laboratory. Generally, you appear in the closest similar place, but since the spell has no range limit, you could conceivably wind up anywhere on the plane. ***Mishap.*** The spell's unpredictable magic results in a difficult journey. Each teleporting creature (or the target object) takes 3d10 force damage, and the GM rerolls on the table to see where you wind up (multiple mishaps can occur, dealing damage each time).",
+ "ressenti": "Aucune matière à prévoir, et deux secondes te suffisent : tu prononces la formule. Il te faut seulement connaître les signes d'un cercle de téléportation permanent, quelque part sur le même plan que toi. Tu peux emmener jusqu'à huit êtres avec toi : ils doivent le vouloir, se tenir à trois mètres de toi au plus, et tu dois les voir. Tu peux aussi envoyer à votre place un seul objet que tu vois tout près de toi, s'il tient dans un cube de trois mètres de côté et si personne ne le retient. La formule dite, vous n'êtes plus là : au même instant, vous êtes dans le cercle, si loin qu'il soit. Vers un tel cercle, le voyage ne manque jamais. Le sort est fini aussitôt. Les autres formes servent quand tu n'as pas de cercle où aller : avec un objet pris au lieu, vers un lieu familier, vers un lieu peu connu, vers un lieu entrevu ou décrit.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort transporte d'un coup le lanceur, et avec lui jusqu'à huit êtres de son choix qui le veulent bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "voyageurs",
+    "teleportation"
+   ],
+   "jeu": "This spell instantly transports you and up to eight willing creatures of your choice (8 + 1 = 9, Q-13 ; « jusqu'à » : RN-12)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur voit ces êtres, et ils se tiennent à trois mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "localisation"
+   ],
+   "jeu": "that you can see within range ; Range: 10 feet"
+  },
+  {
+   "n": 3,
+   "texte": "À leur place, il peut envoyer un seul objet, qu'il voit à trois mètres de lui au plus.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "or a single object that you can see within range ; (or the target object) partout dans la suite"
+  },
+  {
+   "n": 4,
+   "texte": "Cet objet tient tout entier dans un cube de trois mètres de côté.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "If you target an object, it must be able to fit entirely inside a 10-foot cube"
+  },
+  {
+   "n": 5,
+   "texte": "Un être qui ne le veut pas ne porte ni ne tient cet objet.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "and it can't be held or carried by an unwilling creature"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur choisit le lieu où il veut aller, et ce lieu lui est connu.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "teleportation"
+   ],
+   "jeu": "to a destination you select ; The destination you choose must be known to you"
+  },
+  {
+   "n": 7,
+   "texte": "Ce lieu est sur le même plan que lui, à n'importe quelle distance.",
+   "devenir": "écrite",
+   "cercles": [
+    "distance"
+   ],
+   "jeu": "it must be on the same plane of existence as you ; the spell has no range limit (A-13 : sans le mot « plan »)"
+  },
+  {
+   "n": 8,
+   "texte": "Ce qu'il sait du lieu décide de ses chances d'y arriver ; chaque cas est une forme du sort.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Your familiarity with the destination determines whether you arrive there successfully. The GM rolls d100 and consults the table"
+  },
+  {
+   "n": 9,
+   "texte": "Un lieu qui n'existe pas, ou qui n'existe plus, ne peut pas être atteint : le voyage blesse, ou mène à un lieu semblable.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "\"False destination\" is a place that doesn't exist. Perhaps you tried to scry an enemy's sanctum but instead viewed an illusion, or you are attempting to teleport to a familiar location that no longer exists ; Mishap 01-50, Similar Area 51-100"
+  },
+  {
+   "n": 10,
+   "texte": "Le lieu choisi est un cercle de téléportation permanent, dont le lanceur connaît les signes.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "teleportation"
+   ],
+   "jeu": "\"Permanent circle\" means a permanent teleportation circle whose sigil sequence you know (« rune · connu » : deux mots, une seule condition)"
+  },
+  {
+   "n": 11,
+   "texte": "Vers un tel cercle, le voyage réussit toujours : lui et les siens paraissent où il le veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "teleportation"
+   ],
+   "jeu": "Permanent circle : On Target 01-100 ; You and your group appear where you want to (aucun écart, aucune blessure : RT-05)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

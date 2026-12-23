@@ -1,0 +1,225 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mot de rappel",
+ "jeu": "5e",
+ "forme": "Désigner le sanctuaire",
+ "noyau": {
+  "verbe": "lier",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "lieu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "divinité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "attache",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "lien",
+      "sanctuaire"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "attache-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Word of Recall. Level 6, conjuration. Casting time: 1 action. Range: 5 feet. Components: V. Duration: Instantaneous. Concentration: no. You and up to five willing creatures within 5 feet of you instantly teleport to a previously designated sanctuary. You and any creatures that teleport with you appear in the nearest unoccupied space to the spot you designated when you prepared your sanctuary (see below). If you cast this spell without first preparing a sanctuary, the spell has no effect. You must designate a sanctuary by casting this spell within a location, such as a temple, dedicated to or strongly linked to your deity. If you attempt to cast the spell in this manner in an area that isn't dedicated to your deity, the spell has no effect.",
+ "ressenti": "La voix suffit, et tu n'as aucune matière à prévoir. Tu te rends dans un lieu voué à ta divinité, ou qui lui est fortement lié : un temple, par exemple. Tu y choisis l'endroit précis où tu voudras revenir et tu prononces la formule ; cela te prend deux secondes. Ce lieu devient ton sanctuaire et le reste une fois le sort fini. Si le lieu n'a pas de lien avec ta divinité, il ne se passe rien. Une fois le sanctuaire désigné, tu peux lancer l'autre forme du sort, Rentrer, qui t'y ramène avec les tiens.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur lance le sort à l'intérieur du lieu qu'il choisit, là où il se tient.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "« by casting this spell within a location »"
+  },
+  {
+   "n": 2,
+   "texte": "Il y choisit l'endroit précis où il voudra revenir.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "« the spot you designated when you prepared your sanctuary » : la Cible est ce lieu"
+  },
+  {
+   "n": 3,
+   "texte": "Ce lieu devient son sanctuaire : le sort pourra l'y ramener.",
+   "devenir": "écrite",
+   "cercles": [
+    "attache"
+   ],
+   "jeu": "« You must designate a sanctuary » : le sort joint le lanceur et le lieu"
+  },
+  {
+   "n": 4,
+   "texte": "Il le reste une fois le sort fini.",
+   "devenir": "écrite",
+   "cercles": [
+    "attache-duree"
+   ],
+   "jeu": "« previously designated » : le sort est instantané, le lien demeure (RC-19)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lieu doit être voué à la divinité du lanceur, ou lui être fortement lié ; sinon, le sort ne fait rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "« dedicated to or strongly linked to your deity » ; « in an area that isn't dedicated to your deity, the spell has no effect » (RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Un temple convient, par exemple.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "« such as a temple » : un simple exemple"
+  },
+  {
+   "n": 7,
+   "texte": "Le même sort, lancé ensuite d'ailleurs, ramène au sanctuaire le lanceur et ceux qui l'accompagnent.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "« You and up to five willing creatures… instantly teleport to a previously designated sanctuary » : l'autre forme (P10)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

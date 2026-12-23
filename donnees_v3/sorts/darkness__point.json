@@ -1,0 +1,375 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Ténèbres",
+ "jeu": "5e",
+ "forme": "Autour d'un point",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poil",
+      "chauvesouris",
+      "goudron",
+      "braise"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "poil"
+       ],
+       "exact": "fourrure"
+      },
+      {
+       "mots": [
+        "goudron"
+       ],
+       "exact": "poix"
+      },
+      {
+       "mots": [
+        "braise"
+       ],
+       "exact": "charbon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "obscurite",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "obscurité",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     },
+     "mots": [
+      "obscurité"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "dissipation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "dissipation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "dissipation-lumiere",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "lumière",
+        "sort"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "dissipation-seuil",
+       "critere": "interaction",
+       "valeur": {
+        "sorte": "attente",
+        "mot": "interaction",
+        "ancienne": {
+         "sorte": "degre",
+         "forme": 3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Darkness. Level 2, evocation. Casting time: 1 action. Range: 60 feet. Components: V, M (Bat fur and a drop of pitch or piece of coal.). Duration: Up to 10 minutes. Concentration: yes. Magical darkness spreads from a point you choose within range to fill a 15-foot-radius sphere for the duration. The darkness spreads around corners. A creature with darkvision can't see through this darkness, and nonmagical light can't illuminate it. If the point you choose is on an object you are holding or one that isn't being worn or carried, the darkness emanates from the object and moves with it. Completely covering the source of the darkness with an opaque object, such as a bowl or a helm, blocks the darkness. If any of this spell's area overlaps with an area of light created by a spell of 2nd level or lower, the spell that created the light is dispelled.",
+ "ressenti": "Prépare de la fourrure de chauve-souris, avec une goutte de poix ou un morceau de charbon ; cela ne coûte presque rien, et le sort ne les détruit pas. Ta voix suffit. Tu choisis un point, à dix-huit mètres au plus, et tu prononces la formule ; cela te prend deux secondes. L'obscurité part de ce point et remplit une boule de neuf mètres de large, jusque derrière les coins. Ce n'est pas une nuit ordinaire : ceux qui voient dans le noir n'y voient rien, et une torche ne l'éclaire pas. Personne n'y échappe, ni toi ni tes amis si vous êtes dedans. Si elle touche une lumière née d'un sort assez faible, ce sort est dissipé. Elle reste là où tu l'as mise, dix minutes au plus, tant que tu restes concentré ; quand le sort finit, la clarté revient. Le sort a une autre forme, Autour d'un objet, où l'obscurité suit l'objet que tu as choisi.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une obscurité née du sort se répand et remplit une boule de 9 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "forme-proportion",
+    "ampleur",
+    "obscurite"
+   ],
+   "jeu": "Magical darkness spreads … to fill a 15-foot-radius sphere for the duration (4,5 m de rayon, 9 m de diamètre ; M118)"
+  },
+  {
+   "n": 2,
+   "texte": "On n'y voit plus rien, et personne n'y échappe.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "obscurite"
+   ],
+   "jeu": "Magical darkness (DG-42 : 9 ; aucun jet : « imparable », EV-07)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle passe derrière les coins.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The darkness spreads around corners"
+  },
+  {
+   "n": 4,
+   "texte": "Même ceux qui voient dans le noir n'y voient rien.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "A creature with darkvision can't see through this darkness (la suite de cette obscurité-là, M118)"
+  },
+  {
+   "n": 5,
+   "texte": "Une torche, une lampe ou le jour ne l'éclairent pas.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "and nonmagical light can't illuminate it (M118)"
+  },
+  {
+   "n": 6,
+   "texte": "Si l'obscurité touche une lumière née d'un sort assez faible, ce sort est dissipé.",
+   "devenir": "écrite",
+   "cercles": [
+    "dissipation",
+    "dissipation-lumiere",
+    "dissipation-seuil"
+   ],
+   "jeu": "If any of this spell's area overlaps with an area of light created by a spell of 2nd level or lower, the spell that created the light is dispelled (seuil : niveau 2 + 1 = 3, IN-09, en attente du barème ; aucun angle, l'effet porte sur un sort)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur choisit un point à 18 m au plus ; l'obscurité part de là.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "from a point you choose within range ; Range: 60 feet"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut choisir un point sur un objet, que l'obscurité suivra : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "If the point you choose is on an object … the darkness emanates from the object and moves with it. Completely covering the source … blocks the darkness (l'autre forme, « Autour d'un objet »)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Il faut de la fourrure de chauve-souris, avec une goutte de poix ou un morceau de charbon ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Bat fur and a drop of pitch or piece of coal (la poix ou le charbon, au choix : tous les mots, une seule valeur)"
+  },
+  {
+   "n": 12,
+   "texte": "Le tout ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

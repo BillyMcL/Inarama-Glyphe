@@ -1,0 +1,549 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mur de feu",
+ "jeu": "5e",
+ "forme": "Mur en anneau",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 9
+     },
+     "mots": [
+      "anneau"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4
+        ],
+        "operation": "produit"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4
+        ],
+        "operation": "produit"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-epaisseur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "surface"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "phosphore"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "apparition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       7,
+       7
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "apparition-moment",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "brulure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       7,
+       7
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "brulure-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      },
+      {
+       "type": "simple",
+       "id": "brulure-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "brulure-cote",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "côté"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ecran",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "vue"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "flamme"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Wall of Fire. Level 4, evocation. Casting time: 1 action. Range: 120 feet. Components: V, S, M (A small piece of phosphorus.). Duration: Up to 1 minute. Concentration: yes. You create a wall of fire on a solid surface within range. You can make the wall up to 60 feet long, 20 feet high, and 1 foot thick, or a ringed wall up to 20 feet in diameter, 20 feet high, and 1 foot thick. The wall is opaque and lasts for the duration. When the wall appears, each creature within its area must make a Dexterity saving throw. On a failed save, a creature takes 5d8 fire damage, or half as much damage on a successful save. One side of the wall, selected by you when you cast this spell, deals 5d8 fire damage to each creature that ends its turn within 10 feet o f that side or inside the wall. A creature takes the same damage when it enters the wall for the first time on a turn or ends its turn there. The other side of the wall deals no damage. The other side of the wall deals no damage. At higher levels: When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot level above 4th.",
+ "ressenti": "Il te faut un petit morceau de phosphore : presque rien, et le sort ne le détruit pas. Tu choisis d'abord quel côté de l'anneau brûlera, le dedans ou le dehors. Puis tu traces le glyphe, tu prononces la formule, et en deux secondes un mur de flammes se dresse en rond sur une surface solide, là où tu l'as voulu, à trente-six mètres de toi au plus. L'anneau a six mètres de diamètre, six mètres de haut et trente centimètres d'épaisseur au plus ; au milieu, il n'y a pas de flammes. On ne voit pas au travers. Au moment où il paraît, il brûle d'un coup tous ceux qui se trouvent à la place des flammes, tes amis comme les autres ; celui qui se jette à temps de côté n'est brûlé qu'à moitié. Ensuite, le côté que tu as choisi brûle tous ceux qui s'en tiennent à trois mètres ou moins, et cela recommence à chaque instant. Traverser les flammes ou y rester brûle tout autant, et rien ne permet d'éviter ces brûlures-là. De l'autre côté, on ne risque rien. Le mur tient une minute au plus, tant que tu restes concentré. Quand le sort finit, les flammes disparaissent, et il ne reste que les brûlures. Avec un autre glyphe, tu dresses le même mur tout droit.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un mur de flammes paraît.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "apparition",
+    "brulure"
+   ],
+   "jeu": "You create a wall of fire (l'allure : vue seule = 1, CS-02 ; le feu est aussi la nature des deux blessures, RX-02 ; pas de « création · mur » : ce n'est pas une chose, U8)"
+  },
+  {
+   "n": 2,
+   "texte": "Il se dresse sur une surface solide, là où le lanceur le choisit, à 36 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "on a solid surface within range ; Range: 120 feet (U6)"
+  },
+  {
+   "n": 3,
+   "texte": "On ne voit pas au travers.",
+   "devenir": "écrite",
+   "cercles": [
+    "ecran"
+   ],
+   "jeu": "The wall is opaque (« barrière · vue », M107)"
+  },
+  {
+   "n": 4,
+   "texte": "Il reste tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "and lasts for the duration"
+  },
+  {
+   "n": 5,
+   "texte": "Au moment où il paraît, il brûle, une seule fois, tous ceux qui sont à cet endroit, amis comme ennemis.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "apparition",
+    "apparition-moment"
+   ],
+   "jeu": "When the wall appears, each creature within its area … takes 5d8 fire damage (moyenne 22,5, soit 23 ; U12, RC-22)"
+  },
+  {
+   "n": 6,
+   "texte": "C'est par son adresse que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a Dexterity saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "Celui qui s'en garde n'est brûlé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "apparition"
+   ],
+   "jeu": "or half as much damage on a successful save (assuré, RA-12)"
+  },
+  {
+   "n": 8,
+   "texte": "Ensuite, un seul côté du mur brûle.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure",
+    "brulure-cote"
+   ],
+   "jeu": "One side of the wall … deals 5d8 fire damage (U13, RC-10)"
+  },
+  {
+   "n": 9,
+   "texte": "De ce côté, il brûle à chaque instant tous ceux qui sont à 3 m du mur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "brulure",
+    "brulure-portee",
+    "brulure-rythme"
+   ],
+   "jeu": "to each creature that ends its turn within 10 feet of that side (moyenne 22,5, soit 23 ; la portée d'un effet est une Ampleur, RC-16 ; D-28)"
+  },
+  {
+   "n": 10,
+   "texte": "Il brûle de la même façon celui qui entre dans le mur ou qui y reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "brulure",
+    "brulure-rythme"
+   ],
+   "jeu": "or inside the wall. A creature takes the same damage when it enters the wall for the first time on a turn or ends its turn there (Z8 : « chaque · instants » dit les deux)"
+  },
+  {
+   "n": 11,
+   "texte": "Rien ne permet d'éviter cette brûlure-là.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "la source ne donne aucun jet pour cette seconde blessure (imparable, RA-13)"
+  },
+  {
+   "n": 12,
+   "texte": "L'autre côté ne brûle personne.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "The other side of the wall deals no damage (dit deux fois dans la source)"
+  },
+  {
+   "n": 13,
+   "texte": "Le mur forme un anneau, vide au milieu : 6 m de diamètre, 6 m de haut et 30 cm d'épaisseur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-hauteur",
+    "forme-largeur",
+    "forme-epaisseur",
+    "ampleur"
+   ],
+   "jeu": "a ringed wall up to 20 feet in diameter, 20 feet high, and 1 foot thick (rapports 20, 20, 1 : U2, RC-12 ; « up to » : RN-12)"
+  },
+  {
+   "n": 14,
+   "texte": "Le côté qui brûle, le dedans ou le dehors, le lanceur le choisit quand il lance le sort.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "selected by you when you cast this spell"
+  },
+  {
+   "n": 15,
+   "texte": "Un mur droit, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You can make the wall up to 60 feet long … or a ringed wall"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut un petit morceau de phosphore ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small piece of phosphorus (pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 20,
+   "texte": "Il ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 22,
+   "texte": "Lancé plus fort, le sort brûle davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot level above 4th."
+  }
+ ]
+}

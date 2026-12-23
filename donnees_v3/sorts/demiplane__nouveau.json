@@ -1,0 +1,303 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Demi-plan",
+ "jeu": "5e",
+ "forme": "Demi-plan nouveau",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "surface"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lieu",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "demiplan"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lieu-cote",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9
+        ],
+        "operation": "somme"
+       },
+       "mesure": "côté",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "lieu-toujours",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "porte",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "portail",
+      "demiplan"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "porte",
+      "ombre"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Demiplane. Level 8, conjuration. Casting time: 1 action. Range: 60 feet. Components: S. Duration: 1 hour. Concentration: no. You create a shadowy door on a flat solid surface that you can see within range. The door is large enough to allow Medium creatures to pass through unhindered. When opened, the door leads to a demiplane that appears to be an empty room 30 feet in each dimension, made of wood or stone. When the spell ends, the door disappears, and any creatures or objects inside the demiplane remain trapped there, as the door also disappears from the other side. Each time you cast this spell, you can create a new demiplane, or have the shadowy door connect to a demiplane you created with a previous casting of this spell. Additionally, if you know the nature and contents of a demiplane created by a casting of this spell by another creature, you can have the shadowy door connect to its demiplane instead.",
+ "ressenti": "Aucune matière à prévoir, et pas un mot à dire. Choisis une surface plate et solide que tu vois, à dix-huit mètres au plus, et trace le glyphe : deux secondes te suffisent. Une porte faite d'ombre paraît sur cette surface, assez grande pour qu'un homme la passe sans peine. Ouvre-la : elle donne sur une pièce vide que le sort vient de faire, hors du monde, de neuf mètres de long, de large et de haut, qui semble de bois ou de pierre. La porte reste là une heure. Quand le sort finit, elle disparaît des deux côtés à la fois ; la pièce, elle, demeure, et les êtres comme les choses qui s'y trouvent encore y restent enfermés. Pour retourner dans une pièce déjà faite, prends l'autre forme, Demi-plan connu.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une porte faite d'ombre paraît sur une surface plate et solide, à 18 mètres au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "porte",
+    "localisation",
+    "cosmetique"
+   ],
+   "jeu": "You create a shadowy door on a flat solid surface… within range (60 feet)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur voit cette surface quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see : au lancement seulement (RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "La porte est assez grande pour qu'un être de la taille d'un homme passe sans peine.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "large enough to allow Medium creatures to pass through unhindered"
+  },
+  {
+   "n": 4,
+   "texte": "Une fois ouverte, la porte donne sur un demi-plan, un lieu hors du monde.",
+   "devenir": "écrite",
+   "cercles": [
+    "porte"
+   ],
+   "jeu": "When opened, the door leads to a demiplane"
+  },
+  {
+   "n": 5,
+   "texte": "Quand le sort finit, la porte disparaît, des deux côtés à la fois.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "When the spell ends, the door disappears… also disappears from the other side"
+  },
+  {
+   "n": 6,
+   "texte": "Les êtres et les choses qui sont encore dans le demi-plan y restent alors enfermés.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "any creatures or objects inside the demiplane remain trapped there"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort fait lui-même ce demi-plan.",
+   "devenir": "écrite",
+   "cercles": [
+    "lieu"
+   ],
+   "jeu": "you can create a new demiplane"
+  },
+  {
+   "n": 8,
+   "texte": "C'est une pièce de 9 mètres de long, de large et de haut.",
+   "devenir": "écrite",
+   "cercles": [
+    "lieu",
+    "lieu-cote"
+   ],
+   "jeu": "a room 30 feet in each dimension"
+  },
+  {
+   "n": 9,
+   "texte": "La pièce est vide.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "appears to be an empty room : le sort n'y met rien"
+  },
+  {
+   "n": 10,
+   "texte": "Elle semble faite de bois ou de pierre.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "made of wood or stone : une allure au choix, sans effet"
+  },
+  {
+   "n": 11,
+   "texte": "Le demi-plan demeure après la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "lieu-toujours"
+   ],
+   "jeu": "remain trapped there ; a demiplane you created with a previous casting"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur peut aussi ouvrir sa porte sur un demi-plan qui existe déjà.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "or have the shadowy door connect to a demiplane… : l'autre forme"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

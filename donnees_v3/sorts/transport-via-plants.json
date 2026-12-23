@@ -1,0 +1,264 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Voie végétale",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "plante"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "lieuconnu"
+     ],
+     "au_lancement": [
+      "lieuconnu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "passage",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "passage",
+      "plante"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "distance",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mesure": "distance"
+      },
+      {
+       "type": "simple",
+       "id": "passants",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Transport via Plants. Level 6, conjuration. Casting time: 1 action. Range: 10 feet. Components: V, S. Duration: 1 round. Concentration: no. This spell creates a magical link between a Large or larger inanimate plant within range and another plant, at any distance, on the same plane of existence. You must have seen or touched the destination plant at least once before. For the duration, any creature can step into the target plant and exit from the destination plant by using 5 feet of movement.",
+ "ressenti": "Aucune matière à prévoir, mais il te faut deux plantes. L'une est à trois mètres de toi au plus : une grande plante inerte, pas un être. L'autre peut être aussi loin que tu veux, sur le même plan, pourvu que tu l'aies déjà vue ou touchée au moins une fois. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule, et un lien se fait de l'une à l'autre. Pendant six secondes, n'importe qui peut entrer d'un pas dans la plante proche et ressortir par la plante lointaine. Quand le sort finit, le lien se défait, et l'on ne passe plus.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort relie une plante à une autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "passage"
+   ],
+   "jeu": "This spell creates a magical link between a ... plant within range and another plant (« passage · plante », M90)"
+  },
+  {
+   "n": 2,
+   "texte": "La première plante est à 3 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range (Range: 10 feet)"
+  },
+  {
+   "n": 3,
+   "texte": "C'est une plante inerte, pas un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "inanimate plant (Cible 1 annotée : une chose, C-13)"
+  },
+  {
+   "n": 4,
+   "texte": "Il faut qu'elle soit grande.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a Large or larger ... plant (M43 : ces catégories sont sans échelle)"
+  },
+  {
+   "n": 5,
+   "texte": "L'autre plante peut être aussi loin que l'on veut, sur le même plan.",
+   "devenir": "écrite",
+   "cercles": [
+    "distance"
+   ],
+   "jeu": "another plant, at any distance, on the same plane of existence (A-13)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur doit avoir déjà vu ou touché cette autre plante, au moins une fois.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "You must have seen or touched the destination plant at least once before (« lieuconnu », au lancement, M82)"
+  },
+  {
+   "n": 7,
+   "texte": "Tant que le sort dure, tout être peut entrer dans la première plante et ressortir de l'autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "passage",
+    "passants"
+   ],
+   "jeu": "For the duration, any creature can step into the target plant and exit from the destination plant (P12)"
+  },
+  {
+   "n": 8,
+   "texte": "Il lui suffit de faire un pas de 2 m.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "by using 5 feet of movement"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 round"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

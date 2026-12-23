@@ -1,0 +1,368 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Cercle de téléportation",
+ "jeu": "5e",
+ "forme": "Passage",
+ "noyau": {
+  "verbe": "lier",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "sol"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "rune",
+      "connu"
+     ],
+     "au_lancement": [
+      "rune",
+      "connu"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "craie",
+      "encre",
+      "gemme",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "portail",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "portail",
+      "cercle"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ouverture",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "distance",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mesure": "distance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "rune",
+      "chatoiement"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Teleportation Circle. Level 5, conjuration. Casting time: 1 minute. Range: 10 feet. Components: V, M (Rare chalks and inks infused with precious gems with 50 gp, which the spell consumes.). Duration: 1 round. Concentration: no. As you cast the spell, you draw a 10-foot-diameter circle on the ground inscribed with sigils that link your location to a permanent teleportation circle of your choice whose sigil sequence you know and that is on the same plane of existence as you. A shimmering portal opens within the circle you drew and remains open until the end of your next turn. Any creature that enters the portal instantly appears within 5 feet of the destination circle or in the nearest unoccupied space if that space is occupied. Many major temples, guilds, and other important places have permanent teleportation circles inscribed somewhere within their confines. Each such circle includes a unique sigil sequence--a string of magical runes arranged in a particular pattern. When you first gain the ability to cast this spell, you learn the sigil sequences for two destinations on the Material Plane, determined by the GM. You can learn additional sigil sequences during your adventures. You can commit a new sigil sequence to memory after studying it for 1 minute. You can create a permanent teleportation circle by casting this spell in the same location every day for one year. You need not use the circle to teleport when you cast the spell in this way.",
+ "ressenti": "Prépare des craies et des encres rares, mêlées de gemmes précieuses ; il y en a pour cinq pièces de platine, et le sort les détruit. Il te faut aussi connaître les runes d'un cercle de téléportation permanent, sur le même plan que toi, aussi loin qu'il soit : chaque cercle a les siennes, rangées dans un ordre qui n'est qu'à lui. Bien des grands temples et des guildes en gardent un dans leurs murs. Tu en as appris deux avec le sort, et une minute d'étude te suffit pour en retenir une autre. Lancer le sort te prend une minute. Tu traces sur le sol, à trois mètres de toi au plus, un cercle de trois mètres de diamètre, tu y inscris les runes du cercle que tu veux rejoindre, et tu prononces la formule. Une porte scintillante s'ouvre alors dans ton cercle. Elle reste ouverte six secondes, et n'importe qui peut y entrer : on paraît aussitôt là-bas, à deux mètres au plus du cercle d'arrivée, ou un peu plus loin si la place est prise. Quand le sort finit, la porte se ferme. L'autre forme du sort, le cercle permanent, fait au bout d'un an un cercle où l'on pourra toujours arriver.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur trace un cercle sur le sol, à 3 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "you draw a ... circle on the ground (Range: 10 feet ; « sol », P14)"
+  },
+  {
+   "n": 2,
+   "texte": "Bien des grands temples, des guildes et d'autres lieux importants gardent dans leurs murs un cercle de téléportation permanent.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "Many major temples, guilds, and other important places have permanent teleportation circles inscribed somewhere within their confines : un décor du monde, qui ne change rien à ce que fait le sort (pas RN-08 : la chose n'est pas rare)"
+  },
+  {
+   "n": 3,
+   "texte": "Ce cercle mesure 3 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "ouverture"
+   ],
+   "jeu": "10-foot-diameter circle (P11 : la mesure de l'ouverture, sur le portail)"
+  },
+  {
+   "n": 4,
+   "texte": "Il est couvert de runes.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "inscribed with sigils"
+  },
+  {
+   "n": 5,
+   "texte": "Ces runes relient ce lieu à un cercle de téléportation permanent.",
+   "devenir": "écrite",
+   "cercles": [
+    "portail"
+   ],
+   "jeu": "that link your location to a permanent teleportation circle (« portail · cercle », P4)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur choisit ce cercle parmi ceux dont il connaît les runes.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "of your choice whose sigil sequence you know (« rune · connu » : une seule condition, au lancement, P5)"
+  },
+  {
+   "n": 7,
+   "texte": "Chaque cercle permanent a sa propre suite de runes, rangées dans un ordre qui n'est qu'à lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "Each such circle includes a unique sigil sequence--a string of magical runes arranged in a particular pattern : c'est ce qu'il faut connaître"
+  },
+  {
+   "n": 8,
+   "texte": "Le cercle d'arrivée peut être aussi loin que l'on veut, sur le même plan.",
+   "devenir": "écrite",
+   "cercles": [
+    "distance"
+   ],
+   "jeu": "that is on the same plane of existence as you (A-13, M82)"
+  },
+  {
+   "n": 9,
+   "texte": "Une porte scintillante s'ouvre dans le cercle tracé.",
+   "devenir": "écrite",
+   "cercles": [
+    "portail",
+    "cosmetique"
+   ],
+   "jeu": "A shimmering portal opens within the circle you drew (la vue seule, CS-02)"
+  },
+  {
+   "n": 10,
+   "texte": "Tout être qui entre dans la porte paraît aussitôt près du cercle d'arrivée, à 2 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "portail"
+   ],
+   "jeu": "Any creature that enters the portal instantly appears within 5 feet of the destination circle (P12 ; aucun « écart », P6)"
+  },
+  {
+   "n": 11,
+   "texte": "Si la place est prise, il paraît à la place libre la plus proche.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "or in the nearest unoccupied space if that space is occupied (M63)"
+  },
+  {
+   "n": 12,
+   "texte": "Qui apprend ce sort connaît déjà les runes de deux cercles de son plan.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "When you first gain the ability to cast this spell, you learn the sigil sequences for two destinations on the Material Plane, determined by the GM"
+  },
+  {
+   "n": 13,
+   "texte": "Il peut en apprendre d'autres au fil de ses voyages ; une minute d'étude lui suffit pour en retenir une.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "You can learn additional sigil sequences during your adventures. You can commit a new sigil sequence to memory after studying it for 1 minute"
+  },
+  {
+   "n": 14,
+   "texte": "Lancé chaque jour au même endroit pendant un an, le sort fait un cercle permanent : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You can create a permanent teleportation circle by casting this spell in the same location every day for one year (l'autre forme, « Cercle permanent »)"
+  },
+  {
+   "n": 15,
+   "texte": "La porte reste ouverte six secondes, puis elle se ferme.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 round ; remains open until the end of your next turn (D-19)"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Il faut des craies et des encres rares, mêlées de gemmes précieuses ; le sort les détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Rare chalks and inks infused with precious gems, which the spell consumes"
+  },
+  {
+   "n": 18,
+   "texte": "Le tout vaut cinq pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "with 50 gp : 5 platine (NB-61)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

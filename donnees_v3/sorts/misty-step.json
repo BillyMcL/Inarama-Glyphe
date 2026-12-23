@@ -1,0 +1,238 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Foulée brumeuse",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "teleportation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "téléportation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "teleportation-ampleur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "brume",
+      "argent"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Misty Step. Level 2, conjuration. Casting time: 1 bonus action. Range: Self. Components: V. Duration: Instantaneous. Concentration: no. Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space that you can see.",
+ "ressenti": "La voix suffit, et tu n'as aucune matière à prévoir. Tu regardes l'endroit où tu veux aller : il doit être libre, à 9 mètres au plus, et tu dois le voir. Tu prononces la formule, cela te prend une seconde. Une brume argentée t'entoure un court instant, et te voilà déjà là-bas, sans avoir parcouru le chemin. Ensuite le sort est fini : tu es simplement ailleurs.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur lance le sort sur lui-même, là où il est.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: Self ; « you » : Cible 1, Localisation vide (P1, RC-17)"
+  },
+  {
+   "n": 2,
+   "texte": "Une brume argentée l'entoure un court instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "« Briefly surrounded by silvery mist » : la vue seule, donc 1 (CS-02)"
+  },
+  {
+   "n": 3,
+   "texte": "Il quitte sa place et se trouve aussitôt ailleurs.",
+   "devenir": "écrite",
+   "cercles": [
+    "teleportation"
+   ],
+   "jeu": "« you teleport » (M80)"
+  },
+  {
+   "n": 4,
+   "texte": "L'endroit où il arrive est à 9 mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "teleportation-ampleur"
+   ],
+   "jeu": "« up to 30 feet » : 9 m, sans plafond (RN-12, L-11)"
+  },
+  {
+   "n": 5,
+   "texte": "Il doit voir l'endroit où il veut arriver.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "« that you can see » : le point visé (P3, CD-39)"
+  },
+  {
+   "n": 6,
+   "texte": "Il faut qu'il y ait de la place à l'arrivée.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« to an unoccupied space » (M51)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

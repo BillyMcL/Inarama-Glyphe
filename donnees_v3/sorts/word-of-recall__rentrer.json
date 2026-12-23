@@ -1,0 +1,251 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mot de rappel",
+ "jeu": "5e",
+ "forme": "Rentrer",
+ "noyau": {
+  "verbe": "déplacer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-quantite",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "sanctuaire"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "teleportation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "téléportation",
+      "sanctuaire"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "teleportation-ampleur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mesure": "distance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Word of Recall. Level 6, conjuration. Casting time: 1 action. Range: 5 feet. Components: V. Duration: Instantaneous. Concentration: no. You and up to five willing creatures within 5 feet of you instantly teleport to a previously designated sanctuary. You and any creatures that teleport with you appear in the nearest unoccupied space to the spot you designated when you prepared your sanctuary (see below). If you cast this spell without first preparing a sanctuary, the spell has no effect. You must designate a sanctuary by casting this spell within a location, such as a temple, dedicated to or strongly linked to your deity. If you attempt to cast the spell in this manner in an area that isn't dedicated to your deity, the spell has no effect.",
+ "ressenti": "La voix suffit, et tu n'as aucune matière à prévoir. Il te faut seulement un sanctuaire, que tu as désigné auparavant avec ce même sort : sans lui, tu parles pour rien. Tu rassembles ceux que tu veux emmener, cinq au plus, et qui le veulent bien ; ils se tiennent à 2 mètres de toi au plus. Tu prononces la formule, cela te prend deux secondes, et vous voilà tous dans ton sanctuaire, si loin qu'il soit. Vous arrivez à l'endroit que tu avais choisi en le préparant, ou juste à côté s'il est occupé. Le sort a une autre forme, Désigner le sanctuaire, par laquelle il faut commencer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur emmène avec lui cinq êtres au plus, qui le veulent bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-quantite"
+   ],
+   "jeu": "« You and up to five willing creatures » : lui et cinq autres, 6 (M32, Q-13)"
+  },
+  {
+   "n": 2,
+   "texte": "Ils se tiennent à 2 mètres au plus de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "« within 5 feet of you » (P1)"
+  },
+  {
+   "n": 3,
+   "texte": "Tous se trouvent aussitôt dans le sanctuaire que le lanceur a désigné.",
+   "devenir": "écrite",
+   "cercles": [
+    "teleportation"
+   ],
+   "jeu": "« instantly teleport to a previously designated sanctuary » (M83)"
+  },
+  {
+   "n": 4,
+   "texte": "Peu importe la distance.",
+   "devenir": "écrite",
+   "cercles": [
+    "teleportation-ampleur"
+   ],
+   "jeu": "la source ne borne pas le voyage : Ampleur plein « distance » (M83, A-13)"
+  },
+  {
+   "n": 5,
+   "texte": "Ils arrivent à l'endroit précis que le lanceur avait choisi en préparant le sanctuaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "teleportation"
+   ],
+   "jeu": "« to the spot you designated when you prepared your sanctuary » (P6)"
+  },
+  {
+   "n": 6,
+   "texte": "Si cet endroit est pris, ils arrivent dans la place libre la plus proche.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« appear in the nearest unoccupied space » (M63)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur doit avoir préparé un sanctuaire auparavant ; sinon, le sort ne fait rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "« If you cast this spell without first preparing a sanctuary, the spell has no effect » (P5, RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le même sort, dit dans un lieu voué à la divinité du lanceur, sert d'abord à désigner le sanctuaire.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "« You must designate a sanctuary by casting this spell within a location… » : l'autre forme (P10)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

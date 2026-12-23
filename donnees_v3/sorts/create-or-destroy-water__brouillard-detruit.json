@@ -1,0 +1,280 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Création ou destruction d'eau",
+ "jeu": "5e",
+ "forme": "Brouillard détruit",
+ "noyau": {
+  "verbe": "détruire",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "brouillard"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "sable"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "destruction",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "destruction"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Create or Destroy Water. Level 1, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A drop of water if creating water, or a few grains of sand if destroying it.). Duration: Instantaneous. Concentration: no. You either create or destroy water. ***Create Water.*** You create up to 10 gallons of clean water within range in an open container. Alternatively, the water falls as rain in a 30-foot cube within range. ***Destroy Water.*** You destroy up to 10 gallons of water in an open container within range. Alternatively, you destroy fog in a 30-foot cube within range. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, you create or destroy 10 additional gallons of water, or the size of the cube increases by 5 feet, for each slot level above 1st.",
+ "ressenti": "Il te faut quelques grains de sable : ils ne valent presque rien, et le sort ne les détruit pas. Tu choisis un endroit pris dans le brouillard, à neuf mètres de toi au plus. Tu traces le glyphe, tu prononces la formule, et en deux secondes tout le brouillard est détruit dans un cube de neuf mètres de côté. Le sort finit aussitôt, et ce brouillard est détruit pour de bon. Avec d'autres glyphes, tu détruis l'eau d'un récipient, tu crées de l'eau dans un récipient, ou tu la fais tomber en pluie.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort détruit tout le brouillard qui se trouve dans la zone.",
+   "devenir": "écrite",
+   "cercles": [
+    "destruction",
+    "cible"
+   ],
+   "jeu": "Alternatively, you destroy fog (T6)"
+  },
+  {
+   "n": 2,
+   "texte": "La zone est un cube de 9 m de côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "in a 30-foot cube"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur la place où il veut, à 9 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Détruire l'eau d'un récipient, créer de l'eau ou la faire tomber en pluie, ce sont d'autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You either create or destroy water ; in an open container (T7)"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut quelques grains de sable ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : a few grains of sand if destroying it"
+  },
+  {
+   "n": 9,
+   "texte": "Ces grains de sable ne valent presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ; valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 11,
+   "texte": "Lancé plus fort, le sort détruit le brouillard d'un cube plus grand.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "the size of the cube increases by 5 feet, for each slot level above 1st"
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Prestidigitation",
+ "jeu": "5e",
+ "forme": "Petit effet",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "étincelle",
+      "souffle",
+      "note",
+      "odeur"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Prestidigitation. Level 0, transmutation. Casting time: 1 action. Range: 10 feet. Components: V, S. Duration: 1 hour. Concentration: no. This spell is a minor magical trick that novice spellcasters use for practice. You create one of the following magical effects within 'range': You create an instantaneous, harmless sensory effect, such as a shower of sparks, a puff of wind, faint musical notes, or an odd odor. You instantaneously light or snuff out a candle, a torch, or a small campfire. You instantaneously clean or soil an object no larger than 1 cubic foot. You chill, warm, or flavor up to 1 cubic foot of nonliving material for 1 hour. You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour. You create a nonmagical trinket or an illusory image that can fit in your hand and that lasts until the end of your next turn. If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time, and you can dismiss such an effect as an action.",
+ "ressenti": "C'est un petit tour, de ceux sur lesquels on s'exerce quand on débute. Aucune matière à prévoir. Tu traces le glyphe, tu prononces la formule, et au bout de deux secondes un petit effet se produit, à trois mètres de toi au plus : une gerbe d'étincelles, une bouffée de vent, de faibles notes de musique, une odeur étrange, ou autre chose du même genre, comme tu veux. On le perçoit un instant, il ne fait de mal à personne, et c'est déjà fini. Avec d'autres glyphes du même tour, tu allumes ou tu éteins un petit feu, tu nettoies ou tu salis un objet, tu rafraîchis une matière, tu la réchauffes ou tu lui donnes du goût, tu fais paraître une marque, une babiole ou une image.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "C'est un petit tour, sur lequel s'exercent ceux qui débutent.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "This spell is a minor magical trick that novice spellcasters use for practice"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit un seul effet avant de tracer : un petit effet, allumer, éteindre, nettoyer, salir, rafraîchir, réchauffer, donner du goût, une marque, une babiole ou une image. Chacun est un glyphe à part.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You create one of the following magical effects (K1)"
+  },
+  {
+   "n": 3,
+   "texte": "L'effet se produit à 3 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 10 feet = 3 m"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort produit un petit effet que l'on perçoit : une gerbe d'étincelles, une bouffée de vent, de faibles notes de musique ou une odeur étrange.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "You create an instantaneous … sensory effect, such as a shower of sparks, a puff of wind, faint musical notes, or an odd odor (K3 : la Cosmétique seule ; un sens à la fois = 1, CS-02)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur choisit lequel, ou un autre du même genre.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "such as"
+  },
+  {
+   "n": 6,
+   "texte": "L'effet ne fait de mal à personne.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "harmless"
+  },
+  {
+   "n": 7,
+   "texte": "Garder trois effets à la fois, ou en faire cesser un, ne concerne que les glyphes dont l'effet dure.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "you can have up to three of its non-instantaneous effects active at a time, and you can dismiss such an effect as an action (K15 : rien sur les formes instantanées)"
+  },
+  {
+   "n": 8,
+   "texte": "L'effet est instantané : il paraît, et le sort est fini.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "an instantaneous … effect (K2 : l'anneau est vide, bien que l'en-tête dise 1 hour)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

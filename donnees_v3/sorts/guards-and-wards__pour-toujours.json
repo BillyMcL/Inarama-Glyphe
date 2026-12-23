@@ -1,0 +1,1448 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Protections et sceaux",
+ "jeu": "5e",
+ "forme": "Pour toujours",
+ "noyau": {
+  "verbe": "stabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "epargnes",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "sauf",
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "epargnes-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "secret",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sauf",
+        "secret"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-longueur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       3
+      ],
+      "operation": "produit"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "répétition"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "jours"
+      },
+      {
+       "type": "simple",
+       "id": "temps",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "ans"
+      }
+     ],
+     "au_lancement": [
+      "répétition"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "encens",
+      "braise",
+      "minéral",
+      "huile",
+      "corde",
+      "nœud",
+      "sang",
+      "monstre",
+      "bâton",
+      "argent"
+     ],
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "minéral"
+       ],
+       "exact": "soufre"
+      },
+      {
+       "mots": [
+        "corde"
+       ],
+       "exact": "ficelle"
+      },
+      {
+       "mots": [
+        "monstre"
+       ],
+       "exact": "umber hulk",
+       "reste": true
+      },
+      {
+       "mots": [
+        "bâton"
+       ],
+       "exact": "baguette"
+      },
+      {
+       "mots": [
+        "braise"
+       ],
+       "exact": "allumé"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "brume",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "obscurité",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     },
+     "mots": [
+      "obscurité"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "couloirs",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "passage"
+       ],
+       "approches": [
+        {
+         "mots": [
+          "passage"
+         ],
+         "exact": "couloir"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "egarement",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "égarement"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "carrefours",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "chemin"
+       ],
+       "approches": [
+        {
+         "mots": [
+          "chemin"
+         ],
+         "exact": "carrefour"
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "egarement-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "egarement-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chance",
+        "fractionné"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "verrou",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "verrou",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "verrou"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "portes",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "porte"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fauxmur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "image",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     },
+     "mots": [
+      "image",
+      "mur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "portes-cachees",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "porte"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "portes-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           5
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "toile",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "toile"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "escaliers",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "marche"
+       ],
+       "approches": [
+        {
+         "mots": [
+          "marche"
+         ],
+         "exact": "escalier"
+        }
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "repousse",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "repousse-condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "destruction"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "repousse-impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "régénération"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "repousse-delai",
+             "critere": "durée",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               5,
+               5
+              ],
+              "operation": "somme"
+             },
+             "mots": [
+              "délai"
+             ],
+             "unite": "minutes"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "entrave",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "entrave"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "entrave-toile",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "toile"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "tenu",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "zone",
+        "sans",
+        "sursaut"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "entrave-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lenteur-toile",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "toile"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "penombre",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "pénombre",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "pénombre"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "penombre-toile",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "toile"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "feu",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "embrasement"
+     ],
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "feu-toile",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "toile"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "feu-cause",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "flamme"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "feu-morceau",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "côté",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "feu-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "secondes"
+      }
+     ]
+    },
+    {
+     "id": "lueurs",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "lueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueurs-couloirs",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "passage"
+       ],
+       "approches": [
+        {
+         "mots": [
+          "passage"
+         ],
+         "exact": "couloir"
+        }
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "couloirs-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           4
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "lueurs-halo",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "lueurs-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "lueurs-ecart",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           3,
+           3
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "ronde",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "ronde-localisation",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9,
+             9
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "ronde-duree",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "ronde-impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "vol",
+            "scénario",
+            "répétition"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "brouillard",
+      "toile",
+      "image"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Guards and Wards. Level 6, abjuration. Casting time: 10 minutes. Range: Touch. Components: V, S, M (Burning incense, a small measure of brimstone and oil, a knotted string, a small amount of umber hulk blood, and a small silver rod worth at least 10 gp.). Duration: 24 hours. Concentration: no. You create a ward that protects up to 2,500 square feet of floor space (an area 50 feet square, or one hundred 5-foot squares or twenty-five 10-foot squares). The warded area can be up to 20 feet tall, and shaped as you desire. You can ward several stories of a stronghold by dividing the area among them, as long as you can walk into each contiguous area while you are casting the spell. When you cast this spell, you can specify individuals that are unaffected by any or all of the effects that you choose. You can also specify a password that, when spoken aloud, makes the speaker immune to these effects. Guards and wards creates the following effects within the warded area. ***Corridors.*** Fog fills all the warded corridors, making them heavily obscured. In addition, at each intersection or branching passage offering a choice of direction, there is a 50 percent chance that a creature other than you will believe it is going in the opposite direction from the one it chooses. ***Doors.*** All doors in the warded area are magically locked, as if sealed by an arcane lock spell. In addition, you can cover up to ten doors with an illusion (equivalent to the illusory object function of the minor illusion spell) to make them appear as plain sections of wall. ***Stairs.*** Webs fill all stairs in the warded area from top to bottom, as the web spell. These strands regrow in 10 minutes if they are burned or torn away while guards and wards lasts. ***Other Spell Effect.*** You can place your choice of one of the following magical effects within the warded area of the stronghold. - Place dancing lights in four corridors. You can designate a simple program that the lights repeat as long as guards and wards lasts. - Place magic mouth in two locations. - Place stinking cloud in two locations. The vapors appear in the places you designate; they return within 10 minutes if dispersed by wind while guards and wards lasts. - Place a constant gust of wind in one corridor or room. - Place a suggestion in one location. You select an area of up to 5 feet square, and any creature that enters or passes through the area receives the suggestion mentally. The whole warded area radiates magic. A dispel magic cast on a specific effect, if successful, removes only that effect. You can create a permanently guarded and warded structure by casting this spell there every day for one year.",
+ "ressenti": "Fais brûler de l'encens et prépare un peu de soufre et d'huile, une ficelle nouée, un peu du sang d'un certain monstre et une petite baguette d'argent qui vaut au moins une pièce de platine ; le sort ne détruit rien de tout cela. Choisis bien ton lieu, car tu devras y revenir chaque jour pendant un an. Chaque fois, il te faut dix minutes : tu touches le lieu, tu traces le glyphe et tu prononces la formule. Le sort garde un carré de quinze mètres de côté, sur six mètres de haut. Tu peux lui donner une autre forme, ou partager cette surface entre plusieurs étages, pourvu que tu puisses passer à pied d'une partie à l'autre pendant que tu le lances. C'est aussi le moment de désigner ceux que le sort épargne, de tous ses effets ou de quelques-uns, et de fixer un mot de passe si tu en veux un : quiconque le dit à voix haute est épargné aussi. Un brouillard épais remplit alors tous les couloirs, et l'on n'y voit plus. À chaque carrefour, une fois sur deux, on croit partir à l'opposé du chemin que l'on a choisi ; toi, tu ne t'y trompes jamais. Toutes les portes se verrouillent. Toi et ceux que tu épargnes, vous les ouvrez comme d'habitude ; les autres doivent les briser, les forcer ou en crocheter la serrure, et c'est bien plus dur que d'ordinaire. Tu peux aussi donner à dix portes au plus l'allure d'un simple pan de mur. Ce n'est qu'une image, pour les yeux : on passe au travers, et qui l'examine bien peut comprendre. Des toiles collantes remplissent les escaliers de haut en bas. On y voit mal, et l'on n'y avance qu'à la moitié de son allure. Dès qu'on y entre, puis toutes les six secondes, celui qui n'est pas assez vif s'y retrouve pris, jusqu'à ce qu'il en sorte ou s'en arrache de toutes ses forces. Le morceau de toile que touche une flamme, deux mètres de côté, se consume en six secondes et brûle ceux qui s'y trouvent. Mais brûlée ou déchirée, la toile repousse en dix minutes. Dans quatre couloirs, tu places encore des lumières dansantes, quatre par couloir ou moins, grosses comme des torches : elles ressemblent à des torches, à des lanternes ou à des boules lumineuses, et tu peux aussi réunir celles d'un couloir en une seule silhouette. Chacune éclaire faiblement un cercle de six mètres de large et reste à six mètres d'une autre au plus. Tu peux leur fixer un trajet simple, qu'elles répètent en l'air tant que le sort dure, dix-huit mètres au plus toutes les six secondes. Tout le lieu rayonne de magie, et un sort qui la dissipe n'enlève que l'effet qu'il vise. Au bout de l'année, tout cela reste pour toujours, sans que tu aies à revenir. À la place des lumières, tu peux choisir des bouches qui parlent, des nuages puants, un vent sans fin ou une suggestion. Les cinq autres formes du sort ne demandent qu'un lancer, et gardent le lieu un jour.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche le lieu qu'il veut garder.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Touch"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort garde un lieu : un carré de quinze mètres de côté au sol.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-longueur",
+    "forme-largeur",
+    "ampleur"
+   ],
+   "jeu": "You create a ward that protects up to 2,500 square feet of floor space (an area 50 feet square) : 50 feet = 15 m ; rapports 5, 5, 2 (U20)"
+  },
+  {
+   "n": 3,
+   "texte": "Ce carré peut se partager en cent petits carrés, ou en vingt-cinq plus grands.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "or one hundred 5-foot squares or twenty-five 10-foot squares"
+  },
+  {
+   "n": 4,
+   "texte": "La garde monte à six mètres de haut.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme-hauteur",
+    "ampleur"
+   ],
+   "jeu": "The warded area can be up to 20 feet tall : 6 m (sans « plafond » : RN-12)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur donne au lieu la forme qu'il veut.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "and shaped as you desire"
+  },
+  {
+   "n": 6,
+   "texte": "Il peut garder plusieurs étages d'une forteresse, en partageant la surface entre eux.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "You can ward several stories of a stronghold by dividing the area among them"
+  },
+  {
+   "n": 7,
+   "texte": "Il doit pouvoir passer à pied d'une partie du lieu à l'autre pendant qu'il lance le sort.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "as long as you can walk into each contiguous area while you are casting the spell"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort agit sur tous ceux qui sont dans le lieu, amis ou ennemis.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Guards and wards creates the following effects within the warded area (Cible plein : U7)"
+  },
+  {
+   "n": 9,
+   "texte": "En lançant le sort, le lanceur désigne ceux qu'il épargne, autant qu'il en veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "epargnes",
+    "epargnes-nombre"
+   ],
+   "jeu": "When you cast this spell, you can specify individuals that are unaffected by … the effects (« sauf choix », M34)"
+  },
+  {
+   "n": 10,
+   "texte": "Il peut aussi ne leur épargner que certains effets.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "by any or all of the effects that you choose : le glyphe dit l'usage courant, tous les effets"
+  },
+  {
+   "n": 11,
+   "texte": "Il peut aussi fixer un mot de passe : qui le dit à voix haute est épargné.",
+   "devenir": "écrite",
+   "cercles": [
+    "secret"
+   ],
+   "jeu": "You can also specify a password that, when spoken aloud, makes the speaker immune to these effects (« sauf secret », M35)"
+  },
+  {
+   "n": 12,
+   "texte": "Un brouillard remplit tous les couloirs du lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "brume",
+    "couloirs",
+    "cosmetique"
+   ],
+   "jeu": "Corridors. Fog fills all the warded corridors (« couloir » manque au lexique : « passage » le dit à peu près, LX-08)"
+  },
+  {
+   "n": 13,
+   "texte": "On n'y voit plus, et l'on ne peut pas y résister.",
+   "devenir": "écrite",
+   "cercles": [
+    "brume"
+   ],
+   "jeu": "making them heavily obscured (M119 : 7 en attente ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 14,
+   "texte": "À chaque carrefour, une fois sur deux, on croit partir à l'opposé du chemin que l'on a choisi, et l'on ne peut pas y résister.",
+   "devenir": "écrite",
+   "cercles": [
+    "egarement",
+    "carrefours",
+    "egarement-chance"
+   ],
+   "jeu": "at each intersection or branching passage offering a choice of direction, there is a 50 percent chance that a creature … will believe it is going in the opposite direction from the one it chooses (une chance sur deux : RE-10 ; aucun jet : « imparable » ; « carrefour » manque : « chemin »)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur, lui, ne s'y trompe jamais.",
+   "devenir": "écrite",
+   "cercles": [
+    "egarement-lanceur"
+   ],
+   "jeu": "a creature other than you (Cible 1 « sauf » : RL-15)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort verrouille toutes les portes du lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "verrou",
+    "portes"
+   ],
+   "jeu": "Doors. All doors in the warded area are magically locked, as if sealed by an arcane lock spell"
+  },
+  {
+   "n": 17,
+   "texte": "Pour les ouvrir, il faut les briser, les forcer ou en crocheter la serrure, et c'est bien plus dur que d'ordinaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "verrou"
+   ],
+   "jeu": "arcane lock : the object is more difficult to break or force open (X103 : 5 en attente ; on peut le forcer, donc ni plein ni angle)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur et ceux qu'il épargne les ouvrent comme d'habitude.",
+   "devenir": "écrite",
+   "cercles": [
+    "epargnes"
+   ],
+   "jeu": "arcane lock : You and the creatures you designate when you cast this spell can open the object normally"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort peut donner à dix portes l'allure d'un simple pan de mur.",
+   "devenir": "écrite",
+   "cercles": [
+    "fauxmur",
+    "portes-cachees",
+    "portes-nombre",
+    "cosmetique"
+   ],
+   "jeu": "you can cover up to ten doors with an illusion (equivalent to the illusory object function of the minor illusion spell) to make them appear as plain sections of wall (X58 : 1 en attente ; dix, sans « plafond » : RN-12)"
+  },
+  {
+   "n": 20,
+   "texte": "Cette image ne trompe que les yeux : on passe au travers, et qui touche la porte comprend.",
+   "devenir": "écrite",
+   "cercles": [
+    "fauxmur",
+    "cosmetique"
+   ],
+   "jeu": "minor illusion : Physical interaction with the image reveals it to be an illusion, because things can pass through it (X60)"
+  },
+  {
+   "n": 21,
+   "texte": "Qui prend le temps de l'examiner peut comprendre que c'est une illusion.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "minor illusion : a successful Intelligence (Investigation) check (X61)"
+  },
+  {
+   "n": 22,
+   "texte": "Des toiles remplissent tous les escaliers du lieu, de haut en bas.",
+   "devenir": "écrite",
+   "cercles": [
+    "toile",
+    "escaliers",
+    "cosmetique"
+   ],
+   "jeu": "Stairs. Webs fill all stairs in the warded area from top to bottom, as the web spell (« escalier » manque : « marche » le dit à peu près)"
+  },
+  {
+   "n": 23,
+   "texte": "Dans la toile, on n'avance qu'à la moitié de son allure, et l'on ne peut pas y résister.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur",
+    "lenteur-toile"
+   ],
+   "jeu": "web : The webs are difficult terrain (5 : RD-15 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 24,
+   "texte": "On y voit mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "penombre",
+    "penombre-toile"
+   ],
+   "jeu": "web : lightly obscure their area (M120)"
+  },
+  {
+   "n": 25,
+   "texte": "La toile est collante : elle prend tout être qui y entre ou s'y trouve, et elle recommence à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave",
+    "entrave-toile",
+    "entrave-rythme"
+   ],
+   "jeu": "web : Each creature that starts its turn in the webs or that enters them … is restrained (E27 : 9, RD-07 ; « chaque · instants » dit les deux, D-28)"
+  },
+  {
+   "n": 26,
+   "texte": "Celui qui est assez vif ne s'y laisse pas prendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "entrave"
+   ],
+   "jeu": "web : On a failed save, the creature is restrained (ni « assuré » ni « imparable » : RA-16)"
+  },
+  {
+   "n": 27,
+   "texte": "C'est par son adresse que l'on s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "web : must make a dexterity saving throw"
+  },
+  {
+   "n": 28,
+   "texte": "On reste pris tant qu'on est dans la toile et qu'on ne s'en est pas arraché.",
+   "devenir": "écrite",
+   "cercles": [
+    "tenu"
+   ],
+   "jeu": "web : as long as it remains in the webs or until it breaks free (deux conditions)"
+  },
+  {
+   "n": 29,
+   "texte": "Pour s'en arracher, il faut y mettre toute sa force.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "web : can use its action to make a Strength check (le geste de la lutte ne s'écrit pas)"
+  },
+  {
+   "n": 30,
+   "texte": "La toile brûle : tout morceau que touche une flamme prend feu.",
+   "devenir": "écrite",
+   "cercles": [
+    "feu",
+    "feu-cause"
+   ],
+   "jeu": "web : The webs are flammable. Any 5-foot cube of webs exposed to fire"
+  },
+  {
+   "n": 31,
+   "texte": "Un morceau de deux mètres de côté se consume en six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "feu-morceau",
+    "feu-duree"
+   ],
+   "jeu": "web : Any 5-foot cube of webs … burns away in 1 round"
+  },
+  {
+   "n": 32,
+   "texte": "Ce feu brûle ceux qui sont dans la toile, et ils ne peuvent pas s'en garder.",
+   "devenir": "écrite",
+   "cercles": [
+    "feu",
+    "feu-toile"
+   ],
+   "jeu": "web : dealing 2d4 fire damage to any creature that starts its turn in the fire (moyenne 5 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 33,
+   "texte": "Brûlée ou déchirée, la toile repousse en dix minutes, tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "repousse",
+    "repousse-condition",
+    "repousse-impact",
+    "repousse-delai"
+   ],
+   "jeu": "These strands regrow in 10 minutes if they are burned or torn away while guards and wards lasts"
+  },
+  {
+   "n": 34,
+   "texte": "Tout le lieu rayonne de magie.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The whole warded area radiates magic"
+  },
+  {
+   "n": 35,
+   "texte": "Un sort qui dissipe la magie n'enlève que l'effet qu'il vise.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "A dispel magic cast on a specific effect, if successful, removes only that effect"
+  },
+  {
+   "n": 36,
+   "texte": "Pour que le sort ne finisse plus, il faut le lancer au même endroit, chaque jour, pendant un an.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition",
+    "rythme",
+    "temps"
+   ],
+   "jeu": "by casting this spell there every day for one year (X121 : « répétition », au lancement)"
+  },
+  {
+   "n": 37,
+   "texte": "Le sort place des lumières dansantes dans quatre couloirs du lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueurs",
+    "lueurs-couloirs",
+    "couloirs-nombre"
+   ],
+   "jeu": "Place dancing lights in four corridors (Cible 1 « passage », Quantité 4)"
+  },
+  {
+   "n": 38,
+   "texte": "Il y en a quatre dans chaque couloir, ou moins, chacune grosse comme une torche.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueurs",
+    "lueurs-nombre"
+   ],
+   "jeu": "dancing lights : up to four torch-sized lights (sans « plafond » : RN-12)"
+  },
+  {
+   "n": 39,
+   "texte": "Chacune jette une lueur faible, sur un cercle de six mètres de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueurs",
+    "lueurs-halo"
+   ],
+   "jeu": "dancing lights : each light sheds dim light in a 10-foot radius (diamètre 6 m, M116)"
+  },
+  {
+   "n": 40,
+   "texte": "Chacune reste à six mètres d'une autre au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueurs-nombre",
+    "lueurs-ecart"
+   ],
+   "jeu": "dancing lights : A light must be within 20 feet of another light"
+  },
+  {
+   "n": 41,
+   "texte": "Le lanceur peut leur fixer un trajet simple, qu'elles répètent en l'air tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "ronde",
+    "ronde-impact",
+    "duree"
+   ],
+   "jeu": "You can designate a simple program that the lights repeat as long as guards and wards lasts (« scénario · répétition »)"
+  },
+  {
+   "n": 42,
+   "texte": "Elles y avancent de dix-huit mètres au plus à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "ronde",
+    "ronde-localisation",
+    "ronde-duree",
+    "ronde-impact"
+   ],
+   "jeu": "dancing lights : you can move the lights up to 60 feet to a new spot"
+  },
+  {
+   "n": 43,
+   "texte": "Elles ont l'allure de torches, de lanternes ou de boules lumineuses, au choix du lanceur.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "dancing lights : making them appear as torches, lanterns, or glowing orbs"
+  },
+  {
+   "n": 44,
+   "texte": "Les quatre lumières d'un couloir peuvent aussi se réunir en une seule silhouette.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "dancing lights : You can also combine the four lights into one glowing vaguely humanoid form"
+  },
+  {
+   "n": 45,
+   "texte": "Le lanceur ajoute un seul effet de cette sorte, ici les lumières dansantes ; avec un autre effet, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Other Spell Effect. You can place your choice of one of the following magical effects within the warded area of the stronghold (un choix fait avant de lancer)"
+  },
+  {
+   "n": 46,
+   "texte": "Lancé une seule fois, le sort dure un jour : ce sont les autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Duration: 24 hours (les cinq autres formes)"
+  },
+  {
+   "n": 47,
+   "texte": "Le sort dure pour toujours.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "You can create a permanently guarded and warded structure (Durée plein, X121)"
+  },
+  {
+   "n": 48,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 49,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 50,
+   "texte": "Il faut de l'encens qui brûle, un peu de soufre et d'huile, une ficelle nouée, un peu du sang d'un certain monstre et une petite baguette d'argent ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Burning incense, a small measure of brimstone and oil, a knotted string, a small amount of umber hulk blood, and a small silver rod (« soufre », « ficelle », « baguette » manquent au lexique : « minéral », « corde », « bâton » ; l'umber hulk est un « monstre » ; LX-08)"
+  },
+  {
+   "n": 51,
+   "texte": "La baguette d'argent vaut au moins une pièce de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 10 gp : 1 platine (charte NB-61)"
+  },
+  {
+   "n": 52,
+   "texte": "Il faut 10 minutes pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 10 minutes (charte NB-54 ; RC-28)"
+  }
+ ]
+}

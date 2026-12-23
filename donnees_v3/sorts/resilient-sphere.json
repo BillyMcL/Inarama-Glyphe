@@ -1,0 +1,499 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Sphère résiliente",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "cristal",
+      "sève"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "sève"
+       ],
+       "exact": "gomme arabique"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "barriere",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "bulle",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": "plein"
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "bulle-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "taille",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       },
+       "mots": [
+        "mesure"
+       ],
+       "mesure": "diamètre"
+      },
+      {
+       "type": "simple",
+       "id": "souffle",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf",
+        "souffle"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "intacte",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "immunité",
+        "blessure"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "legere",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "sans",
+        "poids"
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "roule",
+       "anneaux": [
+        {
+         "critere": "cible",
+         "cercles": [
+          {
+           "id": "roule-cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             3
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "roule-duree",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "roule-impact",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             2
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "allure",
+            "fractionné"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "chatoiement"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Resilient Sphere. Level 4, evocation. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic.). Duration: Up to 1 minute. Concentration: yes. A sphere of shimmering force encloses a creature or object of Large size or smaller within range. An unwilling creature must make a dexterity saving throw. On a failed save, the creature is enclosed for the duration. Nothing--not physical objects, energy, or other spell effects--can pass through the barrier, in or out, though a creature in the sphere can breathe there. The sphere is immune to all damage, and a creature or object inside can't be damaged by attacks or effects originating from outside, nor can a creature inside the sphere damage anything outside it. The sphere is weightless and just large enough to contain the creature or object inside. An enclosed creature can use its action to push against the sphere's walls and thus roll the sphere at up to half the creature's speed. Similarly, the globe can be picked up and moved by other creatures. A disintegrate spell targeting the globe destroys it without harming anything inside it.",
+ "ressenti": "Prépare une moitié de sphère en cristal clair et une autre, de même taille, en gomme arabique ; elles ne valent presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, en visant un être ou un objet à neuf mètres de toi au plus, pourvu qu'il ne soit pas trop gros. Une sphère de force qui chatoie se referme autour de lui, juste assez grande pour le contenir. S'il ne veut pas y être pris et qu'il est assez vif, il esquive et rien ne l'enferme. Une fois la sphère fermée, rien ne passe plus, ni dans un sens ni dans l'autre : ni les choses, ni l'énergie, ni l'effet des autres sorts. L'air fait exception : celui qui est dedans y respire. Rien de ce qui blesse n'abîme la sphère ; on ne peut pas le blesser du dehors, et lui ne peut rien blesser ni abîmer au-dehors. Elle l'enferme et le protège à la fois. Elle ne pèse rien : en poussant contre la paroi, il la fait rouler, à la moitié de son allure au plus, et d'autres peuvent la ramasser et l'emporter. Un sort de désintégration lancé sur elle la détruit, sans faire aucun mal à ce qu'il y a dedans. La sphère tient une minute au plus, tant que tu restes concentré ; quand le sort finit, elle n'est plus là et ce qu'elle contenait est libre.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une sphère de force se referme autour d'un être, à neuf mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "barriere",
+    "bulle",
+    "bulle-proportion"
+   ],
+   "jeu": "A sphere of force encloses a creature within range ; la force n'est pas une matière : ni mot ni symbole (U8)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle chatoie.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "shimmering force"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort peut aussi enfermer un objet.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "a creature or object ; M36"
+  },
+  {
+   "n": 4,
+   "texte": "Ce qui est trop gros n'y tient pas.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "of Large size or smaller ; M43"
+  },
+  {
+   "n": 5,
+   "texte": "Celui qui ne veut pas y être pris peut esquiver ; alors rien ne l'enferme. Sinon, il reste dedans tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "duree"
+   ],
+   "jeu": "An unwilling creature must make a dexterity saving throw. On a failed save, the creature is enclosed for the duration ; pas d'angle (RA-16)"
+  },
+  {
+   "n": 6,
+   "texte": "C'est par son adresse que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "dexterity saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "Rien ne traverse la paroi, ni pour entrer ni pour sortir : ni les choses, ni l'énergie, ni l'effet des autres sorts.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere"
+   ],
+   "jeu": "Nothing--not physical objects, energy, or other spell effects--can pass through the barrier, in or out ; « barrière » seule arrête tout (U14)"
+  },
+  {
+   "n": 8,
+   "texte": "L'être enfermé peut pourtant y respirer.",
+   "devenir": "écrite",
+   "cercles": [
+    "souffle"
+   ],
+   "jeu": "though a creature in the sphere can breathe there"
+  },
+  {
+   "n": 9,
+   "texte": "Aucune blessure, d'aucune sorte, n'abîme la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "intacte"
+   ],
+   "jeu": "The sphere is immune to all damage"
+  },
+  {
+   "n": 10,
+   "texte": "Ce qui vient du dehors ne blesse ni n'abîme ce qui est dedans, et l'être enfermé ne peut rien blesser ni abîmer au-dehors.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "can't be damaged by attacks or effects originating from outside, nor can a creature inside damage anything outside it : suite de la barrière"
+  },
+  {
+   "n": 11,
+   "texte": "La sphère ne pèse rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "legere"
+   ],
+   "jeu": "The sphere is weightless"
+  },
+  {
+   "n": 12,
+   "texte": "Elle est juste assez grande pour contenir ce qu'elle enferme.",
+   "devenir": "écrite",
+   "cercles": [
+    "taille"
+   ],
+   "jeu": "just large enough to contain the creature or object inside"
+  },
+  {
+   "n": 13,
+   "texte": "L'être enfermé peut pousser contre la paroi et faire rouler la sphère, à la moitié de son allure au plus, à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "roule",
+    "roule-cible",
+    "roule-duree",
+    "roule-impact"
+   ],
+   "jeu": "push against the sphere's walls and thus roll the sphere at up to half the creature's speed"
+  },
+  {
+   "n": 14,
+   "texte": "Pousser ainsi lui prend le temps d'une action.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "can use its action to"
+  },
+  {
+   "n": 15,
+   "texte": "D'autres êtres peuvent la ramasser et l'emporter.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "the globe can be picked up and moved by other creatures : elle ne pèse rien"
+  },
+  {
+   "n": 16,
+   "texte": "Un sort de désintégration lancé sur elle la détruit, sans faire de mal à ce qu'elle contient.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "A disintegrate spell targeting the globe destroys it without harming anything inside it"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut une moitié de sphère en cristal clair et une autre, de même taille, en gomme arabique ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic"
+  },
+  {
+   "n": 21,
+   "texte": "Les deux ensemble valent une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

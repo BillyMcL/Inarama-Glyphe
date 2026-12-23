@@ -1,0 +1,1004 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Tremblement de terre",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déstabiliser",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "contact",
+      "sol"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 9
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       4,
+       3
+      ],
+      "operation": "produit"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "sol"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "terre",
+      "pierre"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "terre"
+       ],
+       "exact": "argile",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "distraction",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "distraction"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "distraction-qui",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "concentration"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "distraction-instant",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "chute",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "renversement",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "renversement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "chute-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "fissure",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "fissure"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fissure-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "fissure-delai",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "délai"
+       ],
+       "unite": "instants"
+      },
+      {
+       "type": "simple",
+       "id": "fissure-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4,
+         3
+        ],
+        "operation": "produit"
+       },
+       "mesure": "longueur",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "fissure-forme",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 4
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "fissure-longueur",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           4,
+           2
+          ],
+          "operation": "produit"
+         }
+        },
+        {
+         "type": "simple",
+         "id": "fissure-profondeur",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           4
+          ],
+          "operation": "somme"
+         }
+        },
+        {
+         "type": "simple",
+         "id": "fissure-largeur",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           2
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "gouffre",
+       "anneaux": [
+        {
+         "critere": "cible",
+         "cercles": [
+          {
+           "id": "gouffre-qui",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": "plein"
+           },
+           "mots": [
+            "créature"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "gouffre-chute",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "chute"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "gouffre-chute-instant",
+             "critere": "durée",
+             "valeur": {
+              "sorte": "vide",
+              "nature": "nombre"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "secousse",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "choc"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "secousse-quoi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "édifice"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "secousse-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "ruine",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "ruine"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ruine-quoi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "édifice"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "ruine-declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "fissure",
+        "destruction"
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "eboulement",
+       "anneaux": [
+        {
+         "critere": "cible",
+         "cercles": [
+          {
+           "id": "eboulement-qui",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": "plein"
+           },
+           "mots": [
+            "créature"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "eboulement-distance",
+             "critere": "ampleur",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               2
+              ],
+              "operation": "somme"
+             },
+             "mots": [
+              "hauteur",
+              "fractionné"
+             ],
+             "mesure": "distance"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "eboulement-choc",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9,
+             9
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "choc"
+           ],
+           "angles": [
+            {
+             "mot": "assuré",
+             "porte": "cercle"
+            }
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "eboulement-choc-instant",
+             "critere": "durée",
+             "valeur": {
+              "sorte": "vide",
+              "nature": "nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "eboulement-chute",
+           "valeur": {
+            "sorte": "attente",
+            "mot": "renversement",
+            "ancienne": {
+             "sorte": "degre",
+             "forme": 5
+            }
+           },
+           "mots": [
+            "renversement"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "eboulement-chute-instant",
+             "critere": "durée",
+             "valeur": {
+              "sorte": "vide",
+              "nature": "nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "ensevelissement",
+           "valeur": {
+            "sorte": "degre",
+            "forme": 9
+           },
+           "mots": [
+            "entrave",
+            "ruine"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "ensevelissement-fin",
+             "critere": "condition",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               1
+              ],
+              "operation": "somme"
+             },
+             "mots": [
+              "tantque",
+              "sans",
+              "sursaut"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "seisme",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "séisme"
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Earthquake. Level 8, evocation. Casting time: 1 action. Range: 500 feet. Components: V, S, M (A pinch of dirt, a piece of rock, and a lump of clay.). Duration: Up to 1 minute. Concentration: yes. You create a seismic disturbance at a point on the ground that you can see within range. For the duration, an intense tremor rips through the ground in a 100-foot-radius circle centered on that point and shakes creatures and structures in contact with the ground in that area. The ground in the area becomes difficult terrain. Each creature on the ground that is concentrating must make a constitution saving throw. On a failed save, the creature's concentration is broken. When you cast this spell and at the end of each turn you spend concentrating on it, each creature on the ground in the area must make a dexterity saving throw. On a failed save, the creature is knocked prone. This spell can have additional effects depending on the terrain in the area, as determined by the GM. Fissures. Fissures open throughout the spell's area at the start of your next turn after you cast the spell. A total of 1d6 such fissures open in locations chosen by the GM. Each is 1d10 x 10 feet deep, 10 feet wide, and extends from one edge of the spell's area to the opposite side. A creature standing on a spot where a fissure opens must succeed on a dexterity saving throw or fall in. A creature that successfully saves moves with the fissure's edge as it opens. A fissure that opens beneath a structure causes it to automatically collapse (see below). Structures. The tremor deals 50 bludgeoning damage to any structure in contact with the ground in the area when you cast the spell and at the start of each of your turns until the spell ends. If a structure drops to 0 hit points, it collapses and potentially damages nearby creatures. A creature within half the distance of a structure's height must make a dexterity saving throw. On a failed save, the creature takes 5d6 bludgeoning damage, is knocked prone, and is buried in the rubble, requiring a DC 20 Strength (Athletics) check as an action to escape. The GM can adjust the DC higher or lower, depending on the nature of the rubble. On a successful save, the creature takes half as much damage and doesn't fall prone or become buried.",
+ "ressenti": "Il te faut une pincée de terre, un morceau de pierre et une motte d'argile : presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu choisis un point du sol que tu vois, à cent cinquante mètres de toi au plus. Tout autour, dans un rond de soixante mètres de large, le sol se met à trembler avec violence et secoue tout ce qui le touche, les êtres comme les bâtisses. On n'y avance plus qu'à la moitié de son allure. Ceux qui se concentraient à cet endroit doivent tenir bon à la première secousse, sinon ils perdent le fil. Dès cette secousse, puis à chaque instant, tous ceux qui sont sur le sol sont jetés à terre, sauf s'ils gardent leur équilibre ; tes amis comme les autres, et toi aussi si tu es dans le rond. Un instant plus tard, quatre fissures s'ouvrent, tu ne choisis pas où. Chacune court d'un bord à l'autre, large de trois mètres, profonde de seize et demi. Celui qui se tient là où le sol s'ouvre tombe dedans, à moins d'être assez vif : le bord l'emporte alors avec lui. Les bâtisses, elles, prennent un choc énorme à chaque instant. Celle que les secousses ont détruite s'écroule, et celle sous laquelle une fissure s'ouvre s'écroule aussitôt. Gare à ceux qui sont tout près, à une distance qui ne dépasse pas la moitié de sa hauteur : les décombres les frappent, les jettent à terre et les ensevelissent, et ils doivent lutter de toute leur force pour en sortir. Celui qui s'écarte à temps n'est blessé qu'à moitié et reste debout, libre. D'autres effets peuvent s'y ajouter, selon le terrain. Le séisme dure une minute au plus, tant que tu restes concentré ; quand le sort finit, le sol cesse de trembler.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un point du sol, à 150 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "at a point on the ground … within range ; Range: 500 feet"
+  },
+  {
+   "n": 2,
+   "texte": "Il doit voir ce point quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (CD-39 ; au lancement seulement, RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Un séisme violent secoue le sol tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "seisme",
+    "duree"
+   ],
+   "jeu": "You create a seismic disturbance ; For the duration, an intense tremor rips through the ground (plein : RC-36)"
+  },
+  {
+   "n": 4,
+   "texte": "Il s'étend jusqu'à 30 m autour du point, soit un rond de 60 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-hauteur",
+    "forme-largeur",
+    "ampleur"
+   ],
+   "jeu": "in a 100-foot-radius circle centered on that point (60 m de diamètre ; hauteur non donnée, prise égale au diamètre : charte A-08)"
+  },
+  {
+   "n": 5,
+   "texte": "Il secoue tous les êtres et toutes les bâtisses qui touchent le sol à cet endroit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "seisme"
+   ],
+   "jeu": "and shakes creatures and structures in contact with the ground in that area"
+  },
+  {
+   "n": 6,
+   "texte": "On n'y avance qu'à la moitié de son allure, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur"
+   ],
+   "jeu": "The ground in the area becomes difficult terrain (la moitié : 5, RD-15 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 7,
+   "texte": "Quand le sort part, tous ceux qui se concentrent, là, sur le sol, peuvent perdre leur concentration.",
+   "devenir": "écrite",
+   "cercles": [
+    "distraction",
+    "distraction-qui",
+    "distraction-instant"
+   ],
+   "jeu": "Each creature on the ground that is concentrating … On a failed save, the creature's concentration is broken (une seule fois : Durée vide, RC-22)"
+  },
+  {
+   "n": 8,
+   "texte": "Celui qui tient bon garde sa concentration.",
+   "devenir": "écrite",
+   "cercles": [
+    "distraction"
+   ],
+   "jeu": "must make a constitution saving throw (aucun angle : on peut y échapper tout à fait, RA-16)"
+  },
+  {
+   "n": 9,
+   "texte": "Tous ceux qui sont sur le sol peuvent être jetés à terre, dès que le sort part, puis à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute",
+    "chute-rythme"
+   ],
+   "jeu": "When you cast this spell and at the end of each turn you spend concentrating on it, each creature on the ground in the area … On a failed save, the creature is knocked prone (E31 : M-82 ; RC-24)"
+  },
+  {
+   "n": 10,
+   "texte": "Celui qui garde son équilibre reste debout.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute"
+   ],
+   "jeu": "must make a dexterity saving throw (aucun angle, RA-16)"
+  },
+  {
+   "n": 11,
+   "texte": "Le terrain peut ajouter d'autres effets, selon ce qu'il est.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "This spell can have additional effects depending on the terrain in the area, as determined by the GM (fissures et bâtisses, que la source décrit, sont écrites)"
+  },
+  {
+   "n": 12,
+   "texte": "Un instant après, quatre fissures s'ouvrent dans la zone.",
+   "devenir": "écrite",
+   "cercles": [
+    "fissure",
+    "fissure-nombre",
+    "fissure-delai"
+   ],
+   "jeu": "Fissures open throughout the spell's area at the start of your next turn after you cast the spell. A total of 1d6 such fissures (moyenne 4 ; délai : D-42)"
+  },
+  {
+   "n": 13,
+   "texte": "Personne ne choisit où elles s'ouvrent.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in locations chosen by the GM"
+  },
+  {
+   "n": 14,
+   "texte": "Chacune court d'un bord à l'autre de la zone, sur 60 m ; elle a 3 m de large et 16,5 m de fond.",
+   "devenir": "écrite",
+   "cercles": [
+    "fissure-etendue",
+    "fissure-forme",
+    "fissure-longueur",
+    "fissure-profondeur",
+    "fissure-largeur"
+   ],
+   "jeu": "Each is 1d10 x 10 feet deep, 10 feet wide, and extends from one edge of the spell's area to the opposite side (moyenne 5,5 × 3 m = 16,5 m ; rapports 40, 11, 2 sur 60 m, RC-12)"
+  },
+  {
+   "n": 15,
+   "texte": "L'être qui se tient là où une fissure s'ouvre peut y tomber, au moment où elle s'ouvre.",
+   "devenir": "écrite",
+   "cercles": [
+    "gouffre",
+    "gouffre-qui",
+    "gouffre-chute",
+    "gouffre-chute-instant"
+   ],
+   "jeu": "A creature standing on a spot where a fissure opens must succeed … or fall in (RE-16 ; une seule chute, à l'ouverture : Durée vide, RC-22)"
+  },
+  {
+   "n": 16,
+   "texte": "Celui qui s'en garde ne tombe pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "gouffre-chute"
+   ],
+   "jeu": "must succeed on a dexterity saving throw (aucun angle, RA-16)"
+  },
+  {
+   "n": 17,
+   "texte": "Il est porté avec le bord de la fissure pendant qu'elle s'ouvre.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "A creature that successfully saves moves with the fissure's edge as it opens"
+  },
+  {
+   "n": 18,
+   "texte": "Le séisme frappe les bâtisses qui touchent le sol, dès que le sort part, puis à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "secousse",
+    "secousse-quoi",
+    "secousse-rythme"
+   ],
+   "jeu": "The tremor deals 50 bludgeoning damage to any structure in contact with the ground in the area when you cast the spell and at the start of each of your turns until the spell ends (RC-24)"
+  },
+  {
+   "n": 19,
+   "texte": "Une bâtisse sous laquelle une fissure s'ouvre s'écroule.",
+   "devenir": "écrite",
+   "cercles": [
+    "ruine",
+    "ruine-quoi",
+    "ruine-declencheur"
+   ],
+   "jeu": "A fissure that opens beneath a structure causes it to automatically collapse"
+  },
+  {
+   "n": 20,
+   "texte": "Une bâtisse que les secousses ont détruite s'écroule aussi.",
+   "devenir": "écrite",
+   "cercles": [
+    "ruine",
+    "ruine-quoi",
+    "ruine-declencheur"
+   ],
+   "jeu": "If a structure drops to 0 hit points, it collapses (deux causes, donc 2, RC-25 ; comme Alarme et Fusion dans la pierre)"
+  },
+  {
+   "n": 21,
+   "texte": "En s'écroulant, elle peut atteindre tous les êtres qui sont près d'elle, jusqu'à la moitié de sa hauteur.",
+   "devenir": "écrite",
+   "cercles": [
+    "eboulement",
+    "eboulement-qui",
+    "eboulement-distance"
+   ],
+   "jeu": "and potentially damages nearby creatures. A creature within half the distance of a structure's height (RE-14)"
+  },
+  {
+   "n": 22,
+   "texte": "L'éboulement les blesse d'un coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "eboulement-choc",
+    "eboulement-choc-instant"
+   ],
+   "jeu": "On a failed save, the creature takes 5d6 bludgeoning damage (moyenne 18 ; un seul coup : Durée vide, RC-22)"
+  },
+  {
+   "n": 23,
+   "texte": "Puis il les jette à terre et les ensevelit sous les décombres.",
+   "devenir": "écrite",
+   "cercles": [
+    "eboulement-chute",
+    "eboulement-chute-instant",
+    "ensevelissement"
+   ],
+   "jeu": "is knocked prone, and is buried in the rubble (E31, E27)"
+  },
+  {
+   "n": 24,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié ; il ne tombe pas et n'est pas enseveli.",
+   "devenir": "écrite",
+   "cercles": [
+    "eboulement-choc",
+    "eboulement-chute",
+    "ensevelissement"
+   ],
+   "jeu": "On a successful save, the creature takes half as much damage and doesn't fall prone or become buried (« assuré », RA-12 ; ce qui suit ne vient que si l'on n'a pas échappé au coup, RS-01)"
+  },
+  {
+   "n": 25,
+   "texte": "Celui qui est enseveli peut lutter pour se dégager.",
+   "devenir": "écrite",
+   "cercles": [
+    "ensevelissement",
+    "ensevelissement-fin"
+   ],
+   "jeu": "requiring a … Strength (Athletics) check as an action to escape (RE-04)"
+  },
+  {
+   "n": 26,
+   "texte": "Se dégager lui prend un moment, et c'est plus ou moins dur selon les décombres.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a DC 20 … as an action ; The GM can adjust the DC higher or lower, depending on the nature of the rubble"
+  },
+  {
+   "n": 27,
+   "texte": "C'est le corps qui doit tenir bon pour garder sa concentration ; c'est par son adresse que l'on reste debout et que l'on évite la fissure ou l'éboulement ; c'est de toute sa force que l'on sort des décombres.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "constitution saving throw ; dexterity saving throw ; Strength (Athletics) check"
+  },
+  {
+   "n": 28,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 29,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 30,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 31,
+   "texte": "Il faut une pincée de terre, un morceau de pierre et une motte d'argile ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A pinch of dirt, a piece of rock, and a lump of clay (les quantités infimes ne s'écrivent pas)"
+  },
+  {
+   "n": 32,
+   "texte": "L'ensemble ne vaut presque rien : une pièce de cuivre au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 33,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

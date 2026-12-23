@@ -1,0 +1,533 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mur d'épines",
+ "jeu": "5e",
+ "forme": "Mur en anneau",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 9
+     },
+     "mots": [
+      "anneau"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-epaisseur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "surface"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "épine"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "mur",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "mur"
+     ],
+     "symboles": [
+      {
+       "element": "Plante",
+       "maniere": "épine"
+      }
+     ]
+    },
+    {
+     "id": "percee",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "perce"
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "percee-instant",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "coupure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "tranchant"
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "coupure-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "ecran",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "vue"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Wall of Thorns. Level 6, conjuration. Casting time: 1 action. Range: 120 feet. Components: V, S, M (A handful of thorns.). Duration: Up to 10 minutes. Concentration: yes. You create a wall of tough, pliable, tangled brush bristling with needle-sharp thorns. The wall appears within range on a solid surface and lasts for the duration. You choose to make the wall up to 60 feet long, 10 feet high, and 5 feet thick or a circle that has a 20-foot diameter and is up to 20 feet high and 5 feet thick. The wall blocks line of sight. When the wall appears, each creature within its area must make a dexterity saving throw. On a failed save, a creature takes 7d8 piercing damage, or half as much damage on a successful save. A creature can move through the wall, albeit slowly and painfully. For every 1 foot a creature moves through the wall, it must spend 4 feet of movement. Furthermore, the first time a creature enters the wall on a turn or ends its turn there, the creature must make a dexterity saving throw. It takes 7d8 slashing damage on a failed save, or half as much damage on a successful one. At higher levels: When you cast this spell using a spell slot of 7th level or higher, both types of damage increase by 1d8 for each slot level above 6th.",
+ "ressenti": "Il te faut une poignée d'épines : elles ne valent presque rien, et le sort ne les détruit pas. Tu traces le glyphe, tu prononces la formule, et en deux secondes un mur de broussailles se dresse en rond là où tu l'as voulu, sur une surface solide, à trente-six mètres de toi au plus. L'anneau a six mètres de diamètre, six mètres de haut et un mètre cinquante d'épaisseur au plus ; au milieu, il n'y a rien. Les broussailles sont dures, souples, tout emmêlées, hérissées d'épines pointues comme des aiguilles, et l'on ne voit pas au travers. Ceux qui se trouvent là où le mur paraît, tes amis comme les autres, sont percés d'un seul coup ; les plus adroits ne le sont qu'à moitié. On peut ensuite le traverser, mais lentement et dans la douleur : on y avance quatre fois moins vite, et les épines tailladent celui qui y entre, puis de nouveau à chaque instant tant qu'il y reste ; là encore, celui qui est assez adroit n'est blessé qu'à moitié. Le mur tient dix minutes au plus, tant que tu restes concentré. Quand le sort finit, il disparaît, et il ne reste que les blessures. Avec un autre glyphe, tu dresses le même mur tout droit.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un mur de broussailles paraît ; elles sont hérissées d'épines pointues comme des aiguilles.",
+   "devenir": "écrite",
+   "cercles": [
+    "mur"
+   ],
+   "jeu": "You create a wall of … brush bristling with needle-sharp thorns ; The wall appears (une matière : « création · mur », Plante, manière « épine », U8 ; pas de Cosmétique, qui redirait la même chose : RC-11 bis, comme les murs de glace et de pierre)"
+  },
+  {
+   "n": 2,
+   "texte": "Les broussailles sont dures, souples et tout emmêlées.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "tough, pliable, tangled (l'allure des broussailles ; ce qu'elle fait est écrit : on y avance mal)"
+  },
+  {
+   "n": 3,
+   "texte": "Le mur se dresse sur une surface solide, là où le lanceur le choisit, à 36 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range on a solid surface ; Range: 120 feet (U6)"
+  },
+  {
+   "n": 4,
+   "texte": "Il reste tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "and lasts for the duration"
+  },
+  {
+   "n": 5,
+   "texte": "On ne voit pas au travers.",
+   "devenir": "écrite",
+   "cercles": [
+    "ecran"
+   ],
+   "jeu": "The wall blocks line of sight (M107)"
+  },
+  {
+   "n": 6,
+   "texte": "Il touche tous ceux qui sont dedans, amis comme ennemis.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "each creature within its area ; a creature (Z1)"
+  },
+  {
+   "n": 7,
+   "texte": "Au moment où le mur paraît, ses épines percent ceux qui se trouvent là, une seule fois.",
+   "devenir": "écrite",
+   "cercles": [
+    "percee",
+    "percee-instant"
+   ],
+   "jeu": "When the wall appears, each creature within its area ; takes 7d8 piercing damage (moyenne 31,5, soit 32 ; U12)"
+  },
+  {
+   "n": 8,
+   "texte": "C'est par son adresse que l'être se défend du mur qui paraît.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a dexterity saving throw"
+  },
+  {
+   "n": 9,
+   "texte": "Celui qui s'en garde n'est percé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "percee"
+   ],
+   "jeu": "or half as much damage on a successful save (assuré, RA-12)"
+  },
+  {
+   "n": 10,
+   "texte": "On peut traverser le mur, mais lentement et dans la douleur.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur",
+    "coupure"
+   ],
+   "jeu": "A creature can move through the wall, albeit slowly and painfully"
+  },
+  {
+   "n": 11,
+   "texte": "Dans le mur, on avance quatre fois moins vite, et rien ne permet d'y échapper.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur"
+   ],
+   "jeu": "For every 1 foot a creature moves through the wall, it must spend 4 feet of movement (quatre pour un : 7, E69 ; aucun jet : imparable, EV-07)"
+  },
+  {
+   "n": 12,
+   "texte": "Le mur taillade celui qui y entre ou qui s'y trouve encore, et recommence à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "coupure",
+    "coupure-rythme"
+   ],
+   "jeu": "the first time a creature enters the wall on a turn or ends its turn there ; takes 7d8 slashing damage (moyenne 31,5, soit 32 ; Z8, D-28)"
+  },
+  {
+   "n": 13,
+   "texte": "C'est encore par son adresse que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "the creature must make a dexterity saving throw"
+  },
+  {
+   "n": 14,
+   "texte": "Celui qui s'en garde n'est tailladé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "coupure"
+   ],
+   "jeu": "or half as much damage on a successful one (assuré, RA-12)"
+  },
+  {
+   "n": 15,
+   "texte": "Le mur forme un anneau, vide au milieu : 6 m de diamètre, 6 m de haut et 1,5 m d'épaisseur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-hauteur",
+    "forme-largeur",
+    "forme-epaisseur",
+    "ampleur"
+   ],
+   "jeu": "a circle that has a 20-foot diameter and is up to 20 feet high and 5 feet thick (rapports 4, 4, 1 : U2, RC-12 ; « up to » : RN-12)"
+  },
+  {
+   "n": 16,
+   "texte": "Un mur droit, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You choose to make the wall up to 60 feet long … or a circle"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut une poignée d'épines ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A handful of thorns"
+  },
+  {
+   "n": 21,
+   "texte": "Ces épines ne valent presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ; valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 23,
+   "texte": "Lancé plus fort, le mur blesse davantage, quand il paraît comme ensuite.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 7th level or higher, both types of damage increase by 1d8 for each slot level above 6th."
+  }
+ ]
+}

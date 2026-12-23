@@ -1,0 +1,680 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mur de glace",
+ "jeu": "5e",
+ "forme": "Panneaux",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-longueur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-epaisseur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "panneaux",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "contact"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "surface"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "cristal"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "cristal"
+       ],
+       "exact": "quartz"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "mur",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "mur"
+     ],
+     "symboles": [
+      {
+       "element": "Glace"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "reserve",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         3,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mots": [
+        "réserve"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "garde",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "attente",
+        "mot": "seuil",
+        "ancienne": {
+         "sorte": "degre",
+         "forme": 1
+        }
+       },
+       "mots": [
+        "seuil"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "garde-quoi",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           1
+          ]
+         },
+         "mots": [
+          "garde"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "fonte",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "vulnérabilité"
+       ],
+       "symboles": [
+        {
+         "element": "feu"
+        }
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "breche",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "breche-condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "destruction"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "air-glace",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9,
+             9
+            ],
+            "operation": "somme"
+           },
+           "symboles": [
+            {
+             "element": "Glace"
+            }
+           ],
+           "angles": [
+            {
+             "mot": "assuré",
+             "porte": "cercle"
+            }
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "air-traverse",
+             "critere": "condition",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               1
+              ],
+              "operation": "somme"
+             },
+             "mots": [
+              "déclencheur",
+              "traversée"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ecart",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "recul"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ecart-instant",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "froid",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "produit"
+     },
+     "symboles": [
+      {
+       "element": "Glace"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "froid-instant",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Wall of Ice. Level 6, evocation. Casting time: 1 action. Range: 120 feet. Components: V, S, M (A small piece of quartz.). Duration: Up to 10 minutes. Concentration: yes. You create a wall of ice on a solid surface within range. You can form it into a hemispherical dome or a sphere with a radius of up to 10 feet, or you can shape a flat surface made up of ten 10-foot-square panels. Each panel must be contiguous with another panel. In any form, the wall is 1 foot thick and lasts for the duration. If the wall cuts through a creature's space when it appears, the creature within its area is pushed to one side of the wall and must make a dexterity saving throw. On a failed save, the creature takes 10d6 cold damage, or half as much damage on a successful save. The wall is an object that can be damaged and thus breached. It has AC 12 and 30 hit points per 10-foot section, and it is vulnerable to fire damage. Reducing a 10-foot section of wall to 0 hit points destroys it and leaves behind a sheet of frigid air in the space the wall occupied. A creature moving through the sheet of frigid air for the first time on a turn must make a constitution saving throw. That creature takes 5d6 cold damage on a failed save, or half as much damage on a successful one. At higher levels: When you cast this spell using a spell slot of 7th level or higher, the damage the wall deals when it appears increases by 2d6, and the damage from passing through the sheet of frigid air increases by 1d6, for each slot level above 6th.",
+ "ressenti": "Il te faut un petit morceau de quartz ; il ne vaut presque rien, et le sort ne le détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule : un mur de glace se dresse sur la surface solide que tu as choisie, à trente-six mètres de toi au plus. Il est fait de dix panneaux plats, des carrés de trois mètres de côté, épais de trente centimètres, et chacun en touche au moins un autre. S'il paraît en travers de quelqu'un, celui-ci est poussé d'un côté, sans pouvoir l'éviter ; du même coup, le froid le blesse durement, à moitié seulement s'il est assez adroit. Ce mur est une chose comme une autre : on peut l'abîmer et y ouvrir une brèche. Il n'est pas bien difficile à entamer, chaque panneau cède à part quand il a pris assez de coups, et le feu l'abîme deux fois plus. Mais un panneau détruit laisse à sa place une nappe d'air glacé : celui qui la traverse est blessé par le froid, à moitié seulement si son corps tient bon. Le mur tient dix minutes au plus, tant que tu restes concentré ; quand le sort finit, il disparaît, et il ne reste que les blessures. Avec deux autres glyphes, tu fais du même mur une sphère ou un dôme.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un mur de glace se dresse.",
+   "devenir": "écrite",
+   "cercles": [
+    "mur"
+   ],
+   "jeu": "You create a wall of ice (U8)"
+  },
+  {
+   "n": 2,
+   "texte": "Il se dresse sur une surface solide que le lanceur choisit, à 36 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "on a solid surface within range ; Range: 120 feet (« surface », U6)"
+  },
+  {
+   "n": 3,
+   "texte": "Il reste tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "and lasts for the duration"
+  },
+  {
+   "n": 4,
+   "texte": "S'il paraît en travers d'un être, celui-ci est poussé d'un côté du mur, sur le moment, sans pouvoir l'éviter.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "ecart",
+    "ecart-instant"
+   ],
+   "jeu": "If the wall cuts through a creature's space when it appears, the creature within its area is pushed to one side of the wall (U11 ; aucun jet : imparable, EV-07)"
+  },
+  {
+   "n": 5,
+   "texte": "Au même moment, le froid le blesse, une seule fois.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "froid",
+    "froid-instant"
+   ],
+   "jeu": "On a failed save, the creature takes 10d6 cold damage (moyenne 35)"
+  },
+  {
+   "n": 6,
+   "texte": "C'est par son adresse que l'être s'en défend.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "and must make a dexterity saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "froid"
+   ],
+   "jeu": "or half as much damage on a successful save (assuré, RA-12)"
+  },
+  {
+   "n": 8,
+   "texte": "On peut l'abîmer, et y ouvrir ainsi une brèche.",
+   "devenir": "écrite",
+   "cercles": [
+    "reserve"
+   ],
+   "jeu": "The wall is an object that can be damaged and thus breached"
+  },
+  {
+   "n": 9,
+   "texte": "Il faut un coup assez bien porté pour l'entamer.",
+   "devenir": "écrite",
+   "cercles": [
+    "garde",
+    "garde-quoi"
+   ],
+   "jeu": "It has AC 12 (2 au-dessus de 10 : 1, X83, U9)"
+  },
+  {
+   "n": 10,
+   "texte": "Le feu l'abîme deux fois plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "fonte"
+   ],
+   "jeu": "and it is vulnerable to fire damage (E65)"
+  },
+  {
+   "n": 11,
+   "texte": "Quand un pan est détruit, il laisse à sa place une nappe d'air glacé.",
+   "devenir": "écrite",
+   "cercles": [
+    "breche",
+    "breche-condition",
+    "air-glace"
+   ],
+   "jeu": "Reducing a 10-foot section of wall to 0 hit points destroys it and leaves behind a sheet of frigid air in the space the wall occupied (U10, RE-17)"
+  },
+  {
+   "n": 12,
+   "texte": "Cet air glacé blesse l'être qui le traverse.",
+   "devenir": "écrite",
+   "cercles": [
+    "air-glace",
+    "air-traverse"
+   ],
+   "jeu": "A creature moving through the sheet of frigid air … takes 5d6 cold damage on a failed save (moyenne 17,5, soit 18)"
+  },
+  {
+   "n": 13,
+   "texte": "S'il le traverse plusieurs fois dans le même instant, il n'en souffre qu'une fois.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "for the first time on a turn"
+  },
+  {
+   "n": 14,
+   "texte": "Contre l'air glacé, c'est son corps qui doit tenir bon.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a constitution saving throw"
+  },
+  {
+   "n": 15,
+   "texte": "Celui qui résiste à l'air glacé n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "air-glace"
+   ],
+   "jeu": "or half as much damage on a successful one (assuré, RA-12)"
+  },
+  {
+   "n": 16,
+   "texte": "Le mur est fait de dix panneaux plats, des carrés de 3 m de côté, épais de 30 cm.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-longueur",
+    "forme-hauteur",
+    "forme-epaisseur",
+    "ampleur",
+    "panneaux"
+   ],
+   "jeu": "you can shape a flat surface made up of ten 10-foot-square panels ; In any form, the wall is 1 foot thick (rapports 10, 10, 1 : U3, RC-12)"
+  },
+  {
+   "n": 17,
+   "texte": "Chaque panneau en touche au moins un autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "panneaux"
+   ],
+   "jeu": "Each panel must be contiguous with another panel (« contact », U3)"
+  },
+  {
+   "n": 18,
+   "texte": "Chaque panneau s'abîme et cède à part, quand il a pris assez de coups.",
+   "devenir": "écrite",
+   "cercles": [
+    "reserve"
+   ],
+   "jeu": "30 hit points per 10-foot section : un panneau, c'est une section"
+  },
+  {
+   "n": 19,
+   "texte": "Une sphère ou un dôme, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You can form it into a hemispherical dome or a sphere"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 23,
+   "texte": "Il faut un petit morceau de quartz ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small piece of quartz."
+  },
+  {
+   "n": 24,
+   "texte": "Il ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 25,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 26,
+   "texte": "Lancé plus fort, le mur blesse davantage quand il paraît, et l'air glacé blesse davantage aussi.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 7th level or higher, the damage the wall deals when it appears increases by 2d6, and the damage from passing through the sheet of frigid air increases by"
+  }
+ ]
+}

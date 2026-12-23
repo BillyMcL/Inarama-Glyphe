@@ -1,0 +1,365 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Caresse du vampire",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "absorber"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "portee-main",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "blessure-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "vie",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vie-lanceur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "vie-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "ombre"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "ombre-main",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "main"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Vampiric Touch. Level 3, necromancy. Casting time: 1 action. Range: Self. Components: V, S. Duration: Up to 1 minute. Concentration: yes. The touch of your shadow-wreathed hand can siphon life force from others to heal your wounds. Make a melee spell attack against a creature within your reach. On a hit, the target takes 3d6 necrotic damage, and you regain hit points equal to half the amount of necrotic damage dealt. Until the spell ends, you can make the attack again on each of your turns as an action. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd.",
+ "ressenti": "Il ne te faut aucune matière. Tu traces le glyphe, tu prononces la formule, et au bout de deux secondes une ombre entoure ta main. Touche alors un adversaire, assez proche pour que ta main l'atteigne : une force de mort le blesse, et la moitié de ce qu'il perd te revient et referme tes propres blessures. S'il esquive ou écarte ta main, il n'a rien, et toi non plus. L'ombre reste sur ta main une minute au plus, tant que tu te concentres. Pendant tout ce temps, à chaque instant, tu peux toucher de nouveau et reprendre un peu de vie. Quand le sort finit, l'ombre s'en va ; l'autre garde sa blessure, et les tiennes restent refermées.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une ombre entoure la main du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "ombre-main"
+   ],
+   "jeu": "your shadow-wreathed hand (vue seule = 1, charte CS-02 ; la main est celle du lanceur, pas une apparence : satellite Cible 1, comme Rayon astral)"
+  },
+  {
+   "n": 2,
+   "texte": "De cette main, il touche un être, un adversaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "The touch of your ... hand ; against a creature (Cible 3, F-13 ; Range: Self, le sort part du lanceur, RC-17)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être doit être assez près pour qu'il le touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "portee-main"
+   ],
+   "jeu": "within your reach (une allonge est une Ampleur, charte A-15 ; le contact s'écrit 2 m, charte L-02)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur fait un jet d'attaque.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "Make a melee spell attack"
+  },
+  {
+   "n": 5,
+   "texte": "L'être peut esquiver ou écarter la main ; alors il n'est pas blessé, et le lanceur ne gagne rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "vie"
+   ],
+   "jeu": "On a hit (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 6,
+   "texte": "S'il est touché, une force de mort le blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "the target takes 3d6 necrotic damage (moyenne 10,5, soit 11 ; symbole ténébreux, RX-05)"
+  },
+  {
+   "n": 7,
+   "texte": "La moitié de ce qu'il perd passe au lanceur et referme ses blessures.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie",
+    "vie-lanceur"
+   ],
+   "jeu": "can siphon life force from others to heal your wounds ; you regain hit points equal to half the amount of necrotic damage dealt (la moitié de 10,5 : 5 ; charte S-59, RL-13)"
+  },
+  {
+   "n": 8,
+   "texte": "Jusqu'à la fin du sort, le lanceur peut refaire ce geste à chaque instant, avec le même effet.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure-rythme",
+    "vie-rythme",
+    "duree"
+   ],
+   "jeu": "Until the spell ends, you can make the attack again on each of your turns (« chaque · instants », RC-24)"
+  },
+  {
+   "n": 9,
+   "texte": "Refaire ce geste lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "as an action"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 14,
+   "texte": "Lancé plus fort, le sort blesse davantage, et rend davantage de vie au lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd."
+  }
+ ]
+}

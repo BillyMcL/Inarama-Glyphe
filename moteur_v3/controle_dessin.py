@@ -23,6 +23,10 @@ Pour chaque glyphe, il liste :
  13. tout 1 ou tout 2 rendu illisible par un trait d'orbite ou un lien qui suit un de ses bras et le recouvre (RL-04, règle de
      l'utilisateur du 23 décembre) : la forme passe au-dessus, et le trait d'orbite prend le tracé d'un lien. Une forme que le
      lien ne fait que couper se lit encore : elle ne compte pas.
+ 14. tout cercle d'orbite posé sur un trait ou un côté d'une autre orbite : on croirait qu'il en fait partie (RG-29, correction de
+     l'utilisateur du 23 décembre, Rayon astral).
+ 15. tout tracé de bande qui se voit encore dans la paroi d'un anneau qui passe au-dessus d'elle : dans un croisement, seul celui du dessus
+     garde son tracé (RL-04, correction de l'utilisateur du 23 décembre, Vague tonnante).
 Un objet du dessin peut porter une explication pour un contrôle (« expl ») : c'est un conflit réel entre deux règles, que le
 moteur a dû trancher en le disant ; la ligne est alors donnée avec son explication.
 
@@ -327,6 +331,37 @@ def controler(geo):
             par = (dessus or droit)[0]
         if suivi * L / n >= 6 or (cache * L / n >= 6 and cache >= 0.6 * vue):
             ajouter("cache-forme", "RL-04", f"le trait de « {f['id']} » (un 1 ou un 2) est caché sur {cache * L / n:.0f} unités par {_nom(par)}")
+
+    # 14 : RG-29 : un cercle d'orbite posé sur un trait ou un côté d'une autre orbite
+    for pl in (it for it in geo if it["t"] == "place"):
+        vus_ = set()
+        for s in droits:
+            cle = str(s.get("groupe") or s.get("id") or "").split(":")
+            if s.get("quoi") == "lien" or not any(c_.isdigit() and len(c_) > 6 for c_ in cle) or pl["orbite"] in cle:
+                continue
+            e = G.dist_point_segment(pl["cx"], pl["cy"], s["x1"], s["y1"], s["x2"], s["y2"])
+            if e < pl["r"] + 2 and _nom(s) not in vus_:
+                vus_.add(_nom(s))
+                ajouter("aligné", "RG-29", f"le cercle d'orbite « {pl['id']} » ({pl['critere']}) est posé sur un {_nom(s)} d'une autre orbite")
+    # 15 : RL-04 : les deux traits d'une bande dans la paroi d'un anneau qui passe au-dessus d'elle
+    anneaux_ = defaultdict(list)
+    for it in geo:
+        if it["t"] == "trait" and it["forme"] == "cercle" and it.get("quoi") == "bande" and not it.get("dessus"):
+            anneaux_[it["id"]].append(it)
+    for p in bandes:
+        for i_ in {r["id"] for r in repeints if r.get("quoi") == "forme" and r["ordre"] > p["ordre"] and G.couvre(p, (r["x1"] + r["x2"]) / 2, (r["y1"] + r["y2"]) / 2, 0.0)}:
+            if len(anneaux_.get(i_, ())) != 2:
+                continue
+            a_, b_ = sorted(anneaux_[i_], key=lambda c_: c_["r"])
+            n_ = 0
+            for s in droits:
+                if s.get("id") != p["id"] or s["ordre"] < p["ordre"]:
+                    continue
+                for x, y, _ in G.echantillons(s, 1.0):
+                    if a_["r"] + 2 < math.hypot(x - a_["cx"], y - a_["cy"]) < b_["r"] - 2 and vis.visible(x, y, s["ordre"]):
+                        n_ += 1
+            if n_ >= 3:
+                ajouter("croisement", "RL-04", f"le tracé de la bande « {p['id']} » se voit encore dans la paroi de l'anneau « {i_} », qui passe au-dessus d'elle")
 
     # 8 : mots de cercle vide le long d'une forme
     formes = [it for it in geo if it["t"] == "trait" and it.get("quoi") == "forme" and it["forme"] == "seg"]

@@ -1,0 +1,336 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mains brûlantes",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 3
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-longueur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "longueur",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "brulure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "embrasement"
+     ],
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "voile",
+      "flamme"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Burning Hands. Level 1, evocation. Casting time: 1 action. Range: Self. Components: V, S. Duration: Instantaneous. Concentration: no. As you hold your hands with thumbs touching and fingers spread, a thin sheet of flames shoots forth from your outstretched fingertips. Each creature in a 15-foot cone must make a dexterity saving throw. A creature takes 3d6 fire damage on a failed save, or half as much damage on a successful one. The fire ignites any flammable objects in the area that aren't being worn or carried. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st.",
+ "ressenti": "Aucune matière à prévoir. Tu traces le glyphe, tu prononces la formule et tu tends les mains, les pouces joints et les doigts écartés : en deux secondes, une mince nappe de flammes jaillit du bout de tes doigts. Elle s'ouvre en cône devant toi, sur cinq mètres de long. Tous ceux qui s'y trouvent sont brûlés, amis ou ennemis ; celui qui s'en garde ne l'est qu'à moitié. Ce qui peut prendre feu s'embrase, sauf ce que quelqu'un porte ou tient. Les flammes ne durent pas : il ne reste ensuite que les brûlures, et ce qui a pris feu.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une mince nappe de flammes jaillit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "a thin sheet of flames shoots forth (vue seule = 1, CS-02 ; « nappe » manque au lexique : « voile » dit la nappe mince)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle part du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Self ; from you (Localisation vide, RC-17)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle sort du bout de ses doigts tendus.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "from your outstretched fingertips"
+  },
+  {
+   "n": 4,
+   "texte": "Les flammes s'ouvrent en cône, sur 5 m de long.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-longueur",
+    "forme-largeur",
+    "ampleur"
+   ],
+   "jeu": "a 15-foot cone (4,5 m, soit 5 m : RF-07 ; cône : proportions 2 et 1, charte F-06)"
+  },
+  {
+   "n": 5,
+   "texte": "Sont touchés tous les êtres qui sont dans le cône.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in a 15-foot cone"
+  },
+  {
+   "n": 6,
+   "texte": "Chaque être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a dexterity saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "Le feu les brûle.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "3d6 fire damage on a failed save : 10,5 en moyenne, soit 11"
+  },
+  {
+   "n": 8,
+   "texte": "Celui qui s'en garde n'est brûlé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 9,
+   "texte": "Le feu embrase ce qui peut brûler dans le cône.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "The fire ignites any flammable objects in the area (« embrasement »)"
+  },
+  {
+   "n": 10,
+   "texte": "Sauf ce qu'un être porte sur lui ou tient.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that aren't being worn or carried"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur tend les mains, pouces joints et doigts écartés.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S ; As you hold your hands with thumbs touching and fingers spread"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 15,
+   "texte": "Lancé plus fort, le sort brûle davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st."
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Rayon de givre",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Glace"
+      }
+     ]
+    },
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "lenteur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lenteur-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "secondes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur",
+      "bleu",
+      "blanc"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rayon",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 1
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "rayon-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Ray of Frost. Level 0, evocation. Casting time: 1 action. Range: 60 feet. Components: V, S. Duration: Instantaneous. Concentration: no. A frigid beam of blue-white light streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, it takes 1d8 cold damage, and its speed is reduced by 10 feet until the start of your next turn. The spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule ; un rayon de lumière glacial, d'un blanc bleuté, file droit sur l'être que tu vises, à dix-huit mètres au plus. S'il le touche, le froid le blesse d'un seul coup et le ralentit : pendant six secondes, il parcourt trois mètres de moins qu'il ne l'aurait fait. S'il esquive, il ne lui arrive rien. Le rayon s'éteint aussitôt ; passé ces six secondes, l'être retrouve son allure, et il ne lui reste que la blessure.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un rayon de lumière d'un blanc bleuté file du lanceur vers l'être qu'il vise.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "rayon",
+    "rayon-proportion"
+   ],
+   "jeu": "A ... beam of blue-white light streaks toward a creature (vue seule = 1, CS-02 ; « lueur » : la lumière n'est que son allure, comme Chauffer le métal ; une ligne : satellite Forme, proportion 1, F-11, comme Désintégration)"
+  },
+  {
+   "n": 2,
+   "texte": "Le rayon est glacial.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "frigid (le froid est la nature de la blessure : son symbole, RX-02)"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort vise un être, un adversaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a creature ; the target (charte F-13)"
+  },
+  {
+   "n": 4,
+   "texte": "La portée est de 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 60 feet ; within range"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur fait un jet d'attaque.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "Make a ranged spell attack against the target"
+  },
+  {
+   "n": 6,
+   "texte": "Si le rayon touche l'être, le froid le blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "On a hit, it takes 1d8 cold damage : 4,5 en moyenne, soit 5"
+  },
+  {
+   "n": 7,
+   "texte": "Du même coup, il est ralenti : il va un peu moins vite.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur"
+   ],
+   "jeu": "and its speed is reduced by 10 feet (−3 m : « lenteur » 3, charte DG-37 ; en même temps que la blessure, RE-18)"
+  },
+  {
+   "n": 8,
+   "texte": "Il reste ralenti six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur-duree"
+   ],
+   "jeu": "until the start of your next turn (6 secondes, charte D-19 ; une durée propre, RC-22)"
+  },
+  {
+   "n": 9,
+   "texte": "Il peut esquiver le rayon ; alors il n'a rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "lenteur"
+   ],
+   "jeu": "On a hit (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 14,
+   "texte": "Entre les mains d'un lanceur plus aguerri, le froid blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "le sort grandit avec le niveau du lanceur (tour de magie)"
+  }
+ ]
+}

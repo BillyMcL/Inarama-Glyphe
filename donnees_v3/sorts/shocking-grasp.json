@@ -1,0 +1,366 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Poigne électrique",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Éclair"
+      }
+     ]
+    },
+    {
+     "id": "riposte",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "riposte"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "riposte-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "secondes"
+      }
+     ]
+    },
+    {
+     "id": "faiblesse",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "faiblesse-resistance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "armure",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "armure",
+        "métal"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "éclair"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Shocking Grasp. Level 0, evocation. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Instantaneous. Concentration: no. Lightning springs from your hand to deliver a shock to a creature you try to touch. Make a melee spell attack against the target. You have advantage on the attack roll if the target is wearing armor made of metal. On a hit, the target takes 1d8 lightning damage, and it can't take reactions until the start of its next turn. The spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe, tu prononces la formule et tu tends la main vers un être assez proche pour que tu le touches. Un éclair jaillit de ta main : au contact, la décharge le blesse d'un seul coup. Pendant les six secondes qui suivent, au plus, il ne peut plus réagir à rien : tu peux t'éloigner sans qu'il te frappe au passage. S'il esquive ou écarte ta main, il ne lui arrive rien ; mais s'il porte une armure de métal, il s'en garde moins bien, et il n'y peut rien. Le sort est fini dès que l'éclair a frappé ; passé ces quelques secondes, l'être retrouve ses réflexes, et il ne lui reste que la blessure.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un éclair jaillit du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "Lightning springs (vue seule = 1, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "L'éclair part de la main que le lanceur tend.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "from your hand"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort vise un être, un adversaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a creature (charte F-13)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur doit être assez près de lui pour le toucher.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Touch ; you try to touch (2 m, charte L-02)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur fait un jet d'attaque.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "Make a melee spell attack against the target"
+  },
+  {
+   "n": 6,
+   "texte": "L'être qui porte une armure de métal s'en garde moins bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse",
+    "faiblesse-resistance",
+    "armure"
+   ],
+   "jeu": "You have advantage on the attack roll if the target is wearing armor made of metal (« faiblesse », RD-17 ; ce qui en pâtit dans la Cible, RC-09 ; à cette condition seulement, charte I-135)"
+  },
+  {
+   "n": 7,
+   "texte": "Rien ne le dispense de cette gêne.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse"
+   ],
+   "jeu": "aucun jet ne l'évite : « imparable » (charte EV-07)"
+  },
+  {
+   "n": 8,
+   "texte": "Si la main touche l'être, la décharge le blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "to deliver a shock ; On a hit, the target takes 1d8 lightning damage : 4,5 en moyenne, soit 5"
+  },
+  {
+   "n": 9,
+   "texte": "Du même coup, il ne peut plus réagir à rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "riposte"
+   ],
+   "jeu": "and it can't take reactions (« sans · riposte », charte M-59 ; on peut réagir ou non : au plein, RC-36 ; en même temps que la blessure, RE-18)"
+  },
+  {
+   "n": 10,
+   "texte": "Cela dure six secondes au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "riposte-duree"
+   ],
+   "jeu": "until the start of its next turn (6 secondes, charte D-19 ; une durée propre, RC-22)"
+  },
+  {
+   "n": 11,
+   "texte": "Il peut esquiver ou écarter la main ; alors il n'a rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "riposte"
+   ],
+   "jeu": "On a hit (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 16,
+   "texte": "Entre les mains d'un lanceur plus aguerri, la décharge blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "le sort grandit avec le niveau du lanceur (tour de magie)"
+  }
+ ]
+}

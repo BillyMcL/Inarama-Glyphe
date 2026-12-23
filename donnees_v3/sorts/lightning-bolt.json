@@ -1,0 +1,379 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Éclair",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 1
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-longueur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         4
+        ],
+        "operation": "produit"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mesure": "longueur",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poil",
+      "bâton",
+      "ambre",
+      "cristal",
+      "verre"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "decharge",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "embrasement"
+     ],
+     "symboles": [
+      {
+       "element": "Éclair"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "éclair"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Lightning Bolt. Level 3, evocation. Casting time: 1 action. Range: Self. Components: V, S, M (A bit of fur and a rod of amber, crystal, or glass.). Duration: Instantaneous. Concentration: no. A stroke of lightning forming a line 100 feet long and 5 feet wide blasts out from you in a direction you choose. Each creature in the line must make a dexterity saving throw. A creature takes 8d6 lightning damage on a failed save, or half as much damage on a successful one. The lightning ignites flammable objects in the area that aren't being worn or carried. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd.",
+ "ressenti": "Tu gardes sur toi un peu de fourrure et une baguette d'ambre, de cristal ou de verre : cela ne vaut presque rien, et le sort ne les use pas. Tu choisis une direction, tu traces le glyphe et tu prononces la formule : en deux secondes, un éclair jaillit de toi et file tout droit, sur trente mètres de long et un mètre et demi de large. Tous ceux qui sont sur sa ligne, amis ou ennemis, reçoivent la décharge et sont durement blessés ; celui qui s'en garde ne l'est qu'à moitié. Ce qui peut prendre feu s'embrase au passage, sauf ce que quelqu'un porte ou tient. L'éclair s'éteint aussitôt : il ne reste ensuite que les blessures, et ce qui a pris feu.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un éclair jaillit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "A stroke of lightning … blasts out (vue seule = 1, CS-02 : la source ne dit aucun bruit)"
+  },
+  {
+   "n": 2,
+   "texte": "Il part du lanceur, dans la direction que celui-ci choisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "forme"
+   ],
+   "jeu": "from you in a direction you choose ; Range: Self (Localisation vide, RC-17 ; comme le point que choisit le lanceur de Boule de feu)"
+  },
+  {
+   "n": 3,
+   "texte": "Il file tout droit, sur 30 m de long.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-longueur",
+    "ampleur"
+   ],
+   "jeu": "forming a line 100 feet long"
+  },
+  {
+   "n": 4,
+   "texte": "Il a 1,5 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-longueur",
+    "forme-largeur",
+    "ampleur"
+   ],
+   "jeu": "and 5 feet wide (20 de long pour 1 de large, RC-12 : 30 m sur 1,5)"
+  },
+  {
+   "n": 5,
+   "texte": "Sont touchés tous les êtres qui sont sur sa ligne.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in the line"
+  },
+  {
+   "n": 6,
+   "texte": "Chaque être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a dexterity saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "L'éclair les frappe d'une décharge électrique.",
+   "devenir": "écrite",
+   "cercles": [
+    "decharge"
+   ],
+   "jeu": "8d6 lightning damage on a failed save : 28 en moyenne ; le phénomène électrique : symbole de l'Éclair (RX-01)"
+  },
+  {
+   "n": 8,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "decharge"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 9,
+   "texte": "L'éclair embrase ce qui peut brûler sur sa ligne.",
+   "devenir": "écrite",
+   "cercles": [
+    "decharge"
+   ],
+   "jeu": "The lightning ignites flammable objects in the area (« embrasement » : les objets s'enflamment, un effet et non la nature de la blessure, charte M-13)"
+  },
+  {
+   "n": 10,
+   "texte": "Sauf ce qu'un être porte sur lui ou tient.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that aren't being worn or carried"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut un peu de fourrure et une baguette d'ambre, de cristal ou de verre ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of fur and a rod of amber, crystal, or glass (l'une ou l'autre matière : tous les mots avec une seule valeur, comme « poil · plume » ; « fourrure » et « baguette » manquent au lexique : « poil » et « bâton » ; pas de « consommé » : la source ne le dit pas, charte CP-04)"
+  },
+  {
+   "n": 15,
+   "texte": "Ce que valent la fourrure et la baguette : presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 17,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd."
+  }
+ ]
+}

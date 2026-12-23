@@ -1,0 +1,207 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Soins",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vie",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vie"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Cure Wounds. Level 1, evocation. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Instantaneous. Concentration: no. A creature you touch regains a number of hit points equal to 1d8 + your spellcasting ability modifier. This spell has no effect on undead or constructs. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, the healing increases by 1d8 for each slot level above 1st.",
+ "ressenti": "Aucune matière à prévoir : ta voix et ta main suffisent. En deux secondes, tu traces le glyphe, tu prononces la formule et tu poses la main sur celui que tu veux soigner. Au contact, la vie revient dans son corps d'un seul coup : les plaies se resserrent, la douleur recule, il reprend des forces. Le sort s'arrête là, et ce qu'il a rendu reste acquis. Il ne lui rend qu'une part de sa vie : un homme gravement blessé ne sera pas remis tout à fait. Il faut un corps vivant sous ta main ; sur un mort-vivant ou sur une créature fabriquée, il ne se passe rien.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "A creature"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur le touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "you touch ; Range: Touch"
+  },
+  {
+   "n": 3,
+   "texte": "L'être retrouve une part de sa vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie"
+   ],
+   "jeu": "regains a number of hit points equal to 1d8 + your spellcasting ability modifier ; moyenne 7,5, soit 8"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort n'agit que sur un être vivant : ni sur un mort-vivant, ni sur une créature fabriquée.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "This spell has no effect on undead or constructs."
+  },
+  {
+   "n": 5,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 9,
+   "texte": "Lancé plus fort, le sort soigne davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 2nd level or higher, the healing increases by 1d8 for each slot level above 1st."
+  }
+ ]
+}

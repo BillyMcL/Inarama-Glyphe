@@ -366,13 +366,18 @@ def page(cle, nom, montre, glyphes, res, sortie, lot=None):
 
 
 def index_lot(sortie, ordre, noms, bilans, res, lot):
-    cartes = []
-    for cle in ordre:
+    """lot["familles"] (facultatif) : liste de {"nom", "cles"} ; l'index range alors les sorts sous un titre par famille."""
+    def carte(cle):
         b = bilans.get(cle, [])
-        cartes.append(f"<a class='carte' href='{E(cle)}.html'><img src='{E(b[0]['fichier'])}.svg' alt=''><b>{E(noms.get(cle))}</b>"
-                      f"<span class='ref'>{len(b)} forme{'s' if len(b) > 1 else ''} · {E((res.get(cle) or {}).get('montre', ''))}</span></a>")
+        return (f"<a class='carte' href='{E(cle)}.html'><img src='{E(b[0]['fichier'])}.svg' alt=''><b>{E(noms.get(cle))}</b>"
+                f"<span class='ref'>{len(b)} forme{'s' if len(b) > 1 else ''} · {E((res.get(cle) or {}).get('montre', ''))}</span></a>")
+    corps = []
+    for f in lot.get("familles") or [{"nom": "", "cles": ordre}]:
+        cles = [k for k in f["cles"] if k in ordre]
+        titre = f"<h2>{E(f['nom'])} ({len(cles)})</h2>" if f["nom"] else ""
+        corps.append(titre + "<div class='grille'>" + "".join(carte(k) for k in cles) + "</div>")
     open(os.path.join(sortie, "index.html"), "w", encoding="utf-8").write(
-        tete(lot["titre"], lot) + f"<h1>{E(lot['titre'])}</h1><p>{lot['intro']}</p><div class='grille'>" + "".join(cartes) + "</div></div></body></html>")
+        tete(lot["titre"], lot) + f"<h1>{E(lot['titre'])}</h1><p>{lot['intro']}</p>" + "".join(corps) + "</div></body></html>")
 
 
 def index(sortie, ordre, noms, bilans, res):

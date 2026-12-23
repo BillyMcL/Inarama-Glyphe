@@ -1,0 +1,352 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Flèche acide",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poudre",
+      "plante",
+      "organe",
+      "serpent"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Acide sulfurique"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "morsure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Acide sulfurique"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "delai",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "délai"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "flèche",
+      "scintillement",
+      "vert"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Acid Arrow. Level 2, evocation. Casting time: 1 action. Range: 90 feet. Components: V, S, M (Powdered rhubarb leaf and an adder's stomach.). Duration: Instantaneous. Concentration: no. A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 acid damage immediately and 2d4 acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage and no damage at the end of its next turn. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, the damage (both initial and later) increases by 1d4 for each slot level above 2nd.",
+ "ressenti": "Tu gardes sur toi un peu de feuille de rhubarbe en poudre et un estomac de vipère : cela ne vaut presque rien, et le sort ne les use pas. En deux secondes, tu traces le glyphe et tu prononces la formule ; une flèche verte et chatoyante file vers l'être que tu vises, à vingt-sept mètres au plus, et éclate en une gerbe d'acide. Si elle le touche, l'acide le ronge aussitôt, puis le ronge encore un instant plus tard, moitié moins fort. Si elle le manque, il est tout de même éclaboussé : il garde la moitié de la première blessure, et rien ne vient ensuite. Le sort, lui, est fini dès que la flèche a éclaté ; il n'en reste que l'acide sur l'être et ses blessures.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une flèche verte et chatoyante file vers ce que le lanceur vise.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "A shimmering green arrow streaks toward a target (une apparence : pas de cercle Forme, F-11 ; vue seule = 1, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort vise un être, un adversaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a target ; its next turn (charte F-13)"
+  },
+  {
+   "n": 3,
+   "texte": "La portée est de 27 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 90 feet ; within range"
+  },
+  {
+   "n": 4,
+   "texte": "Au bout de sa course, la flèche éclate en une gerbe d'acide.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "bursts in a spray of acid (l'acide est la nature de la blessure : son symbole, RX-02)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur fait un jet d'attaque.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "Make a ranged spell attack against the target"
+  },
+  {
+   "n": 6,
+   "texte": "Si la flèche touche l'être, l'acide le ronge aussitôt.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "On a hit, the target takes 4d4 acid damage immediately : 10 en moyenne"
+  },
+  {
+   "n": 7,
+   "texte": "Un instant plus tard, l'acide le ronge encore, moitié moins fort.",
+   "devenir": "écrite",
+   "cercles": [
+    "morsure",
+    "delai"
+   ],
+   "jeu": "and 2d4 acid damage at the end of its next turn : 5 en moyenne ; la fin du tour suivant = 1 instant (« délai · instants », charte D-42, D-19)"
+  },
+  {
+   "n": 8,
+   "texte": "Si la flèche le manque, l'acide l'éclabousse : il garde la moitié de la première blessure.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "On a miss, the arrow splashes the target with acid for half as much of the initial damage (« assuré », RA-12 ; charte I-31)"
+  },
+  {
+   "n": 9,
+   "texte": "Dans ce cas, rien ne vient ensuite.",
+   "devenir": "écrite",
+   "cercles": [
+    "morsure"
+   ],
+   "jeu": "and no damage at the end of its next turn (le second Impact est empilé : il ne vient que si l'être n'a pas échappé au premier, RS-01 ; il n'est pas « assuré »)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut de la feuille de rhubarbe en poudre et un estomac de vipère ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Powdered rhubarb leaf and an adder's stomach (pas de « consommé » : la source ne le dit pas ; « feuille », « rhubarbe », « estomac » et « vipère » manquent au lexique : le cercle dit « poudre · plante » et « organe · serpent »)"
+  },
+  {
+   "n": 14,
+   "texte": "Ce que valent la rhubarbe et l'estomac : presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 16,
+   "texte": "Lancé plus fort, le sort blesse davantage, tout de suite et ensuite.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 3rd level or higher, the damage (both initial and later) increases by 1d4 for each slot level above 2nd."
+  }
+ ]
+}

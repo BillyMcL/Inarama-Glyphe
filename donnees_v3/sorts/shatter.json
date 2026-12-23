@@ -1,0 +1,449 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Fracassement",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "epargne",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf",
+        "talisman"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "minéral"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       7
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Orage",
+       "maniere": "fracas"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    },
+    {
+     "id": "faiblesse",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "faiblesse-resistance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "faiblesse-matiere",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "minéral"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "fracas"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Shatter. Level 2, evocation. Casting time: 1 action. Range: 60 feet. Components: V, S, M (A burst of mica.). Duration: Instantaneous. Concentration: no. A sudden loud ringing noise, painfully intense, erupts from a point of your choice within range. Each creature in a 10-foot-radius sphere centered on that point must make a Constitution saving throw. A creature takes 3d8 thunder damage on a failed save, or half as much damage on a successful one. A creature made of inorganic material such as stone, crystal, or metal has disadvantage on this saving throw. A non-magical item that is not worn or carried also suffers damage if it is in the area of the spell. At higher levels: When you cast this spell using a 3 or higher level spell slot, the damage of the spell increases by 1d8 for each level of higher spell slot 2.",
+ "ressenti": "Aie sur toi un éclat de mica ; le sort ne le détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu choisis un point, à dix-huit mètres au plus. Un bruit soudain y éclate : il résonne, si fort et si intense qu'il fait mal, et il emplit d'un coup une boule de six mètres de large. Tous ceux qui s'y trouvent en sont blessés ; celui qui s'en garde ne l'est qu'à moitié. Un être fait d'une matière inerte, de pierre, de cristal ou de métal, s'en garde moins bien que les autres. Les objets qui sont là s'abîment aussi, sauf ceux qui sont enchantés et ceux que quelqu'un porte ou tient. Ensuite, il ne reste du sort que les blessures et les objets abîmés.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un bruit soudain, très fort et qui résonne éclate d'un coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "A sudden loud ringing noise ... erupts (l'ouïe seule : 1, charte CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Il est si intense qu'il fait mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "painfully intense (la douleur est la blessure elle-même : pas de second cercle, RM-06)"
+  },
+  {
+   "n": 3,
+   "texte": "Il éclate en un point que le lanceur choisit, à 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "from a point of your choice within range ; Range: 60 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Il emplit une sphère de 3 m de rayon, centrée sur ce point.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "a 10-foot-radius sphere centered on that point (6 m de diamètre)"
+  },
+  {
+   "n": 5,
+   "texte": "Est touché tout être qui se trouve dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in a 10-foot-radius sphere"
+  },
+  {
+   "n": 6,
+   "texte": "Le son le blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "3d8 thunder damage on a failed save (moyenne 13,5, soit 14 ; Orage, manière « fracas », charte I-55)"
+  },
+  {
+   "n": 7,
+   "texte": "Chaque être fait un jet de sauvegarde de Constitution.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a Constitution saving throw"
+  },
+  {
+   "n": 8,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "Constitution saving throw ; or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 9,
+   "texte": "Un être fait d'une matière inerte, comme la pierre, le cristal ou le métal, s'en garde moins bien, et n'y peut rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse",
+    "faiblesse-resistance",
+    "faiblesse-matiere"
+   ],
+   "jeu": "A creature made of inorganic material such as stone, crystal, or metal has disadvantage on this saving throw (« faiblesse », RD-17 ; « minéral » dit la matière inerte, dont la source ne donne que des exemples : une seule condition, RC-25 ; aucun jet ne l'évite : « imparable », charte EV-07)"
+  },
+  {
+   "n": 10,
+   "texte": "Le son abîme aussi les objets qui sont dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "blessure"
+   ],
+   "jeu": "item ... also suffers damage if it is in the area of the spell"
+  },
+  {
+   "n": 11,
+   "texte": "Les objets enchantés sont épargnés.",
+   "devenir": "écrite",
+   "cercles": [
+    "epargne"
+   ],
+   "jeu": "A non-magical item (« talisman » dit l'objet magique, comme Désintégration ; RL-15)"
+  },
+  {
+   "n": 12,
+   "texte": "Ce qu'un être porte sur lui ou tient l'est aussi.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that is not worn or carried"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut un éclat de mica ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A burst of mica (« minéral » dit la chose à peu près, LX-08 ; pas de « consommé » : la source ne le dit pas, RC-31)"
+  },
+  {
+   "n": 17,
+   "texte": "Il ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 19,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a 3 or higher level spell slot, the damage of the spell increases by 1d8 for each level of higher spell slot 2."
+  }
+ ]
+}

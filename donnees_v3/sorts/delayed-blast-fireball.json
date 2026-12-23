@@ -1,0 +1,647 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Boule de feu à explosion retardée",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "mots": [
+      "explosion"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "complexe",
+       "id": "renvoi",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "renvoi-distance",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             7,
+             5
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "renvoi-contact",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "contact"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "renvoi-lancer",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "lancer"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "contact"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "brulure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "embrasement"
+     ],
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "brulure-instant",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt"
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "attente",
+       "anneaux": [
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "attente-rythme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "quantité",
+         "cercles": [
+          {
+           "id": "attente-ajout",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             4
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "ajout"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "trait",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur",
+      "jaune"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rayon",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 1
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "rayon-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "perle",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "perle",
+      "lueur",
+      "grondement"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Delayed Blast Fireball. Level 7, evocation. Casting time: 1 action. Range: 150 feet. Components: V, S, M (A tiny ball of bat guano and sulfur.). Duration: Up to 1 minute. Concentration: yes. A beam of yellow light flashes from your pointing finger, then condenses to linger at a chosen point within range as a glowing bead for the duration. When the spell ends, either because your concentration is broken or because you decide to end it, the bead blossoms with a low roar into an explosion of flame that spreads around corners. Each creature in a 20-foot-radius sphere centered on that point must make a dexterity saving throw. A creature takes fire damage equal to the total accumulated damage on a failed save, or half as much damage on a successful one. The spell's base damage is 12d6. If at the end of your turn the bead has not yet detonated, the damage increases by 1d6. If the glowing bead is touched before the interval has expired, the creature touching it must make a dexterity saving throw. On a failed save, the spell ends immediately, causing the bead to erupt in flame. On a successful save, the creature can throw the bead up to 40 feet. When it strikes a creature or a solid object, the spell ends, and the bead explodes. The fire damages objects in the area and ignites flammable objects that aren't being worn or carried. At higher levels: When you cast this spell using a spell slot of 8th level or higher, the base damage increases by 1d6 for each slot level above 7th.",
+ "ressenti": "Aie sur toi une petite boule de guano de chauve-souris et de soufre ; le sort ne la détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu pointes le doigt : un trait de lumière jaune en jaillit et va se ramasser, au point que tu as choisi, à quarante-cinq mètres au plus, en une petite perle qui luit. Elle attend là aussi longtemps que tu restes concentré, une minute au plus, et elle se charge : toutes les six secondes, le feu qu'elle garde grandit un peu. Quand tu la laisses aller, quand ta concentration se brise ou quand la minute est passée, elle s'ouvre dans un grondement sourd en une explosion de flammes : une boule de douze mètres de large, que le feu emplit tout entière, jusque derrière les obstacles. Tous ceux qui s'y trouvent sont brûlés, d'autant plus fort que tu as attendu ; celui qui s'en garde ne l'est qu'à moitié. Les choses sont abîmées aussi, et ce qui peut prendre feu s'embrase, sauf ce que quelqu'un porte ou tient. Méfie-toi de qui s'approche de la perle : si on la touche, elle éclate aussitôt. Quelqu'un d'assez adroit peut pourtant la saisir sans qu'elle s'ouvre et la lancer, à douze mètres au plus ; elle éclate alors sur le premier être ou la première chose dure qu'elle frappe. Après l'explosion, il ne reste que les brûlures, et ce qui a pris feu.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un trait de lumière jaune jaillit du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "trait",
+    "rayon",
+    "rayon-proportion"
+   ],
+   "jeu": "A beam of yellow light flashes (« beam » : satellite Forme « ligne », F-11)"
+  },
+  {
+   "n": 2,
+   "texte": "Le trait part du doigt que le lanceur pointe.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "from your pointing finger"
+  },
+  {
+   "n": 3,
+   "texte": "Il va jusqu'à un point que le lanceur choisit, à 45 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "at a chosen point within range ; Range: 150 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Là, il se ramasse en une perle qui luit, et qui attend.",
+   "devenir": "écrite",
+   "cercles": [
+    "perle",
+    "localisation",
+    "duree"
+   ],
+   "jeu": "then condenses to linger as a glowing bead for the duration"
+  },
+  {
+   "n": 5,
+   "texte": "Quand le sort s'arrête, la perle éclate : parce que la concentration du lanceur se brise, parce qu'il le décide, ou parce que la minute est passée.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur",
+    "condition",
+    "duree"
+   ],
+   "jeu": "When the spell ends, either because your concentration is broken or because you decide to end it (« déclencheur · arrêt », RC-26 ; la concentration perdue annule le sort, RC-25 ; le lanceur peut toujours rompre son sort, RE-04)"
+  },
+  {
+   "n": 6,
+   "texte": "Elle s'ouvre dans un grondement sourd.",
+   "devenir": "écrite",
+   "cercles": [
+    "perle"
+   ],
+   "jeu": "the bead blossoms with a low roar"
+  },
+  {
+   "n": 7,
+   "texte": "Elle s'ouvre en une explosion de flammes : une sphère de 6 m de rayon, centrée sur ce point.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "forme",
+    "forme-proportion",
+    "ampleur",
+    "brulure"
+   ],
+   "jeu": "into an explosion of flame ; a 20-foot-radius sphere centered on that point (12 m de diamètre)"
+  },
+  {
+   "n": 8,
+   "texte": "L'explosion est d'un seul coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure-instant"
+   ],
+   "jeu": "l'explosion ne dure pas la minute de la perle : satellite Durée vide, RC-22"
+  },
+  {
+   "n": 9,
+   "texte": "Le feu se répand derrière les obstacles : il emplit toute la sphère.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that spreads around corners"
+  },
+  {
+   "n": 10,
+   "texte": "Sont touchés tous les êtres qui sont dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in a 20-foot-radius sphere"
+  },
+  {
+   "n": 11,
+   "texte": "Chaque être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a dexterity saving throw"
+  },
+  {
+   "n": 12,
+   "texte": "Le feu brûle ceux qui sont dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "takes fire damage equal to the total accumulated damage on a failed save ; base damage is 12d6 (moyenne 42)"
+  },
+  {
+   "n": 13,
+   "texte": "Celui qui s'en garde n'est brûlé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 14,
+   "texte": "Tant que la perle attend, le feu qu'elle garde grandit, à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "attente",
+    "attente-rythme",
+    "attente-ajout"
+   ],
+   "jeu": "If at the end of your turn the bead has not yet detonated, the damage increases by 1d6 (3,5 en moyenne, soit 4 : « ajout », RE-11 ; « chaque · instants », RC-24)"
+  },
+  {
+   "n": 15,
+   "texte": "Si quelqu'un touche la perle avant la fin et ne s'en garde pas, le sort s'arrête aussitôt, et elle éclate.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin",
+    "declencheur"
+   ],
+   "jeu": "If the glowing bead is touched before the interval has expired ; the spell ends immediately, causing the bead to erupt in flame (RE-04)"
+  },
+  {
+   "n": 16,
+   "texte": "Celui qui la touche fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "the creature touching it must make a dexterity saving throw. On a failed save"
+  },
+  {
+   "n": 17,
+   "texte": "S'il s'en garde, il peut lancer la perle, à 12 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "renvoi",
+    "renvoi-contact",
+    "renvoi-lancer",
+    "renvoi-distance"
+   ],
+   "jeu": "On a successful save, the creature can throw the bead up to 40 feet (la zone se déplace : satellite complexe sur la Forme)"
+  },
+  {
+   "n": 18,
+   "texte": "Quand la perle lancée frappe un être ou une chose dure, le sort s'arrête, et elle éclate là.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin",
+    "declencheur",
+    "renvoi"
+   ],
+   "jeu": "When it strikes a creature or a solid object, the spell ends, and the bead explodes"
+  },
+  {
+   "n": 19,
+   "texte": "Le feu abîme aussi les choses qui sont dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "brulure"
+   ],
+   "jeu": "The fire damages objects in the area"
+  },
+  {
+   "n": 20,
+   "texte": "Il embrase ce qui peut brûler.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "and ignites flammable objects"
+  },
+  {
+   "n": 21,
+   "texte": "Sauf ce qu'un être porte sur lui ou tient.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that aren't being worn or carried"
+  },
+  {
+   "n": 22,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 23,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 24,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 25,
+   "texte": "Il faut une petite boule de guano de chauve-souris et de soufre, que le sort ne détruit pas.",
+   "devenir": "manque",
+   "jeu": "M : A tiny ball of bat guano and sulfur.",
+   "manque": "noms absents du lexique : ni « guano » ni « soufre » n'y sont (comme Boule de feu)"
+  },
+  {
+   "n": 26,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 27,
+   "texte": "Lancé plus fort, le sort brûle davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 8th level or higher, the base damage increases by 1d6 for each slot level above 7th."
+  }
+ ]
+}

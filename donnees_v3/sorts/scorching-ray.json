@@ -1,0 +1,305 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Rayon ardent",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "émettre"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "brulure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "quantité",
+   "cercles": [
+    {
+     "id": "quantite",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "flamme"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rayon",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 1
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "rayon-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Scorching Ray. Level 2, evocation. Casting time: 1 action. Range: 120 feet. Components: V, S. Duration: Instantaneous. Concentration: no. You create three rays of fire and hurl them at targets within range. You can hurl them at one target or several. Make a ranged spell attack for each ray. On a hit, the target takes 2d6 fire damage. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, you create one additional ray for each slot level above 2nd.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule, et tu crées trois rayons de feu. Tu les lances à trente-six mètres au plus, tous les trois au même endroit ou répartis entre plusieurs. Chaque rayon qui touche brûle d'un coup ce qu'il atteint. On peut les esquiver un par un : celui qui en évite un peut très bien en prendre un autre, et un rayon évité ne fait rien. Les rayons s'éteignent aussitôt, et il ne reste du sort que les brûlures.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur crée trois rayons.",
+   "devenir": "écrite",
+   "cercles": [
+    "quantite"
+   ],
+   "jeu": "You create three rays (trois instances du sort : Q-02, Q-04)"
+  },
+  {
+   "n": 2,
+   "texte": "Ce sont des rayons de feu.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "rayon",
+    "rayon-proportion",
+    "brulure"
+   ],
+   "jeu": "rays of fire (l'allure : vue seule = 1, CS-02 ; le feu est aussi la nature de la blessure, RX-02)"
+  },
+  {
+   "n": 3,
+   "texte": "Il les lance sur ce qu'il vise.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "and hurl them at targets"
+  },
+  {
+   "n": 4,
+   "texte": "La portée est de 36 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 120 feet"
+  },
+  {
+   "n": 5,
+   "texte": "Il les envoie tous sur la même chose, ou les partage entre plusieurs.",
+   "devenir": "écrite",
+   "cercles": [
+    "quantite",
+    "cible"
+   ],
+   "jeu": "You can hurl them at one target or several (la Quantité multiplie le sort entier, pas la Cible : Q-02)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur fait un jet d'attaque pour chaque rayon.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "Make a ranged spell attack for each ray"
+  },
+  {
+   "n": 7,
+   "texte": "On peut esquiver chaque rayon à part ; un rayon esquivé ne fait rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure",
+    "quantite"
+   ],
+   "jeu": "for each ray. On a hit (rien sur une attaque manquée : ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 8,
+   "texte": "Chaque rayon qui touche brûle ce qu'il atteint.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "the target takes 2d6 fire damage : 7 en moyenne, pour un seul rayon"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 13,
+   "texte": "Lancé plus fort, le sort crée davantage de rayons.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "you create one additional ray for each slot level above 2nd"
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Moquerie cruelle",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "psyché"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "écoute"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     }
+    },
+    {
+     "id": "faiblesse",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "faiblesse-attaque",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "attaque"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "attaque-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "faiblesse-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "secondes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Vicious Mockery. Level 0, enchantment. Casting time: 1 action. Range: 60 feet. Components: V. Duration: Instantaneous. Concentration: no. You unleash a string of insults laced with subtle enchantments at a creature you can see within range. If the target can hear you (though it need not understand you), it must succeed on a wisdom saving throw or take 1d4 psychic damage and have disadvantage on the next attack roll it makes before the end of its next turn. This spell's damage increases by 1d4 when you reach 5th level (2d4), 11th level (3d4), and 17th level (4d4).",
+ "ressenti": "Aucune matière et aucun geste : il te suffit de parler. En deux secondes, tu lâches une bordée d'insultes à un être que tu vois, à dix-huit mètres de toi au plus. L'enchantement est glissé dans tes mots, si discret que l'on n'entend que des injures. Il faut que l'autre les entende, mais il n'a pas besoin de les comprendre : ta langue peut lui être tout à fait étrangère. Si son esprit tient bon, il n'a rien. Sinon, la moquerie le blesse un peu, dans l'esprit et non dans le corps, et elle le trouble assez pour le gêner à sa prochaine attaque. Ce trouble ne pèse que sur une seule attaque, et il s'en va au bout de six secondes si l'autre n'a pas attaqué. Après cela, il ne reste du sort que la blessure.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur débite une suite d'insultes : ce sont les paroles mêmes du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "You unleash a string of insults (« parole » ; ce n'est pas une apparence que le sort se donne : pas de Cosmétique, RC-41 bis)"
+  },
+  {
+   "n": 2,
+   "texte": "Un enchantement discret se glisse dans ces insultes.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "laced with subtle enchantments (façon de dire que les paroles portent la magie ; Cible « psyché » : pas de Cosmétique vide, RC-11 bis)"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort vise un être, un adversaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "at a creature (charte F-13)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur doit voir l'être qu'il vise.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a creature you can see (Condition « vue », RC-25)"
+  },
+  {
+   "n": 5,
+   "texte": "La portée est de 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 60 feet ; within range"
+  },
+  {
+   "n": 6,
+   "texte": "L'être visé doit pouvoir entendre le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "If the target can hear you (Condition « écoute », CD-39)"
+  },
+  {
+   "n": 7,
+   "texte": "Il n'a pas besoin de comprendre ce qu'il entend.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "though it need not understand you (aucune condition de langue : l'absence du mot « compréhension », qui la dit dans Suggestion, suffit)"
+  },
+  {
+   "n": 8,
+   "texte": "L'être fait un jet de sauvegarde de Sagesse.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "it must succeed on a wisdom saving throw"
+  },
+  {
+   "n": 9,
+   "texte": "Son esprit peut tenir bon ; alors il n'a rien du tout.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "faiblesse"
+   ],
+   "jeu": "must succeed … or take … and have (rien sur une réussite : ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 10,
+   "texte": "Sinon, les insultes le blessent dans son esprit.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "cible"
+   ],
+   "jeu": "or take 1d4 psychic damage : 2,5 en moyenne, soit 3 (« psyché » en Cible, rien sur l'Impact : RC-11 bis, I-58)"
+  },
+  {
+   "n": 11,
+   "texte": "Du même coup, il est gêné quand il attaque.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse",
+    "faiblesse-attaque"
+   ],
+   "jeu": "and have disadvantage on the … attack roll it makes (« faiblesse », RD-17 ; en orbite, RE-18)"
+  },
+  {
+   "n": 12,
+   "texte": "Cette gêne ne vaut que pour sa prochaine attaque.",
+   "devenir": "écrite",
+   "cercles": [
+    "attaque-nombre"
+   ],
+   "jeu": "on the next attack roll (Quantité 1 sur la Cible « attaque »)"
+  },
+  {
+   "n": 13,
+   "texte": "S'il n'attaque pas dans les six secondes, la gêne passe.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse-duree"
+   ],
+   "jeu": "before the end of its next turn : 6 secondes (D-19)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 17,
+   "texte": "Entre les mains d'un lanceur plus aguerri, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "This spell's damage increases by 1d4 when you reach 5th level (2d4), 11th level (3d4), and 17th level (4d4) : on écrit la première valeur, 1d4"
+  }
+ ]
+}

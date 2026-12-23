@@ -1,0 +1,258 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mot de pouvoir mortel",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "seuil"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "seuil-vie",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5,
+         4
+        ],
+        "operation": "produit"
+       },
+       "mots": [
+        "vie"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "mort",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "mort"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Power Word Kill. Level 9, enchantment. Casting time: 1 action. Range: 60 feet. Components: V. Duration: Instantaneous. Concentration: no. You utter a word of power that can compel one creature you can see within range to die instantly. If the creature you choose has 100 hit points or fewer, it dies. Otherwise, the spell has no effect.",
+ "ressenti": "Aucune matière et aucun geste : tout tient dans un seul mot. En deux secondes, tu choisis un être que tu vois, à dix-huit mètres de toi au plus, et tu prononces le mot de pouvoir. Si la vie qui reste en lui ne dépasse pas ce que le mot peut éteindre, il meurt à l'instant même. Il ne peut ni l'esquiver ni y résister. Le mot peut éteindre beaucoup de vie, mais pas toute vie : si l'être en a encore trop, il ne lui arrive rien du tout, pas même une blessure, et tu as parlé pour rien. Le sort s'arrête là : il n'en reste que le mort.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur prononce un mot de pouvoir.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "You utter a word of power (« parole »)"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort vise un seul être, un adversaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "one creature ; the creature you choose (charte F-13)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur doit voir l'être qu'il vise.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "one creature you can see (Condition « vue », RC-25)"
+  },
+  {
+   "n": 4,
+   "texte": "La portée est de 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 60 feet ; within range"
+  },
+  {
+   "n": 5,
+   "texte": "Le mot force l'être à mourir, à l'instant même.",
+   "devenir": "écrite",
+   "cercles": [
+    "mort"
+   ],
+   "jeu": "can compel one creature … to die instantly ; it dies (« mort » 9, DG-48)"
+  },
+  {
+   "n": 6,
+   "texte": "Rien ne lui permet de s'en garder.",
+   "devenir": "écrite",
+   "cercles": [
+    "mort"
+   ],
+   "jeu": "ni jet de sauvegarde ni jet d'attaque dans la source : « imparable » (EV-07)"
+  },
+  {
+   "n": 7,
+   "texte": "Il ne meurt que s'il ne lui reste pas trop de vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "seuil-vie"
+   ],
+   "jeu": "If the creature you choose has 100 hit points or fewer (Condition « seuil », satellite Impact 100 « vie » : C-34, CD-22 ; 100 = 5 × 5 × 4)"
+  },
+  {
+   "n": 8,
+   "texte": "S'il lui en reste davantage, le sort ne fait rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition",
+    "seuil-vie"
+   ],
+   "jeu": "Otherwise, the spell has no effect (une condition qui n'est pas remplie annule le sort, RC-25)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

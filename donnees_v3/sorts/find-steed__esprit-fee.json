@@ -164,7 +164,8 @@
         {
          "id": "esprit",
          "valeur": {
-          "sorte": "attente"
+          "sorte": "attente",
+          "mot": "éveil"
          },
          "mots": [
           "éveil"
@@ -315,7 +316,8 @@
       "ancienne": {
        "sorte": "degre",
        "forme": 3
-      }
+      },
+      "mot": "interaction"
      }
     }
    ]

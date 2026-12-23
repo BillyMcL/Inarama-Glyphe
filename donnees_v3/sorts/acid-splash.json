@@ -1,0 +1,281 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Aspersion acide",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "ecart",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Acide sulfurique"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "bulle"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Acid Splash. Level 0, conjuration. Casting time: 1 action. Range: 60 feet. Components: V, S. Duration: Instantaneous. Concentration: no. You hurl a bubble of acid. Choose one creature within range, or choose two creatures within range that are within 5 feet of each other. A target must succeed on a dexterity saving throw or take 1d6 acid damage. This spell's damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6).",
+ "ressenti": "Aucune matière : tu traces le glyphe, tu prononces la formule, et en deux secondes tu jettes une bulle d'acide, à dix-huit mètres au plus. Tu vises un être, ou deux s'ils se tiennent à deux mètres au plus l'un de l'autre. L'acide ronge d'un coup celui qu'il atteint. Chacun a sa chance d'esquiver, et celui qui esquive n'a rien. Il ne reste ensuite du sort que les blessures.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur jette une bulle d'acide.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "blessure"
+   ],
+   "jeu": "You hurl a bubble of acid (la bulle est une apparence : Cosmétique, vue seule = 1, CS-02 ; l'acide est la nature de la blessure : son symbole, RX-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort vise un être, ou deux.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "Choose one creature within range, or choose two creatures (« jusqu'à deux » : une seule forme, Quantité 2, RN-12 ; RC-10)"
+  },
+  {
+   "n": 3,
+   "texte": "S'ils sont deux, ils se tiennent à 2 m au plus l'un de l'autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "ecart"
+   ],
+   "jeu": "within 5 feet of each other (un groupe borné, pas une zone : charte C-43)"
+  },
+  {
+   "n": 4,
+   "texte": "La portée est de 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 60 feet ; within range"
+  },
+  {
+   "n": 5,
+   "texte": "Chaque être visé fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must succeed on a dexterity saving throw"
+  },
+  {
+   "n": 6,
+   "texte": "Chacun peut esquiver l'acide ; alors il n'a rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "must succeed on a dexterity saving throw or take (rien sur une réussite : ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 7,
+   "texte": "Sinon, l'acide le ronge.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "1d6 acid damage : 3,5 en moyenne, soit 4"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 12,
+   "texte": "Entre les mains d'un lanceur plus aguerri, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6) : on écrit la première valeur, 1d6"
+  }
+ ]
+}

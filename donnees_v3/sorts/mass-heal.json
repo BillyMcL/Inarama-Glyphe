@@ -1,0 +1,308 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Guérison de groupe",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "vivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vie",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "vie",
+      "répartir"
+     ]
+    },
+    {
+     "id": "aveuglement",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "aveuglement",
+      "délivrance"
+     ]
+    },
+    {
+     "id": "surdite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "surdité",
+      "délivrance"
+     ]
+    },
+    {
+     "id": "maladie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "maladie",
+      "délivrance"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Mass Heal. Level 9, conjuration. Casting time: 1 action. Range: 60 feet. Components: V, S. Duration: Instantaneous. Concentration: no. A flood of healing energy flows from you into injured creatures around you. You restore up to 700 hit points, divided as you choose among any number of creatures that you can see within range. Creatures healed by this spell are also cured of all diseases and any effect making them blinded or deafened. This spell has no effect on undead or constructs.",
+ "ressenti": "Aucune matière à prévoir : ta voix et ta main suffisent. En deux secondes, tu traces le glyphe et tu prononces la formule, et un flot d'énergie qui soigne part de toi vers les blessés qui t'entourent, autant d'êtres que tu veux, pourvu que tu les voies et qu'ils soient à dix-huit mètres de toi au plus. Tu disposes d'une réserve de vie immense, de quoi remettre debout toute une troupe, et tu la partages à ta guise : beaucoup à l'un, juste ce qu'il faut à l'autre. Chacun reçoit sa part d'un seul coup. En même temps, ceux que tu soignes sont délivrés de toutes leurs maladies ; s'ils étaient aveugles, ils revoient ; s'ils étaient sourds, ils entendent de nouveau. Le sort s'arrête aussitôt, et ce qu'il a rendu reste acquis. Il lui faut des êtres vivants : sur un mort-vivant ou sur une créature fabriquée, il n'a aucun effet.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un flot d'énergie qui soigne passe du lanceur aux êtres qui l'entourent.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie",
+    "cible"
+   ],
+   "jeu": "A flood of healing energy flows from you into ... creatures around you (la source ne dit pas « positive energy » : aucune face)"
+  },
+  {
+   "n": 2,
+   "texte": "Ces êtres sont des blessés.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "injured creatures (rendre la vie le suppose déjà ; la source n'en fait pas une condition)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur choisit autant d'êtres qu'il veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "among any number of creatures (Quantité plein, RC-10)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur voit ces êtres.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see"
+  },
+  {
+   "n": 5,
+   "texte": "Ils se trouvent à 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 60 feet"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort leur rend en tout une immense réserve de vie, que le lanceur partage entre eux comme il veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie"
+   ],
+   "jeu": "You restore up to 700 hit points, divided as you choose (« vie · répartir », le total, charte Q-27 ; « up to », RN-12)"
+  },
+  {
+   "n": 7,
+   "texte": "Ceux que le sort soigne sont aussi délivrés de toutes leurs maladies.",
+   "devenir": "écrite",
+   "cercles": [
+    "maladie",
+    "cible"
+   ],
+   "jeu": "Creatures healed by this spell are also cured of all diseases"
+  },
+  {
+   "n": 8,
+   "texte": "Ils cessent d'être aveugles.",
+   "devenir": "écrite",
+   "cercles": [
+    "aveuglement"
+   ],
+   "jeu": "and any effect making them blinded"
+  },
+  {
+   "n": 9,
+   "texte": "Ils cessent d'être sourds.",
+   "devenir": "écrite",
+   "cercles": [
+    "surdite"
+   ],
+   "jeu": "or deafened"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort n'agit que sur un être vivant : ni sur un mort-vivant, ni sur une créature fabriquée.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "This spell has no effect on undead or constructs."
+  },
+  {
+   "n": 11,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Tempête de grêle",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 9
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poussière",
+      "eau"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "choc",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "choc"
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "froid",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       7
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Glace",
+       "maniere": "grêle"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    },
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lenteur-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "secondes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "grêle"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Ice Storm. Level 4, evocation. Casting time: 1 action. Range: 300 feet. Components: V, S, M (A pinch of dust and a few drops of water.). Duration: Instantaneous. Concentration: no. A hail of rock-hard ice pounds to the ground in a 20-foot-radius, 40-foot-high cylinder centered on a point within range. Each creature in the cylinder must make a dexterity saving throw. A creature takes 2d8 bludgeoning damage and 4d6 cold damage on a failed save, or half as much damage on a successful one. Hailstones turn the storm's area of effect into difficult terrain until the end of your next turn. At higher levels: When you cast this spell using a spell slot of 5th level or higher, the bludgeoning damage increases by 1d8 for each slot level above 4th.",
+ "ressenti": "Il te faut une pincée de poussière et quelques gouttes d'eau : presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu choisis un point, à quatre-vingt-dix mètres de toi au plus. Une grêle dure comme la pierre s'abat autour de ce point, sur douze mètres de large et douze de haut, et martèle le sol. Tous ceux qui sont dessous sont pris, tes amis comme les autres : les grêlons les frappent et leur froid les blesse en même temps. Celui qui se protège à temps n'en reçoit que la moitié. La grêle cesse aussitôt, mais les grêlons couvrent le sol : pendant encore six secondes, quiconque passe par là n'avance qu'à la moitié de son allure. Ensuite, il ne reste que les blessures.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une grêle dure comme la pierre s'abat et martèle le sol.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "froid",
+    "choc"
+   ],
+   "jeu": "A hail of rock-hard ice pounds to the ground (la vue seule : la source ne dit aucun bruit, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle tombe autour d'un point que le lanceur choisit, à 90 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point within range ; Range: 300 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Elle emplit un cylindre de 6 m de rayon et de 12 m de haut.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-hauteur",
+    "forme-largeur",
+    "ampleur"
+   ],
+   "jeu": "20-foot-radius, 40-foot-high cylinder (12 m de diamètre, 12 m de haut : 1 pour 1)"
+  },
+  {
+   "n": 4,
+   "texte": "Sont touchés tous les êtres qui sont dans le cylindre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in the cylinder"
+  },
+  {
+   "n": 5,
+   "texte": "Chaque être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a dexterity saving throw"
+  },
+  {
+   "n": 6,
+   "texte": "Les grêlons les frappent.",
+   "devenir": "écrite",
+   "cercles": [
+    "choc"
+   ],
+   "jeu": "2d8 bludgeoning damage on a failed save (moyenne 9)"
+  },
+  {
+   "n": 7,
+   "texte": "En même temps, leur froid les blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "froid"
+   ],
+   "jeu": "and 4d6 cold damage (moyenne 14)"
+  },
+  {
+   "n": 8,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié, par les coups comme par le froid.",
+   "devenir": "écrite",
+   "cercles": [
+    "choc",
+    "froid"
+   ],
+   "jeu": "or half as much damage on a successful one"
+  },
+  {
+   "n": 9,
+   "texte": "Les grêlons couvrent le sol de toute la zone : on n'y avance plus qu'à demi-allure.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur",
+    "cible"
+   ],
+   "jeu": "Hailstones turn the storm's area of effect into difficult terrain (DG-39 ; personne ne s'en garde : imparable)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sol gêne encore la marche pendant six secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur-duree"
+   ],
+   "jeu": "until the end of your next turn (6 secondes, D-19)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut une pincée de poussière et quelques gouttes d'eau ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A pinch of dust and a few drops of water (la quantité infime ne s'écrit pas)"
+  },
+  {
+   "n": 15,
+   "texte": "Elles ne valent presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 17,
+   "texte": "Lancé plus fort, le sort frappe plus durement.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 5th level or higher, the bludgeoning damage increases by 1d8 for each slot level above 4th."
+  }
+ ]
+}

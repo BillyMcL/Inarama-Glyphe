@@ -1,0 +1,185 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Restauration partielle",
+ "jeu": "5e",
+ "forme": "Surdité",
+ "noyau": {
+  "verbe": "purifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "surdite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "surdité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Lesser Restoration. Level 2, abjuration. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Instantaneous. Concentration: no. You touch a creature and can end either one disease or one condition afflicting it. The condition can be blinded, deafened, paralyzed, or poisoned.",
+ "ressenti": "Aucune matière à prévoir. Tu traces le glyphe, tu prononces la formule et tu poses la main sur celui qui n'entend plus. En deux secondes, sa surdité est levée tout entière, et il entend de nouveau. Le sort ne touche à rien d'autre : ses autres maux lui restent. Le glyphe a quatre autres formes, une par mal : la maladie, la cécité, la paralysie et le poison.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You touch a creature ; Range: Touch : le contact, 2 m (charte L-02) ; un allié, l'usage courant (RC-11)"
+  },
+  {
+   "n": 2,
+   "texte": "Il choisit avant de lancer le mal qu'il lève : une maladie, la cécité, la surdité, la paralysie ou le poison.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "can end either one disease or one condition afflicting it ; The condition can be blinded, deafened, paralyzed, or poisoned (une forme par mal)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être était assourdi : sa surdité est levée, il entend de nouveau.",
+   "devenir": "écrite",
+   "cercles": [
+    "surdite"
+   ],
+   "jeu": "can end one condition afflicting it : deafened (levée entière : plein, charte DG-56 ; le verbe Purifier dit qu'on lève, I-79)"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

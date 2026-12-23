@@ -1,0 +1,485 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Esprits gardiens",
+ "jeu": "5e",
+ "forme": "Esprits lumineux",
+ "noyau": {
+  "verbe": "invoquer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "epargnes",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "sauf",
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "epargnes-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        },
+        {
+         "type": "simple",
+         "id": "epargnes-vue",
+         "critere": "condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "vue"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "symbole",
+      "foi"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       7
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "face": "lumineux"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "blessure-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "esprit",
+      "spectre",
+      "lumière",
+      "vol"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Spirit Guardians. Level 3, conjuration. Casting time: 1 action. Range: Self. Components: V, S, M (A holy symbol.). Duration: Up to 10 minutes. Concentration: yes. You call forth spirits to protect you. They flit around you to a distance of 15 feet for the duration. If you are good or neutral, their spectral form appears angelic or fey (your choice). If you are evil, they appear fiendish. When you cast this spell, you can designate any number of creatures you can see to be unaffected by it. An affected creature's speed is halved in the area, and when the creature enters the area for the first time on a turn or starts its turn there, it must make a wisdom saving throw. On a failed save, the creature takes 3d8 radiant damage (if you are good or neutral) or 3d8 necrotic damage (if you are evil). On a successful save, the creature takes half as much damage. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d8 for each slot level above 3rd.",
+ "ressenti": "Prends avec toi un symbole sacré qui vaut cinq pièces d'or : une amulette, un emblème ou un reliquaire. Le sort ne l'abîme pas. Regarde aussi où sont tes amis : au moment de lancer, tu choisis parmi ceux que tu vois tous ceux que le sort épargnera. Tu traces le glyphe, tu prononces la formule, et en deux secondes des esprits répondent. On dirait des spectres, avec l'allure d'êtres de lumière ; ils volent en tous sens autour de toi, dans une boule de neuf mètres de large, et te suivent partout. Quiconque s'y trouve, si tu ne l'as pas épargné, n'avance plus qu'à moitié de son allure, et il n'y peut rien. Les esprits le blessent aussi de leur lumière, dès qu'il entre dans la boule, puis à chaque instant qu'il y reste ; s'il leur tient tête par la force de son esprit, il n'en souffre qu'à moitié. Ils restent dix minutes au plus, tant que tu gardes ta concentration. Les esprits qui répondent tiennent à ton camp : si tu es du côté du bien, ou d'aucun côté, tu appelles des fées ou des esprits de lumière ; si tu es du côté du mal, des esprits de ténèbres. Les fées et les esprits de ténèbres, ce sont deux autres glyphes.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur appelle des esprits, qui restent autour de lui jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "localisation",
+    "duree"
+   ],
+   "jeu": "You call forth spirits ; for the duration ; Range: Self (le verbe dit l'appel ; Localisation vide : la zone part du lanceur et le suit, RC-17)"
+  },
+  {
+   "n": 2,
+   "texte": "Ils sont là pour le protéger.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "to protect you (aucune défense n'est donnée : ils gênent et blessent ceux qui approchent, et cela est écrit)"
+  },
+  {
+   "n": 3,
+   "texte": "Ils volent en tous sens autour de lui, à 4,5 m au plus, dans une boule de 9 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "They flit around you to a distance of 15 feet (30 pieds de diamètre = 9 m, RC-14 ; « vol » : ce qu'on en voit)"
+  },
+  {
+   "n": 4,
+   "texte": "La sorte d'esprits tient au camp du lanceur : êtres de lumière ou fées pour celui du bien ou d'aucun camp, êtres de ténèbres pour celui du mal.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If you are good or neutral ... If you are evil (l'alignement est une règle de jeu ; ce qu'il change, la face et l'apparence, est écrit : une forme par sorte d'esprits, charte FO-17)"
+  },
+  {
+   "n": 5,
+   "texte": "Tout être qui est dans la boule est touché.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "An affected creature ... in the area"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur épargne les êtres de son choix, autant qu'il en veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "epargnes",
+    "epargnes-nombre"
+   ],
+   "jeu": "you can designate any number of creatures ... to be unaffected by it (« sauf · choix », RL-15 ; satellite Quantité plein : autant qu'il en veut, charte Q-14, NB-59, comme Aura sacrée)"
+  },
+  {
+   "n": 7,
+   "texte": "Il doit voir ceux qu'il épargne.",
+   "devenir": "écrite",
+   "cercles": [
+    "epargnes-vue"
+   ],
+   "jeu": "creatures you can see (« vue » ne borne que ceux qu'on épargne : satellite Condition sur eux, RC-25, RC-26)"
+  },
+  {
+   "n": 8,
+   "texte": "Il les choisit au moment où il lance le sort.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "When you cast this spell (comme Aura sacrée)"
+  },
+  {
+   "n": 9,
+   "texte": "Dans la boule, on n'avance qu'à la moitié de son allure, et rien n'en garde.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur"
+   ],
+   "jeu": "An affected creature's speed is halved in the area (la moitié : 5, RD-15 ; aucun jet : « imparable », charte EV-07)"
+  },
+  {
+   "n": 10,
+   "texte": "Les esprits blessent qui entre dans la boule, et de nouveau à chaque instant qu'il y reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "blessure-rythme"
+   ],
+   "jeu": "when the creature enters the area for the first time on a turn or starts its turn there ; 3d8 : 13,5 en moyenne, soit 14 (charte D-28, S-24)"
+  },
+  {
+   "n": 11,
+   "texte": "C'est par la force de son esprit qu'on s'en garde.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "it must make a wisdom saving throw"
+  },
+  {
+   "n": 12,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "On a successful save, the creature takes half as much damage (« assuré », RA-12)"
+  },
+  {
+   "n": 13,
+   "texte": "On les voit comme des spectres, sous l'apparence d'êtres de lumière.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "their spectral form appears angelic (« spectre », comme les flammes de Faisceau astral ; vue : 1 sens, charte CS-02)"
+  },
+  {
+   "n": 14,
+   "texte": "Leur force est celle de la lumière.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "radiant damage (if you are good or neutral) : symbole lumineux (RX-05)"
+  },
+  {
+   "n": 15,
+   "texte": "Les fées et les esprits de ténèbres sont deux autres glyphes.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "or fey (your choice) ; If you are evil, they appear fiendish"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut un symbole sacré, amulette, emblème ou reliquaire ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A holy symbol (« symbole · foi » : les mots du lexique qui disent la chose, charte LX-08 ; pas de « consommé » : la source ne le dit pas, charte CP-04)"
+  },
+  {
+   "n": 20,
+   "texte": "Ce symbole vaut cinq pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "liste d'équipement du SRD 5.1 : Amulet, Emblem, Reliquary = 5 gp, soit 5 or (RC-30) ; les trois symboles sacrés de la liste valent ce prix"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 22,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d8 for each slot level above 3rd."
+  }
+ ]
+}

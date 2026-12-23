@@ -96,7 +96,8 @@
       "ancienne": {
        "sorte": "degre",
        "forme": 2
-      }
+      },
+      "mot": "vigueur"
      },
      "mots": [
       "vigueur"
@@ -179,7 +180,8 @@
       "ancienne": {
        "sorte": "degre",
        "forme": 3
-      }
+      },
+      "mot": "interaction"
      }
     }
    ]

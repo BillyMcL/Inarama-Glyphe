@@ -1,0 +1,437 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Fléau d'insectes",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "graine",
+      "huile"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "morsure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9,
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "perce",
+      "morsure",
+      "insecte"
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "morsure-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "penombre",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "pénombre",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "pénombre"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "lenteur",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "lenteur"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "nuée",
+      "criquet"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Insect Plague. Level 5, conjuration. Casting time: 1 action. Range: 300 feet. Components: V, S, M (A few grains of sugar, some kernels of grain, and a smear of fat.). Duration: Up to 10 minutes. Concentration: yes. Swarming, biting locusts fill a 20-foot-radius sphere centered on a point you choose within range. The sphere spreads around corners. The sphere remains for the duration, and its area is lightly obscured. The sphere's area is difficult terrain. When the area appears, each creature in it must make a constitution saving throw. A creature takes 4d10 piercing damage on a failed save, or half as much damage on a successful one. A creature must also make this saving throw when it enters the spell's area for the first time on a turn or ends its turn there. At higher levels: When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d10 for each slot level above 5th.",
+ "ressenti": "Il te faut quelques grains de sucre, quelques grains de céréale et un peu de graisse : presque rien, et le sort ne les détruit pas. Tu traces le glyphe, tu prononces la formule, et en deux secondes une nuée de criquets apparaît autour d'un point que tu choisis, à quatre-vingt-dix mètres au plus. Ils emplissent une boule de douze mètres de large, jusque derrière les obstacles. On les voit grouiller. Ils mordent et percent la peau de tous ceux qui sont là quand ils apparaissent, de tous ceux qui entrent dans la nuée, puis, à chaque instant, de tous ceux qui y restent. Un corps qui tient bon n'est blessé qu'à moitié, mais personne n'en sort indemne. On y voit un peu moins bien, et on n'y avance qu'à la moitié de son allure ; cela vaut pour tes amis comme pour les autres. La nuée reste où tu l'as mise. Elle dure dix minutes au plus, tant que tu restes concentré.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un point à 90 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point you choose within range ; Range: 300 feet"
+  },
+  {
+   "n": 2,
+   "texte": "Autour de ce point, les insectes emplissent une boule de 12 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "fill a 20-foot-radius sphere (6 m de rayon, 12 m de diamètre)"
+  },
+  {
+   "n": 3,
+   "texte": "Ce sont des criquets, en nuée.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "Swarming … locusts (la vue seule : la source ne dit aucun bruit, CS-02)"
+  },
+  {
+   "n": 4,
+   "texte": "Ils mordent et percent la peau de tous ceux qui sont dans la boule.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "morsure"
+   ],
+   "jeu": "biting locusts ; each creature in it … takes 4d10 piercing damage (moyenne 22 ; « perce », la morsure et l'insecte en manière : M-87, I-64)"
+  },
+  {
+   "n": 5,
+   "texte": "Ils mordent dès que la nuée apparaît ou qu'on y entre, puis à chaque instant qu'on y reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "morsure",
+    "morsure-rythme"
+   ],
+   "jeu": "When the area appears … when it enters the spell's area for the first time on a turn or ends its turn there (Z8 : D-28, S-24)"
+  },
+  {
+   "n": 6,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "morsure"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 7,
+   "texte": "Chaque être fait un jet de sauvegarde de Constitution.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "each creature in it must make a constitution saving throw"
+  },
+  {
+   "n": 8,
+   "texte": "On y voit un peu moins bien, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "penombre"
+   ],
+   "jeu": "its area is lightly obscured (Z12 : DG-42 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 9,
+   "texte": "On n'y avance qu'à la moitié de son allure, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "lenteur"
+   ],
+   "jeu": "The sphere's area is difficult terrain (la moitié : 5, RD-15 et DG-39 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 10,
+   "texte": "La nuée se répand derrière les obstacles.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The sphere spreads around corners"
+  },
+  {
+   "n": 11,
+   "texte": "Il faut aussi quelques grains de sucre.",
+   "devenir": "manque",
+   "manque": "nom absent du lexique : « sucre »",
+   "jeu": "A few grains of sugar"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Il faut quelques grains de céréale et un peu de graisse ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "some kernels of grain, and a smear of fat (« graine » et « huile » disent la chose à peu près : charte LX-08)"
+  },
+  {
+   "n": 16,
+   "texte": "Tout cela ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 18,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d10 for each slot level above 5th."
+  }
+ ]
+}

@@ -83,7 +83,8 @@
       "ancienne": {
        "sorte": "degre",
        "forme": 3
-      }
+      },
+      "mot": "protection"
      },
      "mots": [
       "protection"
@@ -120,7 +121,8 @@
       "ancienne": {
        "sorte": "degre",
        "forme": 2
-      }
+      },
+      "mot": "interaction"
      }
     }
    ]

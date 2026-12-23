@@ -216,7 +216,8 @@
         5
        ],
        "operation": "somme"
-      }
+      },
+      "mot": "interaction"
      }
     }
    ]

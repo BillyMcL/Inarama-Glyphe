@@ -1,0 +1,269 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Délivrance des malédictions",
+ "jeu": "5e",
+ "forme": "Chose",
+ "noyau": {
+  "verbe": "purifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "objet"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "malediction",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "malédiction"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sauf-talisman",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf",
+        "talisman"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lien",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "lien"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "talisman",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "talisman"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "porteur",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Remove Curse. Level 3, abjuration. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Instantaneous. Concentration: no. At your touch, all curses affecting one creature or object end. If the object is a cursed magic item, its curse remains, but the spell breaks its owner's attunement to the object so it can be removed or discarded.",
+ "ressenti": "Aucune matière à prévoir. Tu traces le glyphe, tu prononces la formule et tu poses la main sur la chose maudite. En deux secondes, toutes les malédictions qu'on a jetées sur elle sont levées. Si c'est un objet enchanté dont la malédiction fait partie, une épée ou un anneau par exemple, tu ne la lèveras pas : elle demeure. Mais le lien qui l'attache à son porteur se rompt, et il peut enfin l'ôter ou s'en débarrasser. Range ensuite l'objet en lieu sûr : il reste aussi dangereux pour le prochain qui s'y liera. Le glyphe a une autre forme, pour un être.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche une chose.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "At your touch ... or object ; Range: Touch : le contact, 2 m (charte L-02) ; une chose annotée, Cible 1"
+  },
+  {
+   "n": 2,
+   "texte": "Toutes les malédictions qui pèsent sur elle prennent fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "malediction"
+   ],
+   "jeu": "all curses affecting one object end (levée entière : plein, charte DG-56 ; toutes : le plein le dit déjà, comme Festin des héros ; le verbe Purifier dit qu'on lève, I-79 ; le seuil est dans l'Interaction, charte IN-17)"
+  },
+  {
+   "n": 3,
+   "texte": "Si la chose est un objet enchanté et maudit, sa propre malédiction demeure.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf-talisman"
+   ],
+   "jeu": "If the object is a cursed magic item, its curse remains (« sauf », RL-15 ; « talisman » dit l'objet magique, comme Désintégration)"
+  },
+  {
+   "n": 4,
+   "texte": "Mais le sort rompt le lien qui attache cet objet à celui qui le porte.",
+   "devenir": "écrite",
+   "cercles": [
+    "lien",
+    "talisman",
+    "porteur"
+   ],
+   "jeu": "but the spell breaks its owner's attunement to the object (« lien » est au plein, RC-36 ; levé par le verbe Purifier, charte I-79 ; deux satellites Cible : l'objet, par un mot, « talisman », RC-09 ; celui qui le porte, par une valeur, 2 nu, RL-12)"
+  },
+  {
+   "n": 5,
+   "texte": "Le porteur peut alors retirer l'objet ou s'en débarrasser.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "so it can be removed or discarded (la suite directe du lien rompu)"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort peut aussi porter sur un être.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "one creature (l'autre forme, « Créature »)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

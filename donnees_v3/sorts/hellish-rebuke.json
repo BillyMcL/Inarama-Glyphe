@@ -1,0 +1,276 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Représailles astrales",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "déclencheur",
+      "blessure"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "brulure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "flamme"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Hellish Rebuke. Level 1, evocation. Casting time: 1 reaction. Range: 60 feet. Components: V, S. Duration: Instantaneous. Concentration: no. You point your finger, and the creature that damaged you is momentarily surrounded by hellish flames. The creature must make a dexterity saving throw. It takes 2d10 fire damage on a failed save, or half as much damage on a successful one. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d10 for each slot level above 1st.",
+ "ressenti": "Celui-là, tu ne le lances qu'en réponse : il faut qu'un être vienne de te blesser. Aucune matière à prévoir. En une seconde, tu traces le glyphe, tu dis la formule et tu montres du doigt celui qui t'a fait mal, à dix-huit mètres au plus. Des flammes jaillissent tout autour de lui, on les dirait sorties d'un enfer, et elles le brûlent d'un seul coup. S'il est assez vif pour s'en garder, il n'est brûlé qu'à moitié, mais il l'est toujours un peu. Les flammes disparaissent aussitôt ; il ne reste que la brûlure.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort se lance en réponse à une blessure que le lanceur vient de recevoir.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "Casting time: 1 reaction ; that damaged you (« déclencheur · blessure » : une seule condition de plus, comme Bouclier)"
+  },
+  {
+   "n": 2,
+   "texte": "Il frappe l'être qui a fait cette blessure.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "condition"
+   ],
+   "jeu": "the creature that damaged you"
+  },
+  {
+   "n": 3,
+   "texte": "Cet être est à 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 60 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur le montre du doigt.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "You point your finger"
+  },
+  {
+   "n": 5,
+   "texte": "Des flammes l'entourent un court moment.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "duree"
+   ],
+   "jeu": "is momentarily surrounded by flames (l'allure : vue seule = 1, CS-02)"
+  },
+  {
+   "n": 6,
+   "texte": "On dirait des flammes d'enfer.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "hellish (un habillage, comme l'entité d'un autre monde d'Augure ; la blessure n'est que de feu, ni nécrotique ni sacrée : pas de symbole de face, RX-05)"
+  },
+  {
+   "n": 7,
+   "texte": "L'être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "The creature must make a dexterity saving throw"
+  },
+  {
+   "n": 8,
+   "texte": "Le feu le brûle.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "It takes 2d10 fire damage on a failed save : 11 en moyenne"
+  },
+  {
+   "n": 9,
+   "texte": "S'il s'en garde, il n'est brûlé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 reaction (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 14,
+   "texte": "Lancé plus fort, le sort brûle davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d10 for each slot level above 1st."
+  }
+ ]
+}

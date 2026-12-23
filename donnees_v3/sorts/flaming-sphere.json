@@ -1,0 +1,645 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Sphère de feu",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "complexe",
+       "id": "deplacement",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "deplacement-distance",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "deplacement-rythme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "deplacement-arret",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "tantque",
+            "sans",
+            "contact"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "allure",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "allure",
+            "saut"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "saut-hauteur",
+             "critere": "ampleur",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               2
+              ],
+              "operation": "somme"
+             },
+             "mesure": "hauteur",
+             "unite": "mètres"
+            },
+            {
+             "type": "simple",
+             "id": "saut-longueur",
+             "critere": "ampleur",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               3
+              ],
+              "operation": "somme"
+             },
+             "mesure": "longueur",
+             "unite": "mètres"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poudre",
+      "fer",
+      "huile"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "brulure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "embrasement"
+     ],
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "brulure-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "brulure-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "lumiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lumière",
+      "flamme"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lumiere-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         7,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4,
+         3,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Flaming Sphere. Level 2, conjuration. Casting time: 1 action. Range: 60 feet. Components: V, S, M (A bit of tallow, a pinch of brimstone, and a dusting of powdered iron.). Duration: Up to 1 minute. Concentration: yes. A 5-foot-diameter sphere of fire appears in an unoccupied space of your choice within range and lasts for the duration. Any creature that ends its turn within 5 feet of the sphere must make a dexterity saving throw. The creature takes 2d6 fire damage on a failed save, or half as much damage on a successful one. As a bonus action, you can move the sphere up to 30 feet. If you ram the sphere into a creature, that creature must make the saving throw against the sphere's damage, and the sphere stops moving this turn. When you move the sphere, you can direct it over barriers up to 5 feet tall and jump it across pits up to 10 feet wide. The sphere ignites flammable objects not being worn or carried, and it sheds bright light in a 20-foot radius and dim light for an additional 20 feet. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 for each slot level above 2nd.",
+ "ressenti": "Il te faut un peu de suif, une pincée de soufre et un peu de poudre de fer : presque rien, et le sort ne les détruit pas. Tu traces le glyphe, tu prononces la formule, et en deux secondes une boule de feu de deux mètres de large paraît là où tu l'as voulu, à dix-huit mètres de toi au plus. Elle éclaire vivement à six mètres autour d'elle, et plus faiblement sur six mètres encore. Elle brûle quiconque reste à deux mètres d'elle ou plus près, tes amis comme les autres, et elle recommence à chaque instant ; celui qui se jette de côté n'est brûlé qu'à moitié. Ce qui peut brûler près d'elle prend feu, sauf ce que quelqu'un porte ou tient. Tu la mènes où tu veux, de neuf mètres au plus à chaque instant : elle passe par-dessus un muret de deux mètres, elle saute un fossé de trois mètres. Tu peux aussi la jeter sur quelqu'un : elle le brûle de la même façon et s'arrête contre lui, jusqu'à ce que tu la fasses repartir l'instant d'après. Elle brûle une minute au plus, tant que tu restes concentré ; puis elle s'éteint, et il ne reste que les brûlures et les feux qu'elle a allumés.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une sphère de feu de 2 m de diamètre paraît.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur",
+    "brulure",
+    "lumiere"
+   ],
+   "jeu": "A 5-foot-diameter sphere of fire appears (le feu : le symbole de la brûlure et la lumière de flamme)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle paraît là où le lanceur le choisit, à 18 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "in a space of your choice within range ; Range: 60 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Il faut que la place soit libre.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "unoccupied"
+  },
+  {
+   "n": 4,
+   "texte": "Elle reste là, et brûle, tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "and lasts for the duration"
+  },
+  {
+   "n": 5,
+   "texte": "Elle brûle tout être qui se trouve à 2 m d'elle au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "brulure",
+    "brulure-portee"
+   ],
+   "jeu": "Any creature ... within 5 feet of the sphere ; 2d6 fire damage (moyenne 7) ; la portée d'un effet est une Ampleur (RC-16)"
+  },
+  {
+   "n": 6,
+   "texte": "Elle recommence à chaque instant sur celui qui reste là.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure-rythme"
+   ],
+   "jeu": "that ends its turn (« chaque · instants », D-28, S-24)"
+  },
+  {
+   "n": 7,
+   "texte": "L'être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a dexterity saving throw"
+  },
+  {
+   "n": 8,
+   "texte": "Celui qui s'en garde n'est brûlé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "or half as much damage on a successful one (assuré, RA-12)"
+  },
+  {
+   "n": 9,
+   "texte": "À chaque instant, le lanceur peut déplacer la sphère de 9 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "deplacement",
+    "deplacement-distance",
+    "deplacement-rythme",
+    "allure"
+   ],
+   "jeu": "you can move the sphere up to 30 feet (L-10, D-39)"
+  },
+  {
+   "n": 10,
+   "texte": "La déplacer lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As a bonus action"
+  },
+  {
+   "n": 11,
+   "texte": "S'il la jette sur quelqu'un, elle le brûle de la même façon.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure",
+    "brulure-portee",
+    "brulure-rythme"
+   ],
+   "jeu": "If you ram the sphere into a creature, that creature must make the saving throw against the sphere's damage (qui la reçoit est à moins de 2 m d'elle : la même brûlure, dès qu'on y est, S-24)"
+  },
+  {
+   "n": 12,
+   "texte": "Elle s'arrête contre celui qu'elle heurte, et ne repart pas avant l'instant suivant.",
+   "devenir": "écrite",
+   "cercles": [
+    "deplacement-arret",
+    "deplacement-rythme"
+   ],
+   "jeu": "and the sphere stops moving this turn (« tantque · sans · contact » : elle avance tant qu'elle ne touche personne)"
+  },
+  {
+   "n": 13,
+   "texte": "En chemin, elle peut passer par-dessus ce qui la gêne, jusqu'à 2 m de haut.",
+   "devenir": "écrite",
+   "cercles": [
+    "allure",
+    "saut-hauteur"
+   ],
+   "jeu": "you can direct it over barriers up to 5 feet tall (ce que la sphère sait faire, pas un obstacle au sort : RM-07)"
+  },
+  {
+   "n": 14,
+   "texte": "Elle peut sauter par-dessus un trou de 3 m de large au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "allure",
+    "saut-longueur"
+   ],
+   "jeu": "and jump it across pits up to 10 feet wide"
+  },
+  {
+   "n": 15,
+   "texte": "Elle met le feu à ce qui peut brûler.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "The sphere ignites flammable objects (« embrasement »)"
+  },
+  {
+   "n": 16,
+   "texte": "Elle ne met pas le feu à ce qu'on porte ou qu'on tient.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "not being worn or carried"
+  },
+  {
+   "n": 17,
+   "texte": "Elle éclaire vivement à 6 m autour d'elle, soit 12 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "lumiere",
+    "lumiere-etendue"
+   ],
+   "jeu": "it sheds bright light in a 20-foot radius"
+  },
+  {
+   "n": 18,
+   "texte": "Une lueur faible va 6 m plus loin, soit 24 m de diamètre en tout.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "lueur-etendue"
+   ],
+   "jeu": "and dim light for an additional 20 feet (6 + 6 = 12 m de rayon)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut aussi une pincée de soufre.",
+   "devenir": "manque",
+   "manque": "nom absent du lexique : « soufre »",
+   "jeu": "M : a pinch of brimstone"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 22,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 23,
+   "texte": "Il faut un peu de poudre de fer et un peu de suif ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of tallow ... and a dusting of powdered iron (« huile » dit le suif à peu près : charte LX-08)"
+  },
+  {
+   "n": 24,
+   "texte": "Tout cela ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 25,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 26,
+   "texte": "Lancé plus fort, le sort brûle davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 for each slot level above 2nd."
+  }
+ ]
+}

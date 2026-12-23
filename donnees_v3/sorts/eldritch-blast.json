@@ -1,0 +1,272 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Décharge occulte",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "crépitement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "rayon",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 1
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "rayon-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Eldritch Blast. Level 0, evocation. Casting time: 1 action. Range: 120 feet. Components: V, S. Duration: Instantaneous. Concentration: no. A beam of crackling energy streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 force damage. The spell creates more than one beam when you reach higher levels: two beams at 5th level, three beams at 11th level, and four beams at 17th level. You can direct the beams at the same target or at different ones. Make a separate attack roll for each beam.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule, et un rayon d'énergie part de toi en crépitant. Il file droit vers l'être que tu vises, à trente-six mètres au plus. S'il le touche, il le blesse d'un seul coup : ce n'est ni du feu ni du froid, seulement de la force magique. Un être assez vif peut l'esquiver, et alors il n'a rien. Le rayon s'éteint aussitôt, et il ne reste du sort que la blessure.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un rayon d'énergie qui crépite file droit vers l'être visé.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "rayon",
+    "rayon-proportion"
+   ],
+   "jeu": "A beam of crackling energy streaks toward (on le voit et on l'entend : 2, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort vise un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a creature"
+  },
+  {
+   "n": 3,
+   "texte": "L'être visé se tient à 36 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 120 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur fait un jet d'attaque.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "Make a ranged spell attack against the target"
+  },
+  {
+   "n": 5,
+   "texte": "L'être peut esquiver le rayon ; alors il n'a rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "On a hit (rien sur une attaque manquée : ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 6,
+   "texte": "S'il est touché, le rayon le blesse par sa seule force magique, sans autre nature.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "the target takes 1d10 force damage : 5,5 en moyenne, soit 6 (le montant seul : I-05, RC-37)"
+  },
+  {
+   "n": 7,
+   "texte": "Entre les mains d'un lanceur plus aguerri, le sort crée plusieurs rayons.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "The spell creates more than one beam when you reach higher levels: two beams at 5th level, three beams at 11th level, and four beams at 17th level (on écrit la première valeur : un seul rayon)"
+  },
+  {
+   "n": 8,
+   "texte": "Il les envoie alors sur le même être ou sur des êtres différents, et chacun touche ou manque à part.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "You can direct the beams at the same target or at different ones. Make a separate attack roll for each beam"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

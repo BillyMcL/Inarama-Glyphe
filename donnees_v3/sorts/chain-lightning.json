@@ -1,0 +1,402 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Chaîne d'éclairs",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poil",
+      "bâton",
+      "ambre",
+      "cristal",
+      "verre",
+      "aiguille",
+      "argent"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "decharge",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "symboles": [
+      {
+       "element": "Éclair"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "suite",
+       "anneaux": [
+        {
+         "critere": "cible",
+         "cercles": [
+          {
+           "id": "autres",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             3
+            ]
+           },
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "autres-nombre",
+             "critere": "quantité",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               3
+              ],
+              "operation": "somme"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "rebond",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "rebond"
+           ],
+           "angles": [
+            {
+             "mot": "assuré",
+             "porte": "cercle"
+            }
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "rebond-distance",
+             "critere": "ampleur",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               9
+              ],
+              "operation": "somme"
+             },
+             "mesure": "distance",
+             "unite": "mètres"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "éclair"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Chain Lightning. Level 6, evocation. Casting time: 1 action. Range: 150 feet. Components: V, S, M (A bit of fur; a piece of amber, glass, or a crystal rod; and three silver pins.). Duration: Instantaneous. Concentration: no. You create a bolt of lightning that arcs toward a target of your choice that you can see within range. Three bolts then leap from that target to as many as three other targets, each of which must be within 30 feet of the first target. A target can be a creature or an object and can be targeted by only one of the bolts. A target must make a dexterity saving throw. The target takes 10d8 lightning damage on a failed save, or half as much damage on a successful one. At higher levels: When you cast this spell using a spell slot of 7th level or higher, one additional bolt leaps from the first target to another target for each slot level above 6th.",
+ "ressenti": "Aie sur toi un peu de fourrure, un morceau d'ambre ou de verre, ou bien une baguette de cristal, et trois épingles d'argent : cela ne vaut presque rien, et le sort ne les use pas. Choisis un être que tu vois, à quarante-cinq mètres au plus. En deux secondes, tu traces le glyphe et tu prononces la formule : un éclair jaillit et le frappe. De lui, trois éclairs repartent aussitôt et vont frapper trois autres êtres au plus, un éclair pour chacun ; il faut qu'ils soient à neuf mètres du premier, pas plus. La décharge est aussi forte pour les derniers que pour le premier, et elle blesse très durement ; celui qui se jette de côté à temps n'en prend que la moitié. Tu peux aussi viser des choses, elles sont frappées de même. Tout est fini aussitôt, et il ne reste que les blessures.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un éclair jaillit et file vers l'être que le lanceur choisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "cible"
+   ],
+   "jeu": "You create a bolt of lightning that arcs toward a target of your choice (une apparence, pas de cercle Forme : F-11, F-13 ; vue seule = 1, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Cet être est à 45 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 150 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur doit le voir.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see"
+  },
+  {
+   "n": 4,
+   "texte": "De cet être, l'éclair rebondit sur d'autres.",
+   "devenir": "écrite",
+   "cercles": [
+    "suite",
+    "rebond",
+    "autres"
+   ],
+   "jeu": "Three bolts then leap from that target to other targets (la conséquence de la première décharge : satellite complexe, RE-16 ; un rebond a lieu ou non : plein, RC-36)"
+  },
+  {
+   "n": 5,
+   "texte": "Il en atteint trois autres au plus, par un éclair chacun.",
+   "devenir": "écrite",
+   "cercles": [
+    "autres",
+    "autres-nombre"
+   ],
+   "jeu": "to as many as three other targets ; can be targeted by only one of the bolts (trois êtres différents : Quantité 3 sur la Cible, RC-10 ; « jusqu'à N » : N, RN-12)"
+  },
+  {
+   "n": 6,
+   "texte": "Chacun de ces trois êtres est à 9 m au plus du premier.",
+   "devenir": "écrite",
+   "cercles": [
+    "rebond",
+    "rebond-distance"
+   ],
+   "jeu": "each of which must be within 30 feet of the first target (jusqu'où porte le rebond : satellite Ampleur « distance » sur lui, RC-16, comme la brûlure de Sphère de feu ; pas sur la Cible : là, il dirait que les trois sont proches les uns des autres, C-43)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort peut aussi viser une chose, qu'il frappe de la même façon.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "A target can be a creature or an object (l'usage courant est écrit, comme Trait de feu)"
+  },
+  {
+   "n": 8,
+   "texte": "Chaque être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "A target must make a dexterity saving throw"
+  },
+  {
+   "n": 9,
+   "texte": "La décharge électrique blesse chacun, le premier comme les autres, avec la même force.",
+   "devenir": "écrite",
+   "cercles": [
+    "decharge",
+    "rebond"
+   ],
+   "jeu": "The target takes 10d8 lightning damage : 45 en moyenne ; c'est la même décharge qui rebondit"
+  },
+  {
+   "n": 10,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié, le premier comme les autres.",
+   "devenir": "écrite",
+   "cercles": [
+    "decharge",
+    "rebond"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12 ; sur le rebond aussi : chacun s'en garde pour soi, I-42, EV-03)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut un peu de fourrure, un morceau d'ambre ou de verre, ou une baguette de cristal, et trois épingles d'argent ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A bit of fur; a piece of amber, glass, or a crystal rod; and three silver pins (l'une ou l'autre matière : tous les mots avec une seule valeur, comme Éclair ; « fourrure » et « baguette » manquent au lexique : « poil » et « bâton » ; « épingle » manque aussi : « aiguille · argent », LX-08 ; pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 15,
+   "texte": "Tout cela ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 17,
+   "texte": "Lancé plus fort, le sort rebondit sur davantage d'êtres.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 7th level or higher, one additional bolt leaps from the first target to another target for each slot level above 6th."
+  }
+ ]
+}

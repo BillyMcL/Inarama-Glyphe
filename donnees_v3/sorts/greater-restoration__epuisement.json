@@ -1,0 +1,242 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Restauration supérieure",
+ "jeu": "5e",
+ "forme": "Épuisement",
+ "noyau": {
+  "verbe": "purifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poussière",
+      "diamant",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "mal",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "épuisement",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "épuisement"
+     ],
+     "symboles": [
+      {
+       "face": "lumineux"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Greater Restoration. Level 5, abjuration. Casting time: 1 action. Range: Touch. Components: V, S, M (Diamond dust worth at least 100gp, which the spell consumes.). Duration: Instantaneous. Concentration: no. You imbue a creature you touch with positive energy to undo a debilitating effect. You can reduce the target's exhaustion level by one, or end one of the following effects on the target: - One effect that charmed or petrified the target - One curse, including the target's attunement to a cursed magic item - Any reduction to one of the target's ability scores - One effect reducing the target's hit point maximum",
+ "ressenti": "Prévois de la poussière de diamant, pour dix pièces de platine au moins : le sort la détruit. Tu traces le glyphe, tu prononces la formule et tu poses la main sur celui qui n'en peut plus. En deux secondes, une force lumineuse passe dans son corps, et son épuisement recule d'un degré. S'il était à peine épuisé, il ne l'est plus ; s'il était à bout, il va un peu mieux, et le reste demeure : il te faudra recommencer, ou le laisser se reposer. Le glyphe a cinq autres formes, une par mal : le charme, la pétrification, la malédiction, la faculté affaiblie et la vie diminuée.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "a creature you touch ; Range: Touch : le contact, 2 m (charte L-02) ; un allié, l'usage courant (RC-11)"
+  },
+  {
+   "n": 2,
+   "texte": "Une force lumineuse passe dans son corps et y défait le mal qui le diminue.",
+   "devenir": "écrite",
+   "cercles": [
+    "mal"
+   ],
+   "jeu": "You imbue a creature with positive energy to undo a debilitating effect (la face lumineuse, charte I-55, RX-05 ; le verbe Purifier dit qu'on lève, I-79)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur choisit avant de lancer le mal qu'il lève, un seul à la fois : l'épuisement, un charme, une pétrification, une malédiction, une faculté affaiblie ou une vie diminuée.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You can reduce the target's exhaustion level by one, or end one of the following effects on the target (une forme par mal)"
+  },
+  {
+   "n": 4,
+   "texte": "L'épuisement de l'être recule d'un degré ; s'il était plus profond, le reste demeure.",
+   "devenir": "écrite",
+   "cercles": [
+    "mal"
+   ],
+   "jeu": "reduce the target's exhaustion level by one (levée partielle : le degré enlevé, un niveau = 2, charte DG-56, DG-58 ; en attente du barème)"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut de la poussière de diamant ; le sort la détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Diamond dust worth at least 100gp, which the spell consumes."
+  },
+  {
+   "n": 9,
+   "texte": "Cette poussière vaut au moins dix pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 100gp : 100 po = 10 pp, 5 + 5 (charte NB-61)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

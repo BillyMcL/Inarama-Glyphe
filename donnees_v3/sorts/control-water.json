@@ -280,7 +280,8 @@
             "ancienne": {
              "sorte": "degre",
              "forme": 2
-            }
+            },
+            "mot": "renversement"
            },
            "mots": [
             "renversement"
@@ -575,7 +576,8 @@
           "ancienne": {
            "sorte": "degre",
            "forme": 5
-          }
+          },
+          "mot": "cage"
          },
          "mots": [
           "cage"
@@ -657,7 +659,8 @@
                 "ancienne": {
                  "sorte": "degre",
                  "forme": 2
-                }
+                },
+                "mot": "faiblesse"
                },
                "mots": [
                 "faiblesse"
@@ -740,7 +743,8 @@
       "ancienne": {
        "sorte": "degre",
        "forme": 5
-      }
+      },
+      "mot": "interaction"
      }
     }
    ]

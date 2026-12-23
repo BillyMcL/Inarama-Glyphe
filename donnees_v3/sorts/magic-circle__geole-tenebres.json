@@ -169,7 +169,8 @@
         "ancienne": {
          "sorte": "degre",
          "forme": 2
-        }
+        },
+        "mot": "faiblesse"
        },
        "mots": [
         "faiblesse"
@@ -298,7 +299,8 @@
       "ancienne": {
        "sorte": "degre",
        "forme": 4
-      }
+      },
+      "mot": "interaction"
      }
     }
    ]

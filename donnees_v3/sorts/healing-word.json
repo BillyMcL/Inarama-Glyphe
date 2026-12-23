@@ -1,0 +1,211 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mot de guérison",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "vivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vie",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vie"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Healing Word. Level 1, evocation. Casting time: 1 bonus action. Range: 60 feet. Components: V. Duration: Instantaneous. Concentration: no. A creature of your choice that you can see within range regains hit points equal to 1d4 + your spellcasting ability modifier. This spell has no effect on undead or constructs. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, the healing increases by 1d4 for each slot level above 1st.",
+ "ressenti": "Ni matière à prévoir, ni geste à faire : ta voix suffit. En une seconde à peine, tu lances la formule vers celui que tu veux soigner, sans t'approcher de lui ; il suffit que tu le voies et qu'il soit à dix-huit mètres de toi au plus. Aussitôt, un peu de vie revient dans son corps : ce n'est pas beaucoup, mais c'est assez pour qu'un blessé tienne encore. Le sort s'arrête là, et ce qu'il a rendu reste acquis. Il ne peut rien pour un mort-vivant ni pour une créature fabriquée : il lui faut un être vivant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "A creature of your choice"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur voit cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see"
+  },
+  {
+   "n": 3,
+   "texte": "L'être se trouve à dix-huit mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 60 feet"
+  },
+  {
+   "n": 4,
+   "texte": "L'être retrouve une part de sa vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie"
+   ],
+   "jeu": "regains hit points equal to 1d4 + your spellcasting ability modifier ; moyenne 5,5, soit 6"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort n'agit que sur un être vivant : ni sur un mort-vivant, ni sur une créature fabriquée.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "This spell has no effect on undead or constructs."
+  },
+  {
+   "n": 6,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 9,
+   "texte": "Lancé plus fort, le sort soigne davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 2nd level or higher, the healing increases by 1d4 for each slot level above 1st."
+  }
+ ]
+}

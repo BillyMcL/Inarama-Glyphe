@@ -1,0 +1,533 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Brume mortelle",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "descente",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "chute",
+        "trou"
+       ]
+      },
+      {
+       "type": "complexe",
+       "id": "derive",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "derive-pas",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "derive-rythme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "derive-sens",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "allure",
+            "recul",
+            "sol"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vent",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "vent"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "vent-force",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "degre",
+          "forme": 4
+         },
+         "mots": [
+          "climat"
+         ],
+         "symboles": [
+          {
+           "element": "air",
+           "maniere": "vent"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "poison",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       7,
+       7
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Ammoniac"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "poison-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ],
+     "_en_attente": "B062"
+    },
+    {
+     "id": "obscurite",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "obscurité",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     },
+     "mots": [
+      "obscurité"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "brume",
+      "jaune",
+      "vert"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Cloudkill. Level 5, conjuration. Casting time: 1 action. Range: 120 feet. Components: V, S. Duration: Up to 10 minutes. Concentration: yes. You create a 20-foot-radius sphere of poisonous, yellow-green fog centered on a point you choose within range. The fog spreads around corners. It lasts for the duration or until strong wind disperses the fog, ending the spell. Its area is heavily obscured. When a creature enters the spell's area for the first time on a turn or starts its turn there, that creature must make a constitution saving throw. The creature takes 5d8 poison damage on a failed save, or half as much damage on a successful one. Creatures are affected even if they hold their breath or don't need to breathe. The fog moves 10 feet away from you at the start of each of your turns, rolling along the surface of the ground. The vapors, being heavier than air, sink to the lowest level of the land, even pouring down openings. At higher levels: When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th.",
+ "ressenti": "Aucune matière à prévoir. Tu traces le glyphe, tu prononces la formule, et en deux secondes une brume jaune verdâtre se forme autour d'un point que tu choisis, à trente-six mètres au plus. Elle fait une boule de douze mètres de large, et elle se répand jusque derrière les obstacles. Elle est si épaisse qu'on n'y voit plus, et tes amis pas plus que les autres. Surtout, c'est un poison : elle blesse dès qu'on y entre, puis à chaque instant qu'on y reste. Un corps qui tient bon n'en prend que la moitié, mais personne n'en sort indemne. Retenir son souffle ne sert à rien, et ceux qui ne respirent pas sont touchés comme les autres. Toutes les six secondes, la brume s'éloigne de toi de trois mètres, en roulant au ras du sol. Elle est plus lourde que l'air : elle descend jusqu'au plus bas du terrain, et se déverse même dans les trous. Elle dure dix minutes au plus, tant que tu restes concentré ; si un vent fort se lève, il la disperse et le sort s'arrête là.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un point à 36 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point you choose within range ; Range: 120 feet"
+  },
+  {
+   "n": 2,
+   "texte": "Une boule de brume de 12 m de large se forme autour de ce point.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "You create a 20-foot-radius sphere of … fog (6 m de rayon, 12 m de diamètre)"
+  },
+  {
+   "n": 3,
+   "texte": "La brume est d'un jaune verdâtre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "yellow-green fog (la vue seule : 1, CS-02)"
+  },
+  {
+   "n": 4,
+   "texte": "La brume est un poison : elle blesse tous ceux qui sont dedans.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "poison"
+   ],
+   "jeu": "poisonous … fog ; The creature takes 5d8 poison damage (moyenne 22,5, soit 23 ; Ammoniac, en attente)"
+  },
+  {
+   "n": 5,
+   "texte": "Elle blesse dès qu'on y entre, puis à chaque instant qu'on y reste.",
+   "devenir": "écrite",
+   "cercles": [
+    "poison",
+    "poison-rythme"
+   ],
+   "jeu": "When a creature enters the spell's area for the first time on a turn or starts its turn there (Z8 : D-28, S-24)"
+  },
+  {
+   "n": 6,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "poison"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 7,
+   "texte": "Chaque être fait un jet de sauvegarde de Constitution.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "that creature must make a constitution saving throw"
+  },
+  {
+   "n": 8,
+   "texte": "Retenir son souffle n'en protège pas, et ceux qui ne respirent pas sont touchés comme les autres.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Creatures are affected even if they hold their breath or don't need to breathe (Cible plein : tout ce qui est dans la zone, sans exception)"
+  },
+  {
+   "n": 9,
+   "texte": "On n'y voit plus, et rien n'en dispense.",
+   "devenir": "écrite",
+   "cercles": [
+    "obscurite"
+   ],
+   "jeu": "Its area is heavily obscured (Z12 : DG-42 ; aucun jet : « imparable »)"
+  },
+  {
+   "n": 10,
+   "texte": "La brume se répand derrière les obstacles.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The fog spreads around corners"
+  },
+  {
+   "n": 11,
+   "texte": "À chaque instant, la brume s'éloigne du lanceur de 3 m.",
+   "devenir": "écrite",
+   "cercles": [
+    "derive",
+    "derive-pas",
+    "derive-rythme",
+    "derive-sens"
+   ],
+   "jeu": "The fog moves 10 feet away from you at the start of each of your turns (Z10 : L-10, D-39)"
+  },
+  {
+   "n": 12,
+   "texte": "Elle roule au ras du sol.",
+   "devenir": "écrite",
+   "cercles": [
+    "derive-sens"
+   ],
+   "jeu": "rolling along the surface of the ground (« sol »)"
+  },
+  {
+   "n": 13,
+   "texte": "Plus lourde que l'air, elle descend jusqu'au plus bas du terrain, et se déverse même dans les trous.",
+   "devenir": "écrite",
+   "cercles": [
+    "descente"
+   ],
+   "jeu": "The vapors, being heavier than air, sink to the lowest level of the land, even pouring down openings (un satellite à part : les 3 m par instant ne valent pas pour la descente, RS-07 bis)"
+  },
+  {
+   "n": 14,
+   "texte": "Un vent fort disperse la brume, et le sort prend fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "vent",
+    "vent-force"
+   ],
+   "jeu": "or until strong wind disperses the fog, ending the spell (Z16 : RE-04 ; vent fort : 4, RD-16 et DG-68)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 19,
+   "texte": "Lancé plus fort, le sort empoisonne davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th."
+  }
+ ]
+}

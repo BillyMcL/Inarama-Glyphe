@@ -1,0 +1,406 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Vague tonnante",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "repousser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "mots": [
+      "onde"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Orage",
+       "maniere": "fracas"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "blessure-etres",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "créature"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "recul",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "recul"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "recul-distance",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "tonnerre"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "tonnerre-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         5,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Thunderwave. Level 1, evocation. Casting time: 1 action. Range: Self. Components: V, S. Duration: Instantaneous. Concentration: no. A wave of thunderous force sweeps out from you. Each creature in a 15-foot cube originating from you must make a constitution saving throw. On a failed save, a creature takes 2d8 thunder damage and is pushed 10 feet away from you. On a successful save, the creature takes half as much damage and isn't pushed. In addition, unsecured objects that are completely within the area of effect are automatically pushed 10 feet away from you by the spell's effect, and the spell emits a thunderous boom audible out to 300 feet. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d8 for each slot level above 1st.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule : un coup de tonnerre part de toi, qu'on entend jusqu'à quatre-vingt-dix mètres. L'onde balaie d'un coup un cube de cinq mètres de côté, qui commence là où tu te tiens. Les êtres qui s'y trouvent sont blessés par le son et repoussés de trois mètres, loin de toi. Celui qui s'en garde n'est blessé qu'à moitié et reste sur place. Les objets qui sont tout entiers dans l'onde et que rien ne retient sont repoussés eux aussi, de trois mètres. Tout se passe d'un coup ; il ne reste ensuite que les blessures, et chacun là où l'onde l'a poussé.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une onde de tonnerre part du lanceur et balaie ce qui est devant elle.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "forme",
+    "blessure"
+   ],
+   "jeu": "A wave of thunderous force sweeps out from you (Localisation vide, RC-17 ; « onde » dit comment la zone s'emplit, comme « explosion » sur Boule de feu)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle emplit un cube de 5 m de côté, qui part du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "a 15-foot cube originating from you"
+  },
+  {
+   "n": 3,
+   "texte": "Est touché tout ce qui se trouve dans ce cube, les êtres comme les objets.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in a 15-foot cube ; objects that are completely within the area"
+  },
+  {
+   "n": 4,
+   "texte": "Les êtres sont blessés par le son.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "blessure-etres"
+   ],
+   "jeu": "On a failed save, a creature takes 2d8 thunder damage (moyenne 9 ; Orage, manière « fracas », charte I-55 ; la source ne blesse que les êtres : RC-09)"
+  },
+  {
+   "n": 5,
+   "texte": "Ils sont en même temps repoussés de 3 m, à l'opposé du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "recul",
+    "recul-distance"
+   ],
+   "jeu": "and is pushed 10 feet away from you (« en même temps » : en orbite, RE-18)"
+  },
+  {
+   "n": 6,
+   "texte": "Chaque être fait un jet de sauvegarde de Constitution.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a constitution saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "constitution saving throw ; On a successful save, the creature takes half as much damage (« assuré », RA-12)"
+  },
+  {
+   "n": 8,
+   "texte": "Et il n'est pas repoussé.",
+   "devenir": "écrite",
+   "cercles": [
+    "recul"
+   ],
+   "jeu": "and isn't pushed (ni « assuré » ni « imparable » : on peut tenir bon, RA-16)"
+  },
+  {
+   "n": 9,
+   "texte": "Les objets sont repoussés aussi, de la même distance.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "recul",
+    "recul-distance"
+   ],
+   "jeu": "objects ... are automatically pushed 10 feet away from you by the spell's effect (« automatically » : un objet ne tient pas bon ; « imparable » ne se pose pas pour un objet, charte EV-07)"
+  },
+  {
+   "n": 10,
+   "texte": "Un objet que quelque chose retient, ou qui dépasse du cube, ne bouge pas.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "unsecured objects that are completely within the area of effect"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort fait un coup de tonnerre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "the spell emits a thunderous boom (l'ouïe seule : 1, charte CS-02)"
+  },
+  {
+   "n": 12,
+   "texte": "On l'entend jusqu'à 90 m.",
+   "devenir": "écrite",
+   "cercles": [
+    "tonnerre-portee"
+   ],
+   "jeu": "audible out to 300 feet (une portée : « distance », RC-16)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 17,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d8 for each slot level above 1st."
+  }
+ ]
+}

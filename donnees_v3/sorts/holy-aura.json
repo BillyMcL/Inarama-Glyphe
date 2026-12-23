@@ -133,7 +133,8 @@
       "ancienne": {
        "sorte": "degre",
        "forme": 2
-      }
+      },
+      "mot": "vigueur"
      },
      "mots": [
       "vigueur"
@@ -162,7 +163,8 @@
       "ancienne": {
        "sorte": "degre",
        "forme": 2
-      }
+      },
+      "mot": "faiblesse"
      },
      "mots": [
       "faiblesse"
@@ -337,7 +339,8 @@
       "ancienne": {
        "sorte": "degre",
        "forme": 9
-      }
+      },
+      "mot": "interaction"
      }
     }
    ]

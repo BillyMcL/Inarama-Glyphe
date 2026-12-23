@@ -1,0 +1,459 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Rappel à la vie",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "cadavre"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "mort-depuis",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "mort"
+       ],
+       "unite": "jours"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "âme",
+      "organe",
+      "vital",
+      "sans",
+      "mortvivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "diamant",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "retour",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "retour",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "retour"
+     ]
+    },
+    {
+     "id": "vie",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vie"
+     ]
+    },
+    {
+     "id": "poison",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "poison",
+      "délivrance"
+     ],
+     "symboles": [
+      {
+       "element": "Ammoniac"
+      }
+     ],
+     "_en_attente": "B062"
+    },
+    {
+     "id": "maladie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "maladie",
+      "ordinaire",
+      "délivrance"
+     ]
+    },
+    {
+     "id": "epreuve",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "epreuve-quoi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "attaque",
+        "résistance",
+        "aptitude"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "epreuve-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       },
+       "unite": "jours"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Raise Dead. Level 5, necromancy. Casting time: 1 hour. Range: Touch. Components: V, S, M (A diamond worth at least 500gp, which the spell consumes.). Duration: Instantaneous. Concentration: no. You return a dead creature you touch to life, provided that it has been dead no longer than 10 days. If the creature's soul is both willing and at liberty to rejoin the body, the creature returns to life with 1 hit point. This spell also neutralizes any poisons and cures nonmagical diseases that affected the creature at the time it died. This spell doesn't, however, remove magical diseases, curses, or similar effects; if these aren't first removed prior to casting the spell, they take effect when the creature returns to life. The spell can't return an undead creature to life. This spell closes all mortal wounds, but it doesn't restore missing body parts. If the creature is lacking body parts or organs integral for its survival--its head, for instance--the spell automatically fails. Coming back from the dead is an ordeal. The target takes a -4 penalty to all attack rolls, saving throws, and ability checks. Every time the target finishes a long rest, the penalty is reduced by 1 until it disappears.",
+ "ressenti": "Il te faut un diamant qui vaille au moins cinquante pièces de platine : le sort le détruit. Compte une heure à tracer le glyphe et à prononcer la formule, la main sur le mort. Il ne doit pas être mort depuis plus de dix jours, et ce ne doit pas être un mort-vivant. Regarde bien le corps avant de commencer : s'il lui manque une partie sans laquelle on ne vit pas, la tête par exemple, le sort échoue. Il faut aussi que son âme soit libre de revenir, et qu'elle le veuille. Alors il revient à la vie. Les blessures qui l'ont tué se ferment, mais il n'a plus qu'un souffle de vie, et ce qui manquait à son corps manque toujours. Les poisons qu'il avait en lui à sa mort n'agissent plus, et ses maladies ordinaires sont guéries. Pas ce qui vient de la magie : une maladie née d'un sort ou une malédiction, si tu ne l'as pas levée avant, le reprend dès son retour. Revenir est une épreuve : il frappe moins bien, il se garde moins bien, il réussit moins bien tout ce qu'il tente. Chaque nuit de repos allège un peu cette gêne, et au bout de quatre jours il n'y paraît plus.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un mort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "a dead creature you touch (Cible 1 « cadavre », charte C-42)"
+  },
+  {
+   "n": 2,
+   "texte": "Ce mort l'est depuis dix jours au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "mort-depuis"
+   ],
+   "jeu": "provided that it has been dead no longer than 10 days (satellite Durée sur la Cible, charte S-23)"
+  },
+  {
+   "n": 3,
+   "texte": "Le mort revient à la vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "retour"
+   ],
+   "jeu": "You return a dead creature to life (charte I-75 ; degré 5 d'aujourd'hui, en attente)"
+  },
+  {
+   "n": 4,
+   "texte": "Son âme doit être libre de rejoindre le corps.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "If the creature's soul is ... at liberty to rejoin the body (Condition « âme », charte CD-39)"
+  },
+  {
+   "n": 5,
+   "texte": "Elle doit aussi le vouloir.",
+   "devenir": "non écrite",
+   "regle": "RN-03",
+   "jeu": "both willing"
+  },
+  {
+   "n": 6,
+   "texte": "Il n'a plus qu'un souffle de vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie"
+   ],
+   "jeu": "the creature returns to life with 1 hit point"
+  },
+  {
+   "n": 7,
+   "texte": "Les poisons qu'il avait dans le corps à sa mort n'agissent plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "poison"
+   ],
+   "jeu": "This spell also neutralizes any poisons ... that affected the creature at the time it died (« poison · délivrance », charte M-78)"
+  },
+  {
+   "n": 8,
+   "texte": "Il est guéri des maladies ordinaires qu'il avait à sa mort.",
+   "devenir": "écrite",
+   "cercles": [
+    "maladie"
+   ],
+   "jeu": "and cures nonmagical diseases (« ordinaire » : ce qui n'est pas magique, mot provisoire)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort ne lève ni les maladies nées de la magie, ni les malédictions, ni rien de semblable.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "This spell doesn't, however, remove magical diseases, curses, or similar effects"
+  },
+  {
+   "n": 10,
+   "texte": "Si on ne les a pas levées avant, elles reprennent quand le mort revient.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "if these aren't first removed prior to casting the spell, they take effect when the creature returns to life (ce que le sort ne lève pas reste là)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort ne ramène pas un mort-vivant à la vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "The spell can't return an undead creature to life (« sans · mortvivant »)"
+  },
+  {
+   "n": 12,
+   "texte": "Les blessures qui l'ont tué se ferment.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "This spell closes all mortal wounds (c'est revenir à la vie)"
+  },
+  {
+   "n": 13,
+   "texte": "Les parties du corps qui manquent ne reviennent pas.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "but it doesn't restore missing body parts"
+  },
+  {
+   "n": 14,
+   "texte": "S'il manque au corps une partie sans laquelle on ne vit pas, la tête par exemple, le sort échoue.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "If the creature is lacking body parts or organs integral for its survival--its head, for instance--the spell automatically fails (une limite qui empêche le sort : Condition « organe · vital », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Revenir d'entre les morts est une épreuve : celui qui revient attaque moins bien, se garde moins bien, et réussit moins bien tout ce qu'il tente.",
+   "devenir": "écrite",
+   "cercles": [
+    "epreuve",
+    "epreuve-quoi"
+   ],
+   "jeu": "Coming back from the dead is an ordeal. The target takes a -4 penalty to all attack rolls, saving throws, and ability checks (−4 : degré 2, charte DG-11)"
+  },
+  {
+   "n": 16,
+   "texte": "Au bout de quatre jours, il n'y paraît plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "epreuve-duree"
+   ],
+   "jeu": "until it disappears (−1 par nuit de repos, donc quatre nuits)"
+  },
+  {
+   "n": 17,
+   "texte": "Cette gêne s'allège un peu à chaque nuit de repos.",
+   "devenir": "manque",
+   "manque": "une règle : un effet qui faiblit par étapes",
+   "jeu": "Every time the target finishes a long rest, the penalty is reduced by 1"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut un diamant ; le sort le détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A diamond worth at least 500gp, which the spell consumes."
+  },
+  {
+   "n": 22,
+   "texte": "Ce diamant vaut au moins cinquante pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "500 po = 50 = 5 × 5 × 2 platine (charte NB-61)"
+  },
+  {
+   "n": 23,
+   "texte": "Il faut une heure pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 hour (charte NB-54 ; RC-28)"
+  }
+ ]
+}

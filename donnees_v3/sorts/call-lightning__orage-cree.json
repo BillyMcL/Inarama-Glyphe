@@ -1,0 +1,511 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Appel de la foudre",
+ "jeu": "5e",
+ "forme": "Orage créé",
+ "noyau": {
+  "verbe": "invoquer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "choix"
+     ],
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "nuage",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création"
+     ],
+     "symboles": [
+      {
+       "element": "Orage",
+       "maniere": "nuage"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nuage-forme",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 9
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "nuage-hauteur",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        },
+        {
+         "type": "simple",
+         "id": "nuage-largeur",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           7,
+           5
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "nuage-ampleur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         4
+        ],
+        "operation": "produit"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "nuage-place",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         3,
+         2
+        ],
+        "operation": "produit"
+       },
+       "mots": [
+        "hauteur"
+       ],
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "foudre",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5,
+       3
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "Foudre"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "foudre-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "éclat"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Call Lightning. Level 3, conjuration. Casting time: 1 action. Range: 120 feet. Components: V, S. Duration: Up to 10 minutes. Concentration: yes. A storm cloud appears in the shape of a cylinder that is 10 feet tall with a 60-foot radius, centered on a point you can see 100 feet directly above you. The spell fails if you can't see a point in the air where the storm cloud could appear (for example, if you are in a room that can't accommodate the cloud). When you cast the spell, choose a point you can see within range. A bolt of lightning flashes down from the cloud to that point. Each creature within 5 feet of that point must make a dexterity saving throw. A creature takes 3d10 lightning damage on a failed save, or half as much damage on a successful one. On each of your turns until the spell ends, you can use your action to call down lightning in this way again, targeting the same point or a different one. If you are outdoors in stormy conditions when you cast this spell, the spell gives you control over the existing storm instead of creating a new one. Under such conditions, the spell's damage increases by 1d10. At higher levels: When you cast this spell using a spell slot of 4th or higher level, the damage increases by 1d10 for each slot level above 3rd.",
+ "ressenti": "Aucune matière à prévoir. Lève d'abord les yeux : il te faut voir, à trente mètres au-dessus de toi, un endroit où un nuage puisse tenir ; dans une salle trop petite, rien ne vient. Tu traces le glyphe, tu prononces la formule, et en deux secondes un nuage d'orage se forme là-haut, plat et rond, large de trente-six mètres et épais de trois. Tu choisis un point que tu vois, à trente-six mètres de toi au plus, et la foudre y descend du nuage, dans un vif éclat. Elle frappe tous ceux qui sont tout près, dans une boule de trois mètres de large ; celui qui se jette de côté à temps n'en prend que la moitié. Le nuage reste là tant que tu restes concentré, dix minutes au plus, et à chaque instant tu peux faire retomber la foudre, au même endroit ou ailleurs ; cela te demande chaque fois un court moment. S'il y a déjà un orage au-dessus de toi, ne crée pas de nuage : un autre glyphe prend cet orage en main, et la foudre n'en est que plus forte.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un point à 36 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "choose a point you can see within range ; Range: 120 feet"
+  },
+  {
+   "n": 2,
+   "texte": "Il doit voir ce point.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a point you can see (Condition « vue », RC-25 ; charte CD-39)"
+  },
+  {
+   "n": 3,
+   "texte": "La foudre descend du nuage jusqu'à ce point.",
+   "devenir": "écrite",
+   "cercles": [
+    "foudre",
+    "localisation"
+   ],
+   "jeu": "A bolt of lightning flashes down from the cloud to that point (symbole de la Foudre : la foudre du ciel, RX-01, charte NY-29)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle tombe dans un vif éclat.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "flashes down (vue : 1 sens, charte CS-02 ; le bruit vient avec le symbole de la Foudre, RX-01)"
+  },
+  {
+   "n": 5,
+   "texte": "Elle atteint tous les êtres qui sont tout près de ce point, dans une boule de 3 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "Each creature within 5 feet of that point (10 pieds de diamètre = 3 m, RC-14)"
+  },
+  {
+   "n": 6,
+   "texte": "C'est en se jetant de côté qu'on s'en garde.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a dexterity saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "foudre"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 8,
+   "texte": "La foudre tombe dès que le sort est lancé, puis le lanceur peut la faire tomber de nouveau à chaque instant, jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "foudre",
+    "foudre-rythme",
+    "duree"
+   ],
+   "jeu": "On each of your turns until the spell ends, you can ... call down lightning in this way again (charte S-26)"
+  },
+  {
+   "n": 9,
+   "texte": "Chaque fois, il choisit le point : le même, ou un autre.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "foudre-rythme"
+   ],
+   "jeu": "in this way again, targeting the same point or a different one (« choix » sur la Localisation, avec « chaque · instants » sur la foudre : le choix reste ouvert pendant le sort, RS-17 ; une valeur fixée au lancement n'aurait porté aucun signe, RF-09)"
+  },
+  {
+   "n": 10,
+   "texte": "La faire tomber de nouveau lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "you can use your action"
+  },
+  {
+   "n": 11,
+   "texte": "Un nuage d'orage apparaît.",
+   "devenir": "écrite",
+   "cercles": [
+    "nuage"
+   ],
+   "jeu": "A storm cloud appears ; creating a new one (« création », au plein, RC-36 ; symbole de l'Orage, manière « nuage », RX-03)"
+  },
+  {
+   "n": 12,
+   "texte": "C'est un disque épais, de 3 m de haut et de 36 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "nuage-forme",
+    "nuage-hauteur",
+    "nuage-largeur",
+    "nuage-ampleur"
+   ],
+   "jeu": "in the shape of a cylinder that is 10 feet tall with a 60-foot radius (rapports 1 et 12, RC-12 ; diamètre, RC-14)"
+  },
+  {
+   "n": 13,
+   "texte": "Il se tient à 30 m, juste au-dessus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "nuage-place"
+   ],
+   "jeu": "centered on a point ... 100 feet directly above you (« hauteur » : la distance se compte vers le haut)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur doit voir en l'air l'endroit où le nuage se forme ; sinon, le sort échoue.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a point you can see ; The spell fails if you can't see a point in the air where the storm cloud could appear (RC-25 : une condition qui manque annule le sort)"
+  },
+  {
+   "n": 15,
+   "texte": "Il faut de la place pour le nuage : dans une salle trop petite, rien ne vient.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "for example, if you are in a room that can't accommodate the cloud"
+  },
+  {
+   "n": 16,
+   "texte": "La foudre blesse ceux qu'elle atteint.",
+   "devenir": "écrite",
+   "cercles": [
+    "foudre"
+   ],
+   "jeu": "3d10 lightning damage : 16,5 en moyenne, soit 17"
+  },
+  {
+   "n": 17,
+   "texte": "Si un orage est déjà là, on prend l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "If you are outdoors in stormy conditions when you cast this spell (l'autre forme, « Orage déjà là »)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 20,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 22,
+   "texte": "Lancé plus fort, le sort fait tomber une foudre plus violente.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 4th or higher level, the damage increases by 1d10 for each slot level above 3rd."
+  }
+ ]
+}

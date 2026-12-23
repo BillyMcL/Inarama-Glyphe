@@ -1,0 +1,212 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Épargner les mourants",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "stabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "agonie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "agonie"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Spare the Dying. Level 0, necromancy. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Instantaneous. Concentration: no. You touch a living creature that has 0 hit points. The creature becomes stable. This spell has no effect on undead or constructs.",
+ "ressenti": "Aucune matière à prévoir : ta voix et ta main suffisent. En deux secondes, tu traces le glyphe, tu prononces la formule et tu poses la main sur quelqu'un qui est en train de mourir. Au contact, l'agonie s'arrête d'un coup : il ne glisse plus vers la mort. Ne t'attends pas à le voir se relever, car tu ne lui rends aucune vie ; il reste à terre, aussi mal en point qu'avant, mais il ne mourra plus de ce qu'il a déjà. Le sort s'arrête là, et le reste est affaire de soins. Il faut un corps vivant sous ta main : sur un mort-vivant ou sur une créature fabriquée, il ne se passe rien.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a living creature (Cible 2 : un bienfait)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur le touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "You touch ; Range: Touch"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est mourant.",
+   "devenir": "écrite",
+   "cercles": [
+    "agonie"
+   ],
+   "jeu": "that has 0 hit points (« agonie » dit déjà l'état de la cible : RC-11 bis)"
+  },
+  {
+   "n": 4,
+   "texte": "Il cesse de mourir : son état ne s'aggrave plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "agonie"
+   ],
+   "jeu": "The creature becomes stable. (« agonie » au plein sous Stabiliser : charte M-74, DG-49, I-79)"
+  },
+  {
+   "n": 5,
+   "texte": "Il ne reprend pas de vie pour autant.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "becomes stable : aucun point de vie rendu ; pas d'Impact « vie »"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort n'agit que sur un être vivant : ni sur un mort-vivant, ni sur une créature fabriquée.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a living creature ; This spell has no effect on undead or constructs. (charte CD-39, RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

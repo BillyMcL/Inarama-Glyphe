@@ -1,0 +1,517 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Explosion astrale",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "feu",
+      "pierre"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "symboles": [
+      {
+       "face": "lumineux"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    },
+    {
+     "id": "aveuglement",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "aveuglement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "aveuglement-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      },
+      {
+       "type": "simple",
+       "id": "aveuglement-fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "sursaut"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "faiblesse",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "faiblesse-resistance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "faiblesse-qui",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "mortvivant"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dissipation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "dissipation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "dissipation-obscurite",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "obscurité",
+        "sort"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "éclat"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Sunburst. Level 8, evocation. Casting time: 1 action. Range: 150 feet. Components: V, S, M (Fire and a piece of sunstone.). Duration: Instantaneous. Concentration: no. Brilliant sunlight flashes in a 60-foot radius centered on a point you choose within range. Each creature in that light must make a constitution saving throw. On a failed save, a creature takes 12d6 radiant damage and is blinded for 1 minute. On a successful save, it takes half as much damage and isn't blinded by this spell. Undead and oozes have disadvantage on this saving throw. A creature blinded by this spell makes another constitution saving throw at the end of each of its turns. On a successful save, it is no longer blinded. This spell dispels any darkness in its area that was created by a spell.",
+ "ressenti": "Aie du feu sous la main et un morceau de pierre de soleil : presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe, tu prononces la formule, et la lumière du soleil éclate autour du point que tu as choisi, à quarante-cinq mètres au plus. C'est une boule de trente-six mètres de large, éblouissante, qui ne dure qu'un clin d'œil. Tous ceux qu'elle prend sont gravement blessés par cette lumière, et ils n'y voient plus rien. Celui qui s'en garde n'est blessé qu'à moitié, et il garde la vue. Les morts-vivants s'en gardent moins bien que les autres, et les vases, ces êtres sans forme, aussi. Un aveuglé le reste une minute au plus ; il lutte, et s'il parvient à s'en libérer plus tôt, il revoit. S'il y avait dans la boule une obscurité née d'un sort, la lumière la chasse. L'éclat passé, il ne reste que les blessés et, pour un moment, les aveugles.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une lumière éclatante jaillit d'un coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "Brilliant sunlight flashes (vue seule : 1, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "C'est la lumière du soleil.",
+   "devenir": "manque",
+   "manque": "le mot « soleil », absent du lexique ; le jour venu, il ira à côté de « éclat »",
+   "jeu": "sunlight"
+  },
+  {
+   "n": 3,
+   "texte": "Elle emplit une sphère de 18 m de rayon, soit 36 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "in a 60-foot radius (RC-14)"
+  },
+  {
+   "n": 4,
+   "texte": "Le centre est un point que le lanceur choisit, à 45 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "centered on a point you choose within range ; Range: 150 feet"
+  },
+  {
+   "n": 5,
+   "texte": "Sont touchés tous les êtres qui sont dans cette lumière.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in that light"
+  },
+  {
+   "n": 6,
+   "texte": "Chaque être fait un jet de sauvegarde de Constitution.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a constitution saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "La lumière les blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "On a failed save, a creature takes 12d6 radiant damage (moyenne 42 ; radiant : face lumineuse)"
+  },
+  {
+   "n": 8,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "On a successful save, it takes half as much damage (« assuré », RA-12)"
+  },
+  {
+   "n": 9,
+   "texte": "Elle les aveugle aussi, une minute au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "aveuglement",
+    "aveuglement-duree"
+   ],
+   "jeu": "and is blinded for 1 minute (le sort est instantané : la durée est en satellite, RC-22)"
+  },
+  {
+   "n": 10,
+   "texte": "Celui qui s'en garde n'est pas aveuglé.",
+   "devenir": "écrite",
+   "cercles": [
+    "aveuglement"
+   ],
+   "jeu": "and isn't blinded by this spell (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 11,
+   "texte": "Les morts-vivants s'en gardent moins bien, et n'y peuvent rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse",
+    "faiblesse-resistance",
+    "faiblesse-qui"
+   ],
+   "jeu": "Undead have disadvantage on this saving throw (« faiblesse », RD-17 ; Condition en satellite, I-135 ; aucun jet contre cette gêne : « imparable », EV-07)"
+  },
+  {
+   "n": 12,
+   "texte": "Les vases, ces êtres sans forme, s'en gardent moins bien aussi.",
+   "devenir": "manque",
+   "manque": "le nom de ces êtres : ni « vase », ni « gelée », ni « limon » ne sont au lexique ; le jour venu, le mot ira à côté de « mortvivant », et la Condition vaudra 2",
+   "jeu": "and oozes have disadvantage on this saving throw"
+  },
+  {
+   "n": 13,
+   "texte": "L'être aveuglé lutte, et s'il s'en libère avant la fin de la minute, il revoit.",
+   "devenir": "écrite",
+   "cercles": [
+    "aveuglement-fin"
+   ],
+   "jeu": "On a successful save, it is no longer blinded (« tantque · sans · sursaut », sur l'Impact car le sort est instantané : RC-21, RE-04)"
+  },
+  {
+   "n": 14,
+   "texte": "Il essaie de s'en libérer à chaque instant.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "A creature blinded by this spell makes another constitution saving throw at the end of each of its turns (le rythme de la lutte)"
+  },
+  {
+   "n": 15,
+   "texte": "La lumière chasse, dans toute la sphère, l'obscurité née d'un sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "dissipation",
+    "dissipation-obscurite"
+   ],
+   "jeu": "This spell dispels any darkness in its area that was created by a spell (« any » : aucun seuil ; pas d'« imparable » sur un sort, EV-07)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut du feu et un morceau de pierre de soleil ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Fire and a piece of sunstone (« pierre » dit la chose à peu près, LX-08)"
+  },
+  {
+   "n": 20,
+   "texte": "Ce feu et cette pierre ne valent presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 21,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

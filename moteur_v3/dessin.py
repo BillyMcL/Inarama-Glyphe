@@ -594,6 +594,7 @@ class Moteur:
         self.dispositions = []             # (id, place, disposition, traits) : la base de chaque cercle, pour la planche
         self.bandeaux_etiquette = []       # RG-25 : (id, pourquoi) des étiquettes passées en bandeau
         self.demandes = set()              # ids des cercles qui doivent grandir
+        self.places_orbites = {}           # pile → les angles de ses orbites (le tour suivant oublie les traits d'une place quittée)
         self.sg_besoin = {}                # (« sg », id) → distance qu'il faut au sous-glyphe (ses orbites passaient sur la pile)
         self._cache_eval = {}
         self._cache_copies = {}
@@ -782,7 +783,9 @@ class Moteur:
         """RL-04 (23 décembre) : un 1 ou un 2 qu'un lien ou un trait d'orbite en bande rendrait illisible (il suit un de ses bras et le
         recouvre) passe au-dessus de la bande, et la bande passe sous tout le tracé du cercle qui le porte. Une forme que la bande ne
         fait que couper se lit encore : elle reste dessous (l'utilisateur, 23 décembre). Rend les morceaux à repeindre, pris dans
-        ce qui se voyait juste avant : [(genre, géométrie, l'objet d'origine)]."""
+        ce qui se voyait juste avant : [(genre, géométrie, l'objet d'origine)]. En tête, la paroi double du cercle qui porte la forme
+        (genre « paroi ») : là où deux tracés se croisent, seul celui du dessus se voit, donc les deux traits de la bande s'arrêtent
+        à ses deux cercles (l'utilisateur, 23 décembre)."""
         (px_, py_), (qx_, qy_) = info["p"], info["q"]
         L_axe = math.hypot(qx_ - px_, qy_ - py_) or 1
         pts = info["pts"]
@@ -827,6 +830,7 @@ class Moteur:
                     concernes[(it["id"], tuple(round(v, 1) for v in it["cercle"][:2]))] = True
         out = []
         if concernes:
+            out += self.parois_dessus(info, concernes)
             for it in list(self.geo):
                 if it["t"] != "trait" or it["forme"] not in ("seg", "cercle") or it.get("dessus"):
                     continue
@@ -835,10 +839,47 @@ class Moteur:
                     out += [(it["forme"], r_, it) for r_ in morceaux(it)]
         return out
 
+    def parois_dessus(self, info, concernes):
+        """Les bouts de paroi (entre les deux cercles d'un anneau annoté) qui passent au-dessus de la bande info : [(genre, contour, id)]."""
+        (px_, py_), (qx_, qy_), pts = info["p"], info["q"], info["pts"]
+        L = math.hypot(qx_ - px_, qy_ - py_) or 1
+        ux, uy = (qx_ - px_) / L, (qy_ - py_) / L
+        h = info.get("demi", LARGEUR_LIEN / 2) + EP_S + 0.2          # toute l'épaisseur des deux traits de la bande
+        rayons = {}
+        for it in self.geo:
+            if it["t"] == "trait" and it.get("quoi") == "bande" and it["forme"] == "cercle":
+                cle = (it["id"], tuple(round(v, 1) for v in (it["cx"], it["cy"])))
+                if cle in concernes:
+                    rayons.setdefault((it["id"], it["cx"], it["cy"]), set()).add(it["r"])
+        out = []
+        for (i, cx, cy), rs in rayons.items():
+            r0, r1 = min(rs), max(rs)
+            d0 = -(cx - px_) * uy + (cy - py_) * ux                  # de l'axe de la bande au centre du cercle
+            t0 = (cx - px_) * ux + (cy - py_) * uy
+            if r1 - r0 < 1.0 or abs(d0) + h >= r0:
+                continue
+            for sens in (1, -1):
+                def pt(e, r):
+                    s = t0 + sens * math.sqrt(r * r - (e - d0) ** 2)
+                    return px_ + ux * s - uy * e, py_ + uy * s + ux * e
+                if not G.dans_poly(*pt(0.0, (r0 + r1) / 2), pts):
+                    continue
+                es = [-h + 2 * h * j / 12 for j in range(13)]
+                out.append(("paroi", [pt(e, r1 - EP_S) for e in es] + [pt(e, r0 + EP_S) for e in reversed(es)], i))     # sans entamer ses deux cercles
+        return out
+
     def peindre_dessus(self, morceaux):
         """Repeint par-dessus une bande les morceaux que donne tracer_dessus ; rend leurs points, pour que le mot les évite."""
         out = []
-        for forme, (a_, b_), it in morceaux:
+        for _, contour, i in [x for x in morceaux if x[0] == "paroi"]:
+            self.emit('<polygon points="%s" class="paper-f"/>' % " ".join(f"{x:.2f},{y:.2f}" for x, y in contour),
+                      {"t": "papier", "forme": "poly", "pts": contour, "quoi": "paroi", "id": i})
+            n = len(contour) // 2                                    # le mot de la bande ne se pose pas dans la paroi
+            for j in range(n):
+                (xa, ya), (xb, yb) = contour[j], contour[2 * n - 1 - j]
+                k = max(1, int(math.hypot(xb - xa, yb - ya) / 0.8))
+                out += [(xa + (xb - xa) * m_ / k, ya + (yb - ya) * m_ / k) for m_ in range(k + 1)]
+        for forme, (a_, b_), it in [x for x in morceaux if x[0] != "paroi"]:
             commun = {"t": "trait", "ep": EP_S, "quoi": it["quoi"], "id": it["id"], "dessus": True, "groupe": it.get("groupe"),
                       "simple": it.get("simple", False)}
             if forme == "seg":
@@ -1397,8 +1438,10 @@ class Pile:
                 if est_medaillon(c):
                     v = T.verbe((c.get("noyau") or {}).get("verbe", ""))
                     membres.append(Pile(m, c.get("etages"), v, R0_MEDAILLON, f"médaillon « {c.get('id')} »", id_=c.get("id"), parent=self))
+                    membres[-1].en_orbite = True
                 elif est_petite_pile(c):
                     membres.append(Pile(m, c.get("etages"), verbe, None, f"petite pile « {c.get('id')} »", id_=c.get("id"), complexe=True, parent=self))
+                    membres[-1].en_orbite = True
                 else:
                     membres.append(Cercle(m, c, crit, self.pol, self, "orbite"))
             charge = any((isinstance(x, Cercle) and (x.satellites or x.symboles or x.nformes() > 1)) or isinstance(x, Pile) for x in membres)
@@ -2525,16 +2568,16 @@ class Pile:
                 ok = not any(bloque[int(round(a * 2)) % 720] for a in [z["a0"] + (z["a1"] - z["a0"]) * j / 20 for j in range(21)])
                 ok = ok and not any(G.dist_zone(z, x, y) < rr + 0.5 for x, y, rr in disques)
                 ok = ok and not zone_touche(z, pts_struct, 0.5)
-                if ok and voisins:                 # RG-18 : jamais le long d'un côté d'une forme voisine, parallèle à lui
+                if ok and (voisins or segs):       # RG-18 : jamais le long d'un côté d'une forme voisine, ou de la suivante, parallèle à lui
                     am = math.radians((z["a0"] + z["a1"]) / 2)
                     tx, ty, haut = math.sin(am), math.cos(am), z["r1"] - z["r0"]
-                    for (x1, y1), (x2, y2) in voisins:
+                    for (x1, y1), (x2, y2) in [*voisins, *segs]:
                         dx, dy = x2 - x1, y2 - y1
                         L = math.hypot(dx, dy) or 1
                         if abs((dx * tx + dy * ty) / L) < math.cos(math.radians(25)):
                             continue
                         n = max(1, int(L))
-                        if sum(1 for k in range(n + 1) if G.dist_zone(z, x1 + dx * k / n, y1 + dy * k / n) < haut + 0.5) >= 3:
+                        if sum(1 for k in range(n + 1) if G.dist_zone(z, x1 + dx * k / n, y1 + dy * k / n) < haut + (0.5 if ((x1, y1), (x2, y2)) in voisins else 0.0)) >= 3:
                             ok = False
                             break
                 zones[e] = (ok, z)
@@ -2615,7 +2658,7 @@ class Pile:
         # 2. le sous-glyphe d'abord (RG-09 bis), sur l'axe nord-sud (RG-08) ; RG-28 : son lien a la longueur de son mot et une
         # petite marge (entre le bord de la pile et le bord du sous-glyphe), plus s'il le faut pour que les orbites du sous-glyphe
         # ne passent pas sur la pile (agrandi au tour suivant du dessin)
-        pris = [(a, 0, 1e6) for a in reserves]
+        pris = [(a, 0, 1e6, 0) for a in reserves]           # (direction, rayon avec ses satellites, distance, rayon du cercle)
         self.obstacles_sg = []                 # (x, y, rayon) relatifs à la pile : le sous-glyphe et ses cercles d'orbite (sans trait d'ici)
         for sg, p in self.sous_glyphes:
             mot = (sg.get("lien") or {}).get("mot", "") if isinstance(sg.get("lien"), dict) else ""
@@ -2624,7 +2667,7 @@ class Pile:
             d = max(d, self.m.extra.get(("sg", sg.get("id")), 0.0))
             ang = 90
             p.placer(ox, oy - d, reserves=(270,), arrivee=270)
-            pris.append((ang, p.r_ext, d))
+            pris.append((ang, p.r_ext, d, p.r_pile))
             self.obstacles_sg.append((0.0, -d, p.r_ext, "pile"))
             membres_sg = []                    # ses cercles d'orbite, relatifs à son centre (repère SVG)
             for o2 in p.orbites:
@@ -2648,8 +2691,8 @@ class Pile:
         # 3. les orbites, par priorité : Impacts, puis Composantes, puis les autres (RG-09 bis) ; RG-29 : un polygone n'a pas à
         # contenir les orbites posées après lui
         prio = sorted(self.orbites, key=lambda o: {"impact": 0, "composante": 1}.get(o["critere"], 2))
-        for o in prio:
-            self.placer_orbite(o, pris)
+        for o, choix in self.planifier_orbites(prio, pris):
+            self.placer_orbite(o, choix)
 
     def r_anneaux(self):
         return max([a.get("rout", 0) for a in self.anneaux if a.get("cercle") is not None]
@@ -2810,11 +2853,11 @@ class Pile:
                     out.append((a_s, r_s, an["rmid"]))
         return out
 
-    def placer_orbite(self, o, pris):
-        m, ox, oy = self.m, self.ox, self.oy
+    def candidats_orbite(self, o, pris):
+        """Les répartitions possibles des cercles d'une orbite, de la meilleure à la moins bonne (RG-07, RG-09, RG-21) ; et ce qu'il faut en
+        dire."""
         n = len(o["membres"])
-        rs = list(o["r"])
-        tout = list(o["r_tout"])
+        dires, sym_par_taille = [], 0
         if n == 1:
             cands = [[90], [270], [0], [180], [135], [45], [225], [315]]
             if self.arrivee is not None:
@@ -2834,17 +2877,16 @@ class Pile:
             pas = 360 / n
             simples_ = [[(90 + k * pas) % 360 for k in range(n)], [(90 + pas / 2 + k * pas) % 360 for k in range(n)]]
             if not cands:
-                m.dire("RG-07, RG-09", f"orbite {o['critere']} : cercles de tailles trop différentes pour se faire face par tailles ; les plus gros sur l'axe vertical")
+                dires.append(("RG-07, RG-09", f"orbite {o['critere']} : cercles de tailles trop différentes pour se faire face par tailles ; les plus gros sur l'axe vertical"))
                 # RG-07, RG-09 (paquet P001, Contrôle de l'eau) : les plus gros vont sur l'axe vertical (le plus gros au sud, le
                 # suivant au nord s'il y a une place), les autres se font face deux à deux, du plus gros au plus petit
                 cands = axe_par_taille(visibles)
             sym_par_taille = len(cands)
             cands = cands + [s_ for s_ in simples_ if s_ not in cands]
-        choisi = None
         exterieurs = self.satellites_exterieurs(o["niveau"])
         # RG-21, RG-23 : les traits d'orbite se posent sur la base que forment déjà les satellites et les autres traits des
         # anneaux qu'ils traversent : à priorité égale, la place qui garde la base la plus simple
-        deja = [a for (a, rr_, dd) in pris] + [a_s for a_s, r_s, rm in exterieurs]
+        deja = [a for (a, rr_, dd, rv) in pris] + [a_s for a_s, r_s, rm in exterieurs]
         niv = self.anneaux[o["niveau"]].get("cercle")
         if niv is not None:
             deja += list(niv.angles_sat)
@@ -2855,6 +2897,12 @@ class Pile:
         rangs_ = {tuple(c_): i for i, c_ in enumerate(cands)}
         if not (n == 1 and self.arrivee is not None):
             cands = sorted(cands, key=lambda c_: (n >= 3 and rangs_[tuple(c_)] >= sym_par_taille, rang_base(c_)))
+        return cands, dires
+
+    def essai_orbite(self, o, c, plus, cotes_pris):
+        """Les distances et les tailles des cercles de l'orbite o pour la répartition c, éloignés de « plus », avec les côtés de polygone
+        déjà posés : (c, distances, rayons, rayons avec satellites, plus)."""
+        m, n = self.m, len(o["membres"])
         mots = [self.mot_du_trait(x, o) for x in o["membres"]]
 
         def sur_axe(a):
@@ -2879,7 +2927,7 @@ class Pile:
             d'équilibre à garder) ; une paire en miroir à la même distance ; RG-10 : à partir de trois, tous à la même distance
             (polygone régulier), des voisins qui ne se touchent pas, et un polygone (RS-04) qui passe hors de la pile."""
             depart = self.r_depart(o["niveau"])
-            ds = [max(self.distance_membre(a_, x_, t_, L_, depart), m.extra.get(("trait", getattr(x_, "id", None)), 0.0)) + plus
+            ds = [max(self.distance_gardee(a_, x_, t_, L_, depart), m.extra.get(("trait", getattr(x_, "id", None)), 0.0)) + plus
                   for a_, x_, t_, L_ in zip(c, o["membres"], tt, mots)]
             if n <= 2:
                 # RG-29 : le trait peut croiser un côté d'une autre orbite ; son mot garde alors sa place d'un côté ou de l'autre
@@ -2887,7 +2935,7 @@ class Pile:
                     b_ = max(self.bord_sur(a_, texte=False), depart)
                     t_ = self.bout_membre(x_, (a_ + 180) % 360)       # jusqu'au tracé du cercle, comme distance_membre
                     ux, uy = TR.pt(1.0, a_)
-                    for (px, py), (qx, qy) in self.cotes_pris:
+                    for (px, py), (qx, qy) in cotes_pris:
                         ex, ey = qx - px, qy - py
                         den = ux * ey - uy * ex
                         if abs(den) < 1e-12:
@@ -2916,50 +2964,150 @@ class Pile:
                     ds = [d_ * 1.01 for d_ in ds]
             return ds
 
-        # RG-09 bis, RG-29 (paquet P001, Contrôle de l'eau) : quand aucune place n'est libre au plus près de la pile (quatre Impacts
-        # sur les quatre points cardinaux, leur polygone sur les diagonales), le groupe s'éloigne sur ses diagonales, juste assez
-        # pour passer à l'extérieur du polygone ; à éloignement égal, l'ordre des places ne change pas
-        # (pas au premier tour, où les mesures sont encore provisoires)
-        for plus, c in [(e_ * 12.0, c_) for e_ in range(0, 81 if m.traits_connus else 1) for c_ in cands]:
-            rr, tt = est_ouest(c, o["r"]), est_ouest(c, o["r_tout"])      # RG-10 : à l'est et à l'ouest, la même taille
-            ds = distances(c, tt, plus)
+        rr, tt = est_ouest(c, o["r"]), est_ouest(c, o["r_tout"])      # RG-10 : à l'est et à l'ouest, la même taille
+        return c, distances(c, tt, plus), rr, tt, plus
 
-            def libre(ang, t, d):
-                for (aa, rr_, dd) in pris:
-                    if math.hypot(*(a - b for a, b in zip(TR.pt(d, ang), TR.pt(dd, aa)))) < t + rr_ + 10:
-                        return False
-                    # un cercle ne se pose pas sur le trait d'une autre orbite (ni un trait sur un cercle) : même direction
-                    if ecart(ang, aa) < max(math.degrees(math.asin(min(1, (t + 6) / d))), math.degrees(math.asin(min(1, (rr_ + 6) / dd)))):
-                        return False
-                for x_, y_, r_, g_ in self.obstacles_sg:         # le sous-glyphe et ses cercles d'orbite
-                    px_, py_ = TR.pt(d, ang)
-                    if math.hypot(px_ - x_, py_ - y_) < t + r_ + 10:
-                        return False
-                for a_s, r_s, rm in exterieurs:       # le trait ne passe pas sur un satellite d'un anneau extérieur
-                    if ecart(ang, a_s) < math.degrees(math.asin(min(1, (r_s + LARGEUR_LIEN / 2 + 2) / rm))):
-                        return False
-                return True
-            # RG-29 (22 décembre) : le polygone d'une orbite n'a pas à contenir les autres orbites ; il ne passe pas par le centre
-            # d'un cercle d'une autre orbite (on croirait que ce cercle en fait partie), ni sur un sous-glyphe ; les traits se croisent
-            pts_c = [TR.pt(d_, ang) for ang, d_ in zip(c, ds)]
-            tour_ = sorted(range(n), key=lambda i: (c[i] - 90) % 360)
-            cotes_c = [(pts_c[tour_[j]], pts_c[tour_[(j + 1) % n]]) for j in range(n)] if n >= 3 else []
-            croise = any(G.dist_point_segment(px, py, *p, *q) < 0.5 * t + 4 for (px, py), t in zip(pts_c, tt) for p, q in self.cotes_pris)
-            croise = croise or any(G.dist_point_segment(*TR.pt(dd, aa), *p, *q) < 0.5 * rr_ + 4 for (aa, rr_, dd) in pris if 0 < rr_ and dd < 1e5
-                                   for p, q in cotes_c)
-            croise = croise or any(G.dist_point_segment(x_, y_, *p, *q) < (r_ + 6 if g_ == "pile" else 0.5 * r_ + 4)
-                                   for (x_, y_, r_, g_) in self.obstacles_sg for p, q in cotes_c)
-            if not croise and all(libre(ang, t, d_) for ang, t, d_ in zip(c, tt, ds)):
-                choisi, dists, rs, tout = c, ds, rr, tt
-                if plus:
-                    m.dire("RG-09 bis, RG-29", f"orbite {o['critere']} : aucune place libre au plus près ; éloignée de {plus:.0f} sur "
-                                               f"{' et '.join(f'{a_:.0f}°' for a_ in c)} pour passer hors du polygone")
-                break
-        if choisi is None:
-            choisi = cands[0]
-            rs, tout = est_ouest(choisi, o["r"]), est_ouest(choisi, o["r_tout"])
-            dists = distances(choisi, tout)
-            m.dire("RG-09 bis", f"orbite {o['critere']} : aucune place libre, posée sur sa première place malgré un chevauchement")
+    def distance_gardee(self, ang, x, t, L, depart):
+        cle = (ang, id(x), round(t, 3), round(L, 3), round(depart, 3))
+        if cle not in self._distances:
+            self._distances[cle] = self.distance_membre(ang, x, t, L, depart)
+        return self._distances[cle]
+
+    def cotes_d_orbite(self, c, ds):
+        n = len(c)
+        if n < 3:
+            return []
+        pts = [TR.pt(d_, a_) for a_, d_ in zip(c, ds)]
+        tour_ = sorted(range(n), key=lambda i: (c[i] - 90) % 360)
+        return [(pts[tour_[j]], pts[tour_[(j + 1) % n]]) for j in range(n)]
+
+    def place_convient(self, o, essai, pris, cotes_pris, net=False):
+        """RG-09 bis, RG-29 : la place essayée est-elle libre ? net (correction du 23 décembre, Rayon astral) : aucun cercle ne tombe non
+        plus, même par son bord, sur un côté du polygone d'une autre orbite : on croirait qu'il en fait partie."""
+        c, ds, rr, tt, plus = essai
+        exterieurs = self.satellites_exterieurs(o["niveau"])
+
+        def libre(ang, t, d):
+            for (aa, rr_, dd, rv) in pris:
+                if math.hypot(*(a - b for a, b in zip(TR.pt(d, ang), TR.pt(dd, aa)))) < t + rr_ + 10:
+                    return False
+                # un cercle ne se pose pas sur le trait d'une autre orbite (ni un trait sur un cercle) : même direction
+                if ecart(ang, aa) < max(math.degrees(math.asin(min(1, (t + 6) / d))), math.degrees(math.asin(min(1, (rr_ + 6) / dd)))):
+                    return False
+            for x_, y_, r_, g_ in self.obstacles_sg:         # le sous-glyphe et ses cercles d'orbite
+                px_, py_ = TR.pt(d, ang)
+                if math.hypot(px_ - x_, py_ - y_) < t + r_ + 10:
+                    return False
+            for a_s, r_s, rm in exterieurs:       # le trait ne passe pas sur un satellite d'un anneau extérieur
+                if ecart(ang, a_s) < math.degrees(math.asin(min(1, (r_s + LARGEUR_LIEN / 2 + 2) / rm))):
+                    return False
+            return True
+        # RG-29 (22 décembre) : le polygone d'une orbite n'a pas à contenir les autres orbites ; il ne passe pas par le centre
+        # d'un cercle d'une autre orbite (on croirait que ce cercle en fait partie), ni sur un sous-glyphe ; les traits se croisent
+        cotes_c = self.cotes_d_orbite(c, ds)
+        for (px, py), t, r_ in zip([TR.pt(d_, ang) for ang, d_ in zip(c, ds)], tt, rr):
+            if any(G.dist_point_segment(px, py, *p, *q) < (r_ + 6 if net else 0.5 * t + 4) for p, q in cotes_pris):
+                return False
+        for (aa, rr_, dd, rv) in pris:
+            if 0 < rr_ and dd < 1e5 and any(G.dist_point_segment(*TR.pt(dd, aa), *p, *q) < (rv + 6 if net else 0.5 * rr_ + 4) for p, q in cotes_c):
+                return False
+        if any(G.dist_point_segment(x_, y_, *p, *q) < (r_ + 6 if g_ == "pile" else 0.5 * r_ + 4) for (x_, y_, r_, g_) in self.obstacles_sg for p, q in cotes_c):
+            return False
+        return all(libre(ang, t, d_) for ang, t, d_ in zip(c, tt, ds))
+
+    def ajouter_place(self, essai, pris, cotes_pris):
+        c, ds, rr, tt, plus = essai
+        return pris + [(a_, t_, d_, r_) for a_, t_, d_, r_ in zip(c, tt, ds, rr)], cotes_pris + self.cotes_d_orbite(c, ds)
+
+    def planifier_orbites(self, prio, pris):
+        """RG-09 bis, RG-29 : la place de toutes les orbites, avant de les poser. Chacune à son tour prend la première place libre (Impacts,
+        Composantes, puis les autres). Si l'une n'en a pas, ou si un cercle tombe sur un trait ou un côté d'une autre orbite (on croirait qu'il
+        en fait partie : correction du 23 décembre, Rayon astral), on cherche ensemble une place à toutes, et on garde la plus
+        ramassée."""
+        m = self.m
+        self._distances = {}
+        plan, p_, k_, manque, dires = [], list(pris), list(self.cotes_pris), False, []
+        for o in prio:
+            cands, d_ = self.candidats_orbite(o, p_)
+            dires += d_
+            choix = None
+            # RG-09 bis, RG-29 (paquet P001, Contrôle de l'eau) : quand aucune place n'est libre au plus près de la pile (quatre Impacts
+            # sur les quatre points cardinaux, leur polygone sur les diagonales), le groupe s'éloigne sur ses diagonales, juste assez
+            # pour passer à l'extérieur du polygone ; à éloignement égal, l'ordre des places ne change pas
+            # (pas au premier tour, où les mesures sont encore provisoires)
+            for plus, c in [(e_ * 12.0, c_) for e_ in range(0, 81 if m.traits_connus else 1) for c_ in cands]:
+                essai = self.essai_orbite(o, c, plus, k_)
+                if self.place_convient(o, essai, p_, k_):
+                    choix = essai
+                    break
+            if choix is None:
+                manque = True
+                choix = self.essai_orbite(o, cands[0], 0.0, k_)
+                dires.append(("RG-09 bis", f"orbite {o['critere']} : aucune place libre, posée sur sa première place malgré un chevauchement"))
+            elif choix[4]:
+                dires.append(("RG-09 bis, RG-29", f"orbite {o['critere']} : aucune place libre au plus près ; éloignée de {choix[4]:.0f} sur "
+                                                  f"{' et '.join(f'{a_:.0f}°' for a_ in choix[0])} pour passer hors du polygone"))
+            if not self.place_convient(o, choix, p_, k_, net=True):
+                manque = True
+            p_, k_ = self.ajouter_place(choix, p_, k_)
+            plan.append((o, choix))
+        if manque and len(prio) > 1:
+            mieux = self.places_ensemble(prio, pris)
+            if mieux is not None:
+                plan = mieux
+                dires = [d for d in dires if d[0] == "RG-07, RG-09"]
+                dires.append(("RG-29, RG-09 bis", "orbites placées ensemble pour qu'aucun cercle ne tombe sur un trait ou un côté d'une autre orbite : "
+                              + " ; ".join(f"{o['critere']} à {', '.join(f'{a_:.0f}°' for a_ in e_[0])}" for o, e_ in plan)))
+        for d_ in dires:
+            m.dire(*d_)
+        m.places_orbites[self.id if not self.principal else "glyphe"] = [tuple(round(a_) for a_ in e_[0]) for o, e_ in plan]
+        return plan
+
+    def places_ensemble(self, prio, pris, par_orbite=6):
+        """Toutes les orbites à la fois : chaque répartition de chacune, au plus près, ou éloignée juste assez ; un polygone peut aussi
+        s'écarter un peu pour laisser passer un cercle au-dedans. Rend le plan le moins étendu (une place moins bonne dans l'ordre de RG-09
+        compte 4 % de plus), ou None."""
+        meilleur = [None, float("inf")]
+
+        def cout(plan):
+            x = y = self.r_ext
+            for o, (c, ds, rr, tt, plus), rang in plan:
+                for a_, d_, t_ in zip(c, ds, tt):
+                    px, py = TR.pt(d_, a_)
+                    x, y = max(x, abs(px) + t_), max(y, abs(py) + t_)
+            return x * y * (1 + 0.04 * sum(rang for o, e_, rang in plan))
+
+        def suite(i, plan, p_, k_):
+            if plan and cout(plan) >= meilleur[1]:
+                return
+            if i == len(ordre):
+                meilleur[:] = [list(plan), cout(plan)]
+                return
+            o = ordre[i]
+            poly = len(o["membres"]) >= 3
+            gardes = 0
+            for rang, c in enumerate(self.candidats_orbite(o, p_)[0][:24]):
+                if gardes >= par_orbite:
+                    break
+                trouve = False
+                for plus in ([0.0, 12.0, 24.0, 48.0, 96.0] if poly else [12.0 * e_ for e_ in range(41)]):
+                    essai = self.essai_orbite(o, c, plus, k_)
+                    if self.place_convient(o, essai, p_, k_, net=True):
+                        trouve = True
+                        suite(i + 1, plan + [(o, essai, min(rang, 8))], *self.ajouter_place(essai, p_, k_))
+                        if not poly:
+                            break
+                gardes += trouve
+        for ordre in ([o for o in prio], sorted(prio, key=lambda o: len(o["membres"]) < 3)):
+            suite(0, [], list(pris), list(self.cotes_pris))
+        if meilleur[0] is None:
+            return None
+        return sorted(((o, e_) for o, e_, rang in meilleur[0]), key=lambda x: prio.index(x[0]))
+
+    def placer_orbite(self, o, choix):
+        m, ox, oy = self.m, self.ox, self.oy
+        n = len(o["membres"])
+        choisi, dists, rs, tout, plus = (list(v) if isinstance(v, (list, tuple)) else v for v in choix)
         if n >= 3:
             # les cercles dans l'ordre du tour (depuis le nord, dans le sens direct) : le polygone joint des voisins
             tour_ = sorted(range(n), key=lambda i: (choisi[i] - 90) % 360)
@@ -2975,7 +3123,6 @@ class Pile:
         for x, ang, r, t, dist in zip(o["membres"], choisi, rs, tout, dists):
             px, py = TR.pt(dist, ang)
             cx, cy = ox + px, oy + py
-            pris.append((ang, t, dist))
             if isinstance(x, Pile):
                 x.placer(cx, cy, arrivee=(ang + 180) % 360)
                 m.ancres[x.id] = {"x": cx, "y": cy, "r": x.r_pile, "genre": "orbite", "pile": self, "niveau": o["niveau"], "orbite_obj": x}
@@ -3079,7 +3226,7 @@ class Pile:
             fin = dist - (x.r_pile if isinstance(x, Pile) else (x.r_formes + x.r_bande))
             p2 = TR.pt(fin, ang)
             seg = {"cle": f"trait:{id(o)}:{j}", "forme": "seg", "x1": ox + p1[0], "y1": oy + p1[1], "x2": ox + p2[0], "y2": oy + p2[1],
-                   "ep": EP_S, "membre": x, "ang": ang, "dist": dist,
+                   "ep": EP_S, "membre": x, "ang": ang, "dist": dist, "pile": self,
                    "proprietaires": proprietaires(x) | ({niv.id} if niv is not None else set())}
             m.ajouter_structure(seg)
             o["traits"].append(seg)
@@ -3096,7 +3243,7 @@ class Pile:
                 L = math.hypot(bx - ax, by - ay) or 1
                 ux, uy = (bx - ax) / L, (by - ay) / L
                 seg = {"cle": f"cote:{id(o)}:{j}", "forme": "seg", "x1": ax + ux * ra, "y1": ay + uy * ra, "x2": bx - ux * rb, "y2": by - uy * rb,
-                       "ep": EP_S, "proprietaires": proprietaires(x1m) | proprietaires(x2m),
+                       "ep": EP_S, "proprietaires": proprietaires(x1m) | proprietaires(x2m), "pile": self,
                        "t_milieu": L / 2 - ra}     # le milieu du côté entre les centres : les noms des côtés restent en miroir
                 # RG-27 : le milieu de ce qui s'en voit, d'un cercle (ou de son satellite) à l'autre
                 va = self.bout_pose(x1m, angle_de(bx - ax, by - ay))
@@ -3128,6 +3275,10 @@ class Pile:
         un angle complet, un arc)."""
         m = self.m
         u = unites([o["critere"]])
+        for x, ang, dist in zip(o["membres"], o["angles"], o["dists"]):       # pour le contrôle du dessin (RG-29) : à quelle orbite est ce cercle
+            px, py = TR.pt(dist, ang)
+            m.emit("", {"t": "place", "cx": self.ox + px, "cy": self.oy + py, "r": x.r_pile if isinstance(x, Pile) else x.r_formes + x.r_bande,
+                        "id": getattr(x, "id", None), "orbite": str(id(o)), "critere": o["critere"]})
         for seg in o["traits"]:
             # le nom sur la partie du trait hors de la pile
             x1, y1, x2, y2 = seg["x1"], seg["y1"], seg["x2"], seg["y2"]
@@ -3150,13 +3301,38 @@ class Pile:
                     if str(s.get("cle", "")).startswith("cote:"):
                         coupes += [(px - x1) * ux + (py - y1) * uy for px, py, rad in s["_pts"]
                                    if abs(-(px - x1) * uy + (py - y1) * ux) < rad + EP_S + 0.5 and 0 <= (px - x1) * ux + (py - y1) * uy <= t1]
+                coupes += [b_ for a_, b_ in self.bouts_caches(seg, x1, y1, ux, uy, t0, t1) if b_ <= t1]
                 if coupes:
                     besoin = seg["dist"] + max(coupes) + 2 + largeur(u, AK_TRAIT) + 2 * TROU + 2 * MARGE_MOT - t1
                     if besoin > seg["dist"] + 0.5:
                         m.sg_besoin[("trait", getattr(seg["membre"], "id", None))] = besoin
-        for seg in o["cotes"]:
-            L = math.hypot(seg["x2"] - seg["x1"], seg["y2"] - seg["y1"]) or 1
-            self.trait_annote(seg, u, 0.0, L, "côté de polygone", o["critere"])
+        for j, seg in enumerate(o["cotes"]):
+            # RG-27 (lot 1 de 5e, Tempête vengeresse) : le nom d'un côté s'écrit sur ce qui s'en voit, d'un satellite à l'autre ; s'il n'a
+            # pas la place, l'orbite s'éloigne juste assez au tour suivant
+            L, ra, va, vb = seg["_vu"]
+            t0, t1 = va - ra, L - vb - ra
+            if not self.trait_annote(seg, u, t0, t1, "côté de polygone", o["critere"]):
+                manque = largeur(u, AK_TRAIT) + 2 * TROU + 2 * MARGE_MOT + 2 - (t1 - t0)
+                demi = ecart(o["angles"][j], o["angles"][(j + 1) % len(o["angles"])]) / 2
+                if manque > 0 and demi > 1:
+                    m.sg_besoin[("trait", getattr(o["membres"][j], "id", None))] = o["dists"][j] + manque / (2 * math.sin(math.radians(demi)))
+
+    def bouts_caches(self, seg, x1, y1, ux, uy, t0, t1):
+        """Les intervalles [t, t'] du trait seg que cache le papier d'un cercle d'orbite, d'une petite pile ou de leurs satellites, autres
+        que ceux de ses bouts (ils se peignent tous après les traits de la pile)."""
+        out = []
+        for D in self.m.disques:
+            if D.quoi == "symbole" or D.id in seg.get("proprietaires", ()) or any(i in seg.get("proprietaires", ()) for i in D.dans if i):
+                continue
+            if D.quoi != "cercle d'orbite" and not any(o_.quoi == "cercle d'orbite" and o_.id in D.dans for o_ in self.m.disques):
+                continue
+            tc, d = (D.x - x1) * ux + (D.y - y1) * uy, abs(-(D.x - x1) * uy + (D.y - y1) * ux)
+            rr = D.r + 2.5
+            if d < rr:
+                h = math.sqrt(rr * rr - d * d)
+                if tc + h > t0 and tc - h < t1:
+                    out.append((tc - h, tc + h))
+        return out
 
     def trait_annote(self, seg, u, t0, t1, quoi, critere, sauf_groupes=()):
         m = self.m
@@ -3207,6 +3383,9 @@ class Pile:
                   if abs(-(px - x1) * uy + (py - y1) * ux) < rad + EP_S + 0.5 and t0 - 2 <= (px - x1) * ux + (py - y1) * uy <= t1 + 2]
             if ts and max(ts) - min(ts) < 0.9 * (t1 - t0):
                 coupures.append((min(ts) - 2.0, max(ts) + 2.0))
+        # RG-27 (lot 1 de 5e) : un cercle d'une autre orbite, peint après, cache un bout du trait : le nom s'écrit là où le trait se voit
+        caches = self.bouts_caches(seg, x1, y1, ux, uy, t0, t1)
+        coupures += caches
         espaces, debut_ = [], t0
         for a_c, b_c in sorted(coupures):
             if a_c > debut_:
@@ -3214,7 +3393,7 @@ class Pile:
             debut_ = max(debut_, b_c)
         if debut_ < t1:
             espaces.append((debut_, t1))
-        places = [p for p in (chercher(a_e, b_e) for a_e, b_e in espaces) if p is not None] if len(espaces) > 1 else []
+        places = [p for p in (chercher(a_e, b_e) for a_e, b_e in espaces) if p is not None] if len(espaces) > 1 or caches else []
         if not places:
             p = chercher(t0, t1, seg.get("t_milieu"))
             places = [p] if p is not None else []
@@ -3347,6 +3526,20 @@ class Pile:
                 out.append((s.cx, s.cy, s.r_out + 2.5))
         return out
 
+    def papier_d_orbite(self, c, cx, cy, rin, rout):
+        """RS-02 bis (lot 1 de 5e) : les cercles d'orbite d'une pile, et les petites piles posées en orbite, se peignent après ses traits et
+        les côtés de ses polygones : ce que leur papier en cache ne compte ni comme élément ni comme obstacle, et ne fait pas grandir
+        le cercle. Rend la fonction (structure, x, y) -> caché."""
+        if c.porteur is not None:
+            return lambda s, x, y: False
+        P = c.pile
+        if c.place == "orbite":
+            rp = rin if c.etiquette else rout               # le papier d'une étiquette s'arrête à son trait
+            return lambda s, x, y: s.get("pile") is P and math.hypot(x - cx, y - cy) < rp
+        if getattr(P, "en_orbite", False):
+            return lambda s, x, y: s.get("pile") is not None and s["pile"] is not P and math.hypot(x - P.ox, y - P.oy) < P.r_pile
+        return lambda s, x, y: False
+
     def structures_sur(self, c, cx, cy, r_lo, r_hi, rin=None):
         """RG-22 : les traits d'orbite, les côtés de polygone et les liens qui traversent ou touchent la couronne [r_lo, r_hi]
         où s'écrit l'annotation du cercle : chacun compte dans la répartition, à l'angle où il la traverse ; leurs points
@@ -3355,6 +3548,7 @@ class Pile:
         # RG-22 (paquet P001) : un satellite est posé sur les traits de son étage ; ce que son papier en cache ne compte pas : le trait ne
         # fait que toucher son bord
         papier = (c.r_out + 2.5) if c.porteur is not None and hasattr(c, "r_out") else 0.0
+        couvre = self.papier_d_orbite(c, cx, cy, r_lo if rin is None else rin, r_hi)
         for s in self.m.structures:
             if s.get("p") is not None:
                 (x1, y1), (x2, y2) = s["p"], s["q"]
@@ -3370,7 +3564,7 @@ class Pile:
             for k in range(n + 1):
                 x, y = x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n
                 d = math.hypot(x - cx, y - cy)
-                if r_lo - hw - 1 <= d <= r_hi + hw + 1 and (hw != EP_S or d >= papier):
+                if r_lo - hw - 1 <= d <= r_hi + hw + 1 and (hw != EP_S or d >= papier) and not couvre(s, x, y):
                     run.append((x, y))
                 elif run:
                     runs.append(run)
@@ -3390,10 +3584,13 @@ class Pile:
                     entre = rin is None or any(math.hypot(x - cx, y - cy) < rin - 1.5 for x, y in rr)
                     out.append((angle_de(mx - cx, my - cy), hw, gg if entre else gg + " au bord"))
                     gardes.append(rr)
+            vus = s["_pts"] if gardes or runs else []
+            if vus and s.get("pile") is not None:
+                vus = [p for p in vus if not couvre(s, p[0], p[1])]
             if gardes:
-                pts += [p for p in s["_pts"] if r_lo - 12 <= math.hypot(p[0] - cx, p[1] - cy) <= r_hi + 12]
+                pts += [p for p in vus if r_lo - 12 <= math.hypot(p[0] - cx, p[1] - cy) <= r_hi + 12]
             elif runs:                          # il touche seulement : ses points hors de la couronne restent des obstacles
-                pts += [p for p in s["_pts"] if r_hi + 0.5 < math.hypot(p[0] - cx, p[1] - cy) <= r_hi + 12
+                pts += [p for p in vus if r_hi + 0.5 < math.hypot(p[0] - cx, p[1] - cy) <= r_hi + 12
                         or r_lo - 12 <= math.hypot(p[0] - cx, p[1] - cy) < r_lo - 0.5]
         return out, pts
 
@@ -3982,15 +4179,18 @@ def dessiner(g, tours=8, avec_moteur=False):
     Un cercle dont l'annotation ne trouve pas sa place grandit, et on refait le dessin (RG-12 : « si le texte est long, on
     agrandit »). Les traits d'orbite et les liens ne sont connus qu'une fois les orbites placées : le tour suivant mesure les
     cercles avec eux (RG-22 : ils comptent dans la répartition), jusqu'à ce que rien ne change."""
-    extra, traits, angles = {}, {}, {}
-    for tour in range(tours):
+    extra, traits, angles, places = {}, {}, {}, None
+    for tour in range(2 * tours):       # au-delà de tours, seulement tant qu'un cercle demande encore à grandir (Tempête vengeresse)
         m = Moteur(g, extra, traits, angles)
         svg = m.dessiner()
         # les traits vus s'ajoutent à ceux des tours d'avant (sans quoi un cercle qui change de façon d'écrire, étiquette ou
         # bandeau, peut osciller d'un tour à l'autre) : stable quand ce tour n'apprend rien de nouveau
         vus = {k: sorted(set(map(tuple, traits.get(k, []))) | set(map(tuple, v))) for k, v in m.traits_vus.items() if v}
         vus.update({k: v for k, v in traits.items() if k not in vus})
+        if places is not None and m.places_orbites != places and tour < tours // 2:
+            vus = {k: v for k, v in m.traits_vus.items() if v}       # une orbite a changé de place : les traits de l'ancienne ne comptent plus
         stable = vus == traits and (tour >= tours // 2 or m.angles_vus == angles)
+        places = m.places_orbites
         if tour < tours // 2:
             angles = m.angles_vus
         for k, v in m.sg_besoin.items():
@@ -4003,6 +4203,8 @@ def dessiner(g, tours=8, avec_moteur=False):
             for cid in m.demandes:
                 extra[cid] = extra.get(cid, 0.0) + 10.0
         traits = vus
+        if tour >= tours - 1 and not m.demandes:
+            break
     else:
         m.dire("RG-12", "le dessin a atteint le nombre de tours permis sans que toutes les annotations trouvent leur place")
     m.controle = CD.controler(m.geo)

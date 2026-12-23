@@ -1,0 +1,439 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Réincarnation",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "cadavre",
+      "humanoïde"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "depuis",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "mort"
+       ],
+       "unite": "jours"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "âme"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "heures"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "huile",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "corps",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "corps"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "corps-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "espece",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "espèce"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "espece-hasard",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "hasard"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "retour",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "retour",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "retour"
+     ]
+    },
+    {
+     "id": "vie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vie"
+     ]
+    },
+    {
+     "id": "memoire",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "conservation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "memoire-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "souvenir",
+        "aptitude"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Reincarnate. Level 5, transmutation. Casting time: 1 hour. Range: Touch. Components: V, S, M (Rare oils and unguents worth at least 1,000 gp, which the spell consumes.). Duration: Instantaneous. Concentration: no. You touch a dead humanoid or a piece of a dead humanoid. Provided that the creature has been dead no longer than 10 days, the spell forms a new adult body for it and then calls the soul to enter that body. If the target's soul isn't free or willing to do so, the spell fails. The magic fashions a new body for the creature to inhabit, which likely causes the creature's race to change. The GM rolls a d 100 and consults the following table to determine what form the creature takes when restored to life, or the GM chooses a form. | d100 | Race | |---|---| | 01-04 | Dragonborn | | 05-13 | Dwarf, hill | | 14-21 | Dwarf, mountain | | 22-25 | Elf, dark | | 26-34 | Elf, high | | 35-42 | Elf, wood | | 43-46 | Gnome, forest | | 47-52 | Gnome, rock | | 53-56 | Half-elf | | 57-60 | Half-orc | | 61-68 | Halfling, lightfoot | | 69-76 | Halfling, stout | | 77-96 | Human | | 97-00 | Tiefling | The reincarnated creature recalls its former life and experiences. It retains the capabilities it had in its original form, except it exchanges its original race for the new one and changes its racial traits accordingly.",
+ "ressenti": "Il te faut des huiles et des onguents rares, pour cent pièces de platine au moins, et le sort les détruit. Il te faut aussi le mort, ou seulement un morceau de son corps : un humanoïde, mort depuis dix jours au plus. Compte une heure pour tracer le glyphe et prononcer la formule, puis touche ces restes. Un corps se forme alors, neuf, entier, adulte, et le sort y appelle l'âme. Si elle est libre de revenir et qu'elle le veut, elle entre, et l'être se remet à vivre, sans une blessure ; sinon, le sort échoue. Tu ne choisis pas l'espèce de ce corps : c'est le hasard qui en décide, et le plus souvent ce n'est plus celle du mort. L'être en prend les traits et perd ceux d'autrefois. Pour le reste, il n'a pas changé : il se souvient de sa vie d'avant, de tout ce qu'il a vécu, et il sait encore faire ce qu'il savait faire. Ce corps est désormais le sien, pour toujours.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit le cadavre d'un humanoïde, ou un morceau de ce cadavre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a dead humanoid or a piece of a dead humanoid (Cible 1 « cadavre », morceau compris : charte C-42)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur le touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "You touch ; Range: Touch"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est mort depuis dix jours au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "depuis"
+   ],
+   "jeu": "Provided that the creature has been dead no longer than 10 days (« jusqu'à N » s'écrit N : RN-12)"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort lui façonne un corps neuf, qui est à lui pour toujours.",
+   "devenir": "écrite",
+   "cercles": [
+    "corps",
+    "corps-duree"
+   ],
+   "jeu": "the spell forms a new ... body for it ; The magic fashions a new body for the creature to inhabit (« création » est au plein : RC-36 ; ce que le sort laisse porte sa durée : RC-19)"
+  },
+  {
+   "n": 5,
+   "texte": "Ce corps est celui d'un adulte.",
+   "devenir": "manque",
+   "manque": "mot absent du lexique : « adulte » ; « jeunesse » dirait autre chose",
+   "jeu": "a new adult body"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort appelle ensuite l'âme dans ce corps : l'être revient à la vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "retour"
+   ],
+   "jeu": "and then calls the soul to enter that body ; restored to life (« then » : second étage d'Impact, RS-01)"
+  },
+  {
+   "n": 7,
+   "texte": "Il revient dans un corps entier et sans blessure, avec toute sa vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie"
+   ],
+   "jeu": "restored to life : la source ne donne aucun montant ni aucune limite, et le corps est neuf"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut que son âme soit libre de revenir, sans quoi le sort échoue.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "If the target's soul isn't free ... to do so, the spell fails (Condition « âme » : charte CD-39)"
+  },
+  {
+   "n": 9,
+   "texte": "Il faut que son âme veuille revenir, sans quoi le sort échoue.",
+   "devenir": "non écrite",
+   "regle": "RN-03",
+   "jeu": "If the target's soul isn't ... willing to do so, the spell fails"
+  },
+  {
+   "n": 10,
+   "texte": "Le corps neuf est le plus souvent d'une autre espèce, et c'est le hasard qui décide de laquelle.",
+   "devenir": "écrite",
+   "cercles": [
+    "espece",
+    "espece-hasard"
+   ],
+   "jeu": "which likely causes the creature's race to change ; rolls a d 100 (le hasard est une condition : RC-27)"
+  },
+  {
+   "n": 11,
+   "texte": "Une liste, hors du glyphe, donne les espèces possibles et les chances de chacune.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The GM rolls a d 100 and consults the following table to determine what form the creature takes ..., or the GM chooses a form. ; table d100 | Race, de Dragonborn à Tiefling"
+  },
+  {
+   "n": 12,
+   "texte": "L'être se souvient de sa vie d'avant et de ce qu'il a vécu.",
+   "devenir": "écrite",
+   "cercles": [
+    "memoire",
+    "memoire-cible"
+   ],
+   "jeu": "The reincarnated creature recalls its former life and experiences."
+  },
+  {
+   "n": 13,
+   "texte": "Il garde ce qu'il savait faire.",
+   "devenir": "écrite",
+   "cercles": [
+    "memoire",
+    "memoire-cible"
+   ],
+   "jeu": "It retains the capabilities it had in its original form"
+  },
+  {
+   "n": 14,
+   "texte": "Il perd les traits de son ancienne espèce et prend ceux de la nouvelle.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "except it exchanges its original race for the new one and changes its racial traits accordingly"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut des huiles et des onguents rares, que le sort détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "Rare oils and unguents ... which the spell consumes (« huile » dit aussi l'onguent : charte LX-08)"
+  },
+  {
+   "n": 19,
+   "texte": "Huiles et onguents valent en tout au moins cent pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "1000 po = 100 = 5 × 5 × 4 platine (charte NB-61)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut une heure pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 hour (charte NB-54 ; RC-28)"
+  }
+ ]
+}

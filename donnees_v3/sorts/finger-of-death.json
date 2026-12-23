@@ -263,7 +263,8 @@
         4
        ],
        "operation": "somme"
-      }
+      },
+      "mot": "interaction"
      }
     }
    ]

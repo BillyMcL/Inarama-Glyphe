@@ -1,0 +1,415 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Flétrissement",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "corrompre"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "vivant"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "dessèchement"
+     ],
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    },
+    {
+     "id": "surcroit",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "dessèchement"
+     ],
+     "symboles": [
+      {
+       "face": "ténébreux"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "surcroit-plante",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "plante"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "faiblesse",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "faiblesse-resistance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "faiblesse-plante",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "plante"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mort",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "mort"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "mort-plante",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "plante",
+        "ordinaire"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Blight. Level 4, necromancy. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: Instantaneous. Concentration: no. Necromantic energy washes over a creature of your choice that you can see within range, draining moisture and vitality from it. The target must make a constitution saving throw. The target takes 8d8 necrotic damage on a failed save, or half as much damage on a successful one. The spell has no effect on undead or constructs. If you target a plant creature or a magical plant, it makes the saving throw with disadvantage, and the spell deals maximum damage to it. If you target a nonmagical plant that isn't a creature, such as a tree or shrub, it doesn't make a saving throw; it simply withers and dies. At higher levels: When you cast this spell using a spell slot of 5th level of higher, the damage increases by 1d8 for each slot level above 4th.",
+ "ressenti": "Aucune matière à prévoir. Choisis un être vivant que tu vois, à neuf mètres de toi au plus. En deux secondes, tu traces le glyphe, tu prononces la formule, et une force de mort l'enveloppe. Elle lui tire l'eau du corps et sa vigueur avec : il se dessèche, et il en est gravement blessé. S'il s'en garde, il ne l'est qu'à moitié. Tout se fait d'un coup, et il ne reste ensuite que le mal qui est fait. Ne le lance ni sur un mort-vivant ni sur un être fabriqué, il ne se passerait rien : il n'y a pas de vie à leur prendre. Sur une plante, au contraire, le sort donne tout ce qu'il a. Un être fait de plante ou une plante magique s'en garde moins bien que les autres et en souffre bien plus. Quant à un arbre ou un buisson ordinaire, il ne résiste même pas : il se dessèche et meurt sur pied.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une force de mort enveloppe un être que le lanceur choisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "blessure"
+   ],
+   "jeu": "Necromantic energy washes over a creature of your choice (Cible 3, F-13 ; symbole ténébreux, RX-05)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur doit voir cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (Condition « vue », RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être est à 9 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Elle lui prend l'eau de son corps et sa vigueur, et le blesse ainsi.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "draining moisture and vitality from it ; 8d8 necrotic damage (moyenne 36 ; « dessèchement » dit de quelle façon il est blessé, RM-05)"
+  },
+  {
+   "n": 5,
+   "texte": "L'être fait un jet de sauvegarde de Constitution.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "The target must make a constitution saving throw"
+  },
+  {
+   "n": 6,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure",
+    "surcroit"
+   ],
+   "jeu": "constitution saving throw ; or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort ne fait rien à un mort-vivant ni à un être fabriqué : il faut un être vivant.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "The spell has no effect on undead or constructs (« vivant », charte CD-39 : ni l'un ni l'autre ne l'est, un seul mot suffit)"
+  },
+  {
+   "n": 8,
+   "texte": "Un être fait de plante, ou une plante magique, s'en garde moins bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "faiblesse",
+    "faiblesse-resistance",
+    "faiblesse-plante"
+   ],
+   "jeu": "If you target a plant creature or a magical plant, it makes the saving throw with disadvantage (« faiblesse » 2, en attente, RD-17 ; I-135)"
+  },
+  {
+   "n": 9,
+   "texte": "Une telle plante prend le sort de plein fouet : elle en est blessée autant que le sort peut blesser.",
+   "devenir": "écrite",
+   "cercles": [
+    "surcroit",
+    "surcroit-plante",
+    "blessure"
+   ],
+   "jeu": "the spell deals maximum damage to it (le maximum de 8d8 est 8 × 8 = 64, un nombre, donc on l'écrit, charte DG-04 ; les 36 valent pour tous, et 64 - 36 = 28 s'y ajoutent pour une plante, en même temps, RE-18 ; deux cas imposés par la source, une seule forme, charte FO-13)"
+  },
+  {
+   "n": 10,
+   "texte": "Une plante ordinaire, un arbre ou un buisson, se dessèche et meurt.",
+   "devenir": "écrite",
+   "cercles": [
+    "mort",
+    "mort-plante",
+    "blessure"
+   ],
+   "jeu": "a nonmagical plant that isn't a creature, such as a tree or shrub ... simply withers and dies (« mort » 9 ; « ordinaire », mot provisoire, comme Croissance végétale)"
+  },
+  {
+   "n": 11,
+   "texte": "Elle ne peut pas s'en garder.",
+   "devenir": "écrite",
+   "cercles": [
+    "mort"
+   ],
+   "jeu": "it doesn't make a saving throw (« imparable », charte I-35 : une plante ordinaire est vivante, ce n'est pas un objet)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 16,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 5th level of higher, the damage increases by 1d8 for each slot level above 4th."
+  }
+ ]
+}

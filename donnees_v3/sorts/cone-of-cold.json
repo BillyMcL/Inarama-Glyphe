@@ -1,0 +1,488 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Cône de froid",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 3
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-longueur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-largeur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "longueur",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "cristal",
+      "verre"
+     ],
+     "unite": "cuivre",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "matiere-cone",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": 3
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "matiere-cone-proportion-1",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           2
+          ],
+          "operation": "somme"
+         }
+        },
+        {
+         "type": "simple",
+         "id": "matiere-cone-proportion-2",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "froid",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "symboles": [
+      {
+       "element": "Glace"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "froid-suite",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "mort",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "mort"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "statue",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "statue"
+           ],
+           "symboles": [
+            {
+             "element": "Glace"
+            }
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "degel",
+             "critere": "condition",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               1
+              ],
+              "operation": "somme"
+             },
+             "mots": [
+              "tantque",
+              "sans",
+              "chaleur"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vent"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Cone of Cold. Level 5, evocation. Casting time: 1 action. Range: Self. Components: V, S, M (A small crystal or glass cone.). Duration: Instantaneous. Concentration: no. A blast of cold air erupts from your hands. Each creature in a 60-foot cone must make a constitution saving throw. A creature takes 8d8 cold damage on a failed save, or half as much damage on a successful one. A creature killed by this spell becomes a frozen statue until it thaws. At higher levels: When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th.",
+ "ressenti": "Tu gardes sur toi un petit cône de cristal ou de verre : cela ne vaut presque rien, et le sort ne l'use pas. Tu traces le glyphe, tu prononces la formule et tu tends les mains : en deux secondes, un souffle d'air glacé en jaillit. Il s'ouvre en cône devant toi, sur dix-huit mètres de long ; on l'entend passer, et on le sent. Le froid blesse durement tous ceux qui s'y trouvent, amis ou ennemis ; celui qui tient bon n'est blessé qu'à moitié. Celui qui en meurt est pris tout entier par le gel : il devient une statue de glace, et il le reste jusqu'à ce que la chaleur le dégèle. Le souffle, lui, retombe aussitôt : il n'en reste que les blessures, et les statues.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un souffle d'air froid jaillit ; on le sent et on l'entend.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "froid"
+   ],
+   "jeu": "A blast of cold air erupts (toucher et ouïe déduits : 2, « vent », comme Bourrasque ; charte CS-02 ; que cet air soit froid, le symbole de la Glace le dit sur la blessure, RC-11 bis)"
+  },
+  {
+   "n": 2,
+   "texte": "Il part du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Self (Localisation vide, RC-17)"
+  },
+  {
+   "n": 3,
+   "texte": "Il sort de ses mains.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "from your hands"
+  },
+  {
+   "n": 4,
+   "texte": "Le souffle s'ouvre en cône, sur 18 m de long.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-longueur",
+    "forme-largeur",
+    "ampleur"
+   ],
+   "jeu": "a 60-foot cone (cône : proportions 2 et 1, charte F-06)"
+  },
+  {
+   "n": 5,
+   "texte": "Sont touchés tous les êtres qui sont dans le cône.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in a 60-foot cone"
+  },
+  {
+   "n": 6,
+   "texte": "Chaque être fait un jet de sauvegarde de Constitution.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a constitution saving throw"
+  },
+  {
+   "n": 7,
+   "texte": "Le froid les blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "froid"
+   ],
+   "jeu": "8d8 cold damage on a failed save : 36 en moyenne ; froid : symbole de la Glace (RX-02)"
+  },
+  {
+   "n": 8,
+   "texte": "Celui qui tient bon n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "froid"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 9,
+   "texte": "Si un être en meurt, un second effet suit la blessure.",
+   "devenir": "écrite",
+   "cercles": [
+    "froid-suite",
+    "mort"
+   ],
+   "jeu": "A creature killed by this spell (RE-17 ; « tuée par ce sort » s'écrit seulement « si elle meurt », RS-11)"
+  },
+  {
+   "n": 10,
+   "texte": "Il devient une statue de glace.",
+   "devenir": "écrite",
+   "cercles": [
+    "statue"
+   ],
+   "jeu": "becomes a frozen statue (binaire : au plein, RC-36 ; la glace : son symbole, sans le mot, RX-02)"
+  },
+  {
+   "n": 11,
+   "texte": "Il le reste jusqu'au dégel.",
+   "devenir": "écrite",
+   "cercles": [
+    "degel"
+   ],
+   "jeu": "until it thaws (« tantque · sans · chaleur », sur l'Impact que cela arrête : le sort est instantané, RE-04 ; « dégel » manque au lexique)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Il faut un petit cône de cristal ou de verre ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-cone",
+    "matiere-cone-proportion-1",
+    "matiere-cone-proportion-2"
+   ],
+   "jeu": "M : A small crystal or glass cone (l'un ou l'autre : les deux mots avec une seule valeur, comme « poil · plume » ; le cône : satellite Forme, comme les billes de Débilité ; pas de « consommé » : la source ne le dit pas, charte CP-04)"
+  },
+  {
+   "n": 16,
+   "texte": "Ce que vaut ce petit cône : presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 18,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th."
+  }
+ ]
+}

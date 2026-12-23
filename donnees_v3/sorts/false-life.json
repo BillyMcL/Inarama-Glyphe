@@ -1,0 +1,230 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Simulacre de vie",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "alcool"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vie",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vie"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "False Life. Level 1, necromancy. Casting time: 1 action. Range: Self. Components: V, S, M (A small amount of alcohol or distilled spirits.). Duration: 1 hour. Concentration: no. Bolstering yourself with a necromantic facsimile of life, you gain 1d4 + 4 temporary hit points for the duration. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, you gain 5 additional temporary hit points for each slot level above 1st.",
+ "ressenti": "Tu gardes sur toi un peu d'alcool ou d'eau-de-vie : cela ne vaut presque rien, et le sort ne le détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule. Le sort ne quitte pas ton corps : un surcroît de vie s'ajoute à la tienne, et tu tiens mieux les coups. Ce n'est pas de la vraie vie, seulement une imitation, comme la nécromancie sait en faire. Tu l'as pour une heure, sans avoir à y penser ; l'heure passée, ce qu'il en reste s'en va d'un coup, et tu te retrouves avec ta seule vie.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur agit sur lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Bolstering yourself ; you gain ; Range: Self"
+  },
+  {
+   "n": 2,
+   "texte": "Il reçoit un surcroît de vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie"
+   ],
+   "jeu": "you gain 1d4 + 4 temporary hit points : 6,5 en moyenne, soit 7 (S6)"
+  },
+  {
+   "n": 3,
+   "texte": "Ce n'est qu'une imitation de la vie : elle est prêtée, et elle s'en va avec le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie",
+    "duree"
+   ],
+   "jeu": "with a necromantic facsimile of life ; for the duration : une vie prêtée dure ce que dure le sort, sans satellite Durée (RC-22) ; « necromantic » dit l'école, pas une énergie : aucune face"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 7,
+   "texte": "Il faut un peu d'alcool, ou d'eau-de-vie ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small amount of alcohol or distilled spirits (l'un ou l'autre : le même mot, « alcool » ; pas de « consommé » : la source ne le dit pas, RC-31)"
+  },
+  {
+   "n": 8,
+   "texte": "Ce que vaut ce peu d'alcool : presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 10,
+   "texte": "Lancé plus fort, le sort prête davantage de vie.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 2nd level or higher, you gain 5 additional temporary hit points for each slot level above 1st."
+  }
+ ]
+}

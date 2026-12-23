@@ -1,0 +1,416 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Nuée de météores",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "mots": [
+      "explosion"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-quantite",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       3,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "produit"
+     },
+     "unite": "hectomètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "brulure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "embrasement"
+     ],
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    },
+    {
+     "id": "choc",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5,
+       2
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "choc"
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        5,
+        5
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "météore",
+      "flamme"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Meteor Swarm. Level 9, evocation. Casting time: 1 action. Range: 1 mile. Components: V, S. Duration: Instantaneous. Concentration: no. Blazing orbs of fire plummet to the ground at four different points you can see within range. Each creature in a 40-foot-radius sphere centered on each point you choose must make a dexterity saving throw. The sphere spreads around corners. A creature takes 20d6 fire damage and 20d6 bludgeoning damage on a failed save, or half as much damage on a successful one. A creature in the area of more than one fiery burst is affected only once. The spell damages objects in the area and ignites flammable objects that aren't being worn or carried.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe, tu prononces la formule et tu choisis quatre points différents. Tu peux viser jusqu'à seize cents mètres, mais il faut que tu les voies. Un globe de feu tombe du ciel sur chacun et y éclate en une sphère de vingt-quatre mètres de large. Tout ce qui s'y trouve est pris, tes amis comme les autres ; un coin de mur n'arrête pas l'explosion. Le feu brûle et le choc écrase en même temps, aussi fort l'un que l'autre. Celui qui se jette de côté à temps n'en reçoit que la moitié. Si deux explosions se recouvrent, celui qui est dans les deux n'est frappé qu'une fois. Les objets sont abîmés eux aussi, et ce qui peut brûler prend feu, sauf ce que quelqu'un porte ou tient. Le sort s'arrête là ; il ne reste que les blessures, les objets abîmés et ce qui brûle encore.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Des globes de feu ardents s'abattent sur le sol.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "Blazing orbs of fire plummet to the ground (la source ne dit que ce qu'on voit : 1, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Ils tombent en quatre points différents.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme-quantite"
+   ],
+   "jeu": "at four different points"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur choisit ces points parmi ceux qu'il voit.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "you can see"
+  },
+  {
+   "n": 4,
+   "texte": "Ils sont à 1 600 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 1 mile (16 hectomètres)"
+  },
+  {
+   "n": 5,
+   "texte": "Chaque globe éclate en une sphère de 12 m de rayon, centrée sur son point.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "a 40-foot-radius sphere centered on each point you choose ; fiery burst (24 m de diamètre)"
+  },
+  {
+   "n": 6,
+   "texte": "Sont touchés tous les êtres qui sont dans les sphères.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in a 40-foot-radius sphere"
+  },
+  {
+   "n": 7,
+   "texte": "Chaque être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a dexterity saving throw"
+  },
+  {
+   "n": 8,
+   "texte": "Les sphères se répandent derrière les obstacles.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "The sphere spreads around corners"
+  },
+  {
+   "n": 9,
+   "texte": "Le feu les brûle.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "20d6 fire damage on a failed save (moyenne 70)"
+  },
+  {
+   "n": 10,
+   "texte": "En même temps, le choc les écrase tout autant.",
+   "devenir": "écrite",
+   "cercles": [
+    "choc"
+   ],
+   "jeu": "and 20d6 bludgeoning damage (moyenne 70)"
+  },
+  {
+   "n": 11,
+   "texte": "Celui qui s'en garde n'est blessé qu'à moitié, par le feu comme par le choc.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure",
+    "choc"
+   ],
+   "jeu": "or half as much damage on a successful one"
+  },
+  {
+   "n": 12,
+   "texte": "Celui qui est dans plusieurs explosions à la fois n'est frappé qu'une fois.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme-quantite",
+    "brulure",
+    "choc"
+   ],
+   "jeu": "A creature in the area of more than one fiery burst is affected only once (quatre sphères sur la Forme, un seul coup de chaque nature ; pas quatre instances du sort)"
+  },
+  {
+   "n": 13,
+   "texte": "Les objets qui sont dans les sphères sont abîmés aussi.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "brulure",
+    "choc"
+   ],
+   "jeu": "The spell damages objects in the area (Cible plein : tout ce qui est dans la zone)"
+  },
+  {
+   "n": 14,
+   "texte": "Le feu embrase ce qui peut brûler.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "and ignites flammable objects"
+  },
+  {
+   "n": 15,
+   "texte": "Sauf ce qu'un être porte sur lui ou tient.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that aren't being worn or carried"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

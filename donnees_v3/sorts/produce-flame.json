@@ -1,0 +1,462 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Flammes",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     },
+     "mots": [
+      "main"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "lancer"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lumiere",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "lumière",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "lumière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lumiere-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "lueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         7,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "jet",
+     "etages": [
+      {
+       "critere": "cible",
+       "cercles": [
+        {
+         "id": "jet-cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           3
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "critere": "localisation",
+       "cercles": [
+        {
+         "id": "jet-distance",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9
+          ],
+          "operation": "somme"
+         },
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "jet-condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "lancer"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "brulure",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5
+          ],
+          "operation": "somme"
+         },
+         "symboles": [
+          {
+           "element": "feu"
+          }
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "brulure-instant",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "vide",
+            "nature": "nombre"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "flamme"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Produce Flame. Level 0, conjuration. Casting time: 1 action. Range: Self. Components: V, S. Duration: 10 minutes. Concentration: no. A flickering flame appears in your hand. The flame remains there for the duration and harms neither you nor your equipment. The flame sheds bright light in a 10-foot radius and dim light for an additional 10 feet. The spell ends if you dismiss it as an action or if you cast it again. You can also attack with the flame, although doing so ends the spell. When you cast this spell, or as an action on a later turn, you can hurl the flame at a creature within 30 feet of you. Make a ranged spell attack. On a hit, the target takes 1d8 fire damage. This spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe, tu prononces la formule, et une petite flamme vacillante paraît dans ta main. Elle ne te brûle pas, ni toi ni ce que tu portes. Elle t'éclaire comme une petite torche : on y voit bien à trois mètres autour d'elle, et plus faiblement sur trois mètres encore. Tu la gardes dix minutes, ou moins : tu l'éteins quand tu veux, et si tu relances le sort, la première s'éteint. Tu peux aussi t'en servir contre quelqu'un, tout de suite ou plus tard : tu la jettes sur un être, à neuf mètres au plus. Si elle le touche, elle le brûle d'un coup ; s'il l'esquive, il n'a rien. Dans les deux cas ta main est vide et le sort est fini.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une flamme vacillante paraît dans la main du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "localisation"
+   ],
+   "jeu": "A flickering flame appears in your hand ; Range: Self (le sort crée une chose et ne vise personne : pas de Cible, RC-07 ; Localisation vide, RC-17, précisée « main », comme « sol » dans Cercle magique ; vue seule = 1, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle y reste tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "localisation"
+   ],
+   "jeu": "The flame remains there for the duration"
+  },
+  {
+   "n": 3,
+   "texte": "Elle ne brûle ni le lanceur ni ce qu'il porte.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "and harms neither you nor your equipment (rien dans le glyphe ne le brûle : la brûlure ne va qu'à celui sur qui on jette la flamme)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle éclaire vivement à 3 m autour d'elle, soit 6 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "lumiere",
+    "lumiere-etendue"
+   ],
+   "jeu": "The flame sheds bright light in a 10-foot radius (le sort sert à éclairer : un Impact, I-117 ; 2, la lumière vive d'une torche, DG-69, en attente du barème)"
+  },
+  {
+   "n": 5,
+   "texte": "Une lueur faible va 3 m plus loin, soit 12 m de diamètre en tout.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "lueur-etendue"
+   ],
+   "jeu": "and dim light for an additional 10 feet (3 + 3 = 6 m de rayon)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur peut éteindre la flamme quand il le veut.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "The spell ends if you dismiss it as an action (un lanceur peut toujours rompre son sort)"
+  },
+  {
+   "n": 7,
+   "texte": "S'il lance le sort de nouveau, la première flamme s'éteint.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "or if you cast it again (encore une fin qui vient du lanceur)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut jeter la flamme sur un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "jet",
+    "jet-cible",
+    "jet-condition"
+   ],
+   "jeu": "You can also attack with the flame ; you can hurl the flame at a creature (sous le même verbe : une petite pile sans Noyau, RS-09 ; « lancer » : ce qu'il faut pour que la brûlure vienne, RC-26)"
+  },
+  {
+   "n": 9,
+   "texte": "S'il la jette, le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "although doing so ends the spell (« tantque · sans · lancer » sur la Durée, RE-04)"
+  },
+  {
+   "n": 10,
+   "texte": "Il peut la jeter dès qu'elle paraît, ou plus tard, tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "jet-condition",
+    "duree"
+   ],
+   "jeu": "When you cast this spell, or on a later turn"
+  },
+  {
+   "n": 11,
+   "texte": "La jeter plus tard lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "as an action"
+  },
+  {
+   "n": 12,
+   "texte": "L'être visé est à 9 m du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "jet-distance"
+   ],
+   "jeu": "within 30 feet of you"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un jet d'attaque.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "Make a ranged spell attack"
+  },
+  {
+   "n": 14,
+   "texte": "Si la flamme touche l'être, elle le brûle d'un seul coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure",
+    "brulure-instant"
+   ],
+   "jeu": "the target takes 1d8 fire damage : 4,5 en moyenne, soit 5 (le coup ne dure pas ce que dure la flamme : satellite Durée vide, RC-22)"
+  },
+  {
+   "n": 15,
+   "texte": "Il peut l'esquiver ; alors il n'a rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "On a hit (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort dure dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 10 minutes"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 20,
+   "texte": "Entre les mains d'un lanceur plus aguerri, la flamme jetée brûle davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "le sort grandit avec le niveau du lanceur (tour de magie)"
+  }
+ ]
+}

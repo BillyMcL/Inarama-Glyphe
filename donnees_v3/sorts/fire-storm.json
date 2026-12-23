@@ -1,0 +1,385 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Tempête de feu",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "epargnees",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf",
+        "plante",
+        "choix"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "contact"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       5
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "brulure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4,
+       3
+      ],
+      "operation": "produit",
+      "exception": {
+       "forme": 3,
+       "mot": "ajout"
+      }
+     },
+     "mots": [
+      "embrasement"
+     ],
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "voile",
+      "flamme",
+      "grondement"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Fire Storm. Level 7, evocation. Casting time: 1 action. Range: 150 feet. Components: V, S. Duration: Instantaneous. Concentration: no. A storm made up of sheets of roaring flame appears in a location you choose within range. The area of the storm consists of up to ten 10-foot cubes, which you can arrange as you wish. Each cube must have at least one face adjacent to the face of another cube. Each creature in the area must make a dexterity saving throw. It takes 7d10 fire damage on a failed save, or half as much damage on a successful one. The fire damages objects in the area and ignites flammable objects that aren't being worn or carried. If you choose, plant life in the area is unaffected by this spell.",
+ "ressenti": "Tu n'as aucune matière à prévoir. En deux secondes, tu traces le glyphe, tu prononces la formule, et une tempête de flammes éclate à l'endroit que tu as choisi, à quarante-cinq mètres au plus : de grandes nappes de feu, qui grondent. Tu la composes comme avec des blocs : dix cubes de trois mètres de côté, ou moins si tu préfères, que tu disposes à ta guise pourvu que chacun en touche un autre, face contre face. Tous ceux qui se trouvent dedans sont brûlés, et durement ; celui qui s'en garde ne l'est qu'à moitié. Les choses sont abîmées aussi, et ce qui peut prendre feu s'embrase, sauf ce que quelqu'un porte ou tient. Si tu le veux, les plantes n'ont rien : l'herbe et les arbres restent intacts au milieu du feu. Tout se passe d'un coup ; il ne reste ensuite que les brûlures, les choses abîmées et ce qui a pris feu.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une tempête de flammes éclate, en grandes nappes qui grondent.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "brulure"
+   ],
+   "jeu": "A storm made up of sheets of roaring flame appears (vue et bruit : 2, CS-02 ; « roar » rendu par « grondement », comme dans Boule de feu)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle éclate à l'endroit que le lanceur choisit, à 45 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "in a location you choose within range ; Range: 150 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Elle emplit dix cubes au plus, de 3 m de côté chacun.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "forme-nombre",
+    "ampleur"
+   ],
+   "jeu": "up to ten 10-foot cubes (satellite Quantité 10 sur la Forme, RC-10 ; « up to » : RN-12)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur les dispose comme il veut au moment de lancer.",
+   "devenir": "non écrite",
+   "regle": "RF-09",
+   "jeu": "which you can arrange as you wish (fixé au lancement : aucun signe)"
+  },
+  {
+   "n": 5,
+   "texte": "Chaque cube en touche au moins un autre, face contre face.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme-nombre"
+   ],
+   "jeu": "Each cube must have at least one face adjacent to the face of another cube (« contact » sur le nombre des cubes)"
+  },
+  {
+   "n": 6,
+   "texte": "Sont touchés tous les êtres et toutes les choses qui s'y trouvent.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature in the area ; The fire damages objects in the area"
+  },
+  {
+   "n": 7,
+   "texte": "Chaque être fait un jet de sauvegarde de Dextérité.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a dexterity saving throw"
+  },
+  {
+   "n": 8,
+   "texte": "Le feu les brûle.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "7d10 fire damage on a failed save (moyenne 38,5, soit 39)"
+  },
+  {
+   "n": 9,
+   "texte": "Celui qui s'en garde n'est brûlé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "or half as much damage on a successful one (« assuré », RA-12)"
+  },
+  {
+   "n": 10,
+   "texte": "Le feu embrase ce qui peut brûler.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure"
+   ],
+   "jeu": "ignites flammable objects"
+  },
+  {
+   "n": 11,
+   "texte": "Sauf ce qu'un être porte sur lui ou tient.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "that aren't being worn or carried"
+  },
+  {
+   "n": 12,
+   "texte": "Si le lanceur le veut, les plantes qui s'y trouvent n'ont rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "epargnees"
+   ],
+   "jeu": "If you choose, plant life in the area is unaffected by this spell (« sauf · plante », au choix : RL-15, S-52)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

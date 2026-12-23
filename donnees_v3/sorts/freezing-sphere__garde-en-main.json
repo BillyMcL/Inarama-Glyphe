@@ -1,0 +1,816 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Sphère glacée",
+ "jeu": "5e",
+ "forme": "Gardé en main",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "mots": [
+      "explosion"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "complexe",
+       "id": "jet",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "jet-distance",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             7,
+             5
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "jet-lancer",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "lancer"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     },
+     "mots": [
+      "main"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "choc"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "cristal"
+     ],
+     "unite": "cuivre",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "matiere-sphere",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "silhouette",
+        "forme": "plein"
+       },
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "matiere-sphere-proportion",
+         "critere": "forme",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "froid",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       5
+      ],
+      "operation": "produit"
+     },
+     "symboles": [
+      {
+       "element": "Glace"
+      }
+     ],
+     "angles": [
+      {
+       "mot": "assuré",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "froid-instant",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "froid-declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gel",
+     "noyau": {
+      "verbe": "transformer"
+     },
+     "etages": [
+      {
+       "critere": "cible",
+       "cercles": [
+        {
+         "id": "gel-eau",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": "plein"
+         },
+         "mots": [
+          "eau"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "gel-sauf",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": "plein"
+           },
+           "mots": [
+            "sauf",
+            "créature"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "forme",
+       "cercles": [
+        {
+         "id": "gel-forme",
+         "valeur": {
+          "sorte": "silhouette",
+          "forme": 4
+         },
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "gel-cote",
+           "critere": "forme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             5,
+             4,
+             3
+            ],
+            "operation": "produit"
+           }
+          },
+          {
+           "type": "simple",
+           "id": "gel-epaisseur",
+           "critere": "forme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "ampleur",
+       "cercles": [
+        {
+         "id": "gel-ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9
+          ],
+          "operation": "somme"
+         },
+         "mesure": "côté",
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "critere": "durée",
+       "cercles": [
+        {
+         "id": "gel-duree",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "unite": "minutes"
+        }
+       ]
+      },
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "gel-declencheur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "déclencheur",
+          "arrêt"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "glace",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "symboles": [
+          {
+           "element": "Glace"
+          }
+         ],
+         "satellites": [
+          {
+           "type": "complexe",
+           "id": "prise",
+           "anneaux": [
+            {
+             "critere": "cible",
+             "cercles": [
+              {
+               "id": "prise-qui",
+               "valeur": {
+                "sorte": "barrieres",
+                "formes": "plein"
+               },
+               "mots": [
+                "créature"
+               ]
+              }
+             ]
+            },
+            {
+             "critere": "condition",
+             "cercles": [
+              {
+               "id": "prise-nage",
+               "valeur": {
+                "sorte": "nombre",
+                "formes": [
+                 1
+                ],
+                "operation": "somme"
+               },
+               "mots": [
+                "nage",
+                "surface"
+               ]
+              }
+             ]
+            },
+            {
+             "critere": "impact",
+             "cercles": [
+              {
+               "id": "prise-entrave",
+               "valeur": {
+                "sorte": "degre",
+                "forme": 9
+               },
+               "mots": [
+                "entrave"
+               ],
+               "angles": [
+                {
+                 "mot": "imparable",
+                 "porte": "forme"
+                }
+               ],
+               "satellites": [
+                {
+                 "type": "simple",
+                 "id": "prise-fin",
+                 "critere": "condition",
+                 "valeur": {
+                  "sorte": "nombre",
+                  "formes": [
+                   1
+                  ],
+                  "operation": "somme"
+                 },
+                 "mots": [
+                  "tantque",
+                  "sans",
+                  "sursaut"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "perle",
+      "givre"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Freezing Sphere. Level 6, evocation. Casting time: 1 action. Range: 300 feet. Components: V, S, M (A small crystal sphere.). Duration: Instantaneous. Concentration: no. A frigid globe of cold energy streaks from your fingertips to a point of your choice within range, where it explodes in a 60-foot-radius sphere. Each creature within the area must make a constitution saving throw. On a failed save, a creature takes 10d6 cold damage. On a successful save, it takes half as much damage. If the globe strikes a body of water or a liquid that is principally water (not including water-based creatures), it freezes the liquid to a depth of 6 inches over an area 30 feet square. This ice lasts for 1 minute. Creatures that were swimming on the surface of frozen water are trapped in the ice. A trapped creature can use an action to make a Strength check against your spell save DC to break free. You can refrain from firing the globe after completing the spell, if you wish. A small globe about the size of a sling stone, cool to the touch, appears in your hand. At any time, you or a creature you give the globe to can throw the globe (to a range of 40 feet) or hurl it with a sling (to the sling's normal range). It shatters on impact, with the same effect as the normal casting of the spell. You can also set the globe down without shattering it. After 1 minute, if the globe hasn't already shattered, it explodes. At higher levels: When you cast this spell using a spell slot of 7th level or higher, the damage increases by 1d6 for each slot level above 6th.",
+ "ressenti": "Il te faut une petite sphère de cristal, qui ne vaut presque rien et que le sort ne détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule ; rien ne part, mais un petit globe paraît dans ta main, gros comme une pierre de fronde et frais au toucher. Tu as une minute pour t'en servir, sans avoir à te concentrer. Toi, ou celui à qui tu le donnes, vous pouvez le jeter quand vous voulez, à douze mètres au plus, ou plus loin avec une fronde. Tu peux aussi le poser doucement sans le briser. Au premier choc, il se brise et éclate en une boule de trente-six mètres de large ; jeté à la main, il éclate assez près pour te prendre dedans. Le froid blesse durement tous ceux qui s'y trouvent, d'un seul coup ; celui qui tient bon n'est blessé qu'à moitié. Si le globe frappe de l'eau, ou un liquide qui est surtout de l'eau, elle se prend en glace au point touché, sur un carré de neuf mètres de côté et quinze centimètres d'épaisseur. Un être fait d'eau, lui, ne gèle pas. Ceux qui nageaient à la surface y restent pris, sans pouvoir l'éviter, jusqu'à ce qu'ils s'en arrachent à la force des bras ; la glace tient une minute. Ne garde pas le globe trop longtemps : la minute passée, il éclate de lui-même, là où il est, même dans ta main. Si tu veux qu'il file aussitôt, et bien plus loin, c'est un autre glyphe : tu choisis avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une fois la formule dite, le lanceur ne lance pas le globe : un petit globe paraît dans sa main.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "localisation"
+   ],
+   "jeu": "You can refrain from firing the globe after completing the spell, if you wish. A small globe appears in your hand"
+  },
+  {
+   "n": 2,
+   "texte": "Il est gros comme une pierre de fronde, et frais au toucher.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "about the size of a sling stone, cool to the touch (« perle · givre » ; la vue et le toucher, 2 : CS-02)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur, ou celui à qui il le donne, peut le jeter quand il veut, à 12 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "jet",
+    "jet-lancer",
+    "jet-distance"
+   ],
+   "jeu": "At any time, you or a creature you give the globe to can throw the globe (to a range of 40 feet)"
+  },
+  {
+   "n": 4,
+   "texte": "Avec une fronde, le globe va aussi loin que porte l'arme.",
+   "devenir": "non écrite",
+   "regle": "RN-13",
+   "jeu": "or hurl it with a sling (to the sling's normal range) : cette portée dépend de l'arme, pas du sort"
+  },
+  {
+   "n": 5,
+   "texte": "Il se brise au choc, et le sort éclate.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin",
+    "froid-declencheur",
+    "gel-declencheur"
+   ],
+   "jeu": "It shatters on impact (la fin avant l'heure, RE-04 ; l'arrêt du sort déclenche les deux effets, RC-26, S-45)"
+  },
+  {
+   "n": 6,
+   "texte": "Au bout d'une minute, s'il ne s'est pas brisé, il éclate de lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "froid-declencheur",
+    "gel-declencheur"
+   ],
+   "jeu": "After 1 minute, if the globe hasn't already shattered, it explodes"
+  },
+  {
+   "n": 7,
+   "texte": "Posé doucement, il ne se brise pas.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "You can also set the globe down without shattering it"
+  },
+  {
+   "n": 8,
+   "texte": "Il éclate en une sphère de 18 m de rayon, là où il se trouve.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "with the same effect as the normal casting of the spell ; explodes in a 60-foot-radius sphere (36 m de diamètre)"
+  },
+  {
+   "n": 9,
+   "texte": "Sont touchés tous les êtres qui sont dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Each creature within the area"
+  },
+  {
+   "n": 10,
+   "texte": "Chaque être fait un jet de sauvegarde de Constitution.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "must make a constitution saving throw"
+  },
+  {
+   "n": 11,
+   "texte": "Le froid blesse ceux qui sont dans la sphère, d'un seul coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "froid",
+    "froid-instant"
+   ],
+   "jeu": "On a failed save, a creature takes 10d6 cold damage (moyenne 35) ; Instantaneous (satellite Durée vide, RC-22)"
+  },
+  {
+   "n": 12,
+   "texte": "Celui qui tient bon n'est blessé qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "froid"
+   ],
+   "jeu": "On a successful save, it takes half as much damage (« assuré », RA-12)"
+  },
+  {
+   "n": 13,
+   "texte": "Si le globe frappe de l'eau, ou un liquide qui est surtout de l'eau, l'eau se prend en glace.",
+   "devenir": "écrite",
+   "cercles": [
+    "gel",
+    "gel-eau",
+    "glace"
+   ],
+   "jeu": "If the globe strikes a body of water or a liquid that is principally water, it freezes the liquid (un autre verbe, médaillon : RS-09 ; la glace s'écrit par son symbole, RX-02)"
+  },
+  {
+   "n": 14,
+   "texte": "Les êtres faits d'eau ne gèlent pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "gel-sauf"
+   ],
+   "jeu": "not including water-based creatures (qui est exclu : satellite Cible « sauf », RL-15)"
+  },
+  {
+   "n": 15,
+   "texte": "La glace couvre un carré de 9 m de côté, au point où le globe a frappé.",
+   "devenir": "écrite",
+   "cercles": [
+    "gel-forme",
+    "gel-cote",
+    "gel-ampleur"
+   ],
+   "jeu": "over an area 30 feet square (sans Localisation, au centre de la zone : RC-17)"
+  },
+  {
+   "n": 16,
+   "texte": "Elle a 15 cm d'épaisseur.",
+   "devenir": "écrite",
+   "cercles": [
+    "gel-forme",
+    "gel-cote",
+    "gel-epaisseur",
+    "gel-ampleur"
+   ],
+   "jeu": "to a depth of 6 inches (15 cm pour 9 m de côté : un rapport de 60 à 1, sur la Forme, RC-12)"
+  },
+  {
+   "n": 17,
+   "texte": "La glace dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "gel-duree"
+   ],
+   "jeu": "This ice lasts for 1 minute (en anneau dans le médaillon, RC-23)"
+  },
+  {
+   "n": 18,
+   "texte": "Les êtres qui nageaient à la surface sont pris dans la glace, et rien ne les en garde.",
+   "devenir": "écrite",
+   "cercles": [
+    "prise",
+    "prise-qui",
+    "prise-nage",
+    "prise-entrave"
+   ],
+   "jeu": "Creatures that were swimming on the surface of frozen water are trapped in the ice (Impact sous condition, RE-17 ; 9 : il reste une échappatoire, RD-04 ; aucun jet ne l'évite, « imparable »)"
+  },
+  {
+   "n": 19,
+   "texte": "Un être pris peut s'en arracher.",
+   "devenir": "écrite",
+   "cercles": [
+    "prise-fin"
+   ],
+   "jeu": "A trapped creature can break free (« tantque · sans · sursaut », RE-04)"
+  },
+  {
+   "n": 20,
+   "texte": "Il lui faut pour cela réussir une épreuve de force.",
+   "devenir": "non écrite",
+   "regle": "D-30",
+   "jeu": "can use an action to make a Strength check against your spell save DC"
+  },
+  {
+   "n": 21,
+   "texte": "Le lanceur peut aussi lancer le globe aussitôt, à 90 m au plus : c'est une autre forme.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "A frigid globe of cold energy streaks from your fingertips to a point of your choice within range, where it explodes ; Range: 300 feet"
+  },
+  {
+   "n": 22,
+   "texte": "Le globe attend une minute au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "After 1 minute, if the globe hasn't already shattered, it explodes (la source dit « Instantaneous » pour l'explosion ; ici le sort agit tant que le globe attend, RC-19)"
+  },
+  {
+   "n": 23,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 24,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 25,
+   "texte": "Il faut une petite sphère de cristal, que le sort ne détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere",
+    "matiere-sphere",
+    "matiere-sphere-proportion"
+   ],
+   "jeu": "M : A small crystal sphere (la forme de l'objet : satellite Forme, F-07, comme le cône de Cône de froid)"
+  },
+  {
+   "n": 26,
+   "texte": "Elle ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 27,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 28,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 7th level or higher, the damage increases by 1d6 for each slot level above 6th."
+  }
+ ]
+}

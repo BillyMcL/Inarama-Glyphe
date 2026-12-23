@@ -1,0 +1,443 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Régénération",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "eau",
+      "bénite",
+      "instrument",
+      "foi"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "soin",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4,
+       5
+      ],
+      "operation": "produit",
+      "exception": {
+       "forme": 5,
+       "mot": "ajout"
+      }
+     },
+     "mots": [
+      "vie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "soin-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "regain",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "regain-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    },
+    {
+     "id": "repousse",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "régénération"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "repousse-membre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "membre"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "repousse-delai",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "délai"
+       ],
+       "unite": "minutes"
+      },
+      {
+       "type": "simple",
+       "id": "repousse-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      },
+      {
+       "type": "complexe",
+       "id": "recolle",
+       "anneaux": [
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "recolle-duree",
+           "valeur": {
+            "sorte": "vide",
+            "nature": "nombre"
+           }
+          }
+         ]
+        },
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "recolle-contact",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "contact",
+            "membre"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "recolle-greffe",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "greffe"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Regenerate. Level 7, transmutation. Casting time: 1 minute. Range: Touch. Components: V, S, M (A prayer wheel and holy water.). Duration: 1 hour. Concentration: no. You touch a creature and stimulate its natural healing ability. The target regains 4d8 + 15 hit points. For the duration of the spell, the target regains 1 hit point at the start of each of its turns (10 hit points each minute). The target's severed body members (fingers, legs, tails, and so on), if any, are restored after 2 minutes. If you have the severed part and hold it to the stump, the spell instantaneously causes the limb to knit to the stump.",
+ "ressenti": "Tu te munis d'un moulin à prières et d'une fiole d'eau bénite ; l'eau vaut vingt-cinq pièces d'or, et le sort ne détruit ni l'un ni l'autre. Pendant une minute, tu traces le glyphe et tu prononces la formule, puis tu touches celui que tu veux soigner. Le sort réveille le pouvoir de guérir que son corps a déjà. Une grande part de sa vie lui revient d'un seul coup ; ensuite, pendant une heure, elle remonte encore, un peu à chaque instant, sans que tu aies à y penser. S'il a perdu un doigt, une jambe, une queue, le membre repousse : au bout de deux minutes, il est revenu tout entier. Si tu as gardé le membre coupé, tiens-le contre la plaie : il se recolle aussitôt. L'heure passée, le corps reprend son allure ordinaire, mais la vie rendue et les membres revenus restent.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a creature ; un allié, l'usage courant (RC-05 à RC-11)"
+  },
+  {
+   "n": 2,
+   "texte": "Il le touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "You touch ; Range: Touch"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort réveille le pouvoir de guérir que le corps a de lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "regain",
+    "repousse"
+   ],
+   "jeu": "and stimulate its natural healing ability : ce pouvoir se voit dans ce que le sort fait ensuite, la vie qui revient seule et le membre qui repousse"
+  },
+  {
+   "n": 4,
+   "texte": "L'être retrouve aussitôt une grande part de sa vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "soin",
+    "soin-duree"
+   ],
+   "jeu": "The target regains 4d8 + 15 hit points : 33 en moyenne ; d'un coup, alors que le sort dure une heure : satellite Durée vide (RC-22)"
+  },
+  {
+   "n": 5,
+   "texte": "Ensuite, tant que dure le sort, un peu de vie lui revient à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "regain",
+    "regain-rythme",
+    "duree"
+   ],
+   "jeu": "For the duration of the spell, the target regains 1 hit point at the start of each of its turns (10 hit points each minute) : 1 par instant de 6 secondes, donc 10 par minute (S-24)"
+  },
+  {
+   "n": 6,
+   "texte": "Les membres coupés de l'être repoussent : un doigt, une jambe, une queue.",
+   "devenir": "écrite",
+   "cercles": [
+    "repousse",
+    "repousse-membre"
+   ],
+   "jeu": "The target's severed body members (fingers, legs, tails, and so on), if any, are restored"
+  },
+  {
+   "n": 7,
+   "texte": "Ils sont revenus au bout de deux minutes, et ils restent quand le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "repousse-delai",
+    "repousse-duree"
+   ],
+   "jeu": "after 2 minutes ; « délai » (D-42), et Durée vide : la chose est faite d'un coup, elle ne tient pas au temps du sort (RC-22, comme la guérison de Festin des héros)"
+  },
+  {
+   "n": 8,
+   "texte": "Si l'on tient le membre coupé contre la plaie, le sort le recolle aussitôt.",
+   "devenir": "écrite",
+   "cercles": [
+    "recolle",
+    "recolle-contact",
+    "recolle-duree",
+    "recolle-greffe"
+   ],
+   "jeu": "If you have the severed part and hold it to the stump, the spell instantaneously causes the limb to knit to the stump : un Impact sous condition (RE-17), sans délai (Durée vide)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Il faut un moulin à prières et de l'eau bénite ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A prayer wheel and holy water (« instrument · foi » dit le moulin à peu près, LX-08 ; pas de « consommé » : la source ne le dit pas, RC-31)"
+  },
+  {
+   "n": 13,
+   "texte": "L'eau bénite vaut vingt-cinq pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "liste d'équipement du SRD 5.1 : Holy water (flask) = 25 gp, soit 25 = 5 × 5 or (RC-30) ; le moulin à prières n'a pas de prix"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

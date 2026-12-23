@@ -18,7 +18,8 @@ Résumé :
               | {sorte: degre, forme}                               une forme première (RD-01)
               | {sorte: nombre, formes, operation: somme|produit, exception?: {forme, mot: ajout|fois}}
               | {sorte: bornes, plancher: valeur, plafond: valeur}  (RA-19)
-              | {sorte: attente, ancienne?: valeur}                 (RC-45 ; sans ancienne : RC-30, prix à chercher)
+              | {sorte: attente, ancienne?: valeur, mot?}           (RC-45 ; sans ancienne : RC-30, prix à chercher) ; mot : celui
+                                                                    du cercle dont le barème donnera le degré (outil_bareme.py)
               | {sorte: barrieres, formes: [..] | "plein" | "vide"} la Cible seulement (RC-05)
               | {sorte: silhouette, forme: f | "plein"}             le cercle Forme (charte F-06), seule sorte admise
               | {sorte: au_lancement}                               valeur fixée au lancement (RF-09, G-49)

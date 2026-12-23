@@ -1,0 +1,410 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Baies nourricières",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     },
+     "mots": [
+      "main"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "plante"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "creation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "baie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "creation-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "creation-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "sous_glyphes": [
+  {
+   "id": "bienfaits",
+   "lien": {
+    "de": "creation",
+    "mot": "réserve"
+   },
+   "glyphe": {
+    "noyau": {
+     "verbe": "créer"
+    },
+    "etages": [
+     {
+      "critere": "cible",
+      "cercles": [
+       {
+        "id": "mangeur",
+        "valeur": {
+         "sorte": "barrieres",
+         "formes": [
+          2
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "critere": "durée",
+      "cercles": [
+       {
+        "id": "duree-bienfaits",
+        "valeur": {
+         "sorte": "vide",
+         "nature": "nombre"
+        }
+       }
+      ]
+     },
+     {
+      "critere": "condition",
+      "cercles": [
+       {
+        "id": "declencheur",
+        "valeur": {
+         "sorte": "nombre",
+         "formes": [
+          1
+         ],
+         "operation": "somme"
+        },
+        "mots": [
+         "déclencheur",
+         "baie"
+        ],
+        "satellites": [
+         {
+          "type": "simple",
+          "id": "declencheur-limite",
+          "critere": "durée",
+          "valeur": {
+           "sorte": "nombre",
+           "formes": [
+            1
+           ],
+           "operation": "somme"
+          },
+          "unite": "jours"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "critere": "impact",
+      "cercles": [
+       {
+        "id": "vie",
+        "valeur": {
+         "sorte": "nombre",
+         "formes": [
+          1
+         ],
+         "operation": "somme"
+        },
+        "mots": [
+         "vie"
+        ]
+       },
+       {
+        "id": "nourriture",
+        "valeur": {
+         "sorte": "nombre",
+         "formes": [
+          1
+         ],
+         "operation": "somme"
+        },
+        "mots": [
+         "nourriture"
+        ],
+        "satellites": [
+         {
+          "type": "simple",
+          "id": "nourriture-duree",
+          "critere": "durée",
+          "valeur": {
+           "sorte": "nombre",
+           "formes": [
+            1
+           ],
+           "operation": "somme"
+          },
+          "unite": "jours"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "source": "Goodberry. Level 1, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (A sprig of mistletoe.). Duration: Instantaneous. Concentration: no. Up to ten berries appear in your hand and are infused with magic for the duration. A creature can use its action to eat one berry. Eating a berry restores 1 hit point, and the berry provides enough nourishment to sustain a creature for a day. The berries lose their potency if they have not been consumed within 24 hours of the casting of this spell.",
+ "ressenti": "Tu as sur toi un brin de gui : cela ne vaut presque rien, et le sort ne le détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule ; des baies paraissent dans ta main, dix au plus. Le sort est alors fini, tu n'as rien à tenir : la magie est dans les baies. Tu les manges ou tu les donnes à qui tu veux. À chaque baie avalée, un peu de vie revient d'un coup ; et une seule suffit à nourrir un être pour un jour entier. Ne les garde pas trop longtemps : un jour après le sort, celles qu'on n'a pas mangées ont perdu leur magie, et ce ne sont plus que des baies.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître dix baies au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "creation",
+    "creation-nombre"
+   ],
+   "jeu": "Up to ten berries appear (« jusqu'à N » : N s'écrit, RN-12)"
+  },
+  {
+   "n": 2,
+   "texte": "Elles paraissent dans sa main.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "in your hand ; Range: Touch (personne n'est touché : Localisation vide « main », comme Flammes)"
+  },
+  {
+   "n": 3,
+   "texte": "Chaque baie tient de la magie en réserve.",
+   "devenir": "écrite",
+   "cercles": [
+    "creation",
+    "bienfaits"
+   ],
+   "jeu": "and are infused with magic for the duration (une chose créée qui porte ses propres effets : RS-12)"
+  },
+  {
+   "n": 4,
+   "texte": "Cette magie passe à l'être qui mange la baie.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur",
+    "mangeur"
+   ],
+   "jeu": "A creature can … eat one berry ; Eating a berry (« manger » manque au lexique : « déclencheur · baie », comme « déclencheur · festin »)"
+  },
+  {
+   "n": 5,
+   "texte": "Manger une baie prend le temps d'une action.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "can use its action to eat one berry"
+  },
+  {
+   "n": 6,
+   "texte": "La baie lui rend un peu de vie, d'un coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie",
+    "duree-bienfaits"
+   ],
+   "jeu": "Eating a berry restores 1 hit point"
+  },
+  {
+   "n": 7,
+   "texte": "Une seule baie nourrit un être pour un jour.",
+   "devenir": "écrite",
+   "cercles": [
+    "nourriture",
+    "nourriture-duree"
+   ],
+   "jeu": "and the berry provides enough nourishment to sustain a creature for a day (un être nourri : 1, DG-66 ; un jour : satellite Durée, RC-22)"
+  },
+  {
+   "n": 8,
+   "texte": "Les baies qu'on n'a pas mangées dans la journée perdent leur magie.",
+   "devenir": "écrite",
+   "cercles": [
+    "declencheur",
+    "declencheur-limite"
+   ],
+   "jeu": "The berries lose their potency if they have not been consumed within 24 hours of the casting of this spell (24 heures = 1 jour ; une limite dans le temps sur la Condition, S-23)"
+  },
+  {
+   "n": 9,
+   "texte": "Les baies elles-mêmes restent : seule leur magie se perd.",
+   "devenir": "écrite",
+   "cercles": [
+    "creation",
+    "creation-duree"
+   ],
+   "jeu": "The berries lose their potency : elles ne disparaissent pas ; ce que le sort crée porte sa propre durée, ici plein (RC-19, D-24), alors que le festin de Festin des héros disparaît au bout d'une heure"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut un brin de gui ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A sprig of mistletoe (« gui » et « brin » manquent au lexique : le cercle dit « plante » ; pas de « consommé » : la source ne le dit pas, RC-31)"
+  },
+  {
+   "n": 14,
+   "texte": "Ce que vaut un brin de gui : presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -78,7 +78,7 @@ CHAMPS = {
 }
 CHAMPS_DE_VALEUR = {
     "vide": {"nature"}, "plein": {"nature"}, "degre": {"forme"}, "nombre": {"formes", "operation", "exception"},
-    "bornes": {"plancher", "plafond"}, "attente": {"ancienne"}, "barrieres": {"formes"}, "silhouette": {"forme"},
+    "bornes": {"plancher", "plafond"}, "attente": {"ancienne", "mot"}, "barrieres": {"formes"}, "silhouette": {"forme"},
     "au_lancement": set(),
 }
 
@@ -362,6 +362,10 @@ class Controle:
             self.add(AVERT, "RC-12", ch, "« hauteur » en Ampleur : celle d'une zone s'écrit par un rapport, dans le cercle Forme ; en Ampleur, seulement pour un sort sans Forme")
         if "mesure" in d and crit != "ampleur":
             self.add(REFUS, "format 2.3, RC-13", ch, "« mesure » ne se pose que sur l'Ampleur")
+        if sorte == "attente" and "mot" in v:      # à quel mot le barème rattachera ce degré (23 décembre) ; outil_bareme.py s'en sert
+            permis = {"INTERACTION"} if crit == "interaction" else {T.norm(m) for m in (d.get("mots") or []) if isinstance(m, str)}
+            if not isinstance(v["mot"], str) or T.norm(v["mot"]) not in permis:
+                self.add(REFUS, "RC-45", ch, f"valeur en attente : « mot » ({v['mot']}) doit être un mot de ce cercle, celui dont le barème donnera le degré")
         self.une_valeur(v, crit, ch)
 
     def une_valeur(self, v, crit, ch, dans="valeur"):

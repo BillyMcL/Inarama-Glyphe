@@ -1,0 +1,427 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Clignotement",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "passage",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "passage",
+      "plan",
+      "immatériel"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "immatériel"
+       ],
+       "exact": "éthéré"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "passage-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chance",
+        "fractionné"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "passage-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      },
+      {
+       "type": "complexe",
+       "id": "retour",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "retour-lieu",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "retour-vue",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "vue"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "rappel",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "rappel"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "rappel-delai",
+             "critere": "durée",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               1
+              ],
+              "operation": "somme"
+             },
+             "mots": [
+              "délai"
+             ],
+             "unite": "instants"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "regard",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vision",
+      "plan",
+      "origine"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "regard-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         9
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "ecoute",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "ouïe",
+      "plan",
+      "origine"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Blink. Level 3, transmutation. Casting time: 1 action. Range: Self. Components: V, S. Duration: 1 minute. Concentration: no. Roll a d20 at the end of each of your turns for the duration of the spell. On a roll of 11 or higher, you vanish from your current plane of existence and appear in the Ethereal Plane (the spell fails and the casting is wasted if you were already on that plane). At the start of your next turn, and when the spell ends if you are on the Ethereal Plane, you return to an unoccupied space of your choice that you can see within 10 feet of the space you vanished from. If no unoccupied space is available within that range, you appear in the nearest unoccupied space (chosen at random if more than one space is equally near). You can dismiss this spell as an action. While on the Ethereal Plane, you can see and hear the plane you originated from, which is cast in shades of gray, and you can't see anything there more than 60 feet away. You can only affect and be affected by other creatures on the Ethereal Plane. Creatures that aren't there can't perceive you or interact with you, unless they have the ability to do so.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule, pour toi seul. À partir de là, et pendant une minute, tu clignotes. À chaque instant, toutes les six secondes environ, tu as une chance sur deux de disparaître d'un coup : tu passes dans le plan éthéré. De là-bas, tu vois et tu entends encore le monde que tu viens de quitter, mais tout y est gris, et tu n'y vois rien à plus de dix-huit mètres. Ceux qui s'y trouvent ne te voient plus, ne t'entendent plus et ne peuvent rien contre toi, sauf quelques-uns qui en ont le pouvoir ; tu ne peux rien contre eux non plus. Seuls les êtres du plan éthéré peuvent t'atteindre, et toi les atteindre. Un instant plus tard, tu reviens, à l'endroit que tu choisis, pourvu que tu le voies et qu'il soit à trois mètres au plus de celui que tu as quitté ; si toute la place est prise, tu parais à la place libre la plus proche. Puis le hasard recommence. Tu n'as pas à rester concentré, et tu peux rompre le sort quand tu le veux ; s'il finit pendant que tu es là-bas, tu reviens aussi. Ne le lance pas depuis le plan éthéré : il serait perdu.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur jette le sort sur lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: Self"
+  },
+  {
+   "n": 2,
+   "texte": "À chaque instant, il a une chance sur deux de disparaître du plan où il est et de passer dans le plan éthéré.",
+   "devenir": "écrite",
+   "cercles": [
+    "passage",
+    "passage-chance",
+    "passage-rythme"
+   ],
+   "jeu": "Roll a d20 at the end of each of your turns for the duration of the spell. On a roll of 11 or higher, you vanish from your current plane of existence and appear in the Ethereal Plane (10 sur 20 : une fois sur deux, RE-10 ; « éthéré » manque au lexique : le cercle dit « immatériel »)"
+  },
+  {
+   "n": 3,
+   "texte": "S'il est déjà dans ce plan quand il lance le sort, il ne se passe rien et le sort est perdu.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "the spell fails and the casting is wasted if you were already on that plane"
+  },
+  {
+   "n": 4,
+   "texte": "Un instant plus tard, il revient.",
+   "devenir": "écrite",
+   "cercles": [
+    "retour",
+    "rappel",
+    "rappel-delai"
+   ],
+   "jeu": "At the start of your next turn… you return (D-42 ; « rappel », car « retour » est réservé aux morts)"
+  },
+  {
+   "n": 5,
+   "texte": "Il choisit l'endroit de son retour : un point qu'il voit, à trois mètres au plus de celui qu'il a quitté.",
+   "devenir": "écrite",
+   "cercles": [
+    "retour-lieu",
+    "retour-vue"
+   ],
+   "jeu": "to an… space of your choice that you can see within 10 feet of the space you vanished from (un rayon : 3 mètres ; voir ne borne que le retour, RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Quand le sort finit pendant qu'il est là-bas, il revient aussi.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "and when the spell ends if you are on the Ethereal Plane, you return"
+  },
+  {
+   "n": 7,
+   "texte": "Il revient là où il y a la place ; s'il n'y en a pas si près, il paraît à la place libre la plus proche, au hasard entre deux qui se valent.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "unoccupied space ; If no unoccupied space is available within that range, you appear in the nearest unoccupied space (chosen at random if more than one space is equally near)"
+  },
+  {
+   "n": 8,
+   "texte": "Il peut rompre le sort quand il le veut.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "You can dismiss this spell as an action"
+  },
+  {
+   "n": 9,
+   "texte": "De là-bas, il voit et il entend le plan qu'il vient de quitter, et il n'y voit rien à plus de dix-huit mètres.",
+   "devenir": "écrite",
+   "cercles": [
+    "regard",
+    "regard-etendue",
+    "ecoute"
+   ],
+   "jeu": "While on the Ethereal Plane, you can see and hear the plane you originated from… and you can't see anything there more than 60 feet away"
+  },
+  {
+   "n": 10,
+   "texte": "Ce plan lui paraît tout en gris.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "which is cast in shades of gray (ce que l'on voit depuis le plan éthéré ; ce n'est pas l'allure du sort)"
+  },
+  {
+   "n": 11,
+   "texte": "Là-bas, il n'agit que sur ceux qui s'y trouvent aussi, et eux seuls peuvent agir sur lui.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "You can only affect and be affected by other creatures on the Ethereal Plane"
+  },
+  {
+   "n": 12,
+   "texte": "Les autres ne le perçoivent pas et ne peuvent rien contre lui.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Creatures that aren't there can't perceive you or interact with you"
+  },
+  {
+   "n": 13,
+   "texte": "Quelques-uns ont le pouvoir de le percevoir ou de l'atteindre quand même.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "unless they have the ability to do so"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

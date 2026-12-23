@@ -1,0 +1,274 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Bénédiction",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "mots": [
+      "attaque",
+      "résistance"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "eau",
+      "bénite"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "renfort",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "renfort",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "renfort"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Bless. Level 1, enchantment. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A sprinkling of holy water.). Duration: Up to 1 minute. Concentration: yes. You bless up to three creatures of your choice within range. Whenever a target makes an attack roll or a saving throw before the spell ends, the target can roll a d4 and add the number rolled to the attack roll or saving throw. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st.",
+ "ressenti": "Prends un peu d'eau bénite : une fiole vaut vingt-cinq pièces d'or, mais il n'en faut que quelques gouttes, et le sort ne les détruit pas. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule en pensant à ceux que tu veux aider, trois êtres au plus, à neuf mètres de toi ou moins. Dès que l'un d'eux attaque, son coup part un peu plus juste, et quand il doit résister à quelque chose, il y arrive un peu mieux. L'aide est petite, et plus ou moins forte d'une fois à l'autre, mais elle revient à chaque attaque et à chaque lutte. Cela dure une minute au plus, tant que tu restes concentré ; après, il n'en reste rien.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur bénit trois êtres de son choix.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "You bless up to three creatures of your choice"
+  },
+  {
+   "n": 2,
+   "texte": "Il peut en bénir moins de trois.",
+   "devenir": "non écrite",
+   "regle": "RN-12",
+   "jeu": "up to three : le nombre s'écrit, sans « plafond »"
+  },
+  {
+   "n": 3,
+   "texte": "Ils se trouvent à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Chaque fois que l'un d'eux attaque, son coup est un peu plus sûr.",
+   "devenir": "écrite",
+   "cercles": [
+    "renfort",
+    "cible"
+   ],
+   "jeu": "Whenever a target makes an attack roll before the spell ends, the target can roll a d4 and add the number rolled to the attack roll ; +1d4 = degré 2 (DG-73)"
+  },
+  {
+   "n": 5,
+   "texte": "Chaque fois que l'un d'eux lutte contre un effet, il y résiste un peu mieux.",
+   "devenir": "écrite",
+   "cercles": [
+    "renfort",
+    "cible"
+   ],
+   "jeu": "Whenever a target makes a saving throw before the spell ends, the target can roll a d4 and add the number rolled to the saving throw"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 9,
+   "texte": "Il faut quelques gouttes d'eau bénite ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A sprinkling of holy water."
+  },
+  {
+   "n": 10,
+   "texte": "Une fiole d'eau bénite vaut vingt-cinq pièces d'or ; quelques gouttes suffisent.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "liste d'équipement du SRD 5.1 : Holy water (flask) = 25 gp, soit 25 = 5 × 5 or (RC-30)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 12,
+   "texte": "Lancé plus fort, il bénit un être de plus.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st."
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Peau de pierre",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "mots": [
+      "chair"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poussière",
+      "diamant",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "resistance",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "résistance",
+      "choc",
+      "perce",
+      "tranchant",
+      "ordinaire"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Stoneskin. Level 4, abjuration. Casting time: 1 action. Range: Touch. Components: V, S, M (Diamond dust worth 100 gp, which the spell consumes.). Duration: Up to 1 hour. Concentration: yes. This spell turns the flesh of a willing creature you touch as hard as stone. Until the spell ends, the target has resistance to nonmagical bludgeoning, piercing, and slashing damage.",
+ "ressenti": "Prévois de la poussière de diamant, pour dix pièces de platine : le sort la détruit. En deux secondes, tu traces le glyphe, tu prononces la formule et tu touches un être qui le veut bien. Sous ta main, sa chair devient aussi dure que la pierre. Tant que le sort tient, les coups ordinaires qui écrasent, qui percent ou qui tranchent, ceux d'une masse, d'une flèche ou d'une lame par exemple, ne le blessent plus qu'à moitié. Une arme enchantée ou un sort le blesse comme avant : cette dureté n'amortit que les coups où il n'entre aucune magie. Cela dure une heure au plus, tant que tu te concentres ; ensuite, sa chair redevient ce qu'elle était.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort s'adresse à un être qui l'accepte.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a willing creature (le consentement est dans la Cible 2, RC-11 bis)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur touche cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "you touch ; Range: Touch"
+  },
+  {
+   "n": 3,
+   "texte": "La chair de l'être devient aussi dure que la pierre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "resistance"
+   ],
+   "jeu": "This spell turns the flesh … as hard as stone (la dureté est la résistance même : RM-06)"
+  },
+  {
+   "n": 4,
+   "texte": "Jusqu'à la fin du sort, les coups qui écrasent, qui percent ou qui tranchent ne le blessent qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "resistance",
+    "duree"
+   ],
+   "jeu": "Until the spell ends, the target has resistance to bludgeoning, piercing, and slashing damage : la moitié, 5 (DG-28)"
+  },
+  {
+   "n": 5,
+   "texte": "Cela ne vaut que pour les coups ordinaires, ceux où il n'entre aucune magie.",
+   "devenir": "écrite",
+   "cercles": [
+    "resistance"
+   ],
+   "jeu": "nonmagical : « ordinaire » (annexe F bis)"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 9,
+   "texte": "Il faut de la poussière de diamant ; le sort la détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Diamond dust worth 100 gp, which the spell consumes"
+  },
+  {
+   "n": 10,
+   "texte": "Cette poussière vaut dix pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth 100 gp : 100 po = 10 pp, 5 + 5 (charte NB-61)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

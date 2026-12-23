@@ -1,0 +1,279 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Respiration aquatique",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "jours"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "herbe"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "herbe"
+       ],
+       "exact": "roseau"
+      },
+      {
+       "mots": [
+        "herbe"
+       ],
+       "exact": "paille"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "souffle",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "souffle"
+     ],
+     "symboles": [
+      {
+       "element": "eau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Water Breathing. Level 3, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A short piece of reed or straw.). Duration: 24 hours. Concentration: no. This spell gives a maximum of ten willing creatures within range and you can see, the ability to breathe underwater until the end of its term. Affected creatures also retain their normal breathing pattern.",
+ "ressenti": "Prends un petit bout de roseau ou de paille : cela ne vaut presque rien, et le sort ne le détruit pas. Choisis jusqu'à dix êtres qui sont d'accord, que tu vois et qui se tiennent à neuf mètres de toi au plus. Deux secondes te suffisent pour tracer le glyphe et prononcer la formule. À partir de là, et pendant vingt-quatre heures, ils respirent sous l'eau comme ils respirent dehors, et tu n'as plus à t'en occuper. Ils ne perdent rien au change : hors de l'eau, l'air leur convient toujours. Compte bien les heures, car à la fin du sort, celui qui est encore au fond ne peut plus y respirer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit jusqu'à dix êtres, qui acceptent le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-nombre"
+   ],
+   "jeu": "a maximum of ten willing creatures (Quantité 10, sans « plafond » : RN-12)"
+  },
+  {
+   "n": 2,
+   "texte": "Ils sont à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 3,
+   "texte": "Il doit les voir quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "and you can see"
+  },
+  {
+   "n": 4,
+   "texte": "Jusqu'à la fin du sort, ils respirent sous l'eau.",
+   "devenir": "écrite",
+   "cercles": [
+    "souffle",
+    "duree"
+   ],
+   "jeu": "the ability to breathe underwater until the end of its term (« souffle » et le symbole de l'eau : M125)"
+  },
+  {
+   "n": 5,
+   "texte": "Ils respirent toujours l'air comme avant.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "Affected creatures also retain their normal breathing pattern (le sort ne leur retire rien : aucun cercle ne le dit)"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort dure vingt-quatre heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 24 hours"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 9,
+   "texte": "Il faut un petit bout de roseau ou de paille ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A short piece of reed or straw."
+  },
+  {
+   "n": 10,
+   "texte": "Cela ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

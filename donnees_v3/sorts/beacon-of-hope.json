@@ -1,0 +1,310 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Lueur d'espoir",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "espoir",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur",
+      "espoir"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "espoir-volonte",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "volonté"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sursis",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sursis-resistance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "sursis-mourant",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "mourant"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "soins",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "renfort"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "soins-guerison",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "guérison"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Beacon of Hope. Level 3, abjuration. Casting time: 1 action. Range: 30 feet. Components: V, S. Duration: Up to 1 minute. Concentration: yes. This spell bestows hope and vitality. Choose any number of creatures within range. For the duration, each target has advantage on wisdom saving throws and death saving throws, and regains the maximum number of hit points possible from any healing.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule, en choisissant autour de toi tous ceux que tu veux aider, aussi nombreux que tu veux, pourvu que chacun soit à neuf mètres de toi au plus. L'espoir leur vient, et des forces avec lui. Tant que tu restes concentré, une minute au plus, leur volonté cède moins facilement à ce qui veut la plier. Si l'un d'eux tombe mourant, il lutte mieux contre la mort. Le sort ne referme aucune blessure à lui seul, mais tout soin qu'on leur donne pendant ce temps leur rend le plus de vie qu'il peut rendre. Quand le sort finit, ils redeviennent comme avant, et la vie que les soins ont rendue leur reste.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit autant d'êtres qu'il veut, chacun à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-nombre",
+    "localisation"
+   ],
+   "jeu": "« Choose any number of creatures within range » ; 30 feet : 9 mètres ; M30."
+  },
+  {
+   "n": 2,
+   "texte": "Le sort leur donne de l'espoir : tant qu'il dure, leur volonté résiste mieux.",
+   "devenir": "écrite",
+   "cercles": [
+    "espoir",
+    "espoir-volonte"
+   ],
+   "jeu": "« bestows hope » ; « For the duration, each target has advantage on wisdom saving throws » ; E46, E48."
+  },
+  {
+   "n": 3,
+   "texte": "Celui qui est mourant lutte mieux contre la mort.",
+   "devenir": "écrite",
+   "cercles": [
+    "sursis",
+    "sursis-resistance",
+    "sursis-mourant"
+   ],
+   "jeu": "« advantage on … death saving throws » ; R23."
+  },
+  {
+   "n": 4,
+   "texte": "Le sort leur donne de la vitalité : tout soin qu'ils reçoivent leur rend le plus de vie qu'il peut rendre.",
+   "devenir": "écrite",
+   "cercles": [
+    "soins",
+    "soins-guerison"
+   ],
+   "jeu": "« bestows … vitality » ; « regains the maximum number of hit points possible from any healing » ; R23. Le sort ne soigne pas lui-même."
+  },
+  {
+   "n": 5,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

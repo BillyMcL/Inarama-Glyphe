@@ -1,0 +1,412 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Châtiment marquant",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "détruire"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "face": "lumineux"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "blessure-frappe",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "frappe"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "blessure-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "visible",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "invisibilité"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "visible-frappe",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "frappe"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "eclat",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "éclat"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "eclat-arme",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "arme"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "eclat-quand",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "frappe"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "eclat-bref",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-qui",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "lueur-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "lueur-quand",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "frappe"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Branding Smite. Level 2, evocation. Casting time: 1 bonus action. Range: Self. Components: V. Duration: Up to 1 minute. Concentration: yes. The next time you hit a creature with a weapon attack before this spell ends, the weapon gleams with astral radiance as you strike. The attack deals an extra 2d6 radiant damage to the target, which becomes visible if it's invisible, and the target sheds dim light in a 5-foot radius and can't become invisible until the spell ends. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, the extra damage increases by 1d6 for each slot level above 2nd.",
+ "ressenti": "Aucune matière à prévoir, et la voix suffit : tu dis la formule en une seconde, puis tu te bats comme d'habitude. Le sort attend, une minute au plus, tant que tu restes concentré. Un coup manqué ne l'use pas ; c'est le prochain coup d'arme qui touche un être qui le porte. À ce moment, ton arme brille, et la lumière ajoute sa blessure à celle de l'arme. L'être touché reste marqué : s'il était invisible, tout le monde le voit de nouveau, et une lueur faible sort de lui et éclaire à un mètre et demi tout autour. Pendant ce qui reste de cette minute, tant que tu restes concentré, il ne peut plus redevenir invisible. Tes coups suivants, eux, sont des coups ordinaires. Quand le sort finit, la lueur s'éteint et il ne garde que sa blessure.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort part du lanceur et attend son prochain coup d'arme qui touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "cible",
+    "blessure-frappe",
+    "blessure-nombre"
+   ],
+   "jeu": "« The next time you hit a creature with a weapon attack before this spell ends » ; portée « Self » ; un coup manqué ne consomme rien ; R7."
+  },
+  {
+   "n": 2,
+   "texte": "Au moment où il frappe, son arme brille.",
+   "devenir": "écrite",
+   "cercles": [
+    "eclat",
+    "eclat-arme",
+    "eclat-quand",
+    "eclat-bref"
+   ],
+   "jeu": "« the weapon gleams … as you strike »."
+  },
+  {
+   "n": 3,
+   "texte": "Cet éclat est dit astral.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "« with astral radiance » : la couleur du récit ; la blessure est « radiant », la face lumineuse la dit."
+  },
+  {
+   "n": 4,
+   "texte": "Ce coup blesse davantage, par la lumière.",
+   "devenir": "écrite",
+   "cercles": [
+    "blessure"
+   ],
+   "jeu": "« The attack deals an extra 2d6 radiant damage to the target » ; 2d6 : 7 ; E59, RX-05."
+  },
+  {
+   "n": 5,
+   "texte": "Si l'être touché était invisible, on le voit de nouveau.",
+   "devenir": "écrite",
+   "cercles": [
+    "visible",
+    "visible-frappe"
+   ],
+   "jeu": "« which becomes visible if it's invisible » ; E12."
+  },
+  {
+   "n": 6,
+   "texte": "Jusqu'à la fin du sort, il ne peut plus devenir invisible.",
+   "devenir": "écrite",
+   "cercles": [
+    "visible",
+    "duree"
+   ],
+   "jeu": "« can't become invisible until the spell ends » ; E12, E2."
+  },
+  {
+   "n": 7,
+   "texte": "Une lueur faible reste sur lui et éclaire un mètre et demi tout autour.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "lueur-qui",
+    "lueur-quand",
+    "lueur-etendue"
+   ],
+   "jeu": "« the target sheds dim light in a 5-foot radius » ; diamètre 3 mètres ; M116."
+  },
+  {
+   "n": 8,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 11,
+   "texte": "Lancé plus fort, le sort blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 3rd level or higher, the extra damage increases by 1d6 for each slot level above 2nd."
+  }
+ ]
+}

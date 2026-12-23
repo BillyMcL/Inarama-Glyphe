@@ -1,0 +1,474 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Bannissement",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "bannir"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "objet",
+      "horreur"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "horreur"
+       ],
+       "exact": "dégoût"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "ici",
+     "etages": [
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "ici-condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "sauf",
+          "plan"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "ecart",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "exil",
+          "demiplan"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "inaction",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "sans",
+          "geste"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ailleurs",
+     "etages": [
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "ailleurs-condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "plan"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "renvoi",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "exil",
+          "plan",
+          "origine"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "renvoi-duree",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "nombre"
+           },
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "renvoi-tenue",
+             "critere": "condition",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               1
+              ],
+              "operation": "somme"
+             },
+             "mots": [
+              "concentration"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "cosmétique",
+       "cercles": [
+        {
+         "id": "claquement",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "claquement"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Banishment. Level 4, abjuration. Casting time: 1 action. Range: 60 feet. Components: V, S, M (An item distasteful to the target.). Duration: Up to 1 minute. Concentration: yes. You attempt to send one creature that you can see within range to another plane of existence. The target must succeed on a charisma saving throw or be banished. If the target is native to the plane of existence you're on, you banish the target to a harmless demiplane. While there, the target is incapacitated. The target remains there until the spell ends, at which point the target reappears in the space it left or in the nearest unoccupied space if that space is occupied. If the target is native to a different plane of existence than the one you're on, the target is banished with a faint popping noise, returning to its home plane. If the spell ends before 1 minute has passed, the target reappears in the space it left or in the nearest unoccupied space if that space is occupied. Otherwise, the target doesn't return. At higher levels: When you cast this spell using a spell slot of 5th level or higher, you can target one additional creature for each slot level above 4th.",
+ "ressenti": "Tu as sur toi un objet qui dégoûte l'être que tu veux chasser : il ne vaut presque rien, et le sort ne le détruit pas. Choisis cet être ; il faut que tu le voies, à dix-huit mètres de toi au plus. En deux secondes, tu traces le glyphe et tu prononces la formule. S'il résiste, il reste là et il ne lui arrive rien. S'il cède, il disparaît. Le sort tient une minute au plus, tant que tu restes concentré ; la suite dépend de l'endroit d'où vient cet être. S'il est de ce plan, il part dans un demi-plan où rien ne lui fait de mal, mais où il ne peut pas agir ; quand le sort finit, il reparaît là d'où il est parti, ou juste à côté si la place est prise. S'il vient d'un autre plan, tu entends un léger claquement et il est de retour chez lui. Pour celui-là, tiens bon : reste concentré la minute entière, et il ne reviendra pas. Si ta concentration se rompt avant, il reparaît là d'où il est parti, comme l'autre.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur vise un être qu'il voit, à dix-huit mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "condition"
+   ],
+   "jeu": "one creature that you can see within range ; Range: 60 feet (voir est exigé pour lancer : « vue » compte une condition, RC-25)"
+  },
+  {
+   "n": 2,
+   "texte": "Il tente de le chasser hors du plan où ils se trouvent.",
+   "devenir": "écrite",
+   "cercles": [
+    "ici",
+    "ecart",
+    "ailleurs",
+    "renvoi"
+   ],
+   "jeu": "You attempt to send one creature to another plane of existence (deux cas que la source impose : deux petites piles, une seule forme, FO-13)"
+  },
+  {
+   "n": 3,
+   "texte": "L'être peut résister ; s'il y parvient, il ne lui arrive rien.",
+   "devenir": "écrite",
+   "jeu": "The target must succeed on a charisma saving throw or be banished (ni « assuré » ni « imparable », RA-16 ; le jet : NE-05)",
+   "cercles": [
+    "ecart",
+    "renvoi"
+   ]
+  },
+  {
+   "n": 4,
+   "texte": "Si l'être est originaire du plan où l'on se trouve, il est envoyé dans un demi-plan.",
+   "devenir": "écrite",
+   "cercles": [
+    "ici",
+    "ici-condition",
+    "ecart"
+   ],
+   "jeu": "If the target is native to the plane of existence you're on, you banish the target to a harmless demiplane (I-134)"
+  },
+  {
+   "n": 5,
+   "texte": "Rien ne lui fait de mal dans ce demi-plan.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "harmless : aucun Impact ne le blesse"
+  },
+  {
+   "n": 6,
+   "texte": "Tant qu'il y est, il ne peut pas agir.",
+   "devenir": "écrite",
+   "cercles": [
+    "ici",
+    "inaction"
+   ],
+   "jeu": "While there, the target is incapacitated (« sans · geste » au plein, M-59, RC-36)"
+  },
+  {
+   "n": 7,
+   "texte": "Il y reste tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "ecart",
+    "duree"
+   ],
+   "jeu": "The target remains there until the spell ends (la durée du sort, D-20 : pas de satellite)"
+  },
+  {
+   "n": 8,
+   "texte": "Quand le sort finit, il reparaît là d'où il est parti.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "at which point the target reappears in the space it left"
+  },
+  {
+   "n": 9,
+   "texte": "Si la place est prise, il reparaît juste à côté.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "or in the nearest unoccupied space if that space is occupied (dit deux fois, pour les deux cas)"
+  },
+  {
+   "n": 10,
+   "texte": "Si l'être vient d'un autre plan, il est renvoyé chez lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "ailleurs",
+    "ailleurs-condition",
+    "renvoi"
+   ],
+   "jeu": "If the target is native to a different plane of existence than the one you're on, the target is banished, returning to its home plane (I-134)"
+  },
+  {
+   "n": 11,
+   "texte": "Il disparaît avec un léger claquement.",
+   "devenir": "écrite",
+   "cercles": [
+    "ailleurs",
+    "claquement"
+   ],
+   "jeu": "with a faint popping noise (un seul sens touché, l'ouïe : 1, CS-02)"
+  },
+  {
+   "n": 12,
+   "texte": "Si le sort finit avant une minute, lui aussi reparaît là d'où il est parti.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "If the spell ends before 1 minute has passed, the target reappears in the space it left"
+  },
+  {
+   "n": 13,
+   "texte": "Si le lanceur reste concentré la minute entière, l'être renvoyé chez lui ne revient pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "renvoi",
+    "renvoi-duree",
+    "renvoi-tenue"
+   ],
+   "jeu": "Otherwise, the target doesn't return (Durée plein à condition de la concentration, RC-22, RC-26 ; sur ce seul exil : l'être d'ici revient toujours)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 17,
+   "texte": "Il faut un objet qui dégoûte la cible ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : An item distasteful to the target (« dégoût » manque au lexique : le cercle dit « horreur », LX-08 ; pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 18,
+   "texte": "Un tel objet ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre (RC-30)"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 20,
+   "texte": "Lancé plus fort, le sort chasse un ou plusieurs êtres de plus.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 5th level or higher, you can target one additional creature for each slot level above 4th."
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Repli expéditif",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "hate",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "hâte",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "hâte",
+      "course"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Expeditious Retreat. Level 1, transmutation. Casting time: 1 bonus action. Range: Self. Components: V, S. Duration: Up to 10 minutes. Concentration: yes. This spell allows you to move at an incredible pace. When you cast this spell, and then as a bonus action on each of your turns until the spell ends, you can take the Dash action.",
+ "ressenti": "Tu n'as aucune matière à prévoir. En une seconde, tu traces le glyphe et tu prononces la formule, et tu peux courir aussitôt. Tu avances à une allure incroyable : à chaque instant, tu peux courir en plus de ce que tu fais. Tu peux frapper et filer, par exemple, ou courir encore plus loin si tu ne fais que cela. Personne d'autre que toi n'en profite. Cela dure dix minutes au plus, tant que tu restes concentré ; si tu perds le fil, tu retrouves aussitôt ton pas ordinaire.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort n'agit que sur le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: Self ; allows you to…"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur se déplace à une allure incroyable.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "hate"
+   ],
+   "jeu": "This spell allows you to move at an incredible pace"
+  },
+  {
+   "n": 3,
+   "texte": "Dès qu'il lance le sort, puis à chaque instant tant que le sort dure, il peut courir en plus de ce qu'il fait.",
+   "devenir": "écrite",
+   "cercles": [
+    "hate",
+    "duree"
+   ],
+   "jeu": "When you cast this spell, and then … on each of your turns until the spell ends, you can take the Dash action (un geste de plus à chaque instant, pour la seule course : E73, DG-55 ; « hâte » dit déjà le rythme)"
+  },
+  {
+   "n": 4,
+   "texte": "Cette course ne lui prend qu'un geste rapide.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "as a bonus action"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

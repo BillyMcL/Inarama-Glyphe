@@ -1,0 +1,295 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Sanctuaire",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "attaque",
+        "sort"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "miroir",
+      "argent"
+     ],
+     "unite": "cuivre"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "detournement",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "détournement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "assaillant",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "attaque",
+        "sort"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Sanctuary. Level 1, abjuration. Casting time: 1 bonus action. Range: 30 feet. Components: V, S, M (A small silver mirror.). Duration: 1 minute. Concentration: no. You ward a creature within range against attack. Until the spell ends, any creature who targets the warded creature with an attack or a harmful spell must first make a wisdom saving throw. On a failed save, the creature must choose a new target or lose the attack or spell. This spell doesn't protect the warded creature from area effects, such as the explosion of a fireball. If the warded creature makes an attack or casts a spell that affects an enemy creature, this spell ends.",
+ "ressenti": "Prends un petit miroir d'argent ; il ne s'use pas. Une seconde te suffit : tu traces le glyphe, tu prononces la formule et tu choisis quelqu'un à neuf mètres de toi au plus. Pendant une minute, celui qui veut le frapper ou lui jeter un sort qui fait du mal sent son geste se détourner. Il doit s'en prendre à un autre, ou bien son coup ou son sort est perdu. Une volonté assez ferme passe outre. Le sort ne garde pas de ce qui touche tout un endroit : si une boule de feu éclate là, ton protégé brûle comme les autres. Et préviens-le de se tenir tranquille : s'il attaque, ou s'il lance un sort qui touche un ennemi, la protection tombe aussitôt.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un être à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "« a creature within range » ; 30 feet ; bienfait : Cible 2 (M26)."
+  },
+  {
+   "n": 2,
+   "texte": "Le sort met cet être à l'abri des attaques.",
+   "devenir": "écrite",
+   "cercles": [
+    "detournement",
+    "assaillant"
+   ],
+   "jeu": "« You ward a creature … against attack »."
+  },
+  {
+   "n": 3,
+   "texte": "Celui qui le vise, d'une attaque ou d'un sort qui fait du mal, en est détourné.",
+   "devenir": "écrite",
+   "cercles": [
+    "detournement",
+    "assaillant"
+   ],
+   "jeu": "« any creature who targets the warded creature with an attack or a harmful spell » ; G13, sans angle : on peut y résister (EV-07)."
+  },
+  {
+   "n": 4,
+   "texte": "Une volonté assez ferme permet de le viser quand même.",
+   "devenir": "écrite",
+   "jeu": "must first make a wisdom saving throw (ni « assuré » ni « imparable », RA-16 ; le jet : NE-05)",
+   "cercles": [
+    "detournement"
+   ]
+  },
+  {
+   "n": 5,
+   "texte": "Celui qui est détourné vise quelqu'un d'autre, ou bien son attaque ou son sort est perdu.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« On a failed save, the creature must choose a new target or lose the attack or spell »."
+  },
+  {
+   "n": 6,
+   "texte": "Le sort ne protège pas de ce qui touche tout un endroit, comme l'explosion d'une boule de feu.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« doesn't protect the warded creature from area effects, such as the explosion of a fireball »."
+  },
+  {
+   "n": 7,
+   "texte": "Si l'être protégé attaque, ou lance un sort qui touche un ennemi, le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "« If the warded creature makes an attack or casts a spell that affects an enemy creature, this spell ends » ; E80, RE-04. C'est l'acte du protégé, non celui de l'assaillant."
+  },
+  {
+   "n": 8,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 11,
+   "texte": "Il faut un petit miroir d'argent. Le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small silver mirror."
+  },
+  {
+   "n": 12,
+   "texte": "Il ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

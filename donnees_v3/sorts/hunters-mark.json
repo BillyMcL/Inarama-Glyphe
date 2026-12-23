@@ -1,0 +1,339 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Marque du chasseur",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "proie-suivante",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "proie-suivante-condition",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "mourant"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "proie-suivante-impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "transfert"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       3
+      ],
+      "operation": "produit"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4
+      ],
+      "operation": "somme"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "blessure-frappe",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "frappe"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-traque",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "perception",
+        "traque"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vigueur-proie",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "vigueur-traque",
+   "vers": "vigueur-proie",
+   "mot": "contre"
+  }
+ ],
+ "source": "Hunter's Mark. Level 1, divination. Casting time: 1 bonus action. Range: 90 feet. Components: V. Duration: Up to 1 hour. Concentration: yes. You choose a creature you can see within range and mystically mark it as your quarry. Until the spell ends, you deal an extra 1d6 damage to the target whenever you hit it with a weapon attack, and you have advantage on any Wisdom (Perception) or Wisdom (Survival) check you make to find it. If the target drops to 0 hit points before this spell ends, you can use a bonus action on a subsequent turn of yours to mark a new creature. At higher levels: When you cast this spell using a spell slot of 3rd or 4th level, you can maintain your concentration on the spell for up to 8 hours. When you use a spell slot of 5th level or higher, you can maintain your concentration on the spell for up to 24 hours.",
+ "ressenti": "Aucune matière à prévoir. En une seconde, tu prononces la formule, les yeux sur un être, à vingt-sept mètres au plus ; tu le marques, et il devient ta proie. Pendant une heure au plus, tant que tu restes concentré, chaque coup que tu lui portes avec une arme le blesse davantage. Tu le repères aussi plus facilement, et tu suis mieux ses traces. S'il tombe avant la fin, il te suffit d'un court instant pour désigner un autre être : la marque passe sur lui, et la chasse reprend. Quand le sort s'arrête, il ne reste que les blessures.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un être qu'il voit, à vingt-sept mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "condition"
+   ],
+   "jeu": "You choose a creature you can see within range ; 90 feet = 27 mètres ; « vue » ne vaut qu'au lancement (RC-25)"
+  },
+  {
+   "n": 2,
+   "texte": "Il le marque et en fait sa proie.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "blessure",
+    "vigueur-proie"
+   ],
+   "jeu": "and mystically mark it as your quarry ; les deux effets ne valent que contre elle"
+  },
+  {
+   "n": 3,
+   "texte": "Tant que le sort dure, chaque coup d'arme que le lanceur porte à sa proie la blesse davantage.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "blessure",
+    "blessure-frappe"
+   ],
+   "jeu": "Until the spell ends, you deal an extra 1d6 damage to the target whenever you hit it with a weapon attack ; 1d6 = 3,5, soit 4 ; la nature est celle de l'arme, donc aucun mot (RC-37)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur la repère et la piste plus facilement.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-traque",
+    "vigueur-proie"
+   ],
+   "jeu": "you have advantage on any Wisdom (Perception) or Wisdom (Survival) check you make to find it"
+  },
+  {
+   "n": 5,
+   "texte": "Si la proie tombe avant la fin du sort, la marque peut passer à un autre être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "proie-suivante",
+    "proie-suivante-condition",
+    "proie-suivante-impact"
+   ],
+   "jeu": "If the target drops to 0 hit points before this spell ends, you can … mark a new creature"
+  },
+  {
+   "n": 6,
+   "texte": "Désigner la nouvelle proie prend un court instant, un peu plus tard.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "use a bonus action on a subsequent turn of yours"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 10,
+   "texte": "Lancé plus fort, le sort se tient plus longtemps : huit heures, puis un jour entier.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 3rd or 4th level, you can maintain your concentration on the spell for up to 8 hours. When you use a spell slot of 5th level or higher, you can maintain "
+  }
+ ]
+}

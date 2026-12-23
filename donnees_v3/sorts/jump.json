@@ -1,0 +1,235 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Saut",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "insecte",
+      "membre"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "insecte"
+       ],
+       "exact": "sauterelle"
+      },
+      {
+       "mots": [
+        "membre"
+       ],
+       "exact": "patte"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "saut",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "saut",
+      "multiplié"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Jump. Level 1, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (A grasshopper's hind leg.). Duration: 1 minute. Concentration: no. You touch a creature. The creature's jump distance is tripled until the spell ends.",
+ "ressenti": "Tu prends une patte arrière de sauterelle, que le sort ne détruit pas et qui ne vaut presque rien. En deux secondes, tu traces le glyphe, tu prononces la formule et tu touches un être, un compagnon le plus souvent. Pendant une minute, ses sauts le portent trois fois plus loin que d'ordinaire : un fossé qu'il n'aurait pas pu franchir, il le passe d'un bond. Il saute quand il veut, autant de fois qu'il veut, et tu n'as pas à rester concentré. La minute passée, il saute de nouveau comme avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You touch a creature (la source ne dit pas « willing » ; un bienfait : Cible 2, l'usage courant, RC-11)"
+  },
+  {
+   "n": 2,
+   "texte": "Tant que le sort dure, cet être saute trois fois plus loin.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "saut",
+    "duree"
+   ],
+   "jeu": "The creature's jump distance is tripled until the spell ends (un rapport, sur l'anneau : RE-14)"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 6,
+   "texte": "Il faut une patte arrière de sauterelle ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A grasshopper's hind leg (« sauterelle » et « patte » manquent au lexique : « insecte · membre », RC-30, charte LX-08 ; pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 7,
+   "texte": "Elle ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

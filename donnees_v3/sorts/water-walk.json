@@ -1,0 +1,363 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Marche sur l'onde",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "bois"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "bois"
+       ],
+       "exact": "liège"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "marche",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "marche",
+      "liquide"
+     ]
+    },
+    {
+     "id": "remontee",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "élévation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "remontee-liquide",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "liquide"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "remontee-distance",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         9
+        ],
+        "operation": "somme"
+       },
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "remontee-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Water Walk. Level 3, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A piece of cork.). Duration: 1 hour. Concentration: no. This spell grants the ability to move across any liquid surface--such as water, acid, mud, snow, quicksand, or lava--as if it were harmless solid ground (creatures crossing molten lava can still take damage from the heat). Up to ten willing creatures you can see within range gain this ability for the duration. If you target a creature submerged in a liquid, the spell carries the target to the surface of the liquid at a rate of 60 feet per round.",
+ "ressenti": "Un morceau de liège suffit ; il ne vaut presque rien, et le sort ne le détruit pas. Choisis jusqu'à dix êtres qui sont d'accord, que tu vois et qui se tiennent à neuf mètres de toi au plus. En deux secondes, tu traces le glyphe et tu prononces la formule. Pendant une heure, sans que tu aies à y penser, ils marchent sur n'importe quel liquide comme sur un sol ferme : l'eau, la boue, la neige, les sables mouvants, et même l'acide, sur lequel ils passent sans se blesser. La lave aussi les porte, mais prends garde : le sort ne les protège pas de sa chaleur, et elle peut les brûler. Si l'un d'eux est plongé dans un liquide quand tu lances le sort, il est porté vers le haut, de dix-huit mètres toutes les six secondes, jusqu'à la surface. L'heure passée, le liquide ne porte plus personne.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit jusqu'à dix êtres, qui acceptent le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-nombre"
+   ],
+   "jeu": "Up to ten willing creatures (Quantité 10, sans « plafond » : RN-12)"
+  },
+  {
+   "n": 2,
+   "texte": "Il doit les voir quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "you can see"
+  },
+  {
+   "n": 3,
+   "texte": "Ils sont à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet"
+  },
+  {
+   "n": 4,
+   "texte": "Tant que le sort dure, ils se déplacent à la surface de n'importe quel liquide.",
+   "devenir": "écrite",
+   "cercles": [
+    "marche",
+    "duree"
+   ],
+   "jeu": "This spell grants the ability to move across any liquid surface … gain this ability for the duration (un mode de déplacement, au plein : I-115, M92)"
+  },
+  {
+   "n": 5,
+   "texte": "Le liquide les porte comme un sol ferme, et marcher dessus ne leur fait aucun mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "marche"
+   ],
+   "jeu": "as if it were harmless solid ground (le plein : un sol à part entière)"
+  },
+  {
+   "n": 6,
+   "texte": "Ce peut être de l'eau, de l'acide, de la boue, de la neige, des sables mouvants ou de la lave.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "such as water, acid, mud, snow, quicksand, or lava (des exemples)"
+  },
+  {
+   "n": 7,
+   "texte": "La chaleur de la lave les brûle quand même.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "creatures crossing molten lava can still take damage from the heat (le sort ne protège pas de la chaleur : aucun cercle ne le dit)"
+  },
+  {
+   "n": 8,
+   "texte": "Si l'un d'eux est plongé dans un liquide, le sort le porte jusqu'à la surface.",
+   "devenir": "écrite",
+   "cercles": [
+    "remontee",
+    "remontee-liquide"
+   ],
+   "jeu": "If you target a creature submerged in a liquid, the spell carries the target to the surface of the liquid (R17)"
+  },
+  {
+   "n": 9,
+   "texte": "Il remonte de dix-huit mètres à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "remontee",
+    "remontee-distance",
+    "remontee-rythme"
+   ],
+   "jeu": "at a rate of 60 feet per round : 18 mètres en 6 secondes (D-39, L-10)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut un morceau de liège ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A piece of cork."
+  },
+  {
+   "n": 14,
+   "texte": "Cela ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

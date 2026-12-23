@@ -1,0 +1,434 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Bouclier de feu",
+ "jeu": "5e",
+ "forme": "Bouclier chaud",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "phosphore",
+      "insecte"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "insecte"
+       ],
+       "exact": "luciole"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "resistance",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "résistance"
+     ],
+     "symboles": [
+      {
+       "element": "Glace"
+      }
+     ]
+    },
+    {
+     "id": "riposte",
+     "etages": [
+      {
+       "critere": "condition",
+       "cercles": [
+        {
+         "id": "riposte-condition",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "mots": [
+          "riposte",
+          "contact"
+         ]
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "brulure",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           9
+          ],
+          "operation": "somme"
+         },
+         "symboles": [
+          {
+           "element": "feu"
+          }
+         ],
+         "angles": [
+          {
+           "mot": "imparable",
+           "porte": "forme"
+          }
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "brulure-assaillant",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             3
+            ]
+           }
+          },
+          {
+           "type": "simple",
+           "id": "brulure-duree",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "vide",
+            "nature": "nombre"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "flammes",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "flamme",
+      "vapeur"
+     ]
+    },
+    {
+     "id": "lumiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lumière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lumiere-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         7,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Fire Shield. Level 4, evocation. Casting time: 1 action. Range: Self. Components: V, S, M (A little phosphorus or a firefly.). Duration: 10 minutes. Concentration: no. Thin and vaporous flame surround your body for the duration of the spell, radiating a bright light bright light in a 10-foot radius and dim light for an additional 10 feet. You can end the spell using an action to make it disappear. The flames are around you a heat shield or cold, your choice. The heat shield gives you cold damage resistance and the cold resistance to fire damage. In addition, whenever a creature within 5 feet of you hits you with a melee attack, flames spring from the shield. The attacker then suffers 2d8 points of fire damage or cold, depending on the model.",
+ "ressenti": "Prends un peu de phosphore ou une luciole, l'un ou l'autre : cela ne coûte presque rien, et le sort ne les détruit pas. Tu traces le glyphe, tu prononces la formule, et en deux secondes des flammes fines, légères comme une vapeur, t'entourent tout le corps. Elles sont chaudes, et elles éclairent vivement autour de toi, dans un cercle de six mètres de large ; plus loin, une lueur plus faible va jusqu'au bord d'un cercle de douze mètres de large. Pendant dix minutes, cette chaleur te garde du froid, qui ne te fait plus que la moitié du mal. Et si quelqu'un te frappe de près, des flammes jaillissent du bouclier et le brûlent aussitôt, sans qu'il puisse les éviter ; elles recommencent à chaque coup qu'il te porte. Tu n'as pas à rester concentré. Tu peux tout éteindre avant l'heure ; cela te demande un court moment. Un autre glyphe donne un bouclier froid, qui te garde du feu et répond aux coups par le froid.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Des flammes fines et légères comme une vapeur entourent le corps du lanceur tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "flammes",
+    "duree"
+   ],
+   "jeu": "Thin and vaporous flame surround your body for the duration of the spell (une apparence : la vue, 1 sens, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Elles jettent une lumière vive autour de lui, dans un cercle de 6 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "lumiere",
+    "lumiere-etendue"
+   ],
+   "jeu": "radiating a bright light in a 10-foot radius (diamètre 6 m, RC-14)"
+  },
+  {
+   "n": 3,
+   "texte": "Plus loin, une lueur faible va jusqu'au bord d'un cercle de 12 m de large.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "lueur-etendue"
+   ],
+   "jeu": "and dim light for an additional 10 feet (20 pieds de rayon en tout : diamètre 12 m)"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur peut éteindre les flammes quand il le veut, et le sort finit.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "You can end the spell using an action to make it disappear"
+  },
+  {
+   "n": 5,
+   "texte": "Ces flammes sont chaudes : le froid ne fait au lanceur que la moitié du mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "resistance"
+   ],
+   "jeu": "The flames are around you a heat shield ; The heat shield gives you cold damage resistance (degré 5, M-49, DG-28 ; symbole de la Glace : ce contre quoi il protège)"
+  },
+  {
+   "n": 6,
+   "texte": "Chaque fois qu'un être frappe le lanceur de près, des flammes jaillissent du bouclier.",
+   "devenir": "écrite",
+   "cercles": [
+    "riposte",
+    "riposte-condition",
+    "flammes"
+   ],
+   "jeu": "whenever a creature within 5 feet of you hits you with a melee attack, flames spring from the shield (« contact » dit à la fois la distance et le corps à corps ; comme Aura sacrée)"
+  },
+  {
+   "n": 7,
+   "texte": "Ces flammes brûlent aussitôt celui qui a frappé, d'un seul coup, sans qu'il puisse les éviter.",
+   "devenir": "écrite",
+   "cercles": [
+    "brulure",
+    "brulure-assaillant",
+    "brulure-duree"
+   ],
+   "jeu": "The attacker then suffers 2d8 points of fire damage (moyenne 9 ; Cible 3, RL-12 ; aucun jet : « imparable », EV-07 ; Durée vide : un coup d'un instant, RC-22)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut préférer un bouclier froid : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "or cold, your choice ; the cold resistance to fire damage ; or cold, depending on the model (l'autre forme, « Bouclier froid »)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 10 minutes"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Il faut un peu de phosphore ou une luciole, au choix ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A little phosphorus or a firefly (au choix : les deux mots, une seule valeur ; « luciole » manque au lexique : le cercle dit « insecte »)"
+  },
+  {
+   "n": 13,
+   "texte": "Cela ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

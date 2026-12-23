@@ -1,0 +1,348 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Coquille antivie",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "repousser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "traversée"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "fin-vivant",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": "plein"
+         },
+         "mots": [
+          "vivant"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "barriere",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vivants",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "contre",
+        "vivant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "chatoiement"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Antilife Shell. Level 5, abjuration. Casting time: 1 action. Range: Self. Components: V, S. Duration: Up to 1 hour. Concentration: yes. A shimmering barrier extends out from you in a 10-foot radius and moves with you, remaining centered on you and hedging out creatures other than undead and constructs. The barrier lasts for the duration. The barrier prevents an affected creature from passing or reaching through. An affected creature can cast spells or make attacks with ranged or reach weapons through the barrier. If you move so that an affected creature is forced to pass through the barrier, the spell ends.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule : une barrière chatoyante s'étend autour de toi, à trois mètres de chaque côté. Elle te suit partout et tu en restes le centre. Aucun être vivant ne peut la franchir, ni même passer un bras au travers. Les morts-vivants et les êtres fabriqués, eux, la traversent comme si elle n'existait pas. Méfie-toi aussi de ce qui vient de loin : un vivant resté dehors peut encore te lancer un sort, te tirer dessus ou te frapper d'une arme assez longue. Fais attention à tes pas : si tu te déplaces au point de forcer un vivant à traverser la barrière, elle disparaît et le sort finit. Sinon, elle tient une heure au plus, tant que tu restes concentré.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une barrière s'étend tout autour du lanceur, à trois mètres de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "cible",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "barrier extends out from you in a 10-foot radius : 6 mètres de diamètre"
+  },
+  {
+   "n": 2,
+   "texte": "Elle chatoie.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "shimmering"
+  },
+  {
+   "n": 3,
+   "texte": "Elle se déplace avec le lanceur, qui en reste le centre.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "moves with you, remaining centered on you (M86)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle repousse les êtres vivants ; les morts-vivants et les êtres fabriqués passent.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "vivants"
+   ],
+   "jeu": "hedging out creatures other than undead and constructs"
+  },
+  {
+   "n": 5,
+   "texte": "Un être vivant ne peut ni la franchir ni passer un bras au travers.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "vivants"
+   ],
+   "jeu": "prevents an affected creature from passing or reaching through ; aucun jet : imparable (EV-07)"
+  },
+  {
+   "n": 6,
+   "texte": "Il peut pourtant lancer des sorts, tirer ou frapper d'une arme longue à travers elle.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "An affected creature can cast spells or make attacks with ranged or reach weapons through the barrier"
+  },
+  {
+   "n": 7,
+   "texte": "Si le lanceur se déplace et force ainsi un être vivant à traverser la barrière, le sort finit.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "fin",
+    "fin-vivant"
+   ],
+   "jeu": "If you move so that an affected creature is forced to pass through the barrier, the spell ends (RE-04)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

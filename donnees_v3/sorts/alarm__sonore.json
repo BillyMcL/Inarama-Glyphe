@@ -1,0 +1,439 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Alarme",
+ "jeu": "5e",
+ "forme": "Alarme sonore",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "designes",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "sauf",
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "designes-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": 4
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "côté",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "cloche",
+      "fil",
+      "argent"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "alerte",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "alerte"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "intrus",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         4
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "intrus",
+        "contact"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "alerte-duree",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "unite": "secondes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cloche",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "cloche"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cloche-distance",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         9
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Alarm. Level 1, abjuration. Casting time: 1 minute. Range: 30 feet. Components: V, S, M (A tiny bell and a piece of fine silver wire.). Duration: 8 hours. Concentration: no. You set an alarm against unwanted intrusion. Choose a door, a window, or an area within range that is no larger than a 20-foot cube. Until the spell ends, an alarm alerts you whenever a Tiny or larger creature touches or enters the warded area. When you cast the spell, you can designate creatures that won't set off the alarm. You also choose whether the alarm is mental or audible. A mental alarm alerts you with a ping in your mind if you are within 1 mile of the warded area. This ping awakens you if you are sleeping. An audible alarm produces the sound of a hand bell for 10 seconds within 60 feet.",
+ "ressenti": "Prends une toute petite cloche, qui coûte une pièce d'or, et un bout de fil d'argent fin ; le sort ne les détruit pas. Compte une minute pour le lancer : tu traces le glyphe et tu prononces la formule, en visant un endroit à neuf mètres de toi au plus. Ce peut être une porte, une fenêtre, ou tout un coin de terrain, jusqu'à un cube de six mètres de côté. Pendant que tu lances le sort, tu désignes tous ceux qui pourront aller et venir sans rien déclencher. Ensuite, pendant huit heures, tu n'as plus à y penser. Dès qu'un autre être touche l'endroit ou y entre, même un tout petit, une cloche à main se met à sonner, pendant dix secondes. Tout le monde l'entend jusqu'à dix-huit mètres : tes compagnons sont prévenus en même temps que toi, et l'intrus aussi. Cela recommence à chaque intrusion. Un autre glyphe donne une alarme mentale, qui ne sonne que dans ton esprit.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur met un endroit sous alarme, à 9 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You set an alarm against unwanted intrusion. Choose ... an area within range (30 feet : 9 m)"
+  },
+  {
+   "n": 2,
+   "texte": "Cet endroit est un cube de 6 m de côté, ou moins.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "an area ... that is no larger than a 20-foot cube (6 m de côté ; prendre moins, c'est ne pas tout employer, RN-12)"
+  },
+  {
+   "n": 3,
+   "texte": "Il peut aussi ne garder qu'une porte ou une fenêtre.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "Choose a door, a window"
+  },
+  {
+   "n": 4,
+   "texte": "Jusqu'à la fin du sort, l'alarme se déclenche chaque fois qu'un être, quel qu'il soit, touche cet endroit ou y entre.",
+   "devenir": "écrite",
+   "cercles": [
+    "alerte",
+    "intrus",
+    "declencheur",
+    "duree"
+   ],
+   "jeu": "Until the spell ends, an alarm alerts you whenever a ... creature touches or enters the warded area (« déclencheur intrus contact », X109 ; Cible 4, un être quelconque, C-04 ; elle peut recommencer : rien à écrire, X112)"
+  },
+  {
+   "n": 5,
+   "texte": "Un tout petit être suffit à la déclencher.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "a Tiny or larger creature (catégorie de taille, C-12)"
+  },
+  {
+   "n": 6,
+   "texte": "En lançant le sort, le lanceur désigne autant d'êtres qu'il veut, qui ne déclenchent pas l'alarme.",
+   "devenir": "écrite",
+   "cercles": [
+    "designes",
+    "designes-nombre"
+   ],
+   "jeu": "When you cast the spell, you can designate creatures that won't set off the alarm (« sauf choix », Quantité plein ; RL-15, S-52)"
+  },
+  {
+   "n": 7,
+   "texte": "L'alarme fait le bruit d'une cloche à main.",
+   "devenir": "écrite",
+   "cercles": [
+    "alerte",
+    "cloche"
+   ],
+   "jeu": "An audible alarm produces the sound of a hand bell (l'ouïe, 1 sens, CS-02)"
+  },
+  {
+   "n": 8,
+   "texte": "Elle sonne pendant dix secondes.",
+   "devenir": "écrite",
+   "cercles": [
+    "alerte-duree"
+   ],
+   "jeu": "for 10 seconds (un satellite Durée sur l'alerte, RC-22)"
+  },
+  {
+   "n": 9,
+   "texte": "On l'entend jusqu'à 18 m.",
+   "devenir": "écrite",
+   "cercles": [
+    "cloche-distance"
+   ],
+   "jeu": "within 60 feet (18 m ; une portée d'effet, RC-16)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur peut préférer une alarme qui ne sonne que dans son esprit : c'est l'autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You also choose whether the alarm is mental or audible"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 8 hours"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut une toute petite cloche et un bout de fil d'argent fin ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A tiny bell and a piece of fine silver wire"
+  },
+  {
+   "n": 15,
+   "texte": "La cloche vaut une pièce d'or ; le fil ne compte presque pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "liste d'équipement du SRD 5.1 : Bell, 1 gp (RC-30)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

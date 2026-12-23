@@ -1,0 +1,243 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Assistance",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "renfort",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "renfort",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "renfort"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "epreuve",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "aptitude"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "une-fois",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Guidance. Level 0, divination. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Up to 1 minute. Concentration: yes. You touch one willing creature. Once before the spell ends, the target can roll a d4 and add the number rolled to one ability check of its choice. It can roll the die before or after making the ability check. The spell then ends.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe, tu prononces la formule et tu touches un être qui le veut bien. Il porte maintenant une petite aide en réserve. Quand il tente quelque chose de difficile, grimper, crocheter, se souvenir, convaincre, il peut y faire appel, juste avant ou juste après son effort, et il s'en sort un peu mieux, plus ou moins selon les fois. C'est lui qui choisit pour quoi. L'aide ne sert qu'une fois : dès qu'il l'a utilisée, le sort finit. S'il n'en fait rien, elle se perd au bout d'une minute, ou dès que tu cesses de te concentrer.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être qui y consent.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You touch one willing creature ; Range: Touch"
+  },
+  {
+   "n": 2,
+   "texte": "Quand cet être tente quelque chose de difficile, il y réussit un peu mieux.",
+   "devenir": "écrite",
+   "cercles": [
+    "renfort",
+    "epreuve"
+   ],
+   "jeu": "the target can roll a d4 and add the number rolled to one ability check ; +1d4 = degré 2 (DG-73)"
+  },
+  {
+   "n": 3,
+   "texte": "Cette aide ne sert qu'une fois, pour l'effort qu'il choisit.",
+   "devenir": "écrite",
+   "cercles": [
+    "une-fois",
+    "epreuve"
+   ],
+   "jeu": "Once before the spell ends ; one ability check of its choice"
+  },
+  {
+   "n": 4,
+   "texte": "Il peut y faire appel avant ou après avoir tenté.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "It can roll the die before or after making the ability check"
+  },
+  {
+   "n": 5,
+   "texte": "Une fois l'aide utilisée, le sort finit.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "The spell then ends"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

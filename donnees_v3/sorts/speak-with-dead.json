@@ -184,9 +184,18 @@
       "operation": "somme"
      },
      "mots": [
-      "encens"
+      "encens",
+      "braise"
      ],
-     "unite": "cuivre"
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "braise"
+       ],
+       "exact": "allumé"
+      }
+     ]
     }
    ]
   },
@@ -363,11 +372,10 @@
   {
    "n": 19,
    "texte": "Cet encens brûle.",
-   "devenir": "manque",
-   "manque": "mot qui manque, comme dans Contrôle du climat : « allumage » et « braise » sont au lexique, mais ne le disent pas exactement ; et rien ne dit comment écrire l'état d'une matière sur une Composante",
-   "jeu": "Burning incense",
-   "absents": [
-    "allumé"
+   "devenir": "écrite",
+   "jeu": "Burning incense (« braise » dit à peu près ce qui brûle, mot approché, LX-08)",
+   "cercles": [
+    "matiere"
    ]
   },
   {

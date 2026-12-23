@@ -1,0 +1,390 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Gourdin magique",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "amplifier",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "bâton"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "bâton"
+       ],
+       "exact": "gourdin",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lacher",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "lâcher"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "plante"
+     ],
+     "unite": "or",
+     "approches": [
+      {
+       "mots": [
+        "plante"
+       ],
+       "exact": "gui"
+      },
+      {
+       "mots": [
+        "plante"
+       ],
+       "exact": "trèfle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "echange",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "échange"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "echange-quoi",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "force",
+        "psyché"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coup",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "seuil"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "coup-frappe",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "frappe"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magie",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "énergie",
+      "pure"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Shillelagh. Level 0, transmutation. Casting time: 1 bonus action. Range: Touch. Components: V, S, M (Mistletoe, a shamrock leaf, and a club or quarterstaff.). Duration: 1 minute. Concentration: no. The wood of a club or a quarterstaff you are holding is imbued with nature's power. For the duration, you can use your spellcasting ability instead of Strength for the attack and damage rolls of melee attacks using that weapon, and the weapon's damage die becomes a d8. The weapon also becomes magical, if it isn't already. The spell ends if you cast it again or if you let go of the weapon.",
+ "ressenti": "Tu as sur toi un brin de gui, qui vaut une pièce d'or, et une feuille de trèfle ; le sort ne les détruit pas. Tu tiens en main un gourdin ou un bâton de bois. En une seconde, tu traces le glyphe et tu prononces la formule, et la force de la nature entre dans le bois. Pendant une minute, ton arme est magique, si elle ne l'était pas déjà, et ses coups sont plus lourds que ceux d'un simple bout de bois. Surtout, ce n'est plus ton bras qui compte quand tu frappes de près avec elle : c'est ton esprit qui guide le coup et qui lui donne son poids, et tu peux être bien peu musclé et frapper fort quand même. Tu n'as pas à te concentrer, mais ne lâche pas ton arme : dès qu'elle quitte ta main, le sort est fini. Il finit aussi si tu le lances une seconde fois.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort change un gourdin ou un bâton de bois.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "The wood of a club or a quarterstaff ; M : a club or quarterstaff (« gourdin » manque au lexique : « bâton » dit les deux)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur a cette arme en main.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "lacher"
+   ],
+   "jeu": "you are holding ; Range: Touch"
+  },
+  {
+   "n": 3,
+   "texte": "C'est la force de la nature qui entre dans le bois.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "is imbued with nature's power"
+  },
+  {
+   "n": 4,
+   "texte": "Pendant tout ce temps, le lanceur frappe avec son esprit à la place de la force de son bras, pour toucher comme pour blesser.",
+   "devenir": "écrite",
+   "cercles": [
+    "echange",
+    "echange-quoi",
+    "duree"
+   ],
+   "jeu": "For the duration, you can use your spellcasting ability instead of Strength for the attack and damage rolls"
+  },
+  {
+   "n": 5,
+   "texte": "Cela ne vaut que pour les coups portés de près avec cette arme.",
+   "devenir": "écrite",
+   "cercles": [
+    "echange",
+    "cible",
+    "lacher"
+   ],
+   "jeu": "of melee attacks using that weapon (cette arme : la Cible ; de près : lâchée ou lancée, elle met fin au sort)"
+  },
+  {
+   "n": 6,
+   "texte": "L'arme frappe plus lourd : ses coups ont une force fixée par le sort, quelle que soit l'arme de départ.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup",
+    "coup-frappe"
+   ],
+   "jeu": "the weapon's damage die becomes a d8 (d8 = 4,5, arrondi 5 ; la base est fixée, ce n'est pas un ajout : « seuil »)"
+  },
+  {
+   "n": 7,
+   "texte": "L'arme devient magique.",
+   "devenir": "écrite",
+   "cercles": [
+    "magie"
+   ],
+   "jeu": "The weapon also becomes magical (E57)"
+  },
+  {
+   "n": 8,
+   "texte": "Si l'arme était déjà magique, cela n'y change rien.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "if it isn't already"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort finit si le lanceur le lance de nouveau.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "The spell ends if you cast it again"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort finit si le lanceur lâche l'arme.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "lacher"
+   ],
+   "jeu": "or if you let go of the weapon"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 14,
+   "texte": "Il faut un brin de gui et une feuille de trèfle ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Mistletoe, a shamrock leaf (« gui » et « trèfle » manquent au lexique : le cercle dit « plante », LX-08) ; and a club or quarterstaff : c'est l'arme que le sort change, elle est la Cible"
+  },
+  {
+   "n": 15,
+   "texte": "Le brin de gui vaut une pièce d'or ; la feuille de trèfle ne coûte rien de plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "liste d'équipement du SRD 5.1 : Sprig of mistletoe = 1 gp ; le trèfle n'y est pas (RC-30)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

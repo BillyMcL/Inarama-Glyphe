@@ -1,0 +1,432 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Arme spirituelle",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "arme",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "arme"
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "pas",
+       "anneaux": [
+        {
+         "critere": "localisation",
+         "cercles": [
+          {
+           "id": "pas-distance",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             3,
+             3
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "pas-rythme",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "pas-vol",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "vol"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coup",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "coup-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "coup-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "coup-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "spectre"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Spiritual Weapon. Level 2, evocation. Casting time: 1 bonus action. Range: 60 feet. Components: V, S. Duration: 1 minute. Concentration: no. You create a floating, spectral weapon within range that lasts for the duration or until you cast this spell again. When you cast the spell, you can make a melee spell attack against a creature within 5 feet of the weapon. On a hit, the target takes force damage equal to 1d8 + your spellcasting ability modifier. As a bonus action on your turn, you can move the weapon up to 20 feet and repeat the attack against a creature within 5 feet of it. The weapon can take whatever form you choose. Clerics of deities who are associated with a particular weapon (as St. Cuthbert is known for his mace and Thor for his hammer) make this spell's effect resemble that weapon. At higher levels: When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for every two slot levels above the 2nd.",
+ "ressenti": "Aucune matière à prévoir. En une seconde, tu traces le glyphe, tu prononces la formule, et une arme spectrale paraît là où tu la veux, à dix-huit mètres de toi au plus. Elle flotte dans l'air et personne ne la tient. Tu lui donnes la forme qui te plaît ; si tu sers un dieu connu pour son arme, une masse ou un marteau par exemple, la tienne lui ressemble. À peine parue, elle peut frapper un être qui se trouve à deux mètres d'elle au plus : si elle le touche, sa force magique le blesse ; s'il l'esquive, il n'a rien. Ensuite, à chaque instant, tu peux la mener six mètres plus loin et la faire frapper encore, le même être ou un autre. Tu n'as pas besoin de rester concentré. Elle dure une minute, puis elle disparaît, et il ne reste que les blessures. Si tu relances le sort avant, la première arme s'efface.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur fait paraître une arme.",
+   "devenir": "écrite",
+   "cercles": [
+    "arme"
+   ],
+   "jeu": "You create a ... weapon (le sort crée une chose : pas de Cible, RC-07)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle a l'air d'un spectre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "spectral (vue seule = 1, CS-02)"
+  },
+  {
+   "n": 3,
+   "texte": "Elle flotte dans l'air.",
+   "devenir": "écrite",
+   "cercles": [
+    "arme",
+    "pas",
+    "pas-vol"
+   ],
+   "jeu": "floating (elle se déplace : « vol », non « lévitation »)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle paraît à dix-huit mètres du lanceur au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 60 feet"
+  },
+  {
+   "n": 5,
+   "texte": "Elle dure autant que le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "arme",
+    "duree"
+   ],
+   "jeu": "that lasts for the duration"
+  },
+  {
+   "n": 6,
+   "texte": "Si le lanceur lance le sort de nouveau, la première arme disparaît.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "or until you cast this spell again (une fin qui vient du lanceur, comme Flammes)"
+  },
+  {
+   "n": 7,
+   "texte": "Dès qu'elle paraît, elle peut frapper un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup",
+    "coup-cible",
+    "coup-rythme"
+   ],
+   "jeu": "When you cast the spell, you can make a melee spell attack against a creature (« chaque · instants » compte le premier)"
+  },
+  {
+   "n": 8,
+   "texte": "Cet être est à deux mètres de l'arme au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup-portee"
+   ],
+   "jeu": "within 5 feet of the weapon ; within 5 feet of it (la portée d'un effet est une Ampleur, RC-16)"
+  },
+  {
+   "n": 9,
+   "texte": "Il faut que le coup porte.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "make a melee spell attack"
+  },
+  {
+   "n": 10,
+   "texte": "Si l'arme touche l'être, sa force magique le blesse.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup"
+   ],
+   "jeu": "On a hit, the target takes force damage equal to 1d8 + your spellcasting ability modifier : 7,5 en moyenne, soit 8 (force : ni mot ni symbole, RC-37)"
+  },
+  {
+   "n": 11,
+   "texte": "Il peut esquiver le coup ; alors il n'a rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup"
+   ],
+   "jeu": "On a hit (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 12,
+   "texte": "À chaque instant, le lanceur peut déplacer l'arme de six mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "pas",
+    "pas-distance",
+    "pas-rythme",
+    "pas-vol"
+   ],
+   "jeu": "on your turn, you can move the weapon up to 20 feet"
+  },
+  {
+   "n": 13,
+   "texte": "À chaque instant aussi, elle peut frapper de nouveau.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup",
+    "coup-rythme"
+   ],
+   "jeu": "and repeat the attack against a creature within 5 feet of it (RC-24)"
+  },
+  {
+   "n": 14,
+   "texte": "La mener ainsi lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As a bonus action"
+  },
+  {
+   "n": 15,
+   "texte": "L'arme prend la forme que le lanceur choisit.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "The weapon can take whatever form you choose"
+  },
+  {
+   "n": 16,
+   "texte": "Le prêtre d'un dieu qui a son arme donne à la sienne la même allure, une masse ou un marteau par exemple.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "Clerics of deities who are associated with a particular weapon (as St. Cuthbert is known for his mace and Thor for his hammer) make this spell's effect resemble that weapon"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 21,
+   "texte": "Lancé plus fort, l'arme blesse davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for every two slot levels above the 2nd."
+  }
+ ]
+}

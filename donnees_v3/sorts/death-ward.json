@@ -1,0 +1,274 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Protection contre la mort",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "stabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "mourant",
+        "mort"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "seuil",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "seuil",
+      "vie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "seuil-declencheur",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "mourant"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "immunite",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "mort"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Death Ward. Level 4, abjuration. Casting time: 1 action. Range: Touch. Components: V, S. Duration: 8 hours. Concentration: no. You touch a creature and grant it a measure of protection from death. The first time the target would drop to 0 hit points as a result of taking damage, the target instead drops to 1 hit point, and the spell ends. If the spell is still in effect when the target is subjected to an effect that would kill it instantaneously without dealing damage, that effect is instead negated against the target, and the spell ends.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe, tu prononces la formule et tu touches celui que tu veux garder en vie. La garde tient huit heures. Si, pendant ce temps, une blessure devait l'abattre, cette blessure s'arrête juste avant la fin : il est au plus bas, mais il lui reste un souffle de vie et il tient encore. Si quelque chose devait le tuer d'un coup, sans même le blesser, cela ne lui fait rien du tout. Dans les deux cas, la garde n'a servi qu'une fois : elle s'éteint aussitôt.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "« You touch a creature » ; bienfait : Cible 2 (M26)."
+  },
+  {
+   "n": 2,
+   "texte": "Le sort le protège de la mort.",
+   "devenir": "écrite",
+   "cercles": [
+    "seuil",
+    "immunite"
+   ],
+   "jeu": "« and grant it a measure of protection from death »."
+  },
+  {
+   "n": 3,
+   "texte": "Quand une blessure devrait l'abattre, il garde un dernier reste de vie.",
+   "devenir": "écrite",
+   "cercles": [
+    "seuil",
+    "seuil-declencheur"
+   ],
+   "jeu": "« would drop to 0 hit points as a result of taking damage, the target instead drops to 1 hit point » ; E67."
+  },
+  {
+   "n": 4,
+   "texte": "Cela ne sert qu'une fois : le sort finit aussitôt.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "« The first time … and the spell ends » ; G12, RE-04 : « mourant » dans la fin."
+  },
+  {
+   "n": 5,
+   "texte": "Si quelque chose devait le tuer d'un coup sans le blesser, cela ne lui fait rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "immunite"
+   ],
+   "jeu": "« subjected to an effect that would kill it instantaneously without dealing damage, that effect is instead negated against the target »."
+  },
+  {
+   "n": 6,
+   "texte": "Là aussi, le sort finit aussitôt.",
+   "devenir": "écrite",
+   "cercles": [
+    "fin"
+   ],
+   "jeu": "« If the spell is still in effect … and the spell ends » ; G12, RE-04 : « mort » dans la fin. Le premier des deux qui sert finit le sort."
+  },
+  {
+   "n": 7,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 8 hours"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

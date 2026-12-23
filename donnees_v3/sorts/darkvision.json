@@ -1,0 +1,262 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Vision dans le noir",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "racine",
+      "agate"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "racine"
+       ],
+       "exact": "carotte",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vision",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vision",
+      "malgré",
+      "obscurité"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vision-ampleur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         9
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Darkvision. Level 2, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (Either a pinch of dried carrot or an agate.). Duration: 8 hours. Concentration: no. You touch a willing creature to grant it the ability to see in the dark. For the duration, that creature has darkvision out to a range of 60 feet.",
+ "ressenti": "Tu prends une pincée de carotte séchée ou une agate, l'une ou l'autre suffit : cela ne vaut presque rien, et le sort ne l'use pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu touches un être qui le veut bien. À partir de là, ses yeux percent le noir : il voit ce qui l'entoure jusqu'à dix-huit mètres, sans lampe ni torche. Plus loin, la nuit reste la nuit pour lui. Cela dure huit heures, puis sa vue redevient ce qu'elle était.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort s'adresse à un être qui l'accepte.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a willing creature (le consentement est dans la Cible 2, RC-11 bis)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur touche cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Touch ; You touch"
+  },
+  {
+   "n": 3,
+   "texte": "L'être voit dans le noir.",
+   "devenir": "écrite",
+   "cercles": [
+    "vision"
+   ],
+   "jeu": "to grant it the ability to see in the dark ; that creature has darkvision (charte M-58)"
+  },
+  {
+   "n": 4,
+   "texte": "Dans le noir, sa vue porte jusqu'à 18 m.",
+   "devenir": "écrite",
+   "cercles": [
+    "vision",
+    "vision-ampleur"
+   ],
+   "jeu": "out to a range of 60 feet : 18 m (l'étendue de l'effet, pas la portée du sort : RE-01, RC-16)"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 8 hours"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut une pincée de carotte séchée ou une agate, au choix ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Either a pinch of dried carrot or an agate (au choix : les deux mots, une seule valeur ; « carotte » manque au lexique : le cercle dit « racine »)"
+  },
+  {
+   "n": 9,
+   "texte": "L'une ou l'autre ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

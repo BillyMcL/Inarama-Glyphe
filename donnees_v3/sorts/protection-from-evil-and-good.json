@@ -1,0 +1,405 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Protection contre le mal et le bien",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "eau",
+      "bénite",
+      "poudre",
+      "argent",
+      "fer",
+      "consommé"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "barriere",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "barriere-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         9
+        ]
+       },
+       "mots": [
+        "contre"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "emprise",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "peur",
+        "charme",
+        "conduite"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gene",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "gene-attaque",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         9
+        ]
+       },
+       "mots": [
+        "attaque"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "gene-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "lutte",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lutte-resistance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "lutte-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         9
+        ]
+       },
+       "mots": [
+        "contre"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "lutte-mal",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "contre",
+        "peur",
+        "charme",
+        "conduite"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "gene-attaque",
+   "vers": "gene-contre",
+   "mot": "contre"
+  }
+ ],
+ "source": "Protection from Evil and Good. Level 1, abjuration. Casting time: 1 action. Range: Touch. Components: V, S, M (Holy water or powdered silver and iron, which the spell consumes.). Duration: Up to 10 minutes. Concentration: yes. Until the spell ends, one willing creature you touch is protected against certain types of creatures: aberrations, celestials, elementals, fey, fiends, and undead. The protection grants several benefits. Creatures of those types have disadvantage on attack rolls against the target. The target also can't be charmed, frightened, or possessed by them. If the target is already charmed, frightened, or possessed by such a creature, the target has advantage on any new saving throw against the relevant effect.",
+ "ressenti": "Il te faut de l'eau bénite, ou de la poudre d'argent et de fer : il y en a pour vingt-cinq pièces d'or, et le sort la détruit. Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule et tu touches un être qui le veut bien. À partir de là, tant que tu restes concentré, et pendant dix minutes au plus, il est gardé des êtres qui ne sont pas d'ici : les aberrations, les êtres de plan, qu'ils soient de la lumière ou des ténèbres, les élémentaires, les fées, et aussi les morts-vivants. Ils peuvent encore l'attaquer, mais leurs coups portent moins bien, et ils n'y peuvent rien. Aucun d'eux ne peut plus le charmer, l'effrayer, ni prendre possession de lui. Si l'un d'eux le tenait déjà de cette façon, le sort ne le délivre pas d'un coup ; il lutte seulement mieux pour s'en défaire. Contre tous les autres, un brigand ou un loup, il n'est pas mieux gardé qu'avant. Quand ta concentration cesse, ou au bout des dix minutes, il ne reste rien de cette protection.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être qui le veut bien, et le sort protège cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Until the spell ends, one willing creature you touch is protected ; The protection grants several benefits"
+  },
+  {
+   "n": 2,
+   "texte": "Le sort le garde de certains êtres : les aberrations, les êtres de plan de la lumière ou des ténèbres, les élémentaires, les fées et les morts-vivants.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere-contre",
+    "gene-attaque",
+    "lutte-contre"
+   ],
+   "jeu": "against certain types of creatures: aberrations, celestials, elementals, fey, fiends, and undead (la liste entière : Cible 9 sans mot, charte C-10)"
+  },
+  {
+   "n": 3,
+   "texte": "Quand ces êtres attaquent le protégé, leurs coups portent moins bien, et ils n'y peuvent rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "gene",
+    "gene-attaque",
+    "gene-contre"
+   ],
+   "jeu": "Creatures of those types have disadvantage on attack rolls against the target (lien « contre », RL-08 ; aucun jet n'évite cette gêne : imparable, EV-07)"
+  },
+  {
+   "n": 4,
+   "texte": "Ils ne peuvent ni le charmer, ni l'effrayer, ni prendre possession de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "barriere-contre",
+    "emprise"
+   ],
+   "jeu": "The target also can't be charmed, frightened, or possessed by them (au plein : rien ne force cette barrière)"
+  },
+  {
+   "n": 5,
+   "texte": "Si l'un d'eux le tenait déjà par le charme, la peur ou la possession, le protégé lutte mieux pour s'en défaire.",
+   "devenir": "écrite",
+   "cercles": [
+    "lutte",
+    "lutte-resistance",
+    "lutte-contre",
+    "lutte-mal"
+   ],
+   "jeu": "If the target is already charmed, frightened, or possessed by such a creature, the target has advantage on any new saving throw against the relevant effect (« vigueur », RD-17)"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 9,
+   "texte": "Il faut de l'eau bénite, ou de la poudre d'argent et de fer, que le sort détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Holy water or powdered silver and iron, which the spell consumes (une matière au choix : tous les mots, une seule valeur)"
+  },
+  {
+   "n": 10,
+   "texte": "Cette matière vaut 25 pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "liste d'équipement du SRD 5.1 : Holy water (flask) 25 gp (RC-30)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

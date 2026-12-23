@@ -148,11 +148,20 @@
      },
      "mots": [
       "encens",
+      "braise",
       "terre",
       "bois",
       "eau"
      ],
-     "unite": "cuivre"
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "braise"
+       ],
+       "exact": "allumé"
+      }
+     ]
     }
    ]
   },
@@ -577,17 +586,25 @@
   },
   {
    "n": 20,
-   "texte": "L'encens brûle ; la terre et le bois sont mêlés à l'eau.",
-   "devenir": "manque",
-   "manque": "mot qui manque : le lexique n'a aucun mot pour « mêlé à » ; pour l'encens qui brûle, « allumage » et « braise » y sont, mais ne le disent pas exactement ; et rien ne dit comment écrire l'état d'une matière sur une Composante",
-   "jeu": "Burning incense and bits of earth and wood mixed in water",
-   "absents": [
-    "mêlé",
-    "allumé"
-   ]
+   "texte": "L'encens brûle.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "Burning incense (« braise » dit à peu près ce qui brûle, mot approché, LX-08)"
   },
   {
    "n": 21,
+   "texte": "La terre et le bois sont mêlés à l'eau.",
+   "devenir": "manque",
+   "manque": "mot qui manque : le lexique n'a aucun mot pour « mêlé à », ni de mot voisin",
+   "jeu": "bits of earth and wood mixed in water",
+   "absents": [
+    "mêlé"
+   ]
+  },
+  {
+   "n": 22,
    "texte": "Ce que valent l'encens, la terre, le bois et l'eau.",
    "devenir": "écrite",
    "cercles": [
@@ -596,7 +613,7 @@
    "jeu": "Burning incense and bits of earth and wood mixed in water ; aucun prix dans la liste d'équipement du SRD 5.1 (« Block of incense » y est à 0 cp) : valeur de référence de 1 pièce de cuivre pour toute la composante (RC-30) ; 1 pièce de cuivre est le prix des plus petits objets de cette liste (chandelle, craie)"
   },
   {
-   "n": 22,
+   "n": 23,
    "texte": "Le sort se lance en dix minutes.",
    "devenir": "écrite",
    "cercles": [
@@ -605,7 +622,7 @@
    "jeu": "Casting time: 10 minutes"
   },
   {
-   "n": 23,
+   "n": 24,
    "texte": "Les prêtres, les druides et les magiciens l'apprennent.",
    "devenir": "non écrite",
    "regle": "RN-01",

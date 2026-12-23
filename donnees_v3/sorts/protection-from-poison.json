@@ -1,0 +1,313 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Protection contre le poison",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "levee",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "poison",
+      "délivrance"
+     ],
+     "symboles": [
+      {
+       "element": "Ammoniac"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "un-seul",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "aussitot",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "vide",
+        "nature": "nombre"
+       }
+      }
+     ],
+     "_en_attente": "B062"
+    },
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-resistance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "résistance"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vigueur-poison",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "contre",
+        "poison"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "resistance",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "résistance"
+     ],
+     "symboles": [
+      {
+       "element": "Ammoniac"
+      }
+     ],
+     "_en_attente": "B062"
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Protection from Poison. Level 2, abjuration. Casting time: 1 action. Range: Touch. Components: V, S. Duration: 1 hour. Concentration: no. You touch a creature. If it is poisoned, you neutralize the poison. If more than one poison afflicts the target, you neutralize one poison that you know is present, or you neutralize one at random. For the duration, the target has advantage on saving throws against being poisoned, and it has resistance to poison damage.",
+ "ressenti": "Aucune matière à prévoir. Tu traces le glyphe, tu prononces la formule et tu poses la main sur ton compagnon : en deux secondes, c'est fait. S'il était empoisonné, le poison perd toute force dans son corps et le malaise le quitte. Le sort n'en neutralise qu'un : s'il en porte plusieurs, tu vises celui que tu connais ; si tu n'en connais aucun, c'est l'un d'eux au hasard, et les autres restent. Ensuite, pendant une heure, son corps se défend mieux : un nouveau poison a plus de mal à le prendre, et le poison ne le blesse plus qu'à moitié. Tu n'as pas à rester concentré. Mais la guérison ne vaut qu'au moment où tu le touches : si un poison le prend pendant l'heure, il est mieux armé, il n'est pas guéri.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "You touch a creature ; Range: Touch : le contact, 2 m (charte L-02) ; un allié, l'usage courant (RC-11)"
+  },
+  {
+   "n": 2,
+   "texte": "Si cet être est empoisonné, le poison est neutralisé aussitôt, tout entier.",
+   "devenir": "écrite",
+   "cercles": [
+    "levee",
+    "aussitot"
+   ],
+   "jeu": "If it is poisoned, you neutralize the poison (levée : « poison · délivrance », charte M-78 ; elle n'a lieu qu'au lancement : Durée vide, RC-22)"
+  },
+  {
+   "n": 3,
+   "texte": "S'il porte plusieurs poisons, le sort n'en neutralise qu'un.",
+   "devenir": "écrite",
+   "cercles": [
+    "un-seul"
+   ],
+   "jeu": "If more than one poison afflicts the target, you neutralize one poison (Quantité 1 : sans elle, le plein dirait tous les poisons)"
+  },
+  {
+   "n": 4,
+   "texte": "C'est celui que le lanceur désigne, s'il en connaît un ; sinon, l'un d'eux au hasard.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "one poison that you know is present, or you neutralize one at random (lequel : fixé au moment de lancer)"
+  },
+  {
+   "n": 5,
+   "texte": "Tant que le sort dure, l'être résiste mieux à tout ce qui voudrait l'empoisonner.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-resistance",
+    "vigueur-poison",
+    "duree"
+   ],
+   "jeu": "For the duration, the target has advantage on saving throws against being poisoned (avantage : « vigueur », RD-17 ; charte M-60, RL-16)"
+  },
+  {
+   "n": 6,
+   "texte": "Tant que le sort dure, le poison ne le blesse qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "resistance",
+    "duree"
+   ],
+   "jeu": "and it has resistance to poison damage (résistance : 5, la moitié passe encore, charte M-49 et DG-28 ; le symbole dit de quoi)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Flou",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "gene",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "faiblesse",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "faiblesse"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "gene-attaque",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "attaque"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "gene-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "silhouette",
+      "trouble"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "trouble"
+       ],
+       "exact": "flou"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "gene-attaque",
+   "vers": "gene-contre",
+   "mot": "contre"
+  }
+ ],
+ "source": "Blur. Level 2, illusion. Casting time: 1 action. Range: Self. Components: V. Duration: Up to 1 minute. Concentration: yes. Your body becomes blurred, shifting and wavering to all who can see you. For the duration, any creature has disadvantage on attack rolls against you. An attacker is immune to this effect if it doesn't rely on sight, as with blindsight, or can see through illusions, as with truesight.",
+ "ressenti": "Aucune matière à prévoir, et tes mains restent libres : en deux secondes, tu prononces la formule, pour toi seul. Ton corps devient flou. Pour tous ceux qui te regardent, ta silhouette bouge et tremble sans cesse, et ils ne savent plus bien où tu es. Quiconque t'attaque vise mal ; beaucoup de coups qui t'auraient touché passent à côté. Tu n'es pas caché pour autant : on te voit, mais on te voit mal. Méfie-toi seulement de celui qui te trouve sans se servir de ses yeux, et de celui qui voit à travers les illusions : pour eux, rien n'a changé. Cela tient une minute au plus, tant que tu restes concentré ; ensuite, ta silhouette redevient nette.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur jette le sort sur lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: Self ; Your body"
+  },
+  {
+   "n": 2,
+   "texte": "Son corps devient flou : sa silhouette bouge et tremble aux yeux de tous ceux qui le voient.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "Your body becomes blurred, shifting and wavering to all who can see you (« flou » manque au lexique : le cercle dit « trouble » ; la vue seule est touchée, donc 1, CS-02)"
+  },
+  {
+   "n": 3,
+   "texte": "Quiconque l'attaque vise mal, sans pouvoir s'en garder.",
+   "devenir": "écrite",
+   "cercles": [
+    "gene",
+    "gene-attaque",
+    "gene-contre"
+   ],
+   "jeu": "any creature has disadvantage on attack rolls against you (RD-17 ; aucun jet : imparable, EV-07)"
+  },
+  {
+   "n": 4,
+   "texte": "Un assaillant qui ne se sert pas de ses yeux n'est pas gêné.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "An attacker is immune to this effect if it doesn't rely on sight, as with blindsight"
+  },
+  {
+   "n": 5,
+   "texte": "Celui qui voit à travers les illusions ne l'est pas non plus.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "or can see through illusions, as with truesight"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

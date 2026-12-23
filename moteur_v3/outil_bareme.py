@@ -62,7 +62,7 @@ def main(a):
     for f in fichiers:
         g = json.load(open(f, encoding="utf-8"))
         touche = False
-        for c in cercles(g.get("etages", [])):
+        for c in cercles([g.get("etages", []), g.get("sous_glyphes", [])]):
             v = c["valeur"]
             if v.get("sorte") != "attente":
                 continue

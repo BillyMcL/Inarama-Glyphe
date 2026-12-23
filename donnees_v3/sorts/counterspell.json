@@ -1,0 +1,266 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Contresort",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "absorber"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "vide"
+     },
+     "mots": [
+      "sort",
+      "tout",
+      "énergie"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "déclencheur",
+      "sort"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "arret",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "arrêt"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "arret-seuil",
+       "critere": "interaction",
+       "valeur": {
+        "sorte": "attente",
+        "mot": "interaction",
+        "ancienne": {
+         "sorte": "degre",
+         "forme": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "arret-fort",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "arrêt"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "resiste",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sauf",
+        "sursaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Counterspell. Level 3, abjuration. Casting time: 1 reaction. Range: 60 feet. Components: S. Duration: Instantaneous. Concentration: no. You attempt to interrupt a creature in the process of casting a spell. If the creature is casting a spell of 3rd level or lower, its spell fails and has no effect. If it is casting a spell of 4th level or higher, make an ability check using your spellcasting ability. The DC equals 10 + the spell's level. On a success, the creature's spell fails and has no effect. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the interrupted spell has no effect if its level is less than or equal to the level of the spell slot you used.",
+ "ressenti": "Celui-là, tu le lances quand un autre est en train de lancer un sort, à dix-huit mètres de toi au plus : c'est son sort qui déclenche le tien. Aucune matière à prévoir, aucun mot à dire : en une seconde, tu traces le glyphe, et tu t'en prends à son sort, pas à lui. Peu importe la magie dont il se sert. Si son sort n'est pas plus puissant que le tien, il s'arrête net, à coup sûr, et il n'en sort rien. S'il est plus puissant, il peut te résister, et d'autant mieux qu'il est fort : ou bien tu l'emportes et il s'arrête de même, ou bien il tient bon et il se produit comme si tu n'avais rien fait. L'autre n'est pas blessé, et de ton côté il ne reste rien.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un être est en train de lancer un sort, et c'est ce qui permet de lancer celui-ci.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "Casting time: 1 reaction ; a creature in the process of casting a spell (« déclencheur · sort » : une seule condition, X115)"
+  },
+  {
+   "n": 2,
+   "texte": "Cet être se tient à dix-huit mètres au plus du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: 60 feet = 18 mètres ; « au plus » ne s'écrit pas (RN-12)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur s'en prend au sort lui-même, quelle que soit la magie dont il est fait, et non à celui qui le lance.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "You attempt to interrupt a creature in the process of casting a spell : Cible vide, la trame du sort (charte C-18) ; « tout · énergie », annexe F bis ; un seul sort, donc pas de Quantité"
+  },
+  {
+   "n": 4,
+   "texte": "Un sort qui n'est pas plus puissant que celui-ci est arrêté à coup sûr.",
+   "devenir": "écrite",
+   "cercles": [
+    "arret",
+    "arret-seuil"
+   ],
+   "jeu": "If the creature is casting a spell of 3rd level or lower, its spell fails ; seuil : niveau 3 + 1 = 4 (charte IN-07), en attente du barème ; aucun angle, l'effet porte sur un sort (EV-07)"
+  },
+  {
+   "n": 5,
+   "texte": "Un sort plus puissant est arrêté aussi, sauf s'il tient bon.",
+   "devenir": "écrite",
+   "cercles": [
+    "arret-fort",
+    "resiste"
+   ],
+   "jeu": "If it is casting a spell of 4th level or higher… On a success, the creature's spell fails : deux cas imposés par la source, deux Impacts (charte FO-13)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur doit alors l'emporter sur lui, et c'est d'autant plus dur que le sort est puissant.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "make an ability check using your spellcasting ability. The DC equals 10 + the spell's level"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort arrêté ne produit aucun effet.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "its spell fails and has no effect : la suite directe de l'arrêt"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 reaction (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 11,
+   "texte": "Lancé plus fort, il arrête à coup sûr des sorts plus puissants.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 4th level or higher, the interrupted spell has no effect if its level is less than or equal to the level of the spell slot you used."
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Éloquence",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "aisance",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "seuil",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "seuil"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "aisance-prestance",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "prestance"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vrai",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "apparence",
+      "vérité"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vrai-parole",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "parole"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vrai-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "contre",
+        "tout",
+        "énergie"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Glibness. Level 8, transmutation. Casting time: 1 action. Range: Self. Components: V. Duration: 1 hour. Concentration: no. Until the spell ends, when you make a Charisma check, you can replace the number you roll with a 15. Additionally, no matter what you say, magic that would determine if you are telling the truth indicates that you are being truthful.",
+ "ressenti": "Ni matière ni geste, seulement ta voix : tu prononces la formule, et deux secondes plus tard la parole te vient avec aisance. Pendant une heure, dès que tu veux convaincre, tromper, plaire ou en imposer, tu trouves les mots et le ton. Tes mauvais moments disparaissent : tu es toujours au moins très bon, et si tu fais mieux par toi-même, tant mieux. L'autre effet ne concerne que la magie. Quoi que tu dises, même le plus gros mensonge, toute magie qui cherche si tu dis la vérité répond que tu es sincère. Les gens, eux, gardent leur jugement : le sort ne les force pas à te croire, et si ton histoire ne tient pas debout, à toi de la défendre. L'heure passée, tu retrouves ta façon de parler, avec ses hésitations, et la magie peut de nouveau te prendre à mentir.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort agit sur le lanceur lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Portée Self : Cible 1, Localisation vide (RC-17)."
+  },
+  {
+   "n": 2,
+   "texte": "Quand le lanceur compte sur sa prestance, pour convaincre, tromper ou impressionner, il est toujours au moins très bon.",
+   "devenir": "écrite",
+   "cercles": [
+    "aisance",
+    "aisance-prestance"
+   ],
+   "jeu": "« when you make a Charisma check, you can replace the number you roll with a 15 » : 5 au-dessus de 10, la moitié arrondie au-dessus, 3 (R10, DG-29, DG-11)."
+  },
+  {
+   "n": 3,
+   "texte": "S'il fait mieux de lui-même, il garde ce qu'il a fait.",
+   "devenir": "écrite",
+   "cercles": [
+    "aisance"
+   ],
+   "jeu": "« you can replace » : un seuil, pas une valeur imposée (R10)."
+  },
+  {
+   "n": 4,
+   "texte": "Quoi qu'il dise, toute magie qui cherche s'il dit la vérité répond qu'il est sincère.",
+   "devenir": "écrite",
+   "cercles": [
+    "vrai",
+    "vrai-parole",
+    "vrai-contre"
+   ],
+   "jeu": "« no matter what you say, magic that would determine if you are telling the truth indicates that you are being truthful » (R22) ; toute magie : « tout · énergie »."
+  },
+  {
+   "n": 5,
+   "texte": "Les gens, eux, restent libres de ne pas le croire.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "La source ne parle que de « magic that would determine… »."
+  },
+  {
+   "n": 6,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

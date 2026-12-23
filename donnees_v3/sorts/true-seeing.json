@@ -1,0 +1,335 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Vision lucide",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "huile",
+      "poudre",
+      "champignon",
+      "épice",
+      "consommé"
+     ],
+     "unite": "or",
+     "approches": [
+      {
+       "mots": [
+        "huile"
+       ],
+       "exact": "onguent"
+      },
+      {
+       "mots": [
+        "huile"
+       ],
+       "exact": "graisse"
+      },
+      {
+       "mots": [
+        "épice"
+       ],
+       "exact": "safran"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vision",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vision",
+      "vérité"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vision-ampleur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         4
+        ],
+        "operation": "produit"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "vision-plan",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vision",
+      "plan",
+      "immatériel"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "immatériel"
+       ],
+       "exact": "éthéré"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vision-plan-ampleur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         4
+        ],
+        "operation": "produit"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "True Seeing. Level 6, divination. Casting time: 1 action. Range: Touch. Components: V, S, M (An ointment for the eyes that costs 25gp; is made from mushroom powder, saffron, and fat; and is consumed by the spell.). Duration: 1 hour. Concentration: no. This spell gives the willing creature you touch the ability to see things as they actually are. For the duration, the creature has truesight, notices secret doors hidden by magic, and can see into the Ethereal Plane, all out to a range of 120 feet.",
+ "ressenti": "Tu prépares un onguent pour les yeux, fait de poudre de champignon, de safran et de graisse ; il coûte vingt-cinq pièces d'or, et le sort le consomme à chaque fois. En deux secondes, tu traces le glyphe, tu prononces la formule et tu touches un être qui le veut bien. Dès lors, il voit les choses telles qu'elles sont, jusqu'à trente-six mètres : le noir ne l'arrête plus, l'invisible lui apparaît, les illusions et les formes d'emprunt ne le trompent plus, et il remarque les portes secrètes que la magie cache. Jusqu'à la même distance, son regard perce jusque dans le plan éthéré. Cela dure une heure, puis il ne voit pas mieux qu'avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort s'adresse à un être qui l'accepte.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "the willing creature (le consentement est dans la Cible 2, RC-11 bis)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur touche cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Range: Touch ; you touch"
+  },
+  {
+   "n": 3,
+   "texte": "L'être voit les choses telles qu'elles sont.",
+   "devenir": "écrite",
+   "cercles": [
+    "vision"
+   ],
+   "jeu": "the ability to see things as they actually are ; the creature has truesight"
+  },
+  {
+   "n": 4,
+   "texte": "Le noir ne l'arrête plus ; l'invisible, les illusions et les formes d'emprunt ne le trompent plus.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "truesight (ce que perce la vraie vue : la suite directe de « vision · vérité », RM-06)"
+  },
+  {
+   "n": 5,
+   "texte": "Il remarque les portes secrètes que la magie cache.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "notices secret doors hidden by magic (la suite directe de « vision · vérité »)"
+  },
+  {
+   "n": 6,
+   "texte": "Son regard perce jusque dans le plan éthéré.",
+   "devenir": "écrite",
+   "cercles": [
+    "vision-plan"
+   ],
+   "jeu": "and can see into the Ethereal Plane (« éthéré » manque au lexique : le cercle dit « immatériel »)"
+  },
+  {
+   "n": 7,
+   "texte": "Tout cela porte jusqu'à 36 m.",
+   "devenir": "écrite",
+   "cercles": [
+    "vision-ampleur",
+    "vision-plan-ampleur"
+   ],
+   "jeu": "all out to a range of 120 feet : 36 m (l'étendue de l'effet, pas la portée du sort : RE-01, RC-16)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 11,
+   "texte": "Il faut un onguent pour les yeux, fait de poudre de champignon, de safran et de graisse ; le sort le consomme.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : An ointment for the eyes ; is made from mushroom powder, saffron, and fat ; and is consumed by the spell (« onguent », « graisse » et « safran » manquent au lexique : le cercle dit « huile » et « épice »)"
+  },
+  {
+   "n": 12,
+   "texte": "Cet onguent vaut vingt-cinq pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "that costs 25gp : 25 = 5 × 5 or (charte NB-61)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

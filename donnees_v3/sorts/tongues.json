@@ -1,0 +1,245 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Don des langues",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "lier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "terre",
+      "statuette"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "terre"
+       ],
+       "exact": "argile"
+      },
+      {
+       "mots": [
+        "statuette"
+       ],
+       "exact": "ziggourat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "langue",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "langue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Tongues. Level 3, divination. Casting time: 1 action. Range: Touch. Components: V, M (A small clay model of a ziggurat.). Duration: 1 hour. Concentration: no. This spell grants the creature you touch the ability to understand any spoken language it hears. Moreover, when the target speaks, any creature that knows at least one language and can hear the target understands what it says.",
+ "ressenti": "Il te faut une petite ziggourat modelée dans l'argile ; elle vaut une pièce de cuivre, et le sort ne la détruit pas. Le sort ne demande que ta voix : tu prononces la formule, deux secondes te suffisent, et tu touches l'être à qui tu veux donner les langues, un compagnon ou toi-même. Pendant une heure, il comprend tout ce qui se dit devant lui, dans quelque langue que ce soit. Et quand il parle, tous ceux qui l'entendent comprennent ses paroles, pourvu qu'ils connaissent déjà une langue : une bête qui n'en a aucune n'y gagne rien. Cela ne vaut que pour la parole ; devant un texte qu'il ne sait pas lire, il reste comme avant. L'heure passée, il ne lui reste que les langues qu'il avait apprises.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche l'être à qui il donne ce pouvoir.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "« the creature you touch » ; portée Touch, 2 mètres (L-02) ; un bienfait : Cible 2 (M27)."
+  },
+  {
+   "n": 2,
+   "texte": "Cet être comprend toute langue parlée qu'il entend.",
+   "devenir": "écrite",
+   "cercles": [
+    "langue"
+   ],
+   "jeu": "« the ability to understand any spoken language it hears » ; plein : il comprend et se fait comprendre, en toute langue (X32, RD-06)."
+  },
+  {
+   "n": 3,
+   "texte": "Quand il parle, les autres comprennent ce qu'il dit, quelle que soit leur langue.",
+   "devenir": "écrite",
+   "cercles": [
+    "langue"
+   ],
+   "jeu": "« when the target speaks, any creature … understands what it says » ; le même plein (X32)."
+  },
+  {
+   "n": 4,
+   "texte": "Pour le comprendre, il faut l'entendre et connaître déjà au moins une langue.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« any creature that knows at least one language and can hear the target » : c'est ce qu'est une parole comprise, pas une borne du sort."
+  },
+  {
+   "n": 5,
+   "texte": "Le sort ne donne que la langue parlée, pas l'écriture.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« spoken language » ; aucun cercle ne porte « écrit »."
+  },
+  {
+   "n": 6,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut une petite ziggourat modelée dans l'argile ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small clay model of a ziggurat."
+  },
+  {
+   "n": 9,
+   "texte": "Elle vaut une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

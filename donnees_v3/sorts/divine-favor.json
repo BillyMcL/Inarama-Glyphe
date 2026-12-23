@@ -1,0 +1,196 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Faveur divine",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "frappe"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "blessure",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "face": "lumineux"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Divine Favor. Level 1, evocation. Casting time: 1 bonus action. Range: Self. Components: V, S. Duration: Up to 1 minute. Concentration: yes. Your prayer empowers you with divine radiance. Until the spell ends, your weapon attacks deal an extra 1d4 radiant damage on a hit.",
+ "ressenti": "Aucune matière à prévoir. Une seconde te suffit : tu traces le glyphe et tu dis la formule comme une prière. Une force de lumière monte en toi et passe dans tes coups. Tant que tu restes concentré, une minute au plus, chaque coup d'arme que tu portes et qui touche fait sa blessure ordinaire, et la lumière en ajoute une petite. Un coup manqué ne donne rien, mais il n'use pas le sort : le suivant porte la même lumière. Quand le sort finit, tes coups redeviennent ce qu'ils étaient.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur se charge lui-même d'une force de lumière.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "blessure"
+   ],
+   "jeu": "« empowers you with divine radiance » ; portée « Self » ; la face lumineuse, RX-05."
+  },
+  {
+   "n": 2,
+   "texte": "Ses paroles sont une prière, et cette lumière est dite divine.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "« Your prayer », « divine » : un habillage ; les paroles sont déjà dans la Condition."
+  },
+  {
+   "n": 3,
+   "texte": "Tant que le sort dure, chacun de ses coups d'arme qui touche blesse davantage, par la lumière.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "blessure"
+   ],
+   "jeu": "« Until the spell ends, your weapon attacks deal an extra 1d4 radiant damage on a hit » ; 1d4 : 2,5, soit 3 ; E59, R1."
+  },
+  {
+   "n": 4,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

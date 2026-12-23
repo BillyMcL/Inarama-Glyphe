@@ -1,0 +1,423 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Hâte",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "racine"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "racine"
+       ],
+       "exact": "réglisse",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vitesse",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vitesse",
+      "multiplié"
+     ]
+    },
+    {
+     "id": "protection",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "protection",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     },
+     "mots": [
+      "protection"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "protection-garde",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "garde"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-esquive",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "résistance",
+        "adresse"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hate",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "hâte",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "hâte",
+      "attaque",
+      "course",
+      "fuite",
+      "discrétion",
+      "objet"
+     ]
+    },
+    {
+     "id": "contrecoup",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "geste",
+      "mouvement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "contrecoup-fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "contrecoup-temps",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "unite": "secondes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Haste. Level 3, transmutation. Casting time: 1 action. Range: 30 feet. Components: V, S, M (A shaving of licorice root.). Duration: Up to 1 minute. Concentration: yes. Choose a willing creature that you can see within range. Until the spell ends, the target's speed is doubled, it gains a +2 bonus to AC, it has advantage on dexterity saving throws, and it gains an additional action on each of its turns. That action can be used only to take the Attack (one weapon attack only), Dash, Disengage, Hide, or Use an Object action. When the spell ends, the target can't move or take actions until after its next turn, as a wave of lethargy sweeps over it.",
+ "ressenti": "Prépare un copeau de racine de réglisse, que le sort ne détruit pas, puis choisis un être qui accepte ton aide, à neuf mètres de toi au plus, et garde-le sous les yeux le temps de lancer le sort. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule. Aussitôt, tout s'accélère pour lui. Il va deux fois plus vite, il est un peu plus difficile à toucher, et il se jette bien mieux hors du danger quand il faut être adroit. À chaque instant, il trouve aussi le temps d'un geste de plus : porter un seul coup avec son arme, courir, s'écarter d'un ennemi, se cacher ou se servir d'un objet. Ce geste de plus ne lui permet pas de lancer un sort. Cela dure une minute au plus, et seulement tant que tu restes concentré. Préviens-le de ce qui l'attend à la fin : dès que le sort s'arrête, même si c'est parce que tu as perdu ta concentration, une vague de torpeur s'abat sur lui, et pendant six secondes il ne peut ni bouger ni agir.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort aide un seul être, qui l'accepte.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "Choose a willing creature"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur doit voir cet être au moment où il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see"
+  },
+  {
+   "n": 3,
+   "texte": "L'être se trouve à neuf mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "within range ; Range: 30 feet = 9 m"
+  },
+  {
+   "n": 4,
+   "texte": "Tant que le sort dure, l'être va deux fois plus vite.",
+   "devenir": "écrite",
+   "cercles": [
+    "vitesse"
+   ],
+   "jeu": "Until the spell ends, the target's speed is doubled ; un rapport sur l'anneau (RE-14)"
+  },
+  {
+   "n": 5,
+   "texte": "Il est un peu plus difficile à toucher.",
+   "devenir": "écrite",
+   "cercles": [
+    "protection",
+    "protection-garde"
+   ],
+   "jeu": "it gains a +2 bonus to AC ; la moitié du bonus : 1 (DG-11, DG-12)"
+  },
+  {
+   "n": 6,
+   "texte": "Il est avantagé quand il faut de l'adresse pour se garder d'un danger.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-esquive"
+   ],
+   "jeu": "it has advantage on dexterity saving throws (RD-17)"
+  },
+  {
+   "n": 7,
+   "texte": "À chaque instant, il a le temps d'un geste de plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "hate"
+   ],
+   "jeu": "it gains an additional action on each of its turns (DG-55)"
+  },
+  {
+   "n": 8,
+   "texte": "Ce geste de plus ne sert qu'à porter un seul coup avec une arme, à courir, à s'écarter d'un ennemi, à se cacher ou à se servir d'un objet.",
+   "devenir": "écrite",
+   "cercles": [
+    "hate"
+   ],
+   "jeu": "That action can be used only to take the Attack (one weapon attack only), Dash, Disengage, Hide, or Use an Object action ; un seul geste, donc un seul coup ; lancer un sort n'y est pas"
+  },
+  {
+   "n": 9,
+   "texte": "Quand le sort finit, une vague de torpeur s'abat sur l'être : pendant six secondes, il ne peut ni bouger ni agir.",
+   "devenir": "écrite",
+   "cercles": [
+    "contrecoup",
+    "contrecoup-fin",
+    "contrecoup-temps"
+   ],
+   "jeu": "When the spell ends, the target can't move or take actions until after its next turn, as a wave of lethargy sweeps over it ; un tour = 6 secondes (D-19)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut un copeau de racine de réglisse ; le sort ne le détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A shaving of licorice root."
+  },
+  {
+   "n": 14,
+   "texte": "Ce copeau ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Peau d'écorce",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "transformer",
+  "a_trier": true
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "mots": [
+      "garde"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "bois"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "bois"
+       ],
+       "exact": "écorce"
+      },
+      {
+       "mots": [
+        "bois"
+       ],
+       "exact": "chêne"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "seuil",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "seuil",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     },
+     "mots": [
+      "seuil"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "ecorce",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "peau",
+      "bois"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "bois"
+       ],
+       "exact": "écorce"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Barkskin. Level 2, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (A handful of oak bark.). Duration: Up to 1 hour. Concentration: yes. You touch a willing creature. Until the spell ends, the target's skin has a rough, bark-like appearance, and the target's AC can't be less than 16, regardless of what kind of armor it is wearing.",
+ "ressenti": "Prends une poignée d'écorce de chêne : elle ne vaut presque rien, et le sort ne l'use pas. En deux secondes, tu traces le glyphe, tu prononces la formule et tu touches un être qui le veut bien. Sa peau devient rugueuse et prend l'aspect de l'écorce ; cela se voit, et cela se sent sous les doigts. Tant que le sort tient, sa défense ne descend jamais plus bas que celle que cette peau lui donne, quelle que soit l'armure qu'il porte, et même s'il n'en porte aucune. S'il est déjà mieux protégé que cela, il n'y gagne rien : l'écorce ne s'ajoute pas au reste. Cela dure une heure au plus, tant que tu te concentres ; ensuite, sa peau redevient ce qu'elle était.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort s'adresse à un être qui l'accepte.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "a willing creature (le consentement est dans la Cible 2, RC-11 bis)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur touche cet être.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "You touch ; Range: Touch"
+  },
+  {
+   "n": 3,
+   "texte": "Jusqu'à la fin du sort, la peau de l'être est rugueuse et ressemble à de l'écorce : cela se voit et se sent au toucher.",
+   "devenir": "écrite",
+   "cercles": [
+    "ecorce",
+    "duree"
+   ],
+   "jeu": "Until the spell ends, the target's skin has a rough, bark-like appearance : la vue et le toucher, 2 sens (CS-02)"
+  },
+  {
+   "n": 4,
+   "texte": "Sa défense ne peut pas descendre plus bas que celle que lui donne le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "seuil"
+   ],
+   "jeu": "the target's AC can't be less than 16 : 6 au-dessus de 10, la moitié : 3 (DG-29, DG-11), en attente du barème ; un plancher, pas un ajout"
+  },
+  {
+   "n": 5,
+   "texte": "Ce plancher vaut quelle que soit l'armure que l'être porte.",
+   "devenir": "écrite",
+   "cercles": [
+    "seuil"
+   ],
+   "jeu": "regardless of what kind of armor it is wearing"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 9,
+   "texte": "Il faut une poignée d'écorce de chêne ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A handful of oak bark (« écorce » et « chêne » manquent au lexique : le cercle dit « bois »)"
+  },
+  {
+   "n": 10,
+   "texte": "Cette écorce ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

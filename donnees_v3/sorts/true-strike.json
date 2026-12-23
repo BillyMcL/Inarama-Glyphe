@@ -1,0 +1,276 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Coup au but",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "mots": [
+      "garde"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vigueur",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "vigueur",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "vigueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vigueur-attaque",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "attaque"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "vigueur-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "vigueur-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 1
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "vigueur-attaque",
+   "vers": "vigueur-contre",
+   "mot": "contre"
+  }
+ ],
+ "source": "True Strike. Level 0, divination. Casting time: 1 action. Range: 30 feet. Components: S. Duration: Up to 1 round. Concentration: yes. You extend your hand and point a finger at a target in range. Your magic grants you a brief insight into the target's defenses. On your next turn, you gain advantage on your first attack roll against the target, provided that this spell hasn't ended.",
+ "ressenti": "Aucune matière à prévoir, aucune parole à dire. En deux secondes, tu traces le glyphe, la main tendue et le doigt pointé vers un ennemi, à neuf mètres au plus. Tu vois alors clair dans sa garde : tu comprends comment il se défend, et par où passer. Cela ne dure que six secondes, tant que tu restes concentré ; il faut donc l'attaquer tout de suite après. Ta première attaque contre lui le touche plus facilement, les suivantes n'y gagnent rien. Si tu attends trop, ou si tu perds ta concentration, tu as tracé pour rien.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur tend la main et pointe un doigt.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "You extend your hand and point a finger"
+  },
+  {
+   "n": 2,
+   "texte": "Il désigne un ennemi, à neuf mètres au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "at a target in range ; 30 feet = 9 mètres"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort lui montre un bref instant comment cet ennemi se défend.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "duree"
+   ],
+   "jeu": "Your magic grants you a brief insight into the target's defenses ; ce que Révéler montre : la garde"
+  },
+  {
+   "n": 4,
+   "texte": "Il a alors plus de facilité à le toucher.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur",
+    "vigueur-attaque",
+    "vigueur-contre"
+   ],
+   "jeu": "you gain advantage on … attack roll against the target"
+  },
+  {
+   "n": 5,
+   "texte": "Cela ne sert qu'à sa première attaque contre lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "vigueur-attaque",
+    "vigueur-nombre"
+   ],
+   "jeu": "on your first attack roll against the target"
+  },
+  {
+   "n": 6,
+   "texte": "Cette attaque se porte juste après le sort.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "On your next turn"
+  },
+  {
+   "n": 7,
+   "texte": "Il faut que le sort dure encore quand il la porte.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "provided that this spell hasn't ended"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort dure six secondes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 round ; Concentration: yes"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

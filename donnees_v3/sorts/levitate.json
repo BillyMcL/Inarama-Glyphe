@@ -1,0 +1,400 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Lévitation",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "déplacer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "cuir",
+      "fil",
+      "or"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "cuir"
+       ],
+       "exact": "boucle",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "levitation",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "lévitation"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "levitation-hauteur",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "hauteur",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "levitation-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      },
+      {
+       "type": "simple",
+       "id": "levitation-charge",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         5,
+         5
+        ],
+        "operation": "produit"
+       },
+       "mots": [
+        "seuil",
+        "kilo"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "descente",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "chute"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "descente-fin",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "déclencheur",
+        "arrêt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Levitate. Level 2, transmutation. Casting time: 1 action. Range: 60 feet. Components: V, S, M (Either a small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end.). Duration: Up to 10 minutes. Concentration: yes. One creature or object of your choice that you can see within range rises vertically, up to 20 feet, and remains suspended there for the duration. The spell can levitate a target that weighs up to 500 pounds. An unwilling creature that succeeds on a constitution saving throw is unaffected. The target can move only by pushing or pulling against a fixed object or surface within reach (such as a wall or a ceiling), which allows it to move as if it were climbing. You can change the target's altitude by up to 20 feet in either direction on your turn. If you are the target, you can move up or down as part of your move. Otherwise, you can use your action to move the target, which must remain within the spell's range. When the spell ends, the target floats gently to the ground if it is still aloft.",
+ "ressenti": "Prends une petite boucle de cuir, ou un bout de fil d'or plié en forme de coupe, avec une longue tige à un bout ; le sort ne les use pas. Choisis un être que tu vois, à dix-huit mètres de toi au plus. Tu traces le glyphe, tu prononces la formule et, en deux secondes, il quitte le sol : il monte tout droit, de six mètres au plus, et il reste suspendu là. C'est toi qui le montes et qui le descends : à chaque instant, tu peux changer sa hauteur de six mètres au plus, et cela te demande chaque fois un court moment. Lui n'avance plus qu'en poussant ou en tirant sur ce qui est fixe et à sa portée, un mur ou un plafond, comme s'il grimpait. Tu ne peux pas le mener à plus de dix-huit mètres de toi. Tu peux aussi lever une chose de la même façon, ou t'élever toi-même, et tu montes ou descends alors tout en te déplaçant ; mais rien qui pèse plus de deux cent vingt-cinq kilos ne bougera. Un être qui ne veut pas s'élever peut résister, et il ne lui arrive rien. Cela dure dix minutes au plus, tant que tu restes concentré. À la fin, celui qui est encore en l'air ne tombe pas : il redescend doucement jusqu'au sol.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un être, à 18 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "One creature ... of your choice ... within range ; Range: 60 feet"
+  },
+  {
+   "n": 2,
+   "texte": "Il doit le voir quand il lance le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "that you can see (Condition « vue », RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Il peut aussi choisir une chose.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "One creature or object"
+  },
+  {
+   "n": 4,
+   "texte": "L'être monte tout droit, de 6 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "levitation",
+    "levitation-hauteur"
+   ],
+   "jeu": "rises vertically, up to 20 feet (« lévitation », au plein, charte I-115 ; « jusqu'à », RN-12)"
+  },
+  {
+   "n": 5,
+   "texte": "Il reste suspendu là tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "levitation",
+    "duree"
+   ],
+   "jeu": "and remains suspended there for the duration"
+  },
+  {
+   "n": 6,
+   "texte": "Le sort ne lève rien qui pèse plus de 225 kg.",
+   "devenir": "écrite",
+   "cercles": [
+    "levitation-charge"
+   ],
+   "jeu": "The spell can levitate a target that weighs up to 500 pounds (« seuil · kilo », charte S-44)"
+  },
+  {
+   "n": 7,
+   "texte": "Un être qui ne veut pas s'élever peut résister ; le sort ne lui fait alors rien.",
+   "devenir": "non écrite",
+   "regle": "RN-03",
+   "jeu": "An unwilling creature that succeeds on a constitution saving throw is unaffected"
+  },
+  {
+   "n": 8,
+   "texte": "Une fois en l'air, il n'avance qu'en poussant ou en tirant sur une chose fixe à sa portée, un mur ou un plafond, comme s'il grimpait.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The target can move only by pushing or pulling against a fixed object or surface within reach (such as a wall or a ceiling), which allows it to move as if it were climbing"
+  },
+  {
+   "n": 9,
+   "texte": "À chaque instant, le lanceur peut le faire monter ou descendre de 6 m au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "levitation",
+    "levitation-hauteur",
+    "levitation-rythme"
+   ],
+   "jeu": "You can change the target's altitude by up to 20 feet in either direction on your turn (chartes D-39 et S-27)"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur qui s'est élevé lui-même monte ou descend tout en se déplaçant ; mener un autre lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "If you are the target, you can move up or down as part of your move. Otherwise, you can use your action to move the target"
+  },
+  {
+   "n": 11,
+   "texte": "L'être ne peut pas être mené à plus de 18 m du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "which must remain within the spell's range"
+  },
+  {
+   "n": 12,
+   "texte": "Quand le sort finit, l'être encore en l'air redescend doucement jusqu'au sol, sans tomber.",
+   "devenir": "écrite",
+   "cercles": [
+    "descente",
+    "descente-fin"
+   ],
+   "jeu": "When the spell ends, the target floats gently to the ground if it is still aloft (« immunité · chute », charte I-102 ; à la fin du sort, RC-22)"
+  },
+  {
+   "n": 13,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 16,
+   "texte": "Il faut une petite boucle de cuir, ou un bout de fil d'or plié en forme de coupe, avec une longue tige à un bout ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Either a small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end."
+  },
+  {
+   "n": 17,
+   "texte": "La boucle ou le fil ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

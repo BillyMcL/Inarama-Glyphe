@@ -1,0 +1,368 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Verrou magique",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "stabiliser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     },
+     "mots": [
+      "porte"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "poussière",
+      "or",
+      "consommé"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "verrou",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "verrou",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "verrou"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "designes",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "sauf",
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "designes-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "secret",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sauf",
+        "secret"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "secret-distance",
+         "critere": "ampleur",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           2
+          ],
+          "operation": "somme"
+         },
+         "mesure": "distance",
+         "unite": "mètres"
+        },
+        {
+         "type": "simple",
+         "id": "secret-duree",
+         "critere": "durée",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           1
+          ],
+          "operation": "somme"
+         },
+         "unite": "minutes"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Arcane Lock. Level 2, abjuration. Casting time: 1 action. Range: Touch. Components: V, S, M (Gold dust worth at least 25gp, which the spell consumes.). Duration: Until dispelled. Concentration: no. You touch a closed door, window, gate, chest, or other entryway, and it becomes locked for the duration. You and the creatures you designate when you cast this spell can open the object normally. You can also set a password that, when spoken within 5 feet of the object, suppresses this spell for 1 minute. Otherwise, it is impassable until it is broken or the spell is dispelled or suppressed. Casting knock on the object suppresses arcane lock for 10 minutes. While affected by this spell, the object is more difficult to break or force open; the DC to break it or pick any locks on it increases by 10.",
+ "ressenti": "Il te faut de la poussière d'or, pour vingt-cinq pièces d'or au moins, et le sort la détruit. Choisis une porte déjà fermée ; une fenêtre, un portail, un coffre ou toute autre ouverture font aussi bien l'affaire. Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule et tu poses la main dessus. Elle se verrouille, et elle le reste pour toujours, sans que tu aies à y penser. Toi et tous ceux que tu désignes en lançant le sort, vous l'ouvrez comme d'habitude. Tu peux aussi fixer un mot de passe : quand quelqu'un le dit à deux mètres de la porte au plus, le verrou cède pendant une minute, puis il se remet. Les autres ne passent pas, à moins de briser la porte, et elle est devenue bien plus dure à casser ou à forcer ; la serrure aussi se crochète bien plus mal. Méfie-toi seulement des autres sorts : un déblocage suspend ton verrou pendant dix minutes, et une dissipation le défait pour de bon.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche une porte, et elle se verrouille.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "verrou"
+   ],
+   "jeu": "You touch a closed door ... and it becomes locked for the duration (un seul Impact, « verrou » ; Cible 1 « porte », C-13)"
+  },
+  {
+   "n": 2,
+   "texte": "La porte est déjà fermée quand il la touche.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "a closed door"
+  },
+  {
+   "n": 3,
+   "texte": "Le sort prend aussi bien sur une fenêtre, un portail, un coffre ou toute autre ouverture.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "window, gate, chest, or other entryway"
+  },
+  {
+   "n": 4,
+   "texte": "Le lanceur, et tous ceux qu'il désigne en lançant le sort, l'ouvrent comme d'habitude.",
+   "devenir": "écrite",
+   "cercles": [
+    "designes",
+    "designes-nombre"
+   ],
+   "jeu": "You and the creatures you designate when you cast this spell can open the object normally (« sauf choix », autant qu'il veut : Quantité plein ; RL-15, S-52)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur peut aussi fixer un mot de passe qui fait céder le verrou.",
+   "devenir": "écrite",
+   "cercles": [
+    "secret"
+   ],
+   "jeu": "You can also set a password that ... suppresses this spell (« sauf secret », S-52, RC-26)"
+  },
+  {
+   "n": 6,
+   "texte": "Il faut dire ce mot à 2 m de la porte au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "secret-distance"
+   ],
+   "jeu": "when spoken within 5 feet of the object (2 m, à compter depuis la porte)"
+  },
+  {
+   "n": 7,
+   "texte": "Le verrou cède alors pendant une minute, puis il se remet.",
+   "devenir": "écrite",
+   "cercles": [
+    "secret-duree"
+   ],
+   "jeu": "suppresses this spell for 1 minute"
+  },
+  {
+   "n": 8,
+   "texte": "Pour tous les autres, on ne passe pas, sauf à briser la porte.",
+   "devenir": "écrite",
+   "cercles": [
+    "verrou"
+   ],
+   "jeu": "Otherwise, it is impassable until it is broken (degré 5, ancien barème du verrou, en attente : on peut le forcer, donc pas de plein ni d'angle)"
+  },
+  {
+   "n": 9,
+   "texte": "La porte est bien plus dure à briser ou à forcer, et sa serrure bien plus dure à crocheter.",
+   "devenir": "écrite",
+   "cercles": [
+    "verrou"
+   ],
+   "jeu": "the object is more difficult to break or force open; the DC to break it or pick any locks on it increases by 10 (le degré du verrou le dit, X103)"
+  },
+  {
+   "n": 10,
+   "texte": "Un sort qui défait la magie ouvre aussi le passage.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "or the spell is dispelled or suppressed"
+  },
+  {
+   "n": 11,
+   "texte": "Le sort de déblocage suspend le verrou pendant dix minutes.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "Casting knock on the object suppresses arcane lock for 10 minutes"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort tient pour toujours, tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Il faut de la poussière d'or, que le sort détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Gold dust, which the spell consumes"
+  },
+  {
+   "n": 16,
+   "texte": "Cette poussière vaut au moins 25 pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "worth at least 25gp (charte NB-61)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

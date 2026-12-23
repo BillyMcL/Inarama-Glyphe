@@ -1,0 +1,555 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Sanctification",
+ "jeu": "5e",
+ "forme": "Ténèbres",
+ "noyau": {
+  "verbe": "purifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "jours"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5,
+       4
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "herbe",
+      "huile",
+      "encens",
+      "consommé"
+     ],
+     "unite": "platine"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "barriere",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "barriere-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         9
+        ]
+       },
+       "mots": [
+        "contre"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "laisses",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "sauf",
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "laisses-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "emprise",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "degre"
+       },
+       "mots": [
+        "peur",
+        "charme",
+        "conduite"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "levee",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "peur",
+      "charme",
+      "conduite"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "levee-contre",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         9
+        ]
+       },
+       "mots": [
+        "contre"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "levee-laisses",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         2
+        ]
+       },
+       "mots": [
+        "sauf",
+        "choix"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "levee-laisses-nombre",
+         "critere": "quantité",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "nombre"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tenebres",
+     "noyau": {
+      "verbe": "dissimuler"
+     },
+     "etages": [
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "obscurite",
+         "valeur": {
+          "sorte": "attente",
+          "mot": "obscurité",
+          "ancienne": {
+           "sorte": "degre",
+           "forme": 9
+          }
+         },
+         "mots": [
+          "obscurité"
+         ],
+         "angles": [
+          {
+           "mot": "imparable",
+           "porte": "forme"
+          }
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "tenue",
+           "critere": "impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "immunité",
+            "lumière",
+            "sort"
+           ],
+           "satellites": [
+            {
+             "type": "simple",
+             "id": "tenue-force",
+             "critere": "interaction",
+             "valeur": {
+              "sorte": "attente",
+              "mot": "interaction",
+              "ancienne": {
+               "sorte": "degre",
+               "forme": 5
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Hallow. Level 5, evocation. Casting time: 24 hours. Range: Touch. Components: V, S, M (Herbs, oils, and incense worth at least 1,000 gp, which the spell consumes.). Duration: Until dispelled. Concentration: no. You touch a point and infuse an area around it with holy (or unholy) power. The area can have a radius up to 60 feet, and the spell fails if the radius includes an area already under the effect a hallow spell. The affected area is subject to the following effects. First, celestials, elementals, fey, fiends, and undead can't enter the area, nor can such creatures charm, frighten, or possess creatures within it. Any creature charmed, frightened, or possessed by such a creature is no longer charmed, frightened, or possessed upon entering the area. You can exclude one or more of those types of creatures from this effect. Second, you can bind an extra effect to the area. Choose the effect from the following list, or choose an effect offered by the GM. Some of these effects apply to creatures in the area; you can designate whether the effect applies to all creatures, creatures that follow a specific deity or leader, or creatures of a specific sort, such as ores or trolls. When a creature that would be affected enters the spell's area for the first time on a turn or starts its turn there, it can make a charisma saving throw. On a success, the creature ignores the extra effect until it leaves the area. ***Courage.*** Affected creatures can't be frightened while in the area. ***Darkness.*** Darkness fills the area. Normal light, as well as magical light created by spells of a lower level than the slot you used to cast this spell, can't illuminate the area. ***Daylight.*** Bright light fills the area. Magical darkness created by spells of a lower level than the slot you used to cast this spell can't extinguish the light. ***Energy Protection.*** Affected creatures in the area have resistance to one damage type of your choice, except for bludgeoning, piercing, or slashing. ***Energy Vulnerability.*** Affected creatures in the area have vulnerability to one damage type of your choice, except for bludgeoning, piercing, or slashing. ***Everlasting Rest.*** Dead bodies interred in the area can't be turned into undead. ***Extradimensional Interference.*** Affected creatures can't move or travel using teleportation or by extradimensional or interplanar means. ***Fear.*** Affected creatures are frightened while in the area. ***Silence.*** No sound can emanate from within the area, and no sound can reach into it. ***Tongues.*** Affected creatures can communicate with any other creature in the area, even if they don't share a common language.",
+ "ressenti": "Compte une journée entière. Il te faut des herbes, des huiles et de l'encens, pour cent pièces de platine au moins ; le sort les détruit. Tu touches un point, tu traces le glyphe et tu prononces la formule, et une puissance sainte, ou impie, entre dans le lieu. À la fin, tout est consacré jusqu'à dix-huit mètres autour de ce point, ou moins loin si tu le veux, et cela reste pour toujours, tant que rien ne vient défaire le sort. Si un coin du lieu était déjà consacré, tu as travaillé pour rien. Désormais, les êtres de plan, qu'ils soient de la lumière ou des ténèbres, les élémentaires, les fées et les morts-vivants ne peuvent plus y entrer, ni charmer, effrayer ou posséder ceux qui s'y trouvent. Quelqu'un qu'ils tenaient déjà ainsi est délivré dès qu'il entre. Tu peux laisser libres une ou plusieurs de ces sortes d'êtres. Et le lieu se remplit de ténèbres. Une torche ou le plein jour n'y éclairent rien, et la lumière d'un sort plus faible que le tien pas davantage ; seul un sort au moins aussi fort peut y ramener la clarté. Personne n'y échappe. Le glyphe a neuf autres formes, une par effet : le courage, la clarté, la protection contre un mal, la vulnérabilité à un mal, le repos éternel, l'interférence, la peur, le silence et les langues.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un point.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "You touch a point ; Range: Touch : 2 m (charte L-02)"
+  },
+  {
+   "n": 2,
+   "texte": "La puissance du sort entre dans tout le lieu autour de ce point, jusqu'à 18 m, soit 36 m de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "infuse an area around it with … power. The area can have a radius up to 60 feet (« up to » : le nombre s'écrit, sans « plafond », RN-12) ; The affected area is subject to the following effects"
+  },
+  {
+   "n": 3,
+   "texte": "Cette puissance est sainte, ou impie.",
+   "devenir": "non écrite",
+   "regle": "SY-18",
+   "jeu": "holy (or unholy) : une face ne se met que sur ce qui frappe ou sur l'être visé"
+  },
+  {
+   "n": 4,
+   "texte": "Si le lieu touche à un autre lieu déjà consacré de cette façon, le sort échoue.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "the spell fails if the radius includes an area already under the effect a hallow spell"
+  },
+  {
+   "n": 5,
+   "texte": "Les êtres de plan de la lumière ou des ténèbres, les élémentaires, les fées et les morts-vivants ne peuvent pas entrer dans le lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "barriere-contre"
+   ],
+   "jeu": "First, celestials, elementals, fey, fiends, and undead can't enter the area (Cible 9 seule, M8 et G23 ; la source ne nomme pas ici les aberrations, que ce 9 couvre pourtant ; imparable : aucun jet ne l'évite, EV-07)"
+  },
+  {
+   "n": 6,
+   "texte": "Ces êtres ne peuvent ni charmer, ni effrayer, ni posséder ceux qui sont dans le lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "barriere",
+    "barriere-contre",
+    "emprise"
+   ],
+   "jeu": "nor can such creatures charm, frighten, or possess creatures within it (G9)"
+  },
+  {
+   "n": 7,
+   "texte": "Un être que l'un d'eux avait charmé, effrayé ou possédé ne l'est plus dès qu'il entre dans le lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "levee",
+    "levee-contre"
+   ],
+   "jeu": "Any creature charmed, frightened, or possessed by such a creature is no longer charmed, frightened, or possessed upon entering the area (sous Purifier, le mal nommé seul est levé)"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur peut laisser libres une ou plusieurs de ces sortes d'êtres.",
+   "devenir": "écrite",
+   "cercles": [
+    "laisses",
+    "laisses-nombre",
+    "levee-laisses",
+    "levee-laisses-nombre"
+   ],
+   "jeu": "You can exclude one or more of those types of creatures from this effect (« sauf · choix », X108)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur peut attacher au lieu un effet de plus, qu'il choisit avant de lancer : c'est une forme par effet.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Second, you can bind an extra effect to the area. Choose the effect from the following list"
+  },
+  {
+   "n": 10,
+   "texte": "Le meneur peut proposer un autre effet.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "or choose an effect offered by the GM"
+  },
+  {
+   "n": 11,
+   "texte": "Quand cet effet touche des êtres, le lanceur dit lesquels : tous, les fidèles d'un dieu ou d'un chef, ou une seule sorte d'êtres.",
+   "devenir": "non écrite",
+   "regle": "RC-11",
+   "jeu": "Some of these effects apply to creatures in the area; you can designate whether the effect applies to all creatures, creatures that follow a specific deity or leader, or creatures of a specific sort, such as ores or trolls (la forme courante : tous)"
+  },
+  {
+   "n": 12,
+   "texte": "Quand cet effet touche des êtres, chacun lutte en entrant, puis à chaque instant passé dans le lieu.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "When a creature that would be affected enters the spell's area for the first time on a turn or starts its turn there, it can make a charisma saving throw (le rythme de la lutte)"
+  },
+  {
+   "n": 13,
+   "texte": "Les ténèbres remplissent le lieu.",
+   "devenir": "écrite",
+   "cercles": [
+    "tenebres",
+    "obscurite"
+   ],
+   "jeu": "Darkness. Darkness fills the area (M118 ; médaillon sous Dissimuler : sous Purifier, « obscurité » se lirait « levée », RS-09)"
+  },
+  {
+   "n": 14,
+   "texte": "La lumière ordinaire ne peut pas l'éclairer.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "Normal light … can't illuminate the area : la suite de cette obscurité-là (M118)"
+  },
+  {
+   "n": 15,
+   "texte": "La lumière d'un sort plus faible que celui-ci ne peut pas l'éclairer non plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "tenue",
+    "tenue-force"
+   ],
+   "jeu": "as well as magical light created by spells of a lower level than the slot you used to cast this spell (un sort de niveau 4 au plus : 4 + 1 = 5, IN-07 ; lancé plus fort : RN-09)"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort tient pour toujours, tant que rien n'y met fin.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Until dispelled (Durée plein, charte D-14 ; la dissipation par un autre sort : RN-10)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 19,
+   "texte": "Il faut des herbes, des huiles et de l'encens, que le sort détruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Herbs, oils, and incense worth at least 1,000 gp, which the spell consumes."
+  },
+  {
+   "n": 20,
+   "texte": "Le tout vaut au moins cent pièces de platine.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "1000 po = 100 = 5 × 5 × 4 platine (charte NB-61)"
+  },
+  {
+   "n": 21,
+   "texte": "Il faut un jour entier pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 24 hours (charte NB-54 ; RC-28)"
+  }
+ ]
+}

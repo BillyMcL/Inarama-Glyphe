@@ -1,0 +1,578 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Dissipation du mal et du bien",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "bannir"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "produit"
+     },
+     "mots": [
+      "eau",
+      "bénite",
+      "poudre",
+      "argent",
+      "fer"
+     ],
+     "unite": "or"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "rupture",
+     "etages": [
+      {
+       "critere": "cible",
+       "cercles": [
+        {
+         "id": "rupture-cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           2
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "critere": "localisation",
+       "cercles": [
+        {
+         "id": "rupture-portee",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           2
+          ],
+          "operation": "somme"
+         },
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "delivrance",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "peur",
+          "charme",
+          "conduite",
+          "délivrance"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "delivrance-contre",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             9
+            ]
+           },
+           "mots": [
+            "contre"
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "delivrance-usage",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "usage"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "renvoi",
+     "etages": [
+      {
+       "critere": "cible",
+       "cercles": [
+        {
+         "id": "renvoi-cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           9
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "critere": "localisation",
+       "cercles": [
+        {
+         "id": "renvoi-portee",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           2
+          ],
+          "operation": "somme"
+         },
+         "unite": "mètres"
+        }
+       ]
+      },
+      {
+       "critere": "impact",
+       "cercles": [
+        {
+         "id": "exil",
+         "valeur": {
+          "sorte": "plein",
+          "nature": "degre"
+         },
+         "mots": [
+          "exil",
+          "plan",
+          "origine"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "exil-usage",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "usage"
+           ]
+          },
+          {
+           "type": "simple",
+           "id": "exil-reste",
+           "critere": "durée",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "nombre"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "gene",
+    "valeur": {
+     "sorte": "attente",
+     "mot": "faiblesse",
+     "ancienne": {
+      "sorte": "degre",
+      "forme": 2
+     }
+    },
+    "mots": [
+     "faiblesse"
+    ],
+    "angles": [
+     {
+      "mot": "imparable",
+      "porte": "forme"
+     }
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "gene-attaque",
+      "critere": "cible",
+      "valeur": {
+       "sorte": "barrieres",
+       "formes": [
+        9
+       ]
+      },
+      "mots": [
+       "attaque"
+      ]
+     },
+     {
+      "type": "simple",
+      "id": "gene-contre",
+      "critere": "cible",
+      "valeur": {
+       "sorte": "barrieres",
+       "formes": [
+        1
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        3,
+        3
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "chatoiement"
+     ]
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "gene-attaque",
+   "vers": "gene-contre",
+   "mot": "contre"
+  },
+  {
+   "de": "rupture",
+   "vers": "gene",
+   "mot": "choix"
+  },
+  {
+   "de": "renvoi",
+   "vers": "gene",
+   "mot": "choix"
+  }
+ ],
+ "source": "Dispel Evil and Good. Level 5, abjuration. Casting time: 1 action. Range: Self. Components: V, S, M (Holy water or powdered silver and iron.). Duration: Up to 1 minute. Concentration: yes. Shimmering energy surrounds and protects you from fey, undead, and creatures originating from beyond the Material Plane. For the duration, celestials, elementals, fey, fiends, and undead have disadvantage on attack rolls against you. You can end the spell early by using either of the following special functions. ***Break Enchantment.*** As your action, you touch a creature you can reach that is charmed, frightened, or possessed by a celestial, an elemental, a fey, a fiend, or an undead. The creature you touch is no longer charmed, frightened, or possessed by such creatures. ***Dismissal.*** As your action, make a melee spell attack against a celestial, an elemental, a fey, a fiend, or an undead you can reach. On a hit, you attempt to drive the creature back to its home plane. The creature must succeed on a charisma saving throw or be sent back to its home plane (if it isn't there already). If they aren't on their home plane, undead are sent to the Shadowfell, and fey are sent to the Feywild.",
+ "ressenti": "Il te faut de l'eau bénite, ou de la poudre d'argent et de fer : il y en a pour vingt-cinq pièces d'or, et le sort ne la détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, et une énergie qui chatoie t'entoure. Elle te garde de ceux qui ne sont pas d'ici : les êtres de plan, qu'ils soient de la lumière ou des ténèbres, les élémentaires, les fées, et aussi les morts-vivants. Ils peuvent encore t'attaquer, mais leurs coups portent mal contre toi. Cela tient une minute au plus, tant que tu restes concentré. Pendant ce temps, tu as deux gestes en réserve, et tu n'en feras qu'un, car il met fin au sort. Tu peux toucher un être que l'un d'eux tient par le charme, la peur ou la possession : il en est délivré aussitôt. Ou bien tu portes la main sur l'un de ces êtres, à ta portée, pour le renvoyer chez lui. Il peut esquiver, et même touché il peut résister ; s'il cède, il disparaît et se retrouve sur son plan d'origine. Un mort-vivant part pour le plan de l'ombre, une fée pour le royaume des fées. Celui qui est déjà chez lui n'ira nulle part. Si tu ne te sers d'aucun des deux gestes, l'énergie s'éteint au bout de la minute, et il n'en reste rien.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une énergie qui chatoie entoure le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation",
+    "cosmetique"
+   ],
+   "jeu": "Shimmering energy surrounds you ; Range: Self (une apparence : la vue, 1 sens, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Elle le protège des êtres qui ne sont pas d'ici : les êtres de plan de la lumière ou des ténèbres, les élémentaires, les fées et les morts-vivants.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "gene-attaque",
+    "gene-contre"
+   ],
+   "jeu": "and protects you from fey, undead, and creatures originating from beyond the Material Plane ; celestials, elementals, fey, fiends, and undead (la liste entière : Cible 9 sans mot, charte C-10)"
+  },
+  {
+   "n": 3,
+   "texte": "Tant que le sort dure, les coups de ces êtres portent moins bien contre lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "gene",
+    "gene-attaque",
+    "gene-contre",
+    "duree"
+   ],
+   "jeu": "For the duration, [they] have disadvantage on attack rolls against you (lien « contre », RL-08 ; aucun jet n'évite cette gêne : imparable, EV-07)"
+  },
+  {
+   "n": 4,
+   "texte": "Pendant ce temps, le lanceur peut faire l'un ou l'autre de deux gestes : rompre une emprise, ou renvoyer un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "rupture",
+    "renvoi"
+   ],
+   "jeu": "using either of the following special functions (le choix se fait pendant le sort : un seul glyphe, deux liens « choix » vers la gêne, RS-17, RE-07)"
+  },
+  {
+   "n": 5,
+   "texte": "Ce geste ne sert qu'une fois, et il met fin au sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "delivrance-usage",
+    "exil-usage"
+   ],
+   "jeu": "You can end the spell early (Durée 1 « usage », D-26)"
+  },
+  {
+   "n": 6,
+   "texte": "Chacun de ces gestes lui prend un moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "As your action (dit pour les deux gestes)"
+  },
+  {
+   "n": 7,
+   "texte": "Pour rompre une emprise, il touche un être à portée de main.",
+   "devenir": "écrite",
+   "cercles": [
+    "rupture",
+    "rupture-cible",
+    "rupture-portee"
+   ],
+   "jeu": "Break Enchantment : you touch a creature you can reach (2 m, l'allonge)"
+  },
+  {
+   "n": 8,
+   "texte": "Si l'un de ces êtres venus d'ailleurs tenait celui qu'il touche par le charme, la peur ou la possession, il en est délivré.",
+   "devenir": "écrite",
+   "cercles": [
+    "rupture",
+    "delivrance",
+    "delivrance-contre"
+   ],
+   "jeu": "that is charmed, frightened, or possessed by a celestial, an elemental, a fey, a fiend, or an undead. The creature you touch is no longer charmed, frightened, or possessed by such creatures (« délivrance » au plein, M-78)"
+  },
+  {
+   "n": 9,
+   "texte": "Pour renvoyer un être, il tente de porter la main sur l'un de ceux qui ne sont pas d'ici, à sa portée.",
+   "devenir": "écrite",
+   "cercles": [
+    "renvoi",
+    "renvoi-cible",
+    "renvoi-portee"
+   ],
+   "jeu": "Dismissal : make a melee spell attack against a celestial, an elemental, a fey, a fiend, or an undead you can reach"
+  },
+  {
+   "n": 10,
+   "texte": "L'être peut éviter la main du lanceur ; il ne lui arrive alors rien.",
+   "devenir": "écrite",
+   "jeu": "make a melee spell attack ; On a hit (ni « assuré » ni « imparable », RA-16 ; le jet : NE-05)",
+   "cercles": [
+    "renvoi",
+    "exil"
+   ]
+  },
+  {
+   "n": 11,
+   "texte": "Touché, il peut encore résister ; s'il y parvient, il reste là.",
+   "devenir": "écrite",
+   "jeu": "The creature must succeed on a charisma saving throw or be sent back (ni « assuré » ni « imparable », RA-16 ; le jet : NE-05)",
+   "cercles": [
+    "renvoi",
+    "exil"
+   ]
+  },
+  {
+   "n": 12,
+   "texte": "S'il cède, il est renvoyé sur son plan d'origine, et la fin du sort ne l'en ramène pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "renvoi",
+    "exil",
+    "exil-reste"
+   ],
+   "jeu": "you attempt to drive the creature back to its home plane ; or be sent back to its home plane (I-134)"
+  },
+  {
+   "n": 13,
+   "texte": "S'il est déjà chez lui, rien ne se passe.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "if it isn't there already"
+  },
+  {
+   "n": 14,
+   "texte": "Un mort-vivant part pour le plan de l'ombre, une fée pour le royaume des fées.",
+   "devenir": "écrite",
+   "cercles": [
+    "renvoi-cible",
+    "exil"
+   ],
+   "jeu": "If they aren't on their home plane, undead are sent to the Shadowfell, and fey are sent to the Feywild (« origine » : le plan de leur sorte)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 18,
+   "texte": "Il faut de l'eau bénite, ou de la poudre d'argent et de fer ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Holy water or powdered silver and iron (une matière au choix : tous les mots, une seule valeur ; pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 19,
+   "texte": "Cette matière vaut 25 pièces d'or.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "liste d'équipement du SRD 5.1 : Holy water (flask) 25 gp (RC-30)"
+  },
+  {
+   "n": 20,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Pattes d'araignée",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "attirer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "goudron",
+      "araignée"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "goudron"
+       ],
+       "exact": "bitume"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "escalade",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "escalade",
+      "sans",
+      "main"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Spider Climb. Level 2, transmutation. Casting time: 1 action. Range: Touch. Components: V, S, M (A drop of bitumen and a spider.). Duration: Up to 1 hour. Concentration: yes. Until the spell ends, one willing creature you touch gains the ability to move up, down, and across vertical surfaces and upside down along ceilings, while leaving its hands free. The target also gains a climbing speed equal to its walking speed.",
+ "ressenti": "Prends une goutte de bitume et une araignée ; le sort ne les détruit pas, et tu les trouveras presque pour rien. Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule et tu touches celui que tu veux aider, s'il est d'accord. Aussitôt, les murs et toutes les parois verticales le portent. Il y monte, il en descend, il les longe de côté, et il passe au plafond, où il avance la tête en bas. Il n'a pas à s'agripper : ses mains restent libres, il peut s'en servir pour autre chose. Il grimpe aussi vite qu'il marche. Cela dure une heure au plus, et seulement tant que tu restes concentré ; quand le sort finit, il redevient un grimpeur ordinaire.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur choisit un être, qui accepte le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible"
+   ],
+   "jeu": "one willing creature (Cible 2 : un allié ; M27)"
+  },
+  {
+   "n": 2,
+   "texte": "Il le touche.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "you touch ; Range: Touch"
+  },
+  {
+   "n": 3,
+   "texte": "Tant que le sort dure, l'être monte, descend et se déplace de côté le long de n'importe quelle paroi verticale.",
+   "devenir": "écrite",
+   "cercles": [
+    "escalade",
+    "duree"
+   ],
+   "jeu": "Until the spell ends, … gains the ability to move up, down, and across vertical surfaces (un mode de déplacement, au plein : I-115)"
+  },
+  {
+   "n": 4,
+   "texte": "Il se déplace aussi au plafond, la tête en bas.",
+   "devenir": "écrite",
+   "cercles": [
+    "escalade"
+   ],
+   "jeu": "and upside down along ceilings (le plein dit « partout » : R16)"
+  },
+  {
+   "n": 5,
+   "texte": "Il n'a pas besoin de ses mains pour tenir : elles restent libres.",
+   "devenir": "écrite",
+   "cercles": [
+    "escalade"
+   ],
+   "jeu": "while leaving its hands free (« sans · main » : M-59)"
+  },
+  {
+   "n": 6,
+   "texte": "Il grimpe aussi vite qu'il marche.",
+   "devenir": "écrite",
+   "cercles": [
+    "escalade"
+   ],
+   "jeu": "The target also gains a climbing speed equal to its walking speed (sans distance : M72)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 8,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 10,
+   "texte": "Il faut une goutte de bitume et une araignée ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A drop of bitumen and a spider."
+  },
+  {
+   "n": 11,
+   "texte": "Cela ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

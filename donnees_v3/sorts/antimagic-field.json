@@ -1,0 +1,495 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Champ antimagie",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "mots": [
+      "tout",
+      "énergie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "sauf-dieux",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         9
+        ]
+       },
+       "mots": [
+        "sauf",
+        "divinité"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "sauf-artefact",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "sauf",
+        "artefact"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "poudre",
+      "fer"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "poudre"
+       ],
+       "exact": "limaille",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "suspension",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "suspension"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 9
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Antimagic Field. Level 8, abjuration. Casting time: 1 action. Range: Self. Components: V, S, M (A pinch of powdered iron or iron filings.). Duration: Up to 1 hour. Concentration: yes. A 10-foot-radius invisible sphere of antimagic surrounds you. This area is divorced from the magical energy that suffuses the multiverse. Within the sphere, spells can't be cast, summoned creatures disappear, and even magic items become mundane. Until the spell ends, the sphere moves with you, centered on you. Spells and other magical effects, except those created by an artifact or a deity, are suppressed in the sphere and can't protrude into it. A slot expended to cast a suppressed spell is consumed. While an effect is suppressed, it doesn't function, but the time it spends suppressed counts against its duration. ***Targeted Effects.*** Spells and other magical effects, such as magic missile and charm person, that target a creature or an object in the sphere have no effect on that target. ***Areas of Magic.*** The area of another spell or magical effect, such as fireball, can't extend into the sphere. If the sphere overlaps an area of magic, the part of the area that is covered by the sphere is suppressed. For example, the flames created by a wall of fire are suppressed within the sphere, creating a gap in the wall if the overlap is large enough. ***Spells.*** Any active spell or other magical effect on a creature or an object in the sphere is suppressed while the creature or object is in it. ***Magic Items.*** The properties and powers of magic items are suppressed in the sphere. For example, a +1 longsword in the sphere functions as a nonmagical longsword. A magic weapon's properties and powers are suppressed if it is used against a target in the sphere or wielded by an attacker in the sphere. If a magic weapon or a piece of magic ammunition fully leaves the sphere (for example, if you fire a magic arrow or throw a magic spear at a target outside the sphere), the magic of the item ceases to be suppressed as soon as it exits. ***Magical Travel.*** Teleportation and planar travel fail to work in the sphere, whether the sphere is the destination or the departure point for such magical travel. A portal to another location, world, or plane of existence, as well as an opening to an extradimensional space such as that created by the rope trick spell, temporarily closes while in the sphere. ***Creatures and Objects.*** A creature or object summoned or created by magic temporarily winks out of existence in the sphere. Such a creature instantly reappears once the space the creature occupied is no longer within the sphere. ***Dispel Magic.*** Spells and magical effects such as dispel magic have no effect on the sphere. Likewise, the spheres created by different antimagic field spells don't nullify each other.",
+ "ressenti": "Prends une pincée de poudre ou de limaille de fer : elle ne vaut presque rien, et le sort ne la détruit pas. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule. Tu ne vois rien, mais une sphère de six mètres de diamètre t'entoure, et toute magie cesse d'y agir. Tu en es le centre et elle te suit partout, pendant une heure au plus, tant que tu restes concentré. Dedans, personne ne peut lancer de sort, toi non plus, et celui qui essaie y perd ce que le sort lui coûte. Un sort qui vise un être ou un objet dans la sphère, toi compris, ne lui fait rien ; une boule de feu s'arrête au bord, et un mur de feu que tu traverses s'ouvre autour de toi. Les sorts qui agissaient déjà sur toi, ou sur ce qui entre dans la sphère, s'interrompent, et leur temps continue pourtant de s'écouler. Une épée magique n'est plus que de l'acier, dans ta main comme contre toi ; une flèche magique que tu tires au loin retrouve son pouvoir dès qu'elle sort de la sphère. On ne peut ni se téléporter ni changer de plan pour venir dans la sphère ou pour en partir, et les portails s'y ferment, comme les entrées des espaces hors du monde. Les êtres et les objets que la magie a appelés ou créés disparaissent. Rien de tout cela n'est détruit : dès que la sphère s'éloigne ou que le sort finit, l'épée retrouve son pouvoir, le portail se rouvre et l'être appelé reparaît à sa place. Seul ce qui vient d'un artefact ou d'un dieu agit encore à côté de toi. Aucune dissipation ne défait la sphère, et si un autre arcaniste porte la sienne, les deux tiennent ensemble.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une sphère de six mètres de diamètre entoure le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur",
+    "localisation"
+   ],
+   "jeu": "A 10-foot-radius … sphere of antimagic surrounds you : rayon 10 pieds, diamètre 6 mètres"
+  },
+  {
+   "n": 2,
+   "texte": "On ne voit pas la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "invisible"
+  },
+  {
+   "n": 3,
+   "texte": "La sphère suit le lanceur, qui en reste le centre.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "Until the spell ends, the sphere moves with you, centered on you"
+  },
+  {
+   "n": 4,
+   "texte": "Dans la sphère, toute magie cesse d'agir, quelle qu'elle soit.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension"
+   ],
+   "jeu": "This area is divorced from the magical energy that suffuses the multiverse ; Spells and other magical effects … are suppressed in the sphere ; While an effect is suppressed, it doesn't function"
+  },
+  {
+   "n": 5,
+   "texte": "Ce qui vient d'un artefact continue d'agir.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf-artefact"
+   ],
+   "jeu": "except those created by an artifact"
+  },
+  {
+   "n": 6,
+   "texte": "Ce qui vient d'un dieu continue d'agir.",
+   "devenir": "écrite",
+   "cercles": [
+    "sauf-dieux"
+   ],
+   "jeu": "or a deity"
+  },
+  {
+   "n": 7,
+   "texte": "Aucun sort ne peut être lancé dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension"
+   ],
+   "jeu": "Within the sphere, spells can't be cast"
+  },
+  {
+   "n": 8,
+   "texte": "Un sort lancé pour rien dans la sphère coûte autant qu'un autre.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "A slot expended to cast a suppressed spell is consumed"
+  },
+  {
+   "n": 9,
+   "texte": "Le temps passé en suspens compte dans la durée de l'effet suspendu.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "the time it spends suppressed counts against its duration : le sort n'allonge pas ce qu'il suspend"
+  },
+  {
+   "n": 10,
+   "texte": "Un sort qui vise un être ou un objet dans la sphère ne lui fait rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension"
+   ],
+   "jeu": "Spells and other magical effects, such as magic missile and charm person, that target a creature or an object in the sphere have no effect on that target"
+  },
+  {
+   "n": 11,
+   "texte": "Une magie qui s'étend s'arrête au bord de la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension",
+    "forme"
+   ],
+   "jeu": "can't protrude into it ; The area of another spell or magical effect, such as fireball, can't extend into the sphere"
+  },
+  {
+   "n": 12,
+   "texte": "Quand la sphère recouvre une partie d'une zone de magie, cette partie seule est suspendue, comme un trou dans un mur de feu.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension",
+    "forme"
+   ],
+   "jeu": "If the sphere overlaps an area of magic, the part of the area that is covered by the sphere is suppressed. For example, the flames created by a wall of fire are suppressed within the sphere, creating a gap in the wall if the overlap is large enough"
+  },
+  {
+   "n": 13,
+   "texte": "Un sort qui agit déjà sur un être ou un objet est suspendu tant que celui-ci est dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension"
+   ],
+   "jeu": "Any active spell or other magical effect on a creature or an object in the sphere is suppressed while the creature or object is in it"
+  },
+  {
+   "n": 14,
+   "texte": "Un objet magique n'est plus qu'un objet ordinaire dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension"
+   ],
+   "jeu": "even magic items become mundane ; The properties and powers of magic items are suppressed in the sphere. For example, a +1 longsword in the sphere functions as a nonmagical longsword"
+  },
+  {
+   "n": 15,
+   "texte": "Une arme magique perd ses pouvoirs si celui qui frappe, ou celui qu'elle frappe, est dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension"
+   ],
+   "jeu": "A magic weapon's properties and powers are suppressed if it is used against a target in the sphere or wielded by an attacker in the sphere"
+  },
+  {
+   "n": 16,
+   "texte": "Une arme ou une flèche magique retrouve ses pouvoirs dès qu'elle sort de la sphère.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "If a magic weapon or a piece of magic ammunition fully leaves the sphere (for example, if you fire a magic arrow or throw a magic spear at a target outside the sphere), the magic of the item ceases to be suppressed as soon as it exits"
+  },
+  {
+   "n": 17,
+   "texte": "On ne peut ni se téléporter ni changer de plan pour entrer dans la sphère ou pour en sortir.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension"
+   ],
+   "jeu": "Teleportation and planar travel fail to work in the sphere, whether the sphere is the destination or the departure point for such magical travel"
+  },
+  {
+   "n": 18,
+   "texte": "Un portail ou l'entrée d'un espace hors du monde se ferme tant qu'il est dans la sphère.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension"
+   ],
+   "jeu": "A portal to another location, world, or plane of existence, as well as an opening to an extradimensional space such as that created by the rope trick spell, temporarily closes while in the sphere"
+  },
+  {
+   "n": 19,
+   "texte": "Un être ou un objet appelé ou créé par la magie disparaît tant que la sphère couvre sa place.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "suspension"
+   ],
+   "jeu": "summoned creatures disappear ; A creature or object summoned or created by magic temporarily winks out of existence in the sphere"
+  },
+  {
+   "n": 20,
+   "texte": "Il reparaît aussitôt que la sphère a quitté sa place.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "Such a creature instantly reappears once the space the creature occupied is no longer within the sphere"
+  },
+  {
+   "n": 21,
+   "texte": "Un sort qui dissipe la magie ne peut rien contre la sphère.",
+   "devenir": "non écrite",
+   "regle": "RN-07",
+   "jeu": "Spells and magical effects such as dispel magic have no effect on the sphere"
+  },
+  {
+   "n": 22,
+   "texte": "Deux champs de cette sorte ne s'annulent pas l'un l'autre.",
+   "devenir": "non écrite",
+   "regle": "RN-07",
+   "jeu": "Likewise, the spheres created by different antimagic field spells don't nullify each other"
+  },
+  {
+   "n": 23,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 24,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 25,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 26,
+   "texte": "Il faut une pincée de poudre de fer ou de limaille de fer ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A pinch of powdered iron or iron filings."
+  },
+  {
+   "n": 27,
+   "texte": "Cette matière ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 28,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

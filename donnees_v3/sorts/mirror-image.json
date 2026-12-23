@@ -1,0 +1,348 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Image miroir",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "scinder"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "doubles",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 7
+     },
+     "mots": [
+      "double"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "doubles-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "doubles-tenue",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "sans",
+        "coup"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "detournement",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "détournement"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "detournement-attaque",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       },
+       "mots": [
+        "attaque"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "detournement-chance",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         4
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "sauf",
+        "chance",
+        "fractionné"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "image"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Mirror Image. Level 2, illusion. Casting time: 1 action. Range: Self. Components: V, S. Duration: 1 minute. Concentration: no. Three illusory duplicates of yourself appear in your space. Until the spell ends, the duplicates move with you and mimic your actions, shifting position so it's impossible to track which image is real. You can use your action to dismiss the illusory duplicates. Each time a creature targets you with an attack during the spell's duration, roll a d20 to determine whether the attack instead targets one of your duplicates. If you have three duplicates, you must roll a 6 or higher to change the attack's target to a duplicate. With two duplicates, you must roll an 8 or higher. With one duplicate, you must roll an 11 or higher. A duplicate's AC equals 10 + your Dexterity modifier. If an attack hits a duplicate, the duplicate is destroyed. A duplicate can be destroyed only by an attack that hits it. It ignores all other damage and effects. The spell ends when all three duplicates are destroyed. A creature is unaffected by this spell if it can't see, if it relies on senses other than sight, such as blindsight, or if it can perceive illusions as false, as with truesight.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule, pour toi seul. Trois doubles de toi paraissent à l'endroit même où tu te tiens. Ce ne sont que des images, qui ne trompent que les yeux, mais elles bougent avec toi, imitent tous tes gestes et échangent sans cesse leurs places avec la tienne : personne ne peut dire laquelle est la vraie. Celui qui veut te frapper se trompe donc souvent. Tant que tes trois doubles sont là, un coup sur quatre seulement te vise encore ; les autres partent sur une image. Un double est aussi vif que toi, mais sans armure ; un coup qui le touche le fait disparaître, et rien d'autre ne peut le détruire : ni le feu, ni un autre sort qui passe sur vous. Avec deux doubles, tu es un peu moins à l'abri ; avec un seul, un coup sur deux revient vers toi ; quand le dernier est détruit, le sort est fini. Celui qui ne voit pas, qui te trouve autrement que par les yeux ou qui reconnaît une illusion ne s'y trompe pas. Tu n'as pas à rester concentré : les doubles tiennent une minute, à moins que tu ne les renvoies plus tôt.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur jette le sort sur lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: Self"
+  },
+  {
+   "n": 2,
+   "texte": "Trois doubles de lui paraissent là où il se tient ; ce ne sont que des images.",
+   "devenir": "écrite",
+   "cercles": [
+    "doubles",
+    "doubles-nombre",
+    "cosmetique"
+   ],
+   "jeu": "Three illusory duplicates of yourself appear in your space"
+  },
+  {
+   "n": 3,
+   "texte": "Ils bougent avec lui et imitent ses gestes.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "the duplicates move with you and mimic your actions"
+  },
+  {
+   "n": 4,
+   "texte": "Ils échangent sans cesse leurs places : nul ne sait quelle image est la vraie, et le coup qui visait le lanceur part sur un double.",
+   "devenir": "écrite",
+   "cercles": [
+    "detournement",
+    "detournement-attaque"
+   ],
+   "jeu": "shifting position so it's impossible to track which image is real ; Each time a creature targets you with an attack… whether the attack instead targets one of your duplicates (aucun jet de l'assaillant : imparable, EV-07)"
+  },
+  {
+   "n": 5,
+   "texte": "Avec trois doubles, un coup sur quatre seulement vise encore le lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "detournement-chance"
+   ],
+   "jeu": "If you have three duplicates, you must roll a 6 or higher (15 sur 20 : trois fois sur quatre, donc sauf une fois sur quatre, RE-10)"
+  },
+  {
+   "n": 6,
+   "texte": "Moins il reste de doubles, moins ils détournent de coups : un peu moins avec deux, un sur deux avec un seul.",
+   "devenir": "non écrite",
+   "regle": "RC-24",
+   "jeu": "With two duplicates, you must roll an 8 or higher. With one duplicate, you must roll an 11 or higher (13 sur 20, puis 10 sur 20 ; l'effet s'écrit à son plus fort)"
+  },
+  {
+   "n": 7,
+   "texte": "Un double est aussi facile à toucher que l'est un corps sans armure, vif comme le lanceur.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "A duplicate's AC equals 10 + your Dexterity modifier"
+  },
+  {
+   "n": 8,
+   "texte": "Un coup qui touche un double le détruit ; rien d'autre ne l'atteint, ni blessure ni effet.",
+   "devenir": "écrite",
+   "cercles": [
+    "doubles-tenue"
+   ],
+   "jeu": "If an attack hits a duplicate, the duplicate is destroyed. A duplicate can be destroyed only by an attack that hits it. It ignores all other damage and effects"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort finit quand les trois doubles sont détruits.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "The spell ends when all three duplicates are destroyed"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur peut renvoyer ses doubles quand il le veut.",
+   "devenir": "non écrite",
+   "regle": "RE-04",
+   "jeu": "You can use your action to dismiss the illusory duplicates"
+  },
+  {
+   "n": 11,
+   "texte": "Celui qui ne voit pas, qui se fie à d'autres sens que la vue ou qui reconnaît une illusion n'est pas trompé.",
+   "devenir": "non écrite",
+   "regle": "RN-08",
+   "jeu": "A creature is unaffected by this spell if it can't see, if it relies on senses other than sight, such as blindsight, or if it can perceive illusions as false, as with truesight"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

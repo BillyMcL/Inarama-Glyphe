@@ -1,0 +1,197 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Protection contre l'énergie",
+ "jeu": "5e",
+ "forme": "Éclair",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "resistance",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 5
+     },
+     "mots": [
+      "résistance"
+     ],
+     "symboles": [
+      {
+       "element": "Éclair"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Protection From Energy. Level 3, abjuration. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Up to 1 hour. Concentration: yes. For the duration, the willing creature you touch has resistance to one damage type of your choice: acid, cold, fire, lightning, or thunder.",
+ "ressenti": "Aucune matière à prévoir. Tu traces le glyphe, tu prononces la formule et tu poses la main sur un compagnon qui l'accepte : en deux secondes, c'est fait. Dès lors, l'éclair ne le blesse plus qu'à moitié : une décharge qui l'aurait foudroyé le secoue et le brûle deux fois moins. Il n'est pas à l'abri, il souffre encore, mais il tient plus longtemps. Le reste, le feu comme les lames, le blesse comme avant. Tu dois rester concentré, et cela dure une heure au plus ; si ton attention lâche, la protection tombe aussitôt. Le glyphe a quatre autres formes, une par nature : l'acide, le froid, le feu et le tonnerre.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être qui le veut bien.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "the willing creature you touch ; Range: Touch : le contact, 2 m (charte L-02) ; Cible 2, l'allié, dit déjà qu'il accepte (RC-11 bis)"
+  },
+  {
+   "n": 2,
+   "texte": "Il choisit avant de lancer ce dont il le protège : l'acide, le froid, le feu, l'éclair ou le tonnerre.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "one damage type of your choice: acid, cold, fire, lightning, or thunder (une forme par nature)"
+  },
+  {
+   "n": 3,
+   "texte": "Tant que le sort dure, l'éclair ne blesse cet être qu'à moitié.",
+   "devenir": "écrite",
+   "cercles": [
+    "resistance",
+    "duree"
+   ],
+   "jeu": "For the duration, ... has resistance to ... lightning (résistance : 5, la moitié passe encore, charte M-49 et DG-28 ; le symbole dit de quoi)"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 7,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

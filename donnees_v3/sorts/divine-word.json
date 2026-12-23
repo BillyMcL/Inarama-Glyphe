@@ -1,0 +1,777 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Mot divin",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "bannir"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       3
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "vue",
+      "écoute"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "surdite-50",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "surdité"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "seuil-surdite-50",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "seuil"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "vie-surdite-50",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           5,
+           2
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "vie"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "temps-surdite-50",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      }
+     ]
+    },
+    {
+     "id": "surdite-40",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "surdité"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "seuil-surdite-40",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "seuil"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "vie-surdite-40",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           4,
+           2
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "vie"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "temps-surdite-40",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      }
+     ]
+    },
+    {
+     "id": "aveuglement-40",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "aveuglement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "seuil-aveuglement-40",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "seuil"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "vie-aveuglement-40",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           4,
+           2
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "vie"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "temps-aveuglement-40",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "unite": "minutes"
+      }
+     ]
+    },
+    {
+     "id": "surdite-30",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "surdité"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "seuil-surdite-30",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "seuil"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "vie-surdite-30",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           3,
+           2
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "vie"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "temps-surdite-30",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "heures"
+      }
+     ]
+    },
+    {
+     "id": "aveuglement-30",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "aveuglement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "seuil-aveuglement-30",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "seuil"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "vie-aveuglement-30",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           3,
+           2
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "vie"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "temps-aveuglement-30",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "heures"
+      }
+     ]
+    },
+    {
+     "id": "etourdissement-30",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "étourdissement"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "seuil-etourdissement-30",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "seuil"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "vie-etourdissement-30",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           3,
+           2
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "vie"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "temps-etourdissement-30",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "heures"
+      }
+     ]
+    },
+    {
+     "id": "mort-20",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "mort"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "seuil-mort-20",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "seuil"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "vie-mort-20",
+         "critere": "impact",
+         "valeur": {
+          "sorte": "nombre",
+          "formes": [
+           5,
+           4
+          ],
+          "operation": "produit"
+         },
+         "mots": [
+          "vie"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "exil",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "exil",
+      "plan",
+      "origine"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "exil-plan",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "plan"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "exil-temps",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "unite": "jours"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "nombre",
+       "formes": [
+        4,
+        4
+       ],
+       "operation": "somme"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Divine Word. Level 7, evocation. Casting time: 1 bonus action. Range: 30 feet. Components: V. Duration: Instantaneous. Concentration: no. You utter a divine word, imbued with the power that shaped the world at the dawn of creation. Choose any number of creatures you can see within range. Each creature that can hear you must make a Charisma saving throw. On a failed save, a creature suffers an effect based on its current hit points: - 50 hit points or fewer: deafened for 1 minute - 40 hit points or fewer: deafened and blinded for 10 minutes - 30 hit points or fewer: blinded, deafened, and stunned for 1 hour - 20 hit points or fewer: killed instantly Regardless of its current hit points, a celestial, an elemental, a fey, or a fiend that fails its save is forced back to its plane of origin (if it isn't there already) and can't return to your current plane for 24 hours by any means short of a wish spell.",
+ "ressenti": "Aucune matière à prévoir : tout tient dans ta voix. Tu regardes autour de toi, à neuf mètres au plus, tu choisis autant d'êtres que tu veux parmi ceux que tu vois, et tu prononces un seul mot, qui te prend une seconde. C'est un mot divin, chargé de la puissance qui a façonné le monde à l'aube de la création. Celui qui ne peut pas t'entendre ne risque rien, et celui qui y résiste non plus. Pour les autres, tout dépend de la vie qui leur reste. Un être qui en a encore beaucoup en lui ne sent rien. S'il lui en reste un peu moins, il devient sourd pendant une minute ; moins encore, il est sourd et aveugle pendant dix minutes ; s'il ne lui en reste que peu, il passe une heure sourd, aveugle et étourdi. Et s'il ne lui en reste presque plus, il meurt sur le coup. Les êtres des plans, ceux de la lumière comme ceux des ténèbres, les élémentaires et les fées, sont en plus renvoyés de force sur leur plan d'origine, même s'il leur reste toute leur vie, sauf s'ils y sont déjà ; avant un jour, rien ne leur permet de revenir, sinon un souhait. Le mot dit, le sort est fini : il n'en reste que ce qu'il a fait.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le mot est divin : il porte la puissance qui a façonné le monde à l'aube de la création.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "« You utter a divine word, imbued with the power that shaped the world at the dawn of creation » ; prononcer le mot, c'est la parole de la Condition"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit autant d'êtres qu'il veut.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-nombre"
+   ],
+   "jeu": "« Choose any number of creatures » ; M30"
+  },
+  {
+   "n": 3,
+   "texte": "Il doit voir chacun d'eux.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "« you can see »"
+  },
+  {
+   "n": 4,
+   "texte": "Ils sont à neuf mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation"
+   ],
+   "jeu": "« within range » : 30 feet"
+  },
+  {
+   "n": 5,
+   "texte": "Le mot ne frappe que celui qui l'entend.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "« Each creature that can hear you » ; M38"
+  },
+  {
+   "n": 6,
+   "texte": "Un être peut s'en garder tout à fait ; il ne lui arrive alors rien.",
+   "devenir": "écrite",
+   "jeu": "must make a Charisma saving throw. On a failed save… (ni « assuré » ni « imparable », RA-16 ; le jet : NE-05)",
+   "cercles": [
+    "surdite-50",
+    "surdite-40",
+    "aveuglement-40",
+    "surdite-30",
+    "aveuglement-30",
+    "etourdissement-30",
+    "mort-20",
+    "exil"
+   ]
+  },
+  {
+   "n": 7,
+   "texte": "Moins il reste de vie à un être, plus le mot le frappe durement.",
+   "devenir": "écrite",
+   "cercles": [
+    "seuil-surdite-50",
+    "vie-surdite-50",
+    "seuil-surdite-40",
+    "vie-surdite-40",
+    "seuil-aveuglement-40",
+    "vie-aveuglement-40",
+    "seuil-surdite-30",
+    "vie-surdite-30",
+    "seuil-aveuglement-30",
+    "vie-aveuglement-30",
+    "seuil-etourdissement-30",
+    "vie-etourdissement-30",
+    "seuil-mort-20",
+    "vie-mort-20"
+   ],
+   "jeu": "« a creature suffers an effect based on its current hit points » ; E88"
+  },
+  {
+   "n": 8,
+   "texte": "Au premier seuil, l'être devient sourd pendant une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "surdite-50",
+    "seuil-surdite-50",
+    "vie-surdite-50",
+    "temps-surdite-50"
+   ],
+   "jeu": "« 50 hit points or fewer: deafened for 1 minute »"
+  },
+  {
+   "n": 9,
+   "texte": "Au deuxième seuil, plus bas, il devient sourd et aveugle pendant dix minutes.",
+   "devenir": "écrite",
+   "cercles": [
+    "surdite-40",
+    "seuil-surdite-40",
+    "vie-surdite-40",
+    "temps-surdite-40",
+    "aveuglement-40",
+    "seuil-aveuglement-40",
+    "vie-aveuglement-40",
+    "temps-aveuglement-40"
+   ],
+   "jeu": "« 40 hit points or fewer: deafened and blinded for 10 minutes »"
+  },
+  {
+   "n": 10,
+   "texte": "Au troisième seuil, plus bas encore, il est aveugle, sourd et étourdi pendant une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "surdite-30",
+    "seuil-surdite-30",
+    "vie-surdite-30",
+    "temps-surdite-30",
+    "aveuglement-30",
+    "seuil-aveuglement-30",
+    "vie-aveuglement-30",
+    "temps-aveuglement-30",
+    "etourdissement-30",
+    "seuil-etourdissement-30",
+    "vie-etourdissement-30",
+    "temps-etourdissement-30"
+   ],
+   "jeu": "« 30 hit points or fewer: blinded, deafened, and stunned for 1 hour » ; étourdissement 9 : RD-07"
+  },
+  {
+   "n": 11,
+   "texte": "Au dernier seuil, quand il ne lui reste presque plus de vie, il meurt sur le coup.",
+   "devenir": "écrite",
+   "cercles": [
+    "mort-20",
+    "seuil-mort-20",
+    "vie-mort-20"
+   ],
+   "jeu": "« 20 hit points or fewer: killed instantly »"
+  },
+  {
+   "n": 12,
+   "texte": "Quelle que soit la vie qui lui reste, un être de plan, de la lumière ou des ténèbres, un élémentaire ou une fée est renvoyé de force sur son plan d'origine.",
+   "devenir": "écrite",
+   "cercles": [
+    "exil",
+    "exil-plan"
+   ],
+   "jeu": "« Regardless of its current hit points, a celestial, an elemental, a fey, or a fiend that fails its save is forced back to its plane of origin » ; aucun seuil sur l'exil ; M58"
+  },
+  {
+   "n": 13,
+   "texte": "S'il est déjà sur son plan, il y reste.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "« if it isn't there already » ; M57"
+  },
+  {
+   "n": 14,
+   "texte": "Avant un jour, rien ne lui permet de revenir sur le plan d'où il a été chassé.",
+   "devenir": "écrite",
+   "cercles": [
+    "exil",
+    "exil-temps"
+   ],
+   "jeu": "« can't return to your current plane for 24 hours by any means »"
+  },
+  {
+   "n": 15,
+   "texte": "Seul un souhait peut le ramener plus tôt.",
+   "devenir": "non écrite",
+   "regle": "RN-10",
+   "jeu": "« short of a wish spell »"
+  },
+  {
+   "n": 16,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 17,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 18,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

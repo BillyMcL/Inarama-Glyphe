@@ -1,0 +1,315 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Feuille morte",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "repousser"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "déclencheur",
+      "chute"
+     ],
+     "au_lancement": [
+      "déclencheur",
+      "chute"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "plume"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "plume"
+       ],
+       "exact": "duvet",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "chute",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "chute"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "chute-distance",
+       "critere": "localisation",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         9,
+         9
+        ],
+        "operation": "somme"
+       },
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "chute-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Feather Fall. Level 1, transmutation. Casting time: 1 reaction. Range: 60 feet. Components: V, M (A small feather or a piece of down.). Duration: 1 minute. Concentration: no. Choose up to five falling creatures within range. A falling creature's rate of descent slows to 60 feet per round until the spell ends. If the creature lands before the spell ends, it takes no falling damage and can land on its feet, and the spell ends for that creature.",
+ "ressenti": "Garde toujours à portée de main une petite plume, ou un brin de duvet ; le sort ne les use pas. Il se lance au moment même où quelqu'un tombe, et une seconde suffit : tu prononces la formule, et c'est tout. Tu choisis cinq êtres au plus parmi ceux qui tombent, à dix-huit mètres de toi au plus. Aussitôt, leur chute ralentit : ils ne descendent plus que de dix-huit mètres toutes les six secondes. Celui qui arrive au sol se pose sur ses pieds s'il le veut, sans se faire le moindre mal, et le sort est alors fini pour lui. Mais le sort ne dure qu'une minute : si la chute est plus longue que cela, elle reprend toute sa vitesse, et il n'y a plus rien pour l'amortir.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort se lance au moment où quelqu'un tombe.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "Casting time: 1 reaction ; falling creatures (« déclencheur · chute », RC-25, comme Bouclier)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit cinq êtres au plus parmi ceux qui tombent, à 18 m de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-nombre",
+    "localisation"
+   ],
+   "jeu": "Choose up to five falling creatures within range ; Range: 60 feet (« jusqu'à cinq », RC-10 et RN-12)"
+  },
+  {
+   "n": 3,
+   "texte": "Leur chute ralentit : ils ne descendent plus que de 18 m à chaque instant.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute",
+    "chute-distance",
+    "chute-rythme"
+   ],
+   "jeu": "A falling creature's rate of descent slows to 60 feet per round (une allure, chartes D-39 et L-10)"
+  },
+  {
+   "n": 4,
+   "texte": "Cela dure jusqu'à la fin du sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute",
+    "duree"
+   ],
+   "jeu": "until the spell ends"
+  },
+  {
+   "n": 5,
+   "texte": "Celui qui touche le sol avant la fin du sort ne se fait aucun mal.",
+   "devenir": "écrite",
+   "cercles": [
+    "chute"
+   ],
+   "jeu": "If the creature lands before the spell ends, it takes no falling damage (« immunité · chute », au plein, charte I-102)"
+  },
+  {
+   "n": 6,
+   "texte": "Il peut se poser sur ses pieds.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "and can land on its feet"
+  },
+  {
+   "n": 7,
+   "texte": "Dès qu'il est au sol, le sort est fini pour lui.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "and the spell ends for that creature"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort dure une minute.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 minute"
+  },
+  {
+   "n": 9,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 10,
+   "texte": "Il faut une petite plume, ou un brin de duvet ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small feather or a piece of down."
+  },
+  {
+   "n": 11,
+   "texte": "La plume ou le duvet ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 reaction (charte NB-54 ; RC-28)"
+  }
+ ]
+}

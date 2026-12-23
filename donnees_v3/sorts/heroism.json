@@ -1,0 +1,233 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Héroïsme",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "amplifier"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "courage",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "peur"
+     ]
+    },
+    {
+     "id": "vie",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "vie"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vie-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Heroism. Level 1, enchantment. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Up to 1 minute. Concentration: yes. A willing creature you touch is imbued with bravery. Until the spell ends, the creature is immune to being frightened and gains temporary hit points equal to your spellcasting ability modifier at the start of each of its turns. When the spell ends, the target loses any remaining temporary hit points from this spell.",
+ "ressenti": "Aucune matière à prévoir. En deux secondes, tu traces le glyphe, tu prononces la formule et tu touches un être qui accepte le sort. Le courage l'emplit aussitôt : tant que tu restes concentré, une minute au plus, rien ne peut l'effrayer. Il reçoit aussi un peu de vie en plus de la sienne, et c'est elle que les coups usent d'abord. Toutes les six secondes, le sort lui en redonne la même petite part, qui remplace ce qui restait de la précédente sans s'y ajouter. Quand le sort finit, il redevient capable d'avoir peur et ce qui reste de cette vie prêtée s'en va.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur touche un être qui accepte le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "« A willing creature you touch » ; M27."
+  },
+  {
+   "n": 2,
+   "texte": "Le courage emplit cet être : tant que le sort dure, rien ne peut l'effrayer.",
+   "devenir": "écrite",
+   "cercles": [
+    "courage"
+   ],
+   "jeu": "« is imbued with bravery. Until the spell ends, the creature is immune to being frightened » ; E19."
+  },
+  {
+   "n": 3,
+   "texte": "À chaque instant, il reçoit un peu de vie en plus, qui s'use avant la sienne.",
+   "devenir": "écrite",
+   "cercles": [
+    "vie",
+    "vie-rythme"
+   ],
+   "jeu": "« gains temporary hit points equal to your spellcasting ability modifier at the start of each of its turns » ; le modificateur : 3 ; E66."
+  },
+  {
+   "n": 4,
+   "texte": "Quand le sort finit, il perd ce qui reste de cette vie en plus.",
+   "devenir": "non écrite",
+   "regle": "RN-05",
+   "jeu": "« When the spell ends, the target loses any remaining temporary hit points from this spell. »"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort dure une minute au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 minute ; Concentration: yes"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

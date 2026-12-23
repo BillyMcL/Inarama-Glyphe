@@ -1,0 +1,258 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Détection de l'invisibilité",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "minéral",
+      "poudre",
+      "argent"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "minéral"
+       ],
+       "exact": "talc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vision",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vision",
+      "malgré",
+      "invisibilité"
+     ]
+    },
+    {
+     "id": "vision-plan",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vision",
+      "plan",
+      "immatériel"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "immatériel"
+       ],
+       "exact": "éthéré"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "See Invisibility. Level 2, divination. Casting time: 1 action. Range: Self. Components: V, S, M (A dash of talc and a small amount of silver powder.). Duration: 1 hour. Concentration: no. For the duration of the spell, you see invisible creatures and objects as if they were visible, and you can see through Ethereal. The ethereal objects and creatures appear ghostly translucent.",
+ "ressenti": "Tu prends un peu de talc et un peu de poudre d'argent : cela ne vaut presque rien, et le sort ne les use pas. En deux secondes, tu traces le glyphe et tu prononces la formule, pour toi seul. Dès lors, les êtres et les choses invisibles t'apparaissent comme s'ils ne l'étaient pas. Ton regard perce aussi jusque dans le plan éthéré ; ce qui s'y trouve te paraît pâle et transparent, comme un spectre. Cela dure une heure, puis tes yeux redeviennent ordinaires.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le lanceur jette le sort sur lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Range: Self ; you see"
+  },
+  {
+   "n": 2,
+   "texte": "Il voit les êtres et les choses invisibles comme s'ils ne l'étaient pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "vision"
+   ],
+   "jeu": "you see invisible creatures and objects as if they were visible (charte M-58 ; voir est le don du sort, pas une condition : pas de « vue », RC-25)"
+  },
+  {
+   "n": 3,
+   "texte": "Son regard perce aussi jusque dans le plan éthéré.",
+   "devenir": "écrite",
+   "cercles": [
+    "vision-plan"
+   ],
+   "jeu": "and you can see through Ethereal (« éthéré » manque au lexique : le cercle dit « immatériel »)"
+  },
+  {
+   "n": 4,
+   "texte": "Les êtres et les choses de ce plan lui paraissent pâles et transparents, comme des spectres.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "The ethereal objects and creatures appear ghostly translucent (la suite de la vision ; ce n'est pas l'allure du sort)"
+  },
+  {
+   "n": 5,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 6,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 8,
+   "texte": "Il faut un peu de talc et un peu de poudre d'argent ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A dash of talc and a small amount of silver powder (« talc » manque au lexique : le cercle dit « minéral »)"
+  },
+  {
+   "n": 9,
+   "texte": "Tout cela ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

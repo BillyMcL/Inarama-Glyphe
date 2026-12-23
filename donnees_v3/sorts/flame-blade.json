@@ -1,0 +1,507 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Lame de feu",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "créer"
+ },
+ "etages": [
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     },
+     "mots": [
+      "main"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "plante"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "plante"
+       ],
+       "exact": "sumac"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "lame",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "création",
+      "lame"
+     ],
+     "approches": [
+      {
+       "mots": [
+        "lame"
+       ],
+       "exact": "cimeterre",
+       "reste": true
+      }
+     ],
+     "satellites": [
+      {
+       "type": "complexe",
+       "id": "rappel",
+       "anneaux": [
+        {
+         "critere": "condition",
+         "cercles": [
+          {
+           "id": "rappel-lacher",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "lâcher"
+           ]
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "rappel-main",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "rappel"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coup",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       7,
+       4
+      ],
+      "operation": "somme"
+     },
+     "symboles": [
+      {
+       "element": "feu"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "coup-cible",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         3
+        ]
+       }
+      },
+      {
+       "type": "simple",
+       "id": "coup-portee",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      },
+      {
+       "type": "simple",
+       "id": "coup-rythme",
+       "critere": "durée",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "chaque"
+       ],
+       "unite": "instants"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "flamme",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "flamme"
+     ]
+    },
+    {
+     "id": "lumiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lumière"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lumiere-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3,
+         3
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    },
+    {
+     "id": "lueur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "lueur"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lueur-etendue",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         7,
+         5
+        ],
+        "operation": "somme"
+       },
+       "mesure": "diamètre",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Flame Blade. Level 2, evocation. Casting time: 1 bonus action. Range: Self. Components: V, S, M (Leaf of sumac.). Duration: Up to 10 minutes. Concentration: yes. You evoke a fiery blade in your free hand. The blade is similar in size and shape to a scimitar, and it lasts for the duration. If you let go of the blade, it disappears, but you can evoke the blade again as a bonus action. You can use your action to make a melee spell attack with the fiery blade. On a hit, the target takes 3d6 fire damage. The flaming blade sheds bright light in a 10-foot radius and dim light for an additional 10 feet. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for every two slot levels above 2nd.",
+ "ressenti": "Tu prends une feuille de sumac, qui ne vaut presque rien et que le sort ne détruit pas, et tu gardes une main libre. En une seconde, tu traces le glyphe, tu prononces la formule, et une lame de feu paraît dans ta main, de la taille et de la forme d'un cimeterre. Elle t'éclaire : on y voit bien à trois mètres autour d'elle, et plus faiblement sur trois mètres encore. À chaque instant, tu peux en frapper un être, à deux mètres de toi au plus : si la lame le touche, son feu le brûle ; s'il l'esquive, il n'a rien. Si tu la lâches, elle disparaît, mais le sort n'est pas fini : tu la rappelles, et elle revient dans ta main. Tu la gardes dix minutes au plus, tant que tu restes concentré ; puis elle s'éteint, et il ne reste que les brûlures.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Une lame de feu paraît dans la main du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "lame",
+    "localisation",
+    "flamme"
+   ],
+   "jeu": "You evoke a fiery blade in your free hand ; Range: Self (le sort crée une chose et ne vise personne : pas de Cible, RC-07 ; Localisation vide « main », comme Flammes)"
+  },
+  {
+   "n": 2,
+   "texte": "Il faut que cette main soit libre.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "in your free hand"
+  },
+  {
+   "n": 3,
+   "texte": "Elle a la taille et la forme d'un cimeterre.",
+   "devenir": "écrite",
+   "cercles": [
+    "lame"
+   ],
+   "jeu": "The blade is similar in size and shape to a scimitar (« création · lame »)"
+  },
+  {
+   "n": 4,
+   "texte": "Elle reste là tant que dure le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "lame",
+    "duree"
+   ],
+   "jeu": "and it lasts for the duration"
+  },
+  {
+   "n": 5,
+   "texte": "Si le lanceur la lâche, elle disparaît, et il peut la faire revenir dans sa main.",
+   "devenir": "écrite",
+   "cercles": [
+    "lame",
+    "rappel",
+    "rappel-lacher",
+    "rappel-main"
+   ],
+   "jeu": "If you let go of the blade, it disappears, but you can evoke the blade again (la suite de la création, sous condition : RE-17 ; le sort, lui, continue)"
+  },
+  {
+   "n": 6,
+   "texte": "La faire revenir lui prend un court moment.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "as a bonus action"
+  },
+  {
+   "n": 7,
+   "texte": "À chaque instant, le lanceur peut porter un coup de lame à un être.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup",
+    "coup-cible",
+    "coup-rythme"
+   ],
+   "jeu": "You can use your action to make a melee spell attack with the fiery blade ; the target (X88 : « chaque · instants », RC-24)"
+  },
+  {
+   "n": 8,
+   "texte": "Cet être est à deux mètres de lui au plus.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup-portee"
+   ],
+   "jeu": "melee : de près, 5 feet, soit 2 mètres, comme le contact (charte L-02 ; la portée d'un effet est une Ampleur, RC-16)"
+  },
+  {
+   "n": 9,
+   "texte": "Il faut que le coup porte.",
+   "devenir": "non écrite",
+   "regle": "NE-05",
+   "jeu": "make a melee spell attack"
+  },
+  {
+   "n": 10,
+   "texte": "Si la lame touche l'être, son feu le brûle.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup"
+   ],
+   "jeu": "On a hit, the target takes 3d6 fire damage : 10,5 en moyenne, soit 11"
+  },
+  {
+   "n": 11,
+   "texte": "Il peut esquiver le coup ; alors il n'a rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "coup"
+   ],
+   "jeu": "On a hit (ni « assuré » ni « imparable », RA-16)"
+  },
+  {
+   "n": 12,
+   "texte": "La lame éclaire vivement à trois mètres autour d'elle, soit six mètres de diamètre.",
+   "devenir": "écrite",
+   "cercles": [
+    "lumiere",
+    "lumiere-etendue"
+   ],
+   "jeu": "The flaming blade sheds bright light in a 10-foot radius (l'allure du sort, non son but : Cosmétique, RC-41 bis ; vue seule = 1, CS-02)"
+  },
+  {
+   "n": 13,
+   "texte": "Une lueur faible va trois mètres plus loin, soit douze mètres de diamètre en tout.",
+   "devenir": "écrite",
+   "cercles": [
+    "lueur",
+    "lueur-etendue"
+   ],
+   "jeu": "and dim light for an additional 10 feet (3 + 3 = 6 m de rayon)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 15,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 16,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 17,
+   "texte": "Il faut une feuille de sumac ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Leaf of sumac (« sumac » manque au lexique : le cercle dit « plante », LX-08)"
+  },
+  {
+   "n": 18,
+   "texte": "Elle ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 19,
+   "texte": "Le sort se lance en une seconde.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 bonus action (charte NB-54 ; RC-28)"
+  },
+  {
+   "n": 20,
+   "texte": "Lancé plus fort, la lame brûle davantage.",
+   "devenir": "non écrite",
+   "regle": "RN-09",
+   "jeu": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for every two slot levels above 2nd."
+  }
+ ]
+}

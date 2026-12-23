@@ -1,0 +1,319 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Compréhension des langues",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "cendre",
+      "sel"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "cendre"
+       ],
+       "exact": "suie"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "entendue",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "langue",
+      "compréhension"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "entendue-toutes",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lue",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 4
+     },
+     "mots": [
+      "langue",
+      "écrit",
+      "compréhension"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "lue-toutes",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "lue-contact",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "contact"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Comprehend Languages. Level 1, divination. Casting time: 1 action. Range: Self. Components: V, S, M (A pinch of soot and salt.). Duration: 1 hour. Concentration: no. For the duration, you understand the literal meaning of any spoken language that you hear. You also understand any written language that you see, but you must be touching the surface on which the words are written. It takes about 1 minute to read one page of text. This spell doesn't decode secret messages in a text or a glyph, such as an arcane sigil, that isn't part of a written language.",
+ "ressenti": "Il te faut une pincée de suie et de sel ; le tout vaut une pièce de cuivre, et le sort ne le détruit pas. Tu traces le glyphe, tu prononces la formule, et en deux secondes c'est fait, sur toi et sur personne d'autre. Pendant une heure, tu comprends toute langue que tu entends. Tu saisis le sens littéral des mots, rien de plus : ce que l'on sous-entend, à toi de le deviner, et tu ne sais pas répondre dans cette langue. Tu peux aussi lire n'importe quelle écriture, à condition de garder la main sur la page, la pierre ou le bois où les mots sont tracés. Compte une minute environ par page. Un message caché dans un texte reste caché, et le sort ne déchiffre pas un sceau arcanique, car ce n'est pas une langue écrite. L'heure passée, les voix et les lettres étrangères te redeviennent obscures.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Le sort agit sur le lanceur lui-même.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "Portée Self : Cible 1, Localisation vide (RC-17)."
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur comprend toute langue parlée qu'il entend.",
+   "devenir": "écrite",
+   "cercles": [
+    "entendue",
+    "entendue-toutes"
+   ],
+   "jeu": "« you understand … any spoken language that you hear » ; 4 = comprendre sans parler ; toutes : Quantité plein (X31)."
+  },
+  {
+   "n": 3,
+   "texte": "Il n'en saisit que le sens littéral, et il ne parle pas ces langues pour autant.",
+   "devenir": "écrite",
+   "cercles": [
+    "entendue"
+   ],
+   "jeu": "« the literal meaning » : le degré 4 le dit, sous le plein qui ferait aussi parler (RD-06)."
+  },
+  {
+   "n": 4,
+   "texte": "Il comprend aussi toute langue écrite.",
+   "devenir": "écrite",
+   "cercles": [
+    "lue",
+    "lue-toutes"
+   ],
+   "jeu": "« You also understand any written language » (R21)."
+  },
+  {
+   "n": 5,
+   "texte": "Pour lire, il doit toucher la surface où les mots sont écrits.",
+   "devenir": "écrite",
+   "cercles": [
+    "lue-contact"
+   ],
+   "jeu": "« you must be touching the surface on which the words are written » : ne borne que la lecture (R21, RC-26)."
+  },
+  {
+   "n": 6,
+   "texte": "Pour lire, il doit aussi voir les mots.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "« that you see » : lire, c'est voir ; cela ne conditionne pas le sort (RC-25)."
+  },
+  {
+   "n": 7,
+   "texte": "Lire une page prend environ une minute.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "« It takes about 1 minute to read one page of text. »"
+  },
+  {
+   "n": 8,
+   "texte": "Le sort ne déchiffre pas les messages secrets cachés dans un texte, ni les signes qui ne sont pas de l'écriture, comme un sceau arcanique.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "« doesn't decode secret messages in a text or a glyph, such as an arcane sigil, that isn't part of a written language »."
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure une heure.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 1 hour"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Il faut une pincée de suie et de sel ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A pinch of soot and salt."
+  },
+  {
+   "n": 13,
+   "texte": "Le tout vaut une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : valeur de référence, 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

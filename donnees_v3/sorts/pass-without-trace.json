@@ -1,0 +1,375 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Passage sans trace",
+ "jeu": "5e",
+ "forme": "Forme arcane",
+ "noyau": {
+  "verbe": "dissimuler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       2
+      ]
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "cible-nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "plein",
+        "nature": "nombre"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       9,
+       9
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "cendre",
+      "plante",
+      "arbre"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "plante"
+       ],
+       "exact": "gui"
+      },
+      {
+       "mots": [
+        "arbre"
+       ],
+       "exact": "épicéa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "discretion",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "savoirfaire",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 5
+      }
+     },
+     "mots": [
+      "savoirfaire",
+      "discrétion"
+     ]
+    },
+    {
+     "id": "sans-trace",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "sans",
+      "trace"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "voile",
+      "ombre",
+      "silence"
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "Pass Without Trace. Level 2, abjuration. Casting time: 1 action. Range: Self. Components: V, S, M (Ashes from a burned leaf of mistletoe and a sprig of spruce.). Duration: Up to 1 hour. Concentration: yes. A veil of shadows and silence radiates from you, masking you and your companions from detection. For the duration, each creature you choose within 30 feet of you (including you) has a +10 bonus to Dexterity (Stealth) checks and can't be tracked except by magical means. A creature that receives this bonus leaves behind no tracks or other traces of its passage.",
+ "ressenti": "Tu prépares les cendres d'une feuille de gui brûlée et un brin d'épicéa, qui ne valent presque rien et que le sort ne détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule. Un voile d'ombre et de silence se répand autour de toi, jusqu'à neuf mètres de tous les côtés, et il te suit quand tu marches. Il te couvre, toi et tous ceux que tu choisis à l'intérieur : les silhouettes se fondent dans l'ombre, les bruits s'éteignent, et vous passez bien plus facilement inaperçus. Vos pas ne laissent ni empreinte, ni branche cassée, ni aucune autre trace, si bien que personne ne peut vous pister, sauf par la magie. Un compagnon qui s'éloigne trop de toi perd cette aide. Le voile tient une heure au plus, tant que tu restes concentré ; après cela, chacun redevient aussi visible et aussi bruyant qu'avant.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un voile d'ombre et de silence se répand autour du lanceur et se déplace avec lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique",
+    "localisation",
+    "forme"
+   ],
+   "jeu": "A veil of shadows and silence radiates from you (Range: Self ; la vue et l'ouïe : 2, CS-02)"
+  },
+  {
+   "n": 2,
+   "texte": "Ce voile aide le lanceur et ses compagnons à ne pas être repérés.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "discretion"
+   ],
+   "jeu": "masking you and your companions from detection"
+  },
+  {
+   "n": 3,
+   "texte": "Il couvre autant d'êtres que le lanceur en choisit, lui compris.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "cible-nombre"
+   ],
+   "jeu": "each creature you choose … (including you)"
+  },
+  {
+   "n": 4,
+   "texte": "Ces êtres doivent être à neuf mètres du lanceur au plus, de n'importe quel côté.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "ampleur"
+   ],
+   "jeu": "within 30 feet of you (rayon de 9 mètres : diamètre 18)"
+  },
+  {
+   "n": 5,
+   "texte": "Tant que le sort dure, ils savent bien mieux se cacher et se déplacer sans bruit.",
+   "devenir": "écrite",
+   "cercles": [
+    "discretion",
+    "duree"
+   ],
+   "jeu": "For the duration … has a +10 bonus to Dexterity (Stealth) checks (+10 : la moitié, 5, DG-11, DG-14)"
+  },
+  {
+   "n": 6,
+   "texte": "Ils ne laissent derrière eux ni empreinte ni aucune autre trace de leur passage.",
+   "devenir": "écrite",
+   "cercles": [
+    "sans-trace"
+   ],
+   "jeu": "A creature that receives this bonus leaves behind no tracks or other traces of its passage"
+  },
+  {
+   "n": 7,
+   "texte": "Personne ne peut donc plus les pister.",
+   "devenir": "non écrite",
+   "regle": "RN-02",
+   "jeu": "can't be tracked (la suite de « sans trace »)"
+  },
+  {
+   "n": 8,
+   "texte": "La magie peut encore retrouver leur piste.",
+   "devenir": "non écrite",
+   "regle": "RT-05",
+   "jeu": "except by magical means (ce que le sort n'empêche pas)"
+  },
+  {
+   "n": 9,
+   "texte": "Le sort dure une heure au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 1 hour ; Concentration: yes"
+  },
+  {
+   "n": 10,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 12,
+   "texte": "Il faut les cendres d'une feuille de gui brûlée et un brin d'épicéa ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : Ashes from a burned leaf of mistletoe and a sprig of spruce (pas de « consommé » : la source ne le dit pas)"
+  },
+  {
+   "n": 13,
+   "texte": "Tout cela ne vaut presque rien.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source ; la liste d'équipement vend le brin de gui, pas les cendres d'une feuille : 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 14,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -15,12 +15,9 @@
      "valeur": {
       "sorte": "barrieres",
       "formes": [
-       9
+       1
       ]
-     },
-     "mots": [
-      "divinité"
-     ]
+     }
     }
    ]
   },
@@ -122,17 +119,6 @@
      "satellites": [
       {
        "type": "simple",
-       "id": "reponse-lanceur",
-       "critere": "cible",
-       "valeur": {
-        "sorte": "barrieres",
-        "formes": [
-         1
-        ]
-       }
-      },
-      {
-       "type": "simple",
        "id": "questions",
        "critere": "quantité",
        "valeur": {
@@ -184,38 +170,36 @@
   }
  ],
  "source": "Commune. Level 5, divination. Casting time: 1 minute. Range: Self. Components: V, S, M (Incense and a vial of holy or unholy water.). Duration: 1 minute. Concentration: no. You contact your deity or a divine proxy and ask up to three questions that can be answered with a yes or no. You must ask your questions before the spell ends. You receive a correct answer for each question. Divine beings aren't necessarily omniscient, so you might receive \"unclear\" as an answer if a question pertains to information that lies beyond the deity's knowledge. In a case where a one-word answer could be misleading or contrary to the deity's interests, the GM might offer a short phrase as an answer instead. If you cast the spell two or more times before finishing your next long rest, there is a cumulative 25 percent chance for each casting after the first that you get no answer. The GM makes this roll in secret.",
- "ressenti": "Il te faut de l'encens et une fiole d'eau bénite ; le tout vaut vingt-cinq pièces d'or, et le sort n'en détruit rien. Pendant une minute, tu traces le glyphe et tu prononces la formule. Alors le contact se fait : ton dieu t'écoute, ou bien quelqu'un qui parle en son nom. Tu as une minute pour lui poser trois questions au plus, de celles auxquelles on répond par oui ou par non, et chaque réponse te vient en un seul mot. Ce qu'il te dit est juste. Mais un dieu ne sait pas forcément tout : si ta question le dépasse, il te répond que la chose n'est pas claire. Et quand un seul mot te tromperait, ou irait contre ses intérêts, il peut te donner une courte phrase à la place. Au bout de la minute, le contact se rompt, et les questions que tu n'as pas posées sont perdues. Ne recommence pas trop vite : tant que tu n'as pas pris une vraie nuit de repos, chaque nouvel essai risque davantage de rester sans réponse, et rien ne t'en prévient. Le glyphe que je te décris est écrit pour de l'eau bénite ; on peut aussi l'écrire pour une eau profanée.",
+ "ressenti": "Il te faut de l'encens et une fiole d'eau bénite ; le tout vaut vingt-cinq pièces d'or, et le sort n'en détruit rien. Pendant une minute, tu traces le glyphe et tu prononces la formule. Alors l'énergie pure s'ouvre à toi. Tu as une minute pour l'interroger : trois questions au plus, de celles auxquelles on répond par oui ou par non, et chaque réponse te vient en un seul mot. Elle est juste. Mais tout ne peut pas être su : si ta question porte trop loin, tu sens seulement que la chose n'est pas claire. Et quand un seul mot te tromperait, il peut te venir une courte phrase à la place. Au bout de la minute, tout se referme, et les questions que tu n'as pas posées sont perdues. Ne recommence pas trop vite : tant que tu n'as pas pris une vraie nuit de repos, chaque nouvel essai risque davantage de rester sans réponse, et rien ne t'en prévient. Le glyphe que je te décris est écrit pour de l'eau bénite ; on peut aussi l'écrire pour une eau profanée.",
  "clauses": [
   {
    "n": 1,
    "texte": "Le lanceur entre en contact avec son dieu.",
-   "devenir": "écrite",
-   "cercles": [
-    "cible",
-    "localisation"
-   ],
-   "jeu": "You contact your deity ; Range: Self (celui qui répond est la Cible, 9 « divinité » : V2 ; le contact part du lanceur, RC-17)"
+   "devenir": "non écrite",
+   "jeu": "You contact your deity (un habillage : dans Inarama, la réponse vient de l'énergie pure elle-même, comme Augure)",
+   "regle": "RN-11"
   },
   {
    "n": 2,
    "texte": "Un envoyé du dieu peut répondre à sa place.",
    "devenir": "non écrite",
-   "regle": "RC-11",
-   "jeu": "or a divine proxy (l'usage courant : le dieu lui-même)"
+   "regle": "RN-11",
+   "jeu": "or a divine proxy (même habillage)"
   },
   {
    "n": 3,
-   "texte": "Le dieu répond aux questions du lanceur.",
+   "texte": "Le lanceur reçoit une réponse à chacune de ses questions.",
    "devenir": "écrite",
    "cercles": [
-    "reponse",
-    "reponse-lanceur"
+    "cible",
+    "localisation",
+    "reponse"
    ],
-   "jeu": "You receive a correct answer for each question (« savoir · réponse » 5, X44 ; le lanceur reçoit la réponse : satellite Cible 1, RL-13)"
+   "jeu": "You receive a correct answer for each question ; Range: Self (« savoir · réponse » 5, X44 ; Cible 1 : le lanceur reçoit la réponse, comme Augure)"
   },
   {
    "n": 4,
-   "texte": "Le lanceur peut lui poser trois questions au plus.",
+   "texte": "Il peut poser trois questions au plus.",
    "devenir": "écrite",
    "cercles": [
     "reponse",
@@ -251,14 +235,14 @@
   },
   {
    "n": 8,
-   "texte": "Le dieu ne sait pas tout ; si la question le dépasse, il répond que la chose n'est pas claire.",
+   "texte": "Si la question porte sur ce qui ne peut pas être su, la réponse est que la chose n'est pas claire.",
    "devenir": "non écrite",
    "regle": "RE-24",
    "jeu": "Divine beings aren't necessarily omniscient, so you might receive \"unclear\" as an answer if a question pertains to information that lies beyond the deity's knowledge (X51)"
   },
   {
    "n": 9,
-   "texte": "Quand un seul mot tromperait le lanceur, ou irait contre les intérêts du dieu, la réponse peut être une courte phrase.",
+   "texte": "Quand un seul mot tromperait le lanceur, la réponse peut être une courte phrase.",
    "devenir": "non écrite",
    "regle": "RN-01",
    "jeu": "In a case where a one-word answer could be misleading or contrary to the deity's interests, the GM might offer a short phrase as an answer instead (au gré du meneur de jeu, X131)"

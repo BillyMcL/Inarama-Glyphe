@@ -70,6 +70,22 @@
         "sans",
         "blessure",
         "sort"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "fin-subie",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           1
+          ]
+         },
+         "mots": [
+          "contre"
+         ]
+        }
        ]
       }
      ]
@@ -240,6 +256,22 @@
         "sans",
         "blessure",
         "sort"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "prise-subie",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           1
+          ]
+         },
+         "mots": [
+          "contre"
+         ]
+        }
        ]
       },
       {
@@ -401,9 +433,10 @@
    "devenir": "écrite",
    "cercles": [
     "duree",
-    "fin"
+    "fin",
+    "fin-subie"
    ],
-   "jeu": "If it takes any damage or is targeted by another spell, this spell ends (E78, RE-04)"
+   "jeu": "If it takes any damage or is targeted by another spell, this spell ends (E78, RE-04) ; Cible 1 « contre » : il le subit"
   },
   {
    "n": 10,
@@ -411,7 +444,8 @@
    "devenir": "écrite",
    "cercles": [
     "memoire",
-    "prise"
+    "prise",
+    "prise-subie"
    ],
    "jeu": "and none of the target's memories are modified (« sans · blessure · sort » sur l'Impact : H22)"
   },

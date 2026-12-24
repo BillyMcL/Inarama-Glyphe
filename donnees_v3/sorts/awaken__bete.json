@@ -230,6 +230,22 @@
         "tantque",
         "sans",
         "hostilité"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "charme-fin-subie",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           1
+          ]
+         },
+         "mots": [
+          "contre"
+         ]
+        }
        ]
       }
      ]
@@ -365,9 +381,10 @@
    "texte": "Il cesse avant si le lanceur ou l'un de ses compagnons lui fait du mal.",
    "devenir": "écrite",
    "cercles": [
-    "charme-fin"
+    "charme-fin",
+    "charme-fin-subie"
    ],
-   "jeu": "or until you or your companions do anything harmful to it (E79 ; sur l'Impact, le sort est instantané, RC-21)"
+   "jeu": "or until you or your companions do anything harmful to it (E79 ; sur l'Impact, le sort est instantané, RC-21) ; Cible 1 « contre » : il subit l'hostilité, il ne la porte pas (réponse Q3-2)"
   },
   {
    "n": 13,

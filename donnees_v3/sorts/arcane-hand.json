@@ -289,12 +289,6 @@
            },
            "mots": [
             "choc"
-           ],
-           "angles": [
-            {
-             "mot": "imparable",
-             "porte": "cercle"
-            }
            ]
           }
          ]
@@ -610,7 +604,7 @@
   }
  ],
  "source": "Arcane Hand. Level 5, evocation. Casting time: 1 action. Range: 120 feet. Components: V, S, M (An eggshell and a snakeskin glove.). Duration: Up to 1 minute. Concentration: yes. You create a Large hand of shimmering, translucent force in an unoccupied space that you can see within range. The hand lasts for the spell's duration, and it moves at your command, mimicking the movements of your own hand. The hand is an object that has AC 20 and hit points equal to your hit point maximum. If it drops to 0 hit points, the spell ends. It has a Strength of 26 (+8) and a Dexterity of 10 (+0). The hand doesn't fill its space. When you cast the spell and as a bonus action on your subsequent turns, you can move the hand up to 60 feet and then cause one of the following effects with it. ***Clenched Fist.*** The hand strikes one creature or object within 5 feet of it. Make a melee spell attack for the hand using your game statistics. On a hit, the target takes 4d8 force damage. ***Forceful Hand.*** The hand attempts to push a creature within 5 feet of it in a direction you choose. Make a check with the hand's Strength contested by the Strength (Athletics) check of the target. If the target is Medium or smaller, you have advantage on the check. If you succeed, the hand pushes the target up to 5 feet plus a number of feet equal to five times your spellcasting ability modifier. The hand moves with the target to remain within 5 feet of it. ***Grasping Hand.*** The hand attempts to grapple a Huge or smaller creature within 5 feet of it. You use the hand's Strength score to resolve the grapple. If the target is Medium or smaller, you have advantage on the check. While the hand is grappling the target, you can use a bonus action to have the hand crush it. When you do so, the target takes bludgeoning damage equal to 2d6 + your spellcasting ability modifier. ***Interposing Hand.*** The hand interposes itself between you and a creature you choose until you give the hand a different command. The hand moves to stay between you and the target, providing you with half cover against the target. The target can't move through the hand's space if its Strength score is less than or equal to the hand's Strength score. If its Strength score is higher than the hand's Strength score, the target can move toward you through the hand's space, but that space is difficult terrain for the target. At higher levels: When you cast this spell using a spell slot of 6th level or higher, the damage from the clenched fist option increases by 2d8 and the damage from the grasping hand increases by 2d6 for each slot level above 5th.",
- "ressenti": "Il te faut une coquille d'œuf et un gant en peau de serpent ; ils ne valent presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, les yeux sur une place libre, à trente-six mètres au plus. Une main de force magique y paraît, bien plus grande qu'une vraie, translucide et chatoyante. Elle suit les mouvements de la tienne. Elle a la force d'un géant, avec une adresse ordinaire, et elle n'occupe pas toute la place où elle se tient. Elle est difficile à entamer et supporte autant de blessures que toi en pleine santé ; si on la détruit, le sort finit. Dès qu'elle paraît, puis à chaque instant, tu peux la mener dix-huit mètres plus loin et lui faire faire une chose parmi quatre. Tu peux fermer le poing : elle frappe un être ou un objet à deux mètres d'elle au plus et le blesse durement, sauf s'il esquive. Tu peux pousser : elle repousse un être tout proche du côté que tu veux, de six mètres au plus, et elle avance avec lui ; il lutte de toute sa force, et il tient moins bien s'il n'est pas plus grand qu'un homme ; s'il tient bon, il ne bouge pas. Tu peux saisir : elle empoigne un être tout proche, à moins qu'il ne soit vraiment colossal ; il s'en défend de la même façon, et, une fois pris, il est retenu tant qu'il ne s'est pas dégagé ; pendant qu'elle le tient, tu peux la faire serrer, et elle le broie sans qu'il puisse s'en garder. Tu peux enfin la mettre entre toi et un être de ton choix : elle reste devant lui où qu'il aille, elle t'abrite à moitié de ses coups, et il ne la franchit pas, sauf s'il est plus fort qu'elle ; il passe alors à la moitié de son allure. Elle garde cette place jusqu'à ce que tu lui demandes autre chose. Le sort dure une minute au plus, tant que tu restes concentré. Quand il finit, la main disparaît, et il ne reste que les blessures.",
+ "ressenti": "Il te faut une coquille d'œuf et un gant en peau de serpent ; ils ne valent presque rien, et le sort ne les détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, les yeux sur une place libre, à trente-six mètres au plus. Une main de force magique y paraît, bien plus grande qu'une vraie, translucide et chatoyante. Elle suit les mouvements de la tienne. Elle a la force d'un géant, avec une adresse ordinaire, et elle n'occupe pas toute la place où elle se tient. Elle est difficile à entamer et supporte autant de blessures que toi en pleine santé ; si on la détruit, le sort finit. Dès qu'elle paraît, puis à chaque instant, tu peux la mener dix-huit mètres plus loin et lui faire faire une chose parmi quatre. Tu peux fermer le poing : elle frappe un être ou un objet à deux mètres d'elle au plus et le blesse durement, sauf s'il esquive. Tu peux pousser : elle repousse un être tout proche du côté que tu veux, de six mètres au plus, et elle avance avec lui ; il lutte de toute sa force, et il tient moins bien s'il n'est pas plus grand qu'un homme ; s'il tient bon, il ne bouge pas. Tu peux saisir : elle empoigne un être tout proche, à moins qu'il ne soit vraiment colossal ; il s'en défend de la même façon, et, une fois pris, il est retenu tant qu'il ne s'est pas dégagé ; pendant qu'elle le tient, tu peux la faire serrer, et elle le broie. Tu peux enfin la mettre entre toi et un être de ton choix : elle reste devant lui où qu'il aille, elle t'abrite à moitié de ses coups, et il ne la franchit pas, sauf s'il est plus fort qu'elle ; il passe alors à la moitié de son allure. Elle garde cette place jusqu'à ce que tu lui demandes autre chose. Le sort dure une minute au plus, tant que tu restes concentré. Quand il finit, la main disparaît, et il ne reste que les blessures.",
  "clauses": [
   {
    "n": 1,
@@ -902,7 +896,7 @@
   },
   {
    "n": 34,
-   "texte": "Tant qu'elle le tient, le lanceur peut la faire serrer : elle le broie et le meurtrit, et il ne peut rien contre cette étreinte.",
+   "texte": "Tant qu'elle le tient, le lanceur peut la faire serrer : elle le broie et le meurtrit.",
    "devenir": "écrite",
    "cercles": [
     "serre",
@@ -910,7 +904,7 @@
     "etreinte",
     "rythme"
    ],
-   "jeu": "While the hand is grappling the target, you can … have the hand crush it. When you do so, the target takes bludgeoning damage equal to 2d6 + your spellcasting ability modifier (7 + 3 = 10, NB-21 ; « choc » ; aucun jet : « imparable » ; RE-16)"
+   "jeu": "While the hand is grappling the target, you can … have the hand crush it. When you do so, the target takes bludgeoning damage equal to 2d6 + your spellcasting ability modifier (7 + 3 = 10, NB-21 ; « choc » ; suite de la prise, à laquelle il a déjà échoué : pas d'« imparable », RS-01 ; RE-16)"
   },
   {
    "n": 35,

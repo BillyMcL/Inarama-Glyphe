@@ -17,8 +17,8 @@
       "formes": "plein"
      },
      "mots": [
-      "tout",
-      "énergie"
+      "énergie",
+      "pure"
      ],
      "satellites": [
       {
@@ -234,7 +234,7 @@
   }
  ],
  "source": "Antimagic Field. Level 8, abjuration. Casting time: 1 action. Range: Self. Components: V, S, M (A pinch of powdered iron or iron filings.). Duration: Up to 1 hour. Concentration: yes. A 10-foot-radius invisible sphere of antimagic surrounds you. This area is divorced from the magical energy that suffuses the multiverse. Within the sphere, spells can't be cast, summoned creatures disappear, and even magic items become mundane. Until the spell ends, the sphere moves with you, centered on you. Spells and other magical effects, except those created by an artifact or a deity, are suppressed in the sphere and can't protrude into it. A slot expended to cast a suppressed spell is consumed. While an effect is suppressed, it doesn't function, but the time it spends suppressed counts against its duration. ***Targeted Effects.*** Spells and other magical effects, such as magic missile and charm person, that target a creature or an object in the sphere have no effect on that target. ***Areas of Magic.*** The area of another spell or magical effect, such as fireball, can't extend into the sphere. If the sphere overlaps an area of magic, the part of the area that is covered by the sphere is suppressed. For example, the flames created by a wall of fire are suppressed within the sphere, creating a gap in the wall if the overlap is large enough. ***Spells.*** Any active spell or other magical effect on a creature or an object in the sphere is suppressed while the creature or object is in it. ***Magic Items.*** The properties and powers of magic items are suppressed in the sphere. For example, a +1 longsword in the sphere functions as a nonmagical longsword. A magic weapon's properties and powers are suppressed if it is used against a target in the sphere or wielded by an attacker in the sphere. If a magic weapon or a piece of magic ammunition fully leaves the sphere (for example, if you fire a magic arrow or throw a magic spear at a target outside the sphere), the magic of the item ceases to be suppressed as soon as it exits. ***Magical Travel.*** Teleportation and planar travel fail to work in the sphere, whether the sphere is the destination or the departure point for such magical travel. A portal to another location, world, or plane of existence, as well as an opening to an extradimensional space such as that created by the rope trick spell, temporarily closes while in the sphere. ***Creatures and Objects.*** A creature or object summoned or created by magic temporarily winks out of existence in the sphere. Such a creature instantly reappears once the space the creature occupied is no longer within the sphere. ***Dispel Magic.*** Spells and magical effects such as dispel magic have no effect on the sphere. Likewise, the spheres created by different antimagic field spells don't nullify each other.",
- "ressenti": "Prends une pincée de poudre ou de limaille de fer : elle ne vaut presque rien, et le sort ne la détruit pas. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule. Tu ne vois rien, mais une sphère de six mètres de diamètre t'entoure, et toute magie cesse d'y agir. Tu en es le centre et elle te suit partout, pendant une heure au plus, tant que tu restes concentré. Dedans, personne ne peut lancer de sort, toi non plus, et celui qui essaie y perd ce que le sort lui coûte. Un sort qui vise un être ou un objet dans la sphère, toi compris, ne lui fait rien ; une boule de feu s'arrête au bord, et un mur de feu que tu traverses s'ouvre autour de toi. Les sorts qui agissaient déjà sur toi, ou sur ce qui entre dans la sphère, s'interrompent, et leur temps continue pourtant de s'écouler. Une épée magique n'est plus que de l'acier, dans ta main comme contre toi ; une flèche magique que tu tires au loin retrouve son pouvoir dès qu'elle sort de la sphère. On ne peut ni se téléporter ni changer de plan pour venir dans la sphère ou pour en partir, et les portails s'y ferment, comme les entrées des espaces hors du monde. Les êtres et les objets que la magie a appelés ou créés disparaissent. Rien de tout cela n'est détruit : dès que la sphère s'éloigne ou que le sort finit, l'épée retrouve son pouvoir, le portail se rouvre et l'être appelé reparaît à sa place. Seul ce qui vient d'un artefact ou d'un dieu agit encore à côté de toi. Aucune dissipation ne défait la sphère, et si un autre arcaniste porte la sienne, les deux tiennent ensemble.",
+ "ressenti": "Prends une pincée de poudre ou de limaille de fer : elle ne vaut presque rien, et le sort ne la détruit pas. Deux secondes te suffisent : tu traces le glyphe et tu prononces la formule. Tu ne vois rien, mais une sphère de six mètres de diamètre t'entoure, et l'Arcane cesse d'y agir ; les autres magies passent. Tu en es le centre et elle te suit partout, pendant une heure au plus, tant que tu restes concentré. Dedans, personne ne peut lancer de sort d'Arcane, toi non plus, et celui qui essaie y perd ce que le sort lui coûte. Un sort qui vise un être ou un objet dans la sphère, toi compris, ne lui fait rien ; une boule de feu s'arrête au bord, et un mur de feu que tu traverses s'ouvre autour de toi. Les sorts qui agissaient déjà sur toi, ou sur ce qui entre dans la sphère, s'interrompent, et leur temps continue pourtant de s'écouler. Une épée magique n'est plus que de l'acier, dans ta main comme contre toi ; une flèche magique que tu tires au loin retrouve son pouvoir dès qu'elle sort de la sphère. On ne peut ni se téléporter ni changer de plan pour venir dans la sphère ou pour en partir, et les portails s'y ferment, comme les entrées des espaces hors du monde. Les êtres et les objets que la magie a appelés ou créés disparaissent. Rien de tout cela n'est détruit : dès que la sphère s'éloigne ou que le sort finit, l'épée retrouve son pouvoir, le portail se rouvre et l'être appelé reparaît à sa place. Ce qui vient d'un artefact ou d'un dieu agit encore à côté de toi. Aucune dissipation ne défait la sphère, et si un autre arcaniste porte la sienne, les deux tiennent ensemble.",
  "clauses": [
   {
    "n": 1,
@@ -268,13 +268,13 @@
   },
   {
    "n": 4,
-   "texte": "Dans la sphère, toute magie cesse d'agir, quelle qu'elle soit.",
+   "texte": "Dans la sphère, l'Arcane cesse d'agir.",
    "devenir": "écrite",
    "cercles": [
     "cible",
     "suspension"
    ],
-   "jeu": "This area is divorced from the magical energy that suffuses the multiverse ; Spells and other magical effects … are suppressed in the sphere ; While an effect is suppressed, it doesn't function"
+   "jeu": "This area is divorced from the magical energy that suffuses the multiverse ; Spells and other magical effects … are suppressed in the sphere ; While an effect is suppressed, it doesn't function (« énergie · pure » : l'Arcane n'agit que sur l'Arcane, annexe F bis)"
   },
   {
    "n": 5,
@@ -296,7 +296,7 @@
   },
   {
    "n": 7,
-   "texte": "Aucun sort ne peut être lancé dans la sphère.",
+   "texte": "Aucun sort d'Arcane ne peut être lancé dans la sphère.",
    "devenir": "écrite",
    "cercles": [
     "cible",

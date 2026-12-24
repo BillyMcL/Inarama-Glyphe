@@ -189,6 +189,23 @@
          "porte": "forme"
         }
        ]
+      },
+      {
+       "type": "simple",
+       "id": "rang",
+       "critere": "interaction",
+       "valeur": {
+        "sorte": "attente",
+        "mot": "interaction",
+        "ancienne": {
+         "sorte": "nombre",
+         "formes": [
+          3,
+          3
+         ],
+         "operation": "somme"
+        }
+       }
       }
      ]
     }
@@ -237,9 +254,12 @@
   {
    "n": 3,
    "texte": "Cet autre sort ne peut pas être des plus puissants.",
-   "devenir": "non écrite",
-   "regle": "RN-09",
-   "jeu": "« of 5th level or lower » (X113)"
+   "devenir": "écrite",
+   "jeu": "« of 5th level or lower » (un degré : le niveau plus un, 6, en attente du barème ; RO-03, IN-02)",
+   "cercles": [
+    "sort-garde",
+    "rang"
+   ]
   },
   {
    "n": 4,

@@ -104,6 +104,22 @@
          "mots": [
           "déclencheur",
           "hostilité"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "lutte-mal-subie",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             1
+            ]
+           },
+           "mots": [
+            "contre"
+           ]
+          }
          ]
         }
        ]
@@ -237,7 +253,7 @@
        "valeur": {
         "sorte": "nombre",
         "formes": [
-         2
+         1
         ],
         "operation": "somme"
        },
@@ -477,7 +493,7 @@
     "attraction-portee",
     "attraction-distance"
    ],
-   "jeu": "When such a creature can see the target or comes within 60 feet of it (Condition 2 : RC-25 compte les deux conditions citées ; l'une des deux suffit, question Q3-5)"
+   "jeu": "When such a creature can see the target or comes within 60 feet of it (Condition 1 : l'une des deux suffit, RC-25)"
   },
   {
    "n": 12,
@@ -507,9 +523,10 @@
    "devenir": "écrite",
    "cercles": [
     "fin",
-    "lutte-mal"
+    "lutte-mal",
+    "lutte-mal-subie"
    ],
-   "jeu": "If the target damages or otherwise harms an affected creature, the affected creature can make a wisdom saving throw to end the effect"
+   "jeu": "If the target damages or otherwise harms an affected creature, the affected creature can make a wisdom saving throw to end the effect ; Cible 1 « contre » : il subit l'hostilité, il ne la porte pas (réponse Q3-2)"
   },
   {
    "n": 15,

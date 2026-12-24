@@ -18,8 +18,8 @@
      },
      "mots": [
       "sort",
-      "tout",
-      "énergie"
+      "énergie",
+      "pure"
      ]
     }
    ]
@@ -167,7 +167,7 @@
   }
  ],
  "source": "Counterspell. Level 3, abjuration. Casting time: 1 reaction. Range: 60 feet. Components: S. Duration: Instantaneous. Concentration: no. You attempt to interrupt a creature in the process of casting a spell. If the creature is casting a spell of 3rd level or lower, its spell fails and has no effect. If it is casting a spell of 4th level or higher, make an ability check using your spellcasting ability. The DC equals 10 + the spell's level. On a success, the creature's spell fails and has no effect. At higher levels: When you cast this spell using a spell slot of 4th level or higher, the interrupted spell has no effect if its level is less than or equal to the level of the spell slot you used.",
- "ressenti": "Celui-là, tu le lances quand un autre est en train de lancer un sort, à dix-huit mètres de toi au plus : c'est son sort qui déclenche le tien. Aucune matière à prévoir, aucun mot à dire : en une seconde, tu traces le glyphe, et tu t'en prends à son sort, pas à lui. Peu importe la magie dont il se sert. Si son sort n'est pas plus puissant que le tien, il s'arrête net, à coup sûr, et il n'en sort rien. S'il est plus puissant, il peut te résister, et d'autant mieux qu'il est fort : ou bien tu l'emportes et il s'arrête de même, ou bien il tient bon et il se produit comme si tu n'avais rien fait. L'autre n'est pas blessé, et de ton côté il ne reste rien.",
+ "ressenti": "Celui-là, tu le lances quand un autre est en train de lancer un sort, à dix-huit mètres de toi au plus : c'est son sort qui déclenche le tien. Aucune matière à prévoir, aucun mot à dire : en une seconde, tu traces le glyphe, et tu t'en prends à son sort, pas à lui. Il faut que ce soit un sort d'Arcane : contre une autre magie, tu ne peux rien. Si son sort n'est pas plus puissant que le tien, il s'arrête net, à coup sûr, et il n'en sort rien. S'il est plus puissant, il peut te résister, et d'autant mieux qu'il est fort : ou bien tu l'emportes et il s'arrête de même, ou bien il tient bon et il se produit comme si tu n'avais rien fait. L'autre n'est pas blessé, et de ton côté il ne reste rien.",
  "clauses": [
   {
    "n": 1,
@@ -189,12 +189,12 @@
   },
   {
    "n": 3,
-   "texte": "Le lanceur s'en prend au sort lui-même, quelle que soit la magie dont il est fait, et non à celui qui le lance.",
+   "texte": "Le lanceur s'en prend au sort lui-même, et non à celui qui le lance.",
    "devenir": "écrite",
    "cercles": [
     "cible"
    ],
-   "jeu": "You attempt to interrupt a creature in the process of casting a spell : Cible vide, la trame du sort (charte C-18) ; « tout · énergie », annexe F bis ; un seul sort, donc pas de Quantité"
+   "jeu": "You attempt to interrupt a creature in the process of casting a spell : Cible vide, la trame du sort (charte C-18) ; « énergie · pure » : l'Arcane n'agit que sur l'Arcane, annexe F bis ; un seul sort, donc pas de Quantité"
   },
   {
    "n": 4,

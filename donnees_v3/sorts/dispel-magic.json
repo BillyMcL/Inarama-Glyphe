@@ -18,8 +18,8 @@
      },
      "mots": [
       "sort",
-      "tout",
-      "énergie"
+      "énergie",
+      "pure"
      ],
      "satellites": [
       {
@@ -177,7 +177,7 @@
   }
  ],
  "source": "Dispel Magic. Level 3, abjuration. Casting time: 1 action. Range: 120 feet. Components: V, S. Duration: Instantaneous. Concentration: no. Choose one creature, object, or magical effect within range. Any spell of 3rd level or lower on the target ends. For each spell of 4th level or higher on the target, make an ability check using your spellcasting ability. The DC equals 10 + the spell's level. On a successful check, the spell ends. At higher levels: When you cast this spell using a spell slot of 4th level or higher, you automatically end the effects of a spell on the target if the spell's level is equal to or less than the level of the spell slot you used.",
- "ressenti": "Aucune matière à prévoir, et deux secondes te suffisent : tu traces le glyphe et tu prononces la formule, en visant un être, un objet ou un effet magique, à trente-six mètres au plus. Tu ne fais rien à l'être ni à l'objet lui-même : tu t'en prends aux sorts qu'il porte, ou à celui qui produit l'effet, et tu les touches tous à la fois, quelle que soit la magie dont ils sont faits. Ceux qui ne sont pas plus puissants que le tien se défont à coup sûr. Les plus puissants peuvent te résister, chacun pour son compte, et d'autant mieux qu'ils sont forts : ceux sur lesquels tu l'emportes se défont comme les autres, ceux qui tiennent bon continuent comme avant. C'est fait en un instant, et les sorts défaits ne reviennent pas.",
+ "ressenti": "Aucune matière à prévoir, et deux secondes te suffisent : tu traces le glyphe et tu prononces la formule, en visant un être, un objet ou un effet magique, à trente-six mètres au plus. Tu ne fais rien à l'être ni à l'objet lui-même : tu t'en prends aux sorts qu'il porte, ou à celui qui produit l'effet, et tu les touches tous à la fois, pourvu que ce soient des sorts d'Arcane. Ceux qui ne sont pas plus puissants que le tien se défont à coup sûr. Les plus puissants peuvent te résister, chacun pour son compte, et d'autant mieux qu'ils sont forts : ceux sur lesquels tu l'emportes se défont comme les autres, ceux qui tiennent bon continuent comme avant. C'est fait en un instant, et les sorts défaits ne reviennent pas.",
  "clauses": [
   {
    "n": 1,
@@ -197,13 +197,13 @@
   },
   {
    "n": 3,
-   "texte": "Le lanceur s'en prend à tous les sorts qu'il y trouve, quelle que soit la magie dont ils sont faits.",
+   "texte": "Le lanceur s'en prend à tous les sorts qu'il y trouve.",
    "devenir": "écrite",
    "cercles": [
     "cible",
     "tous"
    ],
-   "jeu": "Any spell… on the target ; for each spell… on the target : Cible vide, la trame des sorts (charte C-18), Quantité plein ; « tout · énergie », annexe F bis"
+   "jeu": "Any spell… on the target ; for each spell… on the target : Cible vide, la trame des sorts (charte C-18), Quantité plein ; « énergie · pure » : l'Arcane n'agit que sur l'Arcane, annexe F bis"
   },
   {
    "n": 4,

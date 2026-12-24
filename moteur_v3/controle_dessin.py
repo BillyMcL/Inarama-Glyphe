@@ -27,6 +27,9 @@ Pour chaque glyphe, il liste :
      l'utilisateur du 23 décembre, Rayon astral).
  15. tout tracé de bande qui se voit encore dans la paroi d'un anneau qui passe au-dessus d'elle : dans un croisement, seul celui du dessus
      garde son tracé (RL-04, correction de l'utilisateur du 23 décembre, Vague tonnante).
+ 16. tout satellite dont le centre n'est pas exactement sur le tracé du cercle qu'il qualifie (RS-06, règle de l'utilisateur du 24 décembre) :
+     le milieu des deux cercles de la bande, le trait de l'étiquette, le milieu des mots d'un cercle vide.
+ 17. deux satellites qui se recouvrent sans que l'un porte l'autre (RG-11 bis).
 Un objet du dessin peut porter une explication pour un contrôle (« expl ») : c'est un conflit réel entre deux règles, que le
 moteur a dû trancher en le disant ; la ligne est alors donnée avec son explication.
 
@@ -43,6 +46,7 @@ CELLULE = 8.0
 TOL_TOUCHE = 0.3       # un trait à moins de 0,3 unité (au-delà de sa demi-épaisseur) d'une zone de texte la touche
 TOL_LIEN = 1.0         # un lien « touche » son cercle si son bout est à moins d'une unité du bord
 PENETRATION = 1.0      # un lien est « au-dessus » d'un satellite s'il entre de plus d'une unité dans son disque
+TOL_CENTRE = 0.1       # RS-06 : le centre d'un satellite sur son tracé, à un dixième d'unité près (l'arrondi du dessin)
 PART_COTE = 0.5        # RG-24 : un côté de forme se voit quand la moitié au moins de sa longueur se voit (lecture de Claude)
 DENSITE_MAX = 0.25     # formes : au plus 0,25 unité de trait par unité de surface (un nonagone seul de rayon 20 : 0,10)
 
@@ -255,6 +259,8 @@ def controler(geo):
         # par forme : les pointes cachées par autre chose qu'un angle complet, et celles qui se devinent par leurs côtés
         cachees, devinees, sous_bandeau = defaultdict(int), defaultdict(int), defaultdict(int)
         for a, fi, fn, couv, devine in constats:
+            if couv.get("quoi") in ("lien", "trait d'orbite"):
+                continue                             # RG-24 : un lien qui passe sur une pointe n'est pas un défaut
             if couv.get("quoi") != "bandeau d'angle complet":
                 cachees[fi] += 1
                 devinees[fi] += 1 if devine else 0
@@ -362,6 +368,34 @@ def controler(geo):
                         n_ += 1
             if n_ >= 3:
                 ajouter("croisement", "RL-04", f"le tracé de la bande « {p['id']} » se voit encore dans la paroi de l'anneau « {i_} », qui passe au-dessus d'elle")
+
+    # 16 : le centre d'un satellite est exactement sur le tracé de son cercle ; on mesure le tracé peint, pas le code du moteur
+    traces_, mots_ = defaultdict(list), defaultdict(list)
+    for it in geo:
+        if it["t"] == "trait" and it["forme"] == "cercle" and it.get("quoi") in ("bande", "trait de l'étiquette"):
+            traces_[it["id"]].append((it["cx"], it["cy"], it["r"]))
+    for x in textes:
+        if (x.get("quoi") == "annotation" or x.get("vide")) and x["hull"].get("forme") == "secteur":
+            z = x["hull"]
+            mots_[x["id"]].append((z["cx"], z["cy"], (z["r0"] + z["r1"]) / 2))
+    poses = [it for it in geo if it["t"] == "pose"]
+    for p in poses:
+        tr_ = traces_.get(p["porteur"]) or mots_.get(p["porteur"])
+        if not tr_:
+            continue
+        cx_, cy_ = tr_[0][0], tr_[0][1]
+        rayon = (min(x[2] for x in tr_) + max(x[2] for x in tr_)) / 2
+        e = abs(math.hypot(p["cx"] - cx_, p["cy"] - cy_) - rayon)
+        if e > TOL_CENTRE:
+            ajouter("décentré", "RS-06", f"le centre du satellite « {p['id']} » est à {e:.1f} du tracé de « {p['porteur']} »")
+    # 17 : deux satellites qui se recouvrent
+    for i, p in enumerate(poses):
+        for q in poses[i + 1:]:
+            if p["id"] in q["dans"] or q["id"] in p["dans"] or (p["porteur"] == q["porteur"] and p["id"] == q["id"]):
+                continue
+            e = p["r"] + q["r"] - math.hypot(p["cx"] - q["cx"], p["cy"] - q["cy"])
+            if e > 1.0:
+                ajouter("satellites", "RG-11 bis", f"les satellites « {p['id']} » et « {q['id']} » se recouvrent de {e:.0f}")
 
     # 8 : mots de cercle vide le long d'une forme
     formes = [it for it in geo if it["t"] == "trait" and it.get("quoi") == "forme" and it["forme"] == "seg"]

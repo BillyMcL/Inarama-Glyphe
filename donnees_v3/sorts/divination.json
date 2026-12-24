@@ -15,12 +15,9 @@
      "valeur": {
       "sorte": "barrieres",
       "formes": [
-       9
+       1
       ]
-     },
-     "mots": [
-      "divinité"
-     ]
+     }
     }
    ]
   },
@@ -118,17 +115,6 @@
      "satellites": [
       {
        "type": "simple",
-       "id": "reponse-lanceur",
-       "critere": "cible",
-       "valeur": {
-        "sorte": "barrieres",
-        "formes": [
-         1
-        ]
-       }
-      },
-      {
-       "type": "simple",
        "id": "questions",
        "critere": "quantité",
        "valeur": {
@@ -177,35 +163,33 @@
   }
  ],
  "source": "Divination. Level 4, divination. Casting time: 1 action. Range: Self. Components: V, S, M (Incense and a sacrificial offering appropriate to your religion, together worth at least 25gp, which the spell consumes.). Duration: Instantaneous. Concentration: no. Your magic and an offering put you in contact with a god or a god's servants. You ask a single question concerning a specific goal, event, or activity to occur within 7 days. The GM offers a truthful reply. The reply might be a short phrase, a cryptic rhyme, or an omen. The spell doesn't take into account any possible circumstances that might change the outcome, such as the casting of additional spells or the loss or gain of a companion. If you cast the spell two or more times before finishing your next long rest, there is a cumulative 25 percent chance for each casting after the first that you get a random reading. The GM makes this roll in secret.",
- "ressenti": "Il te faut de l'encens et une offrande qui convienne à ta religion ; à eux deux, ils doivent valoir au moins vingt-cinq pièces d'or, et le sort les détruit. Tu traces le glyphe, tu prononces la formule, et en deux secondes te voilà en contact avec un dieu, ou avec ceux qui le servent. Tu lui poses une question, une seule, sur une chose précise qui doit arriver dans les sept jours : un but que tu poursuis, un événement, une activité. La réponse te vient d'un coup, et elle est vraie. Elle n'est pas toujours claire pour autant : c'est parfois une courte phrase, parfois quelques vers obscurs, parfois un simple présage. Puis le contact se rompt. Si quelque chose change ensuite, un autre sort qu'on lance, un compagnon que tu perds ou que tu gagnes, la réponse n'en tient pas compte. Et ne redemande pas trop vite : tant que tu n'as pas pris une vraie nuit de repos, chaque nouvel essai risque davantage de ne te donner qu'une réponse au hasard, et rien ne te le dira.",
+ "ressenti": "Il te faut de l'encens et une offrande ; à eux deux, ils doivent valoir au moins vingt-cinq pièces d'or, et le sort les détruit. Tu traces le glyphe, tu prononces la formule, et en deux secondes te voilà prêt à interroger l'énergie pure elle-même. Tu lui poses une question, une seule, sur une chose précise qui doit arriver dans les sept jours : un but que tu poursuis, un événement, une activité. La réponse te vient d'un coup, et elle est vraie. Elle n'est pas toujours claire pour autant : c'est parfois une courte phrase, parfois quelques vers obscurs, parfois un simple présage. Puis plus rien. Si quelque chose change ensuite, un autre sort qu'on lance, un compagnon que tu perds ou que tu gagnes, la réponse n'en tient pas compte. Et ne redemande pas trop vite : tant que tu n'as pas pris une vraie nuit de repos, chaque nouvel essai risque davantage de ne te donner qu'une réponse au hasard, et rien ne te le dira.",
  "clauses": [
   {
    "n": 1,
    "texte": "Le lanceur entre en contact avec un dieu.",
-   "devenir": "écrite",
-   "cercles": [
-    "cible",
-    "localisation"
-   ],
-   "jeu": "Your magic and an offering put you in contact with a god ; Range: Self (celui qui répond est la Cible, 9 « divinité » : V2 ; le contact part du lanceur, RC-17)"
+   "devenir": "non écrite",
+   "jeu": "Your magic and an offering put you in contact with a god (un habillage : dans Inarama, la réponse vient de l'énergie pure elle-même, comme Augure)",
+   "regle": "RN-11"
   },
   {
    "n": 2,
    "texte": "Les serviteurs du dieu peuvent répondre à sa place.",
    "devenir": "non écrite",
-   "regle": "RC-11",
-   "jeu": "or a god's servants (l'usage courant : le dieu lui-même)"
+   "regle": "RN-11",
+   "jeu": "or a god's servants (même habillage)"
   },
   {
    "n": 3,
-   "texte": "Le dieu répond d'un coup à la question du lanceur.",
+   "texte": "La réponse à sa question vient d'un coup au lanceur.",
    "devenir": "écrite",
    "cercles": [
+    "cible",
+    "localisation",
     "reponse",
-    "reponse-lanceur",
     "duree"
    ],
-   "jeu": "a truthful reply ; Duration: Instantaneous (« savoir · réponse » 5, X44 ; le lanceur reçoit la réponse : satellite Cible 1, RL-13)"
+   "jeu": "a truthful reply ; Range: Self ; Duration: Instantaneous (« savoir · réponse » 5, X44 ; Cible 1 : le lanceur reçoit la réponse, comme Augure)"
   },
   {
    "n": 4,
@@ -280,8 +264,8 @@
    "n": 13,
    "texte": "L'offrande doit convenir à la religion du lanceur.",
    "devenir": "non écrite",
-   "regle": "RC-11 bis",
-   "jeu": "appropriate to your religion (la Cible « divinité » dit déjà à qui l'offrande s'adresse ; laquelle dépend du dieu)"
+   "regle": "RN-11",
+   "jeu": "appropriate to your religion (l'habillage du dieu)"
   },
   {
    "n": 14,

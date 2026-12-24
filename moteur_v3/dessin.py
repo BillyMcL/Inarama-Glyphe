@@ -429,6 +429,7 @@ class Disque:
     r: float
     quoi: str
     dans: tuple = ()          # ids des objets qui le portent ou le contiennent
+    piece: float = 0.0        # une étiquette : jusqu'où va la pièce de papier sous son mot (RT-03 bis)
 
 
 @dataclass
@@ -953,7 +954,7 @@ class Moteur:
                     ux_, uy_ = vers * (p[0] - q[0]) / L, vers * (p[1] - q[1]) / L        # du bout vers le reste du lien
                     couvre = 0.0
                     for a_s, r_s in zip(x.angles_sat, x.rayons_sat):
-                        sx, sy = G.pt_math(x.cx, x.cy, x.r_formes + x.r_bande / 2, a_s)
+                        sx, sy = G.pt_math(x.cx, x.cy, x.r_formes + x.trace(), a_s)
                         le_long, perp = (sx - pt_[0]) * ux_ + (sy - pt_[1]) * uy_, abs(-(sx - pt_[0]) * uy_ + (sy - pt_[1]) * ux_)
                         if perp < r_s:
                             couvre = max(couvre, le_long + math.sqrt(r_s * r_s - perp * perp))
@@ -1140,6 +1141,12 @@ class Cercle:
             return 0.0
         return BAND_S if self.place == "satellite" else BAND_A
 
+    def trace(self):
+        """RS-06 (24 décembre) : du cercle intérieur r à la ligne où se pose le CENTRE des satellites, exactement sur le tracé du
+        cercle : le milieu de la bande ; le trait de l'étiquette ; pour un cercle vide, qui n'a pas de trait, la ligne du milieu de ses
+        mots."""
+        return self.decalage() - MILIEU * self.ak if self.vide else self.bande() / 2
+
     def epaisseur_texte(self):
         """Ce que l'annotation occupe au-delà du cercle intérieur r (pour l'espacement)."""
         if self.etiquette:
@@ -1173,9 +1180,9 @@ class Cercle:
 
     def rayon_etoile(self):
         """RG-28 (22 décembre, capture 52) : deux fois le même polygone, le second inversé, font une étoile ; ses pointes se lisent
-        si l'on y loge un rond de RAYON_POINTE (critère de Claude ; à 32, deux pentagones ne se lisaient pas)."""
+        si l'on y loge un rond de RAYON_POINTE (critère de Claude Code)."""
         f = finesse_etoile(self.val.spec)
-        return RAYON_POINTE / f if f else 0.0
+        return RAYON_POINTE.get(max(arg for kind, arg, _ in self.val.spec if kind == "poly"), 1.7) / f if f else 0.0
 
     def profondeur_angles(self):
         """Jusqu'où les arcs, puis les bandeaux des angles complets, descendent dans le cercle (RA-05, RA-06)."""
@@ -1319,8 +1326,36 @@ class Cercle:
                                 raison = "angle complet"
                             if raison is not None:
                                 break
-                    arcs.append({"i": i, "mot": mot, "v": (vx, vy), "a1": a1, "a2": a2, "rho": rho, "rb": rb, "raison": raison, "k": k,
+                    dessus = False
+                    if raison == "forme" and i == self.val.i_exception and getattr(self, "_exc_dessus", False):
+                        raison, dessus = None, True
+                        for x_, y_ in G.points_zone(region, 2.0):
+                            if any(math.hypot(x_ - sx, y_ - sy) < sr for sx, sy, sr in sats):
+                                raison = "satellite"
+                            elif any(math.hypot(x_ - x, y_ - y) < rad + 0.5 for x, y, rad in pts_liens):
+                                raison = "lien"
+                            elif any(G.dist_zone(z, x_, y_) < 0.8 for z in zones_bandeaux):
+                                raison = "angle complet"
+                    arcs.append({"dessus": dessus, "coupe": sum(1 for x, y in proches_ if math.hypot(x - vx, y - vy) < rb), "ang": ang,
+                                 "i": i, "mot": mot, "v": (vx, vy), "a1": a1, "a2": a2, "rho": rho, "rb": rb, "raison": raison, "k": k,
                                  "region": region, "d1": d1, "d2": d2})
+        if getattr(self, "_exc_dessus", False):
+            # l'arc de l'exception passe sur les autres formes : au sommet qui en cache le moins, et à son miroir (RG-27, RA-05 : deux fois)
+            libres = [a for a in arcs if a["dessus"] and a["raison"] is None]
+            if libres:
+                cout = {}
+                for a in libres:
+                    cout[a["k"]] = cout.get(a["k"], 0) + a["coupe"]
+                angles_ = {a["k"]: a["ang"] for a in libres}
+                paires = []
+                for k_, a_ in angles_.items():
+                    miroir = next((q for q, b_ in angles_.items() if ecart(b_, 180 - a_) < 1), None)
+                    if miroir is not None:
+                        paires.append((max(cout[k_], cout[miroir]), 0 if miroir != k_ else 1, min(k_, miroir), {k_, miroir}))
+                gardes = min(paires, key=lambda p_: p_[:3])[3] if paires else {min(cout, key=lambda k_: (cout[k_], k_))}
+                for a in libres:
+                    if a["k"] not in gardes:
+                        a["raison"] = "forme"
         return arcs
 
     def peindre_angles(self, cx, cy, r, d):
@@ -1370,6 +1405,17 @@ class Cercle:
                 grp = f"arc:{self.id}:{i}:{c['k']}:{c['a1']:.0f}"
                 vx, vy = c["v"]
                 d1, d2 = c.get("d1", c["a1"]), c.get("d2", c["a2"])
+                if c.get("dessus") and c["raison"] is None:
+                    # RG-28 : l'arc de l'exception est entier et fermé : il passe sur les côtés des autres formes, comme un angle complet
+                    # (RA-06) ; le papier couvre l'angle jusqu'à l'arc, puis la place du mot
+                    bords_ = [(vx, vy)] + [G.pt_math(vx, vy, c["rho"], d1 + 1.5 + (d2 - d1 - 3.0) * j_ / 24) for j_ in range(25)]
+                    z_ = c["region"]
+                    p1_, p2_ = c["a1"] - 4, c["a2"] + 4
+                    mot_ = [G.pt_math(vx, vy, c["rho"], p1_ + (p2_ - p1_) * j_ / 16) for j_ in range(17)] \
+                        + [G.pt_math(vx, vy, z_["r1"] + 2.0, p2_ + (p1_ - p2_) * j_ / 16) for j_ in range(17)]
+                    for fond in (bords_, mot_):
+                        m.emit('<polygon points="%s" class="paper-f"/>' % " ".join(f"{x:.2f},{y:.2f}" for x, y in fond),
+                               {"t": "papier", "forme": "poly", "pts": fond, "quoi": "arc d'exception", "id": self.id, "groupe": grp})
                 m.emit(svg_arc(vx, vy, c["rho"], d1, d2, "ink-t"),
                        {"t": "trait", "forme": "arc", "cx": vx, "cy": vy, "r": c["rho"], "a0": d1, "a1": d2, "ep": EP_T,
                         "quoi": "arc d'angle", "id": self.id, "groupe": grp})
@@ -1551,7 +1597,7 @@ class Pile:
             bande = c.bande()
             a["rin"] = rin
             a["rout"] = rin + bande
-            a["rmid"] = rin + bande / 2
+            a["rmid"] = rin + c.trace()
             a["rext_texte"] = rin + c.epaisseur_texte()            # jusqu'où va le texte (étiquette, vide)
             prec = max(a["rout"], a["rext_texte"])
         self.r_pile = max([a["rout"] for a in self.anneaux if a.get("cercle") is not None] + [self.r0 or 10])
@@ -1584,24 +1630,27 @@ class Pile:
         g = self.grandir
         bande = c.bande()
         smax = max([self.rayon_sat(s) for s in c.satellites] + [R_SYMBOLE + 2.5 if c.symboles else 0] + [0])
-        prec_sat, qui_sat, accroc_b = 0.0, None, False
+        # RS-06 (24 décembre) : les satellites et symboles des anneaux intérieurs passent par-dessus cet anneau : obstacles pour ses mots et
+        # éléments de sa répartition (RG-22), là où ils avancent jusqu'à lui
+        mots_bord = {}                         # l'étiquette d'un satellite, écrite en travers de son cercle : de ce cercle au bout du mot
+        c._voisins, dessus = [], []            # dessus : (x, y, rayon, id) de ce que chacun cache vraiment
         for k2 in range(k):
             pc = self.anneaux[k2].get("cercle")
-            if pc is not None:
-                rmk = self.anneaux[k2]["rmid"]
-                rs_k = [self.rayon_sat(s) for s in pc.satellites] + [R_SYMBOLE + 2.5] * len(pc.symboles)
-                for a_s, ps in zip(self.motif(pc), rs_k):
-                    # un trait de sa forme qui descend vers le satellite se voit sur 8 au moins au-dessus de lui (pas d'accroc)
-                    marge = (L_POINTE + 3) if any(ecart(a_s, t) < math.degrees(math.asin(min(1.0, 0.5 * ps / max(rmk + ps, 1.0))))
-                                                  for t in self.radiaux_visibles(c)) else 3
-                    if rmk + ps + marge > prec_sat:
-                        prec_sat, qui_sat, accroc_b = rmk + ps + marge, pc.id, marge > 3
+            if pc is None:
+                continue
+            rmk = self.anneaux[k2]["rmid"]
+            for s, ang in zip(list(pc.satellites) + list(pc.symboles), self.angles_poses(pc)):
+                for n_, (x, y, rr) in enumerate(self.disques_de(s, *G.pt_math(0.0, 0.0, rmk, ang))):
+                    if n_ == 0 and not isinstance(s, (str, Pile)) and s.etiquette and s.r_base:
+                        mots_bord[(x, y)] = rr - 2.5 - s.r_base
+                    dessus.append((x, y, rr, getattr(s, "id", None) or f"symbole {s}"))
+                    c._voisins.append((ang if n_ == 0 else angle_de(x, y), x, y, rr + 0.5, "satellite voisin" if n_ == 0 else "obstacle voisin"))
         prof = max(c.profondeur_angles())
         if k == 0 and self.r0 is None:
             # RS-07 : pas de disque au centre, le premier anneau est le centre ; il grandit pour se lire (RS-06)
             rin = g(c, 0.0, 12.0, "taille de référence du cercle central (pile sans Noyau)")
             rin = g(c, rin, c.rayon_formes_lisible("orbite"), "RS-06 : ses formes se lisent (creux d'un polygone, formes distinctes)")
-            rin = g(c, rin, c.rayon_etoile(), "RG-28 : les pointes de son étoile se lisent (un rond de 4 dans chaque pointe)")
+            rin = g(c, rin, c.rayon_etoile(), "RG-28 : les pointes de son étoile se lisent")
             rin = g(c, rin, c.rayon_angles(), "RA-05 : ses arcs et ses bandeaux d'angle complet descendent au plus à 0,42 du rayon")
             if c.satellites:                       # un satellite plus grand que le cercle central le cachait à moitié (rayon indigo)
                 rin = g(c, rin, smax, "RS-06 : le cercle grandit avec son satellite, qui sinon couvrirait son centre")
@@ -1620,35 +1669,21 @@ class Pile:
 
             def sous(ang_s, r_s, ref):
                 return any(ecart(ang_s, t) < math.degrees(math.asin(min(1.0, 0.5 * r_s / max(ref, 1.0)))) for t in rad_c)
-            def vers_dedans(s_, a_):
-                """RG-28 : ce que le satellite s_, posé à l'angle a_, prend vers l'intérieur : son propre satellite n'y compte pas
-                s'il est seul et tourné vers l'extérieur (relecture du paquet P001, Esprit impénétrable)."""
-                if isinstance(s_, Pile) or len(s_.satellites) + len(s_.symboles) != 1 or not s_.satellites or ecart(a_, 90) > 1:
-                    return self.rayon_sat(s_)
-                self.rayon_sat(s_)
-                return max(s_.r_out, s_.r_texte) + 2.5
-            sat_bas = max([vers_dedans(s, a_s) + ((L_POINTE + 3) if sous(a_s, self.rayon_sat(s), prec + self.rayon_sat(s)) else
-                                                (6 if isinstance(s, Pile) else 3))
-                           for s, a_s in zip(c.satellites, angs_c)]
-                          + [R_SYMBOLE + 2.5 + 3 if c.symboles else 0] + [0])
             accroc_a = any(sous(a_s, self.rayon_sat(s), prec + self.rayon_sat(s)) for s, a_s in zip(c.satellites, angs_c))
-            rin = g(c, rin, prec + sat_bas - bande / 2, "RS-02 bis : ses satellites ne passent pas sous l'anneau intérieur"
+            bas = 0.0
+            for s, a_s in zip(list(c.satellites) + list(c.symboles), angs_c):
+                blanc = (6 if isinstance(s, Pile) else 3) if not isinstance(s, str) and not sous(a_s, self.rayon_sat(s), prec + self.rayon_sat(s)) \
+                    else 3 if isinstance(s, str) else L_POINTE + 3
+                for x, y, rr in self.disques_de(s, 0.0, 0.0):      # RG-28 : chacun de ses cercles, là où il est
+                    bas = max(bas, self.ecarter(*G.pt_math(0.0, 0.0, 1.0, a_s), x, y, prec + rr + blanc))
+            rin = g(c, rin, bas - c.trace(), "RS-02 bis : ses satellites ne passent pas sous l'anneau intérieur"
                     + (" ; le trait de sa forme qui court sous l'un d'eux se voit sur 8 au moins (pas d'accroc)" if accroc_a else ""))
-            rin = g(c, rin, prec_sat, f"RG-03 : il passe au-dessus des satellites de « {qui_sat} »"
-                    + (" ; le trait de sa forme qui descend vers l'un d'eux se voit sur 8 au moins (pas d'accroc)" if accroc_b else ""))
-            rin = g(c, rin, max(prec + prof + 3, prec_sat + prof), "RA-05 : ses arcs et bandeaux ne passent pas sous l'anneau intérieur")
+            # RS-06 (24 décembre) : un satellite recouvre les anneaux extérieurs au sien ; on n'écarte plus cet anneau-ci pour ceux des
+            # anneaux intérieurs, sauf pour ses formes (RG-24, plus bas) ; ses mots, eux, se déplacent
+            rin = g(c, rin, prec + prof + 3, "RA-05 : ses arcs et bandeaux ne passent pas sous l'anneau intérieur")
             prof2 = self.profondeur_plan(c, rin)
-            rin = g(c, rin, max(prec + prof2 + 3, prec_sat + prof2), "RA-05, RA-09 : ses arcs et bandeaux, à leur vraie place (un bandeau partagé grandit), ne passent pas sous l'anneau intérieur")
+            rin = g(c, rin, prec + prof2 + 3, "RA-05, RA-09 : ses arcs et bandeaux, à leur vraie place (un bandeau partagé grandit), ne passent pas sous l'anneau intérieur")
             rin = g(c, rin, c.rayon_angles(), "RA-05 : ses arcs et bandeaux descendent au plus à 0,42 du rayon")
-        # les satellites et symboles des anneaux intérieurs : obstacles et éléments de sa répartition s'ils avancent jusqu'à lui
-        c._voisins = []
-        for k2 in range(k):
-            pc = self.anneaux[k2].get("cercle")
-            if pc is None:
-                continue
-            rs = [self.rayon_sat(s) + 0.5 for s in pc.satellites] + [R_SYMBOLE + 3.0] * len(pc.symboles)
-            for ang, rr in zip(self.motif(pc), rs):
-                c._voisins.append((ang, *G.pt_math(0.0, 0.0, self.anneaux[k2]["rmid"], ang), rr, "satellite voisin"))
         c.dessous = prec if k > 0 else 0.0                     # le bord de l'anneau intérieur : un lien interne passe dessous (RL-04)
         rin = self.rayon_lisible(c, "anneau", rin)
         # un côté de polygone ne doit pas longer le cercle de l'anneau intérieur (les deux traits se colleraient)
@@ -1657,17 +1692,17 @@ class Pile:
                 ca = math.cos(math.pi / arg)
                 if abs(rin * ca - prec) < 8.0:
                     rin = g(c, rin, (prec + 8.0) / ca, "ses côtés ne longent pas le cercle intérieur (8 au moins entre eux)")
-        # deux anneaux voisins dont les satellites tombent au même angle : on écarte (gen_glyphs.ring_geo ; RG-11 bis)
-        if k > 0 and self.anneaux[k - 1].get("cercle") is not None and c.satellites:
-            pc = self.anneaux[k - 1]["cercle"]
-            pa, ca = (self.m.angles_connus.get(x.id) or self.motif(x) for x in (pc, c))
-            prs = [self.rayon_sat(x) for x in pc.satellites] + [R_SYMBOLE + 2.5] * len(pc.symboles)
-            crs = [self.rayon_sat(x) for x in c.satellites] + [R_SYMBOLE + 2.5] * len(c.symboles)
-            pmid = self.anneaux[k - 1]["rmid"]
-            for a1, r1 in zip(pa, prs):
-                for a2, r2 in zip(ca, crs):
-                    if ecart(a1, a2) < 1:
-                        rin = g(c, rin, pmid + r1 + r2 + 3 - bande / 2, f"RG-11 bis : ses satellites et ceux de « {pc.id} » sont au même angle")
+        # deux satellites d'anneaux différents ne se recouvrent jamais (RG-11 bis) : on écarte cet anneau d'autant, et de rien de plus
+        for s, a_s in zip(list(c.satellites) + list(c.symboles), self.angles_poses(c)):
+            for x, y, rr in self.disques_de(s, 0.0, 0.0):          # relatifs au centre de ce satellite
+                for vx, vy, rv, qui in dessus:
+                    # le plus petit rayon où (centre + décalage) est à rr + rv + 3 du voisin
+                    ux, uy = G.pt_math(0.0, 0.0, 1.0, a_s)
+                    wx, wy, lim = vx - x, vy - y, rr + rv + 3
+                    le_long, perp = wx * ux + wy * uy, abs(wx * uy - wy * ux)
+                    if perp < lim and math.hypot((rin + c.trace()) * ux - wx, (rin + c.trace()) * uy - wy) < lim:
+                        rin = g(c, rin, le_long + math.sqrt(lim * lim - perp * perp) - c.trace(),
+                                f"RG-11 bis : ses satellites ne passent pas sous « {qui} », d'un anneau intérieur")
         if c.vide and self.m.extra.get(c.id):
             rin = g(c, rin, rin + self.m.extra[c.id], "agrandi au dessin : ses mots ne trouvaient pas de place")
         # les cercles vides juste en dessous (sans papier, ils laissent passer ses formes jusqu'au premier cercle tracé)
@@ -1694,16 +1729,7 @@ class Pile:
         # RG-24 : la lecture des formes passe avant les satellites : la pointe de ses polygones se voit hors des satellites
         # et des symboles des anneaux intérieurs (« le cercle du dessous grandit jusqu'à ce que sa forme se lise »)
         if k > 0 and any(kind in ("poly", "line", "cross") for kind, _, _ in c.val.spec):     # les bouts du trait et de la croix aussi
-            disques = []
-            for k2 in range(k):
-                pc = self.anneaux[k2].get("cercle")
-                if pc is None:
-                    continue
-                rs = [self.rayon_sat(s) for s in pc.satellites] + [R_SYMBOLE] * len(pc.symboles)
-                ids = [getattr(s, "id", None) for s in pc.satellites] + [f"symbole {x}" for x in pc.symboles]
-                for ang, rr, i in zip(self.motif(pc), rs, ids):
-                    x, y = G.pt_math(0.0, 0.0, self.anneaux[k2]["rmid"], ang)
-                    disques.append((x, y, rr + 2.5, i))
+            disques = [(x, y, rr + 0.5, qui_) for x, y, rr, qui_ in dessus]
             r0 = rin
             qui = None
             for _ in range(400):
@@ -1759,6 +1785,44 @@ class Pile:
         for kind, arg, rot in c.val.spec:
             if kind == "poly" and k > 0 and abs(rin * math.cos(math.pi / arg) - prec) < 2.0:
                 rin = g(c, rin, (prec + 8.0) / math.cos(math.pi / arg), "ses côtés ne longent pas le cercle intérieur (8 au moins entre eux)")
+        # RS-06 : un satellite d'un anneau intérieur recouvre franchement le tracé de cet anneau, ou s'arrête à BLANC_TANGENT de lui :
+        # tangents, les deux traits se confondraient (relecture du 24 décembre)
+        if not c.vide and dessus:
+            rad_ = self.radiaux_visibles(c)        # une branche ou une pointe juste au-dessus du satellite : on en voit 9 au moins, ou rien
+            for _ in range(12):
+                bouge = 0.0
+                for x, y, rr, qui in dessus:
+                    loin = math.hypot(x, y) + rr - 2.5                    # le bord du satellite, sans son papier
+                    d_ = math.hypot(x, y)
+                    miette = any(ecart(angle_de(x, y), a_) < 90 and d_ * math.sin(math.radians(ecart(angle_de(x, y), a_))) < 0.5 * rr for a_ in rad_)
+                    for n_, trace in enumerate((rin,) if c.etiquette else (rin, rin + bande)):
+                        blanc_ = 9.0 if miette and n_ == 0 else BLANC_TANGENT
+                        if loin - 5.0 - max(0.0, mots_bord.get((x, y), 0.0)) < trace < loin + blanc_ - 0.01 and loin + blanc_ - trace > bouge:
+                            bouge, nom = loin + blanc_ - trace, qui
+                if not bouge:
+                    break
+                rin = g(c, rin, rin + bouge, f"RS-06 : son tracé ne se confond pas avec le bord du satellite « {nom} » d'un anneau intérieur")
+        # de même pour un côté de ses polygones : tangent au bord d'un satellite, il se confondrait avec lui sur une bonne longueur
+        if dessus and any(kind == "poly" for kind, _, _ in c.val.spec):
+            polys = [s_ for s_ in c.val.spec if s_[0] == "poly"]
+
+            def tangent(ray):
+                for (ax, ay), (bx, by) in TR.strokes(ray, polys):
+                    l2 = (bx - ax) ** 2 + (by - ay) ** 2 or 1.0
+                    for x, y, rr, qui in dessus:
+                        u = min(1.0, max(0.0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / l2))
+                        px, py = ax + u * (bx - ax), ay + u * (by - ay)
+                        if math.hypot(px, py) > prec and -2.0 < math.hypot(px - x, py - y) - (rr - 2.5) < BLANC_TANGENT - 0.5:
+                            return qui
+                return None
+            nom = tangent(rin)
+            if nom:
+                for plus in range(1, 21):
+                    if tangent(rin + plus) is None and not any(
+                            math.hypot(x, y) + rr - 4.5 < tr_ < math.hypot(x, y) + rr - 2.5 + BLANC_TANGENT - 0.01
+                            for x, y, rr, _ in dessus for tr_ in ((rin + plus,) if c.etiquette else (rin + plus, rin + plus + bande))):
+                        rin = g(c, rin, rin + plus, f"RS-06 : un côté de sa forme ne se confond pas avec le bord du satellite « {nom} » d'un anneau intérieur")
+                        break
         return rin
 
     @staticmethod
@@ -1844,6 +1908,30 @@ class Pile:
                     return qui
         return None
 
+    def angles_poses(self, c):
+        """Les angles des satellites et symboles de c tels qu'ils ont été posés au tour d'avant ; au premier tour, ceux du motif."""
+        v = self.m.angles_connus.get(c.id)
+        return v if v and len(v) == len(c.satellites) + len(c.symboles) else self.motif(c)
+
+    def disques_de(self, s, x, y):
+        """RS-06, RG-28 : ce qu'un satellite (ou un symbole) posé en (x, y) cache vraiment : son cercle, puis chacun de ses propres
+        satellites à sa place ; jamais le grand rond qui les contiendrait tous."""
+        if isinstance(s, str):
+            return [(x, y, R_SYMBOLE + 2.5)]
+        self.rayon_sat(s)
+        if isinstance(s, Pile):
+            out = [(x, y, s.r_pile + 2.5)]
+            for a in s.anneaux:
+                q = a.get("cercle")
+                if q is not None:
+                    for k, ang in zip(list(q.satellites) + list(q.symboles), s.angles_poses(q)):
+                        out += s.disques_de(k, *G.pt_math(x, y, a["rmid"], ang))
+            return out
+        out = [(x, y, max(s.r_out, s.r_texte + (4.0 if s.etiquette else 0.0)) + 2.5)]      # une étiquette : la pièce de papier sous son mot
+        for k, ang in zip(list(s.satellites) + list(s.symboles), self.angles_poses(s)):
+            out += self.disques_de(k, *G.pt_math(x, y, s.r_base + s.trace(), ang))
+        return out
+
     def rayon_sat(self, s):
         """L'encombrement d'un satellite autour de son centre ; on fixe en passant ses rayons (RS-06 : il prend la taille
         qu'il lui faut pour que sa forme, ses mots et ses arcs se lisent)."""
@@ -1864,7 +1952,7 @@ class Pile:
         kids = max([self.rayon_sat(k) for k in s.satellites] + [R_SYMBOLE + 2.5 if s.symboles else 0] + [0])
         s._foot = max(s.r_out, s.r_texte) + 2.5
         if kids:
-            s._foot = max(s._foot, r + bande / 2 + kids)
+            s._foot = max(s._foot, r + s.trace() + kids)
         return s._foot
 
     def jumeau(self, s):
@@ -1891,7 +1979,7 @@ class Pile:
             garde = list(s.tailles) if (not etait and s.en_bandeau) else []
             s.tailles = []
             r = self.grandir(s, 0.0, s.rayon_formes_lisible("satellite") + s.retrait(), "RS-06 : ses formes se lisent (taille de référence d'un satellite)")
-            r = self.grandir(s, r, s.rayon_etoile() + s.retrait(), "RG-28 : les pointes de son étoile se lisent (un rond de 4 dans chaque pointe)")
+            r = self.grandir(s, r, s.rayon_etoile() + s.retrait(), "RG-28 : les pointes de son étoile se lisent")
             r = self.grandir(s, r, s.rayon_angles() + s.retrait(), "RA-05 : ses arcs descendent au plus à 0,60 du rayon d'un satellite (un bandeau, à 0,42)")
             r = self.rayon_lisible(s, "satellite", r)
             s.tailles = [x for x in garde if x[1].startswith("RG-25")] + s.tailles
@@ -1908,7 +1996,7 @@ class Pile:
             garde = list(x.tailles) if (not etait and x.en_bandeau) else []
             x.tailles = []
             r = self.grandir(x, 0.0, x.rayon_formes_lisible("orbite"), "RS-06 : ses formes se lisent (creux d'un polygone, formes distinctes)")
-            r = self.grandir(x, r, x.rayon_etoile(), "RG-28 : les pointes de son étoile se lisent (un rond de 4 dans chaque pointe)")
+            r = self.grandir(x, r, x.rayon_etoile(), "RG-28 : les pointes de son étoile se lisent")
             r = self.grandir(x, r, x.rayon_angles(), "RA-05 : ses arcs et bandeaux descendent au plus à 0,42 du rayon")
             r = self.rayon_lisible(x, "orbite", r)
             x.tailles = [t for t in garde if t[1].startswith("RG-25")] + x.tailles
@@ -1918,7 +2006,7 @@ class Pile:
         x.r_formes = r
         x.r_bande = bande
         kids = max([self.rayon_sat(s) for s in x.satellites] + [R_SYMBOLE + 2.5 if x.symboles else 0] + [0])
-        x.r_tout = max(r + bande, r + x.epaisseur_texte()) + (kids if kids else 0)
+        x.r_tout = max(r + bande, r + x.epaisseur_texte(), r + x.trace() + kids if kids else 0.0)
         return r + bande
 
     def sommets_a_eviter(self, c):
@@ -1939,8 +2027,18 @@ class Pile:
         cle = id(c)
         if cle not in self.m._cache_motif:
             self.m._cache_motif[cle] = angles_satellites(c, [self.rayon_sat(s) for s in c.satellites], None, sommets=self.sommets_a_eviter(c),
-                                                         eviter=self.voisins_rg30(c))
+                                                         eviter=self.voisins_rg30(c), dehors=self.dehors(c))
         return self.m._cache_motif[cle]
+
+    def dehors(self, c):
+        """L'angle où c, s'il est un satellite, est posé sur son porteur (au tour d'avant, tant qu'il n'est pas placé)."""
+        if c.porteur is None:
+            return None
+        if getattr(c, "angle", None) is not None:
+            return c.angle
+        v = self.m.angles_connus.get(c.porteur.id)
+        i = next((i for i, s in enumerate(c.porteur.satellites) if s is c), None)
+        return v[i] if v and i is not None and i < len(v) else None
 
     def voisins_rg30(self, c):
         """RG-30 : les angles des satellites et symboles de l'anneau voisin extérieur (le suivant de la pile), quand il en porte :
@@ -1953,16 +2051,26 @@ class Pile:
             return ()
         return tuple(self.motif(v))
 
+    @staticmethod
+    def ecarter(ux, uy, dx, dy, lim):
+        """Le plus petit rayon au-delà duquel |rayon · u + d| reste d'au moins lim (0 si c'est toujours vrai)."""
+        a, b, c_ = ux * ux + uy * uy, ux * dx + uy * dy, dx * dx + dy * dy - lim * lim
+        delta = b * b - a * c_
+        return max(0.0, (-b + math.sqrt(delta)) / a) if a > 1e-9 and delta > 0 else 0.0
+
     def rmid_min(self, c):
         """Le rayon où les satellites de ce cercle tiennent sans se toucher (et, pour un lien « égaux », avec la place de ses deux mots)."""
         angs = self.motif(c)
         rs = [self.rayon_sat(s) for s in c.satellites] + [R_SYMBOLE + 2.5] * len(c.symboles)
         need = 0.0
+        ds = [self.disques_de(s, 0.0, 0.0) for s in list(c.satellites) + list(c.symboles)]
+        us = [G.pt_math(0.0, 0.0, 1.0, a) for a in angs]
         for i in range(len(angs)):
             for j in range(i + 1, len(angs)):
-                d_ = ecart(angs[i], angs[j])
-                if d_ > 0:
-                    need = max(need, (rs[i] + rs[j] + 4) / (2 * math.sin(math.radians(d_) / 2)))
+                ex, ey = us[i][0] - us[j][0], us[i][1] - us[j][1]
+                for x1, y1, r1 in ds[i]:
+                    for x2, y2, r2 in ds[j]:
+                        need = max(need, self.ecarter(ex, ey, x1 - x2, y1 - y2, r1 + r2 + 4))
         ids = [s.id for s in c.satellites]
         for ia, ib, w, moitie in c.liens_egaux:            # RL-07 : la place des deux mots entre les deux satellites
             if ia in ids and ib in ids:
@@ -1977,16 +2085,23 @@ class Pile:
     def sats_mesure(self, c, r, cx=0.0, cy=0.0):
         """Les satellites et symboles de c au rayon r (cercle intérieur), pour la mesure : (angle, x, y, rayon, genre)."""
         angs = self.motif(c)
-        rs = [self.rayon_sat(s) for s in c.satellites] + [R_SYMBOLE + 2.5] * len(c.symboles)
         genres = ["satellite complexe" if isinstance(s, Pile) else "satellite" for s in c.satellites] + ["symbole"] * len(c.symboles)
-        rm = r + c.bande() / 2
-        out = [(a, *G.pt_math(cx, cy, rm, a), rr + 0.5, gg) for a, rr, gg in zip(angs, rs, genres)]
+        rm = r + c.trace()
+        out, plus = [], []
+        for a, gg, s in zip(angs, genres, list(c.satellites) + list(c.symboles)):
+            ds = self.disques_de(s, *G.pt_math(cx, cy, rm, a))
+            out.append((a, ds[0][0], ds[0][1], ds[0][2] + 0.5, gg))
+            plus += [(angle_de(x - cx, y - cy), x, y, rr + 0.5, "obstacle voisin") for x, y, rr in ds[1:]]
+        out += plus
         # les satellites des anneaux intérieurs qui avancent jusqu'à son annotation comptent aussi (RG-22)
         r_lo, r_hi = self.anneau_texte(c, r, r + c.bande())
+        prof = max(c.profondeur_angles()) + 1
         for a, x, y, rr, gg in getattr(c, "_voisins", []):
             dd = math.hypot(x, y)
             if dd + rr >= r_lo - 1 and dd - rr <= r_hi + 1:
                 out.append((a, cx + x, cy + y, rr, gg))
+            elif dd + rr >= r - prof and dd - rr <= r_hi + 1:       # il n'atteint que ses arcs ou ses bandeaux, à l'intérieur
+                out.append((a, cx + x, cy + y, rr, "obstacle voisin"))
         return out
 
     def structs_connus(self, c, r_lo, r_hi):
@@ -2007,7 +2122,7 @@ class Pile:
     def evaluer(self, c, r, sorte):
         """Ce que donne le cercle c au rayon r (cercle intérieur), sans rien peindre, par la même disposition que la
         peinture. Chaque nombre est ce qui manque (0 : rien ne manque), dans l'ordre de NOMS_MANQUES."""
-        cle = (id(c), round(r, 2), sorte, c.etiquette, getattr(c, "_sans_copie", False))
+        cle = (id(c), round(r, 2), sorte, c.etiquette, getattr(c, "_sans_copie", False), getattr(c, "_exc_dessus", False))
         if cle in self.m._cache_eval:
             return self.m._cache_eval[cle]
         rf = r - c.retrait() if sorte == "satellite" else r
@@ -2055,7 +2170,9 @@ class Pile:
         for i in {a["i"] for a in d.arcs}:
             if i == c.val.i_exception:
                 continue                  # compté à part, plus bas : il doit être entier et fermé
-            if all(a["raison"] in ("forme", "angle complet") for a in d.arcs if a["i"] == i):
+            raisons_ = [a["raison"] for a in d.arcs if a["i"] == i]
+            # RS-06 (24 décembre) : un satellite d'un anneau intérieur ne cache pas un mot : l'arc garde au moins une place
+            if None not in raisons_ and ("satellite" not in raisons_ or any(gg in ("satellite voisin", "obstacle voisin") for *_x, gg in sats)):
                 perdues += 1
         # RG-16 : « si on en retire un, on ne perd pas le sens » : un arc coupé par une autre forme ou par un bandeau n'est pas
         # tracé, et ne fait pas grandir le cercle tant que chaque forme garde au moins un arc (le nombre « perdues »)
@@ -2064,7 +2181,7 @@ class Pile:
         exc_coupe = 1 if exc and all(a["raison"] is not None for a in exc) else 0
         # RG-24 précisée : un satellite cache toujours plus ou moins un sommet ; on ne compte que la forme qui ne se reconnaît
         # plus. RA-08 (22 décembre) : un angle complet peut recouvrir des sommets, c'est même voulu : les bandeaux ne comptent pas
-        disques = [(x, y, rr + 2.0, gg) for a, x, y, rr, gg in self.disques_vrais(c, sats)]
+        disques = [(x, y, rr, gg) for a, x, y, rr, gg in sats]        # ce que chacun cache vraiment (disques_de)
         pointes = 1 if self.forme_illisible(c, rf, disques, cx, cy) is not None else 0
         # RL-04, RG-28 : un 1 ou un 2 se lit à ses branches : entre l'anneau intérieur et un angle complet, chacune se voit sur L_POINTE au moins
         dedans_ = getattr(c, "_interieur", 0.0)
@@ -2079,25 +2196,6 @@ class Pile:
             trou = z["a1"] - z["a0"] + 2 * math.degrees(TROU / max(d.rb - c.decalage(), 1.0))
             efface = 1 if len(d.copies) * trou > 180.0 else 0
         return (texte, d.manque_complets, bd_ko, perdues, exc_coupe, pointes, efface)
-
-    def disques_vrais(self, c, sats):
-        """RG-24, RG-28 (paquet P001, Double illusoire) : ce qu'un satellite complexe cache vraiment : sa pile, et chacun de ses propres
-        satellites à sa place ; pas le grand rond qui les contiendrait tous."""
-        out = []
-        for i, (a, x, y, rr, gg) in enumerate(sats):
-            s = c.satellites[i] if i < len(c.satellites) else None
-            if not isinstance(s, Pile) or gg != "satellite complexe" or rr <= s.r_pile + 10:
-                out.append((a, x, y, rr, gg))
-                continue
-            out.append((a, x, y, s.r_pile + 0.5, gg))
-            for an in s.anneaux:
-                cc = an.get("cercle")
-                if cc is None:
-                    continue
-                rs = [self.rayon_sat(q) for q in cc.satellites] + [R_SYMBOLE + 2.5] * len(cc.symboles)
-                for ang, rq in zip(s.motif(cc), rs):
-                    out.append((ang, *G.pt_math(x, y, an["rmid"], ang), rq + 0.5, gg))
-        return out
 
     def anneau_texte(self, c, rin, rout):
         """La couronne où s'écrit l'annotation de c : ce qui la traverse compte dans la répartition (RG-22)."""
@@ -2125,19 +2223,16 @@ class Pile:
         return prof + 0.6
 
     def rayon_couvert(self, c):
-        """RS-06 : un satellite ne couvre jamais le centre des formes de son cercle (il garde 6 de blanc en deçà). La règle des
-        55 % (le disque d'un satellite ne descendait pas sous 55 % du rayon des formes) est retirée le 22 décembre : RG-24
-        précisée la remplace (on ne grandit que si une forme ne se reconnaît plus, captures 48 et 53)."""
-        if not c.satellites:
+        """RG-28, RT-01 : la plus petite taille où le cercle se reconnaît encore sous ses satellites, quand ses pointes ne suffisent pas à
+        le dire (critère de Claude Code). Un trait ou une croix : la moitié de sa longueur se voit. Un plein n'a que son trait de cercle :
+        la moitié de son tour se voit. Pour un polygone, c'est la moitié des pointes (RG-24, NOMS_MANQUES) et rien d'autre : un satellite
+        peut couvrir son centre (24 décembre ; avant, jamais, et les cercles grandissaient en chaîne)."""
+        if not c.satellites or c.vide:
             return 0.0
-        if not c.val.spec:
-            # RT-01 (paquet P001, Esprit impénétrable) : un plein n'a que son trait pour se lire ; un satellite simple n'en couvre pas non plus
-            # le centre. Un satellite complexe, bien plus gros, reste posé sur lui, et un cercle vide n'a pas de trait à montrer
-            if c.vide or c.val.sorte in ("attente", "au_lancement") or any(isinstance(s, Pile) for s in c.satellites):
-                return 0.0
-        rs = [s.r_pile if isinstance(s, Pile) else s.r_out for s in c.satellites if isinstance(s, Pile) or hasattr(s, "r_out")]
-        rs += [self.rayon_sat(s) - 2.5 for s in c.satellites if not isinstance(s, Pile) and not hasattr(s, "r_out")]
-        return max(0.0, max(rs) - c.bande() / 2 + 6.0)
+        rs = [(s.r_pile if isinstance(s, Pile) else s.r_out) + 2.5 for s in c.satellites if self.rayon_sat(s)]
+        if any(kind in ("line", "cross") for kind, _, _ in c.val.spec):
+            return 0.9 * max(rs)
+        return 0.75 * max(rs) if not c.val.spec else 0.0
 
     def rayon_lisible(self, c, sorte, depart):
         """RS-06, RA-05, RG-12, RG-26 : le plus petit rayon (à partir de « depart ») où le cercle se lit, jamais plus : son
@@ -2148,11 +2243,11 @@ class Pile:
         RG-25 : une étiquette que ses formes rongent passe en bandeau quand c'est plus petit que de grandir pour elle."""
         g = self.grandir
         band = c.bande()
-        r = g(c, depart, self.rmid_min(c) - band / 2, "RG-07 : ses satellites tiennent sans se toucher")
+        r = g(c, depart, self.rmid_min(c) - c.trace(), "RG-07 : ses satellites tiennent sans se toucher")
         if sorte == "anneau" and c.mots_caches and c.dessous > 0:      # RL-04 : le lien passe sous les anneaux du centre ; son mot se lit entre eux et le satellite
-            r = g(c, r, c.dessous + max(c.mots_caches) + max(self.rayon_sat(s) for s in c.satellites) - band / 2,
+            r = g(c, r, c.dessous + max(c.mots_caches) + max(self.rayon_sat(s) for s in c.satellites) - c.trace(),
                   "RL-04, RG-24 : le mot de son lien se lit entre le satellite et les anneaux du centre")
-        r = g(c, r, self.rayon_couvert(c) + (c.retrait() if sorte == "satellite" else 0.0), "RS-06 : ses satellites ne couvrent pas le centre de ses formes")
+        r = g(c, r, self.rayon_couvert(c) + (c.retrait() if sorte == "satellite" else 0.0), "RG-28 : la moitié de son tracé au moins se voit sous ses satellites")
         r = g(c, r, self.rayon_pour_texte(c, r), "RG-12 : son annotation ne s'enroule pas (24° par syllabe au plus)")
         if self.m.extra.get(c.id) and not c.vide:
             r = g(c, r, r + self.m.extra[c.id], "agrandi au dessin : son annotation ne trouvait pas de place")
@@ -2264,7 +2359,7 @@ class Pile:
         if sorte == "satellite" and not c.vide and unites(c.mots):
             def copies(y):
                 e = self.evaluer(c, y, sorte)
-                return e, self.m._cache_copies[(id(c), round(y, 2), sorte, c.etiquette, c._sans_copie)]
+                return e, self.m._cache_copies[(id(c), round(y, 2), sorte, c.etiquette, c._sans_copie, getattr(c, "_exc_dessus", False))]
             e0, (k0, tous) = copies(x)
             if k0 and k0 < min(tous, 2):
                 y = x
@@ -2277,18 +2372,12 @@ class Pile:
         return x
 
     def _chercher_rayon(self, c, sorte, r, exige_texte=False):
-        rmax = max(r * 3 + 60, 260.0)
+        rmax = max(r * 3 + 60, 260.0, 2.5 * max([self.rayon_sat(s) for s in c.satellites] + [0.0]))
+        # RG-28 : « le cercle grandit pour lui » : l'arc d'une exception est entier et fermé. Il grandit jusqu'à la taille que l'utilisateur
+        # a validée (Doigt de mort, 190) ; au-delà il serait énorme et vide (24 décembre) : l'arc passe alors sur les autres formes
+        if c.val.i_exception >= 0 and not getattr(c, "_exc_dessus", False) and self.evaluer(c, max(r, R_EXCEPTION), sorte)[4]:
+            c._exc_dessus = True
         cible = self.evaluer(c, rmax, sorte)
-        # RG-28 : « le cercle grandit pour lui » : si l'arc de l'exception est encore coupé au plafond de la recherche, on cherche plus
-        # loin le premier cercle qui le donne entier (7 × 3 + 2 en demande un de 378) ; s'il n'y en a pas, on ne grandit pas, et c'est dit
-        if cible[4]:
-            x = rmax
-            while x < R_EXCEPTION:
-                x = x * 1.03 + 0.5
-                e = self.evaluer(c, x, sorte)
-                if not e[4]:
-                    rmax, cible = x, e
-                    break
         if exige_texte and cible[0]:
             return None
         x, avant = r, None
@@ -2328,7 +2417,7 @@ class Pile:
         if c.vide:
             return self.disposer_vide(c, cx, cy, rin, None, None, sats, pts_struct)
         u = unites(c.mots)
-        fixes = [(a, gg) for a, x, y, rr, gg in sats] + [(a, gg) for a, hw, gg in structs]
+        fixes = [(a, gg) for a, x, y, rr, gg in sats if gg != "obstacle voisin"] + [(a, gg) for a, hw, gg in structs]
         cands = B.bases_possibles([a for a, gg in fixes])
         hors, secours = [], []
         if not cands:
@@ -2352,7 +2441,7 @@ class Pile:
         # RG-27 : l'étendue de chaque élément (demi-largeur en degrés, sur la ligne de base de l'annotation) : les copies se centrent
         # entre leurs bords
         rb = max(rin + c.decalage(), 1.0)
-        etendues = ([(a, math.degrees(math.asin(min(1.0, rr / rb)))) for a, x, y, rr, gg in sats]
+        etendues = ([(a, math.degrees(math.asin(min(1.0, rr / rb)))) for a, x, y, rr, gg in sats if gg != "obstacle voisin"]
                     + [(a, math.degrees(hw / rb)) for a, hw, gg in structs])
         # RG-21 : « si le nombre d'éléments répond mal à ces deux bases, on en crée une autre » : les autres bases ne sont
         # essayées que si les premières laissent un élément sans place, ou si leurs copies tombent loin du centre de leur espace
@@ -2370,7 +2459,8 @@ class Pile:
                 p0 = min(r[0] for r in res)
                 if p0[0] == 0 and p0[1] == 0 and any(r[1] <= ECART_CENTRE and plein(r[3]) for r in res if r[0] == p0):
                     break
-            d = self._disposer_base(c, b, cx, cy, rin, rout, rf, u, fixes, disques, pts_struct, pts_liens, etendues)
+            d = self._disposer_base(c, b, cx, cy, rin, rout, rf, u, fixes, disques, pts_struct, pts_liens, etendues,
+                                    [(x, y, rr) for a, x, y, rr, gg in sats if gg in ("satellite voisin", "obstacle voisin")] if c.place != "satellite" else ())
             d.hors_base = hors
             # une forme dont aucun arc ne se lit perd son annotation (RA-05) : la base qui l'évite passe avant
             perdues = sum(1 for i in {a["i"] for a in d.arcs} if all(a["raison"] is not None for a in d.arcs if a["i"] == i))
@@ -2410,7 +2500,7 @@ class Pile:
         d.base_simple = bool(c.val.complets) or choisi[2] < len(ordre) or any(r[0] == p0 and r[2] < len(ordre) for r in res)
         return d
 
-    def _disposer_base(self, c, b, cx, cy, rin, rout, rf, u, fixes, disques, pts_struct, pts_liens, etendues=()):
+    def _disposer_base(self, c, b, cx, cy, rin, rout, rf, u, fixes, disques, pts_struct, pts_liens, etendues=(), voisins_d=()):
         E = B.emplacements(b)
         occ = {e: [] for e in E}
         for a, gg in fixes:
@@ -2437,6 +2527,21 @@ class Pile:
             permis = ("satellite", "symbole", "satellite complexe", "satellite voisin", "trait au bord", "lien au bord")
             cardinal = lambda p: any(ecart(p[0], x) < 1 for x in (0.0, 90.0, 180.0, 270.0))
             valides = [ens for ens in ensembles if all(all(gg in permis for gg in occ[B.accrocher(e, b)[0]]) for p in ens for e in p)]
+            # RS-06 (24 décembre) : un satellite d'un anneau intérieur, posé par-dessus, ne cache pas un mot : l'angle complet va
+            # ailleurs ; si un seul bout de sa paire est caché, l'autre se lit et suffit (RA-09)
+            disques_b = [q for q in disques if q not in voisins_d] if voisins_d else disques
+
+            def bloque(e):
+                if not voisins_d:
+                    return False
+                for mot in c.val.complets:
+                    bd = geo_bandeau(cx, cy, rin, e, mot, disques_b)
+                    zb = {"forme": "secteur", "cx": bd["p"][0], "cy": bd["p"][1], "r0": max(0.0, bd["rho1"] - 1), "r1": bd["rho2"] + 1,
+                          "a0": e + 180 - bd["demi"], "a1": e + 180 + bd["demi"]}
+                    if any(G.dist_zone(zb, x, y) < rr for x, y, rr in voisins_d):
+                        return True
+                return False
+            valides = [ens for ens in valides if not any(bloque(p[0]) and bloque(p[1]) for p in ens)]
             if valides:
                 # RG-22 : un trait ou un lien qui touche le cercle sans le traverser n'y prend pas de place
                 pris_ = lambda e: any(not gg.endswith("au bord") for gg in occ[B.accrocher(e, b)[0]])
@@ -2445,7 +2550,7 @@ class Pile:
                 # la place des angles complets sous eux, à leur taille d'origine, comme sur le rayon rouge ; la paire dont les deux
                 # bouts sont pris ne passe après les diagonales que si un élément recouvrirait un bandeau (il devrait grandir, RA-09)
                 def genee(p):
-                    bds = [geo_bandeau(cx, cy, rin, e, mot, disques) for e in p for mot in c.val.complets]
+                    bds = [geo_bandeau(cx, cy, rin, e, mot, disques_b) for e in p for mot in c.val.complets]
                     # un angle complet seul ne se décale pas de quelques degrés sous un satellite (RA-08, RG-21), et ne va pas en
                     # diagonale couvrir ses formes
                     if n_c == 1 and not cardinal(p) and any(
@@ -2453,7 +2558,12 @@ class Pile:
                                               or bd["rho2"] > PART_BANDEAU * bd["r"]) for bd in bds):
                         return True
                     return pris_(p[0]) and pris_(p[1]) and any(bd["grandi"] for bd in bds)
-                choisi = min(valides, key=lambda ens: (sum(1 for p in ens if genee(p)),
+                def se_couvrent(ens):              # RA-06 : deux angles complets ne se recouvrent pas : cela passe avant tout le reste
+                    bds = [geo_bandeau(cx, cy, rin, e, mot, disques_b) for mot, p in zip(c.val.complets, ens) for e in p]
+                    return sum(1 for i_ in range(len(bds)) for j_ in range(i_) if math.hypot(
+                        bds[i_]["p"][0] - bds[j_]["p"][0], bds[i_]["p"][1] - bds[j_]["p"][1]) < bds[i_]["rho2"] + bds[j_]["rho2"] + 2)
+                choisi = min(valides, key=lambda ens: (n_c > 1 and se_couvrent(ens), sum(1 for p in ens for e in p if bloque(e)),
+                                                       sum(1 for p in ens if genee(p)),
                                                        sum(1 for p in ens if not cardinal(p)),
                                                        sum(1 for p in ens for e in p if pris_(e)), ensembles.index(ens)))
             if choisi is None:
@@ -2463,7 +2573,7 @@ class Pile:
                 manque += 1                         # RA-18 : pas de paire est-ouest sur cette base
             for mot, (e1, e2) in zip(c.val.complets, choisi):
                 for e in (e1, e2):
-                    bandeaux.append(geo_bandeau(cx, cy, rin, e, mot, disques))   # sur le cercle visible (un satellite trace ses formes 2,5 plus bas)
+                    bandeaux.append(geo_bandeau(cx, cy, rin, e, mot, disques_b))   # sur le cercle visible (un satellite trace ses formes 2,5 plus bas)
                     occ[B.accrocher(e, b)[0]].append("angle complet")
             # RA-09 réécrite : une copie qui a dû grandir et ne tient pas (trop grande pour le cercle, ou sur une autre) est retirée
             # quand son miroir, l'autre bout de sa paire, se lit
@@ -2473,7 +2583,7 @@ class Pile:
                 return bd["grandi"] and cardinal((bd["e"],)) and bd["rho2"] > part * bd["r"]
 
             def mal(bd):
-                return bd["grandi"] and (not bd["tient"] or couvrant(bd) or any(
+                return bloque(bd["e"]) or bd["grandi"] and (not bd["tient"] or couvrant(bd) or any(
                     x is not bd and math.hypot(x["p"][0] - bd["p"][0], x["p"][1] - bd["p"][1]) < x["rho2"] + bd["rho2"] + 2 for x in bandeaux))
             retires = []
             for j in range(0, len(bandeaux) - 1, 2):
@@ -2720,6 +2830,7 @@ class Pile:
             d = self.bord_sur(90) + L_ + p.bord_sur(270)
             d = max(d, self.m.extra.get(("sg", sg.get("id")), 0.0))
             ang = 90
+            p.pile_mere = self                 # RG-29 : les côtés de ses polygones passent sous cette pile aussi
             p.placer(ox, oy - d, reserves=(270,), arrivee=270)
             pris.append((ang, p.r_ext, d, p.r_pile))
             self.obstacles_sg.append((0.0, -d, p.r_ext, "pile"))
@@ -2731,8 +2842,7 @@ class Pile:
             # ses polygones d'orbite et ses cercles d'orbite ne passent pas sur la pile : sinon, au tour suivant, il s'éloigne
             besoin = d
             for _ in range(400):
-                ok = all(G.dist_point_segment(0.0, 0.0, ax, ay - besoin, bx, by - besoin) >= self.r_ext + COTE_PILE for (ax, ay), (bx, by) in p.cotes_pris)
-                ok = ok and all(math.hypot(qx, qy - besoin) >= self.r_ext + t2 + JEU for qx, qy, t2 in membres_sg)
+                ok = all(math.hypot(qx, qy - besoin) >= self.r_ext + t2 + JEU for qx, qy, t2 in membres_sg)
                 if ok:
                     break
                 besoin += 2.0
@@ -2851,7 +2961,7 @@ class Pile:
         bord = x.r_pile if isinstance(x, Pile) else self.bord_cercle(x)
         ux, uy = math.cos(math.radians(retour)), math.sin(math.radians(retour))
         sats = (x._sats_pile() if isinstance(x, Pile) else
-                [((x.r_formes + x.r_bande / 2) * math.cos(math.radians(a_)), (x.r_formes + x.r_bande / 2) * math.sin(math.radians(a_)), r_)
+                [((x.r_formes + x.trace()) * math.cos(math.radians(a_)), (x.r_formes + x.trace()) * math.sin(math.radians(a_)), r_)
                  for a_, r_ in zip(x.angles_sat, x.rayons_sat)])
         for sx, sy, r_s in sats:
             le_long, perp = sx * ux + sy * uy, abs(-sx * uy + sy * ux)
@@ -2886,7 +2996,7 @@ class Pile:
         if not (x.satellites or x.symboles):
             return corps, []
         rs = [self.rayon_sat(s) for s in x.satellites]
-        rm = x.r_formes + x.r_bande / 2
+        rm = x.r_formes + x.trace()
 
         def cv(a_, r_):
             return 1000 if ecart(a_, retour) < math.degrees(math.asin(min(1, (r_ + 2) / max(rm, r_ + 2)))) + 1 else 0
@@ -2916,7 +3026,7 @@ class Pile:
         """Les répartitions possibles des cercles d'une orbite, de la meilleure à la moins bonne (RG-07, RG-09, RG-21) ; et ce qu'il faut en
         dire."""
         n = len(o["membres"])
-        dires, sym_par_taille = [], 0
+        dires, sym_par_taille, inegaux = [], 0, False
         if n == 1:
             cands = [[90], [270], [0], [180], [135], [45], [225], [315]]
             if self.arrivee is not None:
@@ -2927,7 +3037,10 @@ class Pile:
             # RG-09 et Q2 : une orbite chargée au nord et au sud, une simple à l'est et à l'ouest ; sinon les diagonales,
             # en gardant la symétrie verticale (une paire : nord-ouest et nord-est), puis les autres places de la base 3
             # (RG-21 : jamais un angle quelconque)
-            cands = ([[90, 270], [180, 0]] if o["charge"] else [[180, 0], [90, 270]]) + [[135, 45], [225, 315], [150, 30], [210, 330]]
+            t_ = [x.r_pile if isinstance(x, Pile) else x.r_formes + x.r_bande for x in o["membres"]]
+            inegaux = max(t_) > SEMBLABLE * min(t_)       # RG-07 : chacun est seul de sa taille : l'axe vertical, où chacun la garde (RG-10)
+            axe = [[270, 90], [90, 270]] if inegaux and t_[0] > t_[1] else [[90, 270], [270, 90]]
+            cands = (axe + [[180, 0]] if o["charge"] or inegaux else [[180, 0]] + axe) + [[135, 45], [225, 315], [150, 30], [210, 330]]
         else:
             # RG-07 (22 décembre) : la symétrie se fait par tailles, pour les cercles d'une orbite aussi : ceux de taille semblable
             # se font face en miroir, celui qui est seul de sa taille se centre sur l'axe vertical
@@ -2955,7 +3068,8 @@ class Pile:
             return B.ORDRE_BASES.index(bs[0]) if bs else 99
         rangs_ = {tuple(c_): i for i, c_ in enumerate(cands)}
         if not (n == 1 and self.arrivee is not None):
-            cands = sorted(cands, key=lambda c_: (n >= 3 and rangs_[tuple(c_)] >= sym_par_taille, rang_base(c_)))
+            face = lambda c_: n != 2 or abs(ecart(c_[0], c_[1]) - 180) < 1              # RG-07 : une paire se fait face, d'abord
+            cands = sorted(cands, key=lambda c_: (n >= 3 and rangs_[tuple(c_)] >= sym_par_taille, not face(c_), n == 2 and inegaux and rangs_[tuple(c_)], rang_base(c_)))
         return cands, dires
 
     def essai_orbite(self, o, c, plus, cotes_pris):
@@ -2980,11 +3094,25 @@ class Pile:
                         v[i] = v[j] = max(v[i], v[j])
             return v
 
+        def cote_convient(p_, q_, tp, tq):
+            """RG-29 (24 décembre) : le côté peut passer SOUS la pile ; il lui faut alors, hors d'elle, une portion assez longue pour
+            porter le nom de l'étage. Il ne longe pas son bord au ras."""
+            d_ = G.dist_point_segment(0.0, 0.0, *p_, *q_)
+            R_ = self.r_anneaux()
+            if d_ >= R_ + COTE_RAS:
+                return True
+            if d_ > R_ - COTE_DESSOUS:
+                return False
+            L_ = math.hypot(q_[0] - p_[0], q_[1] - p_[1])
+            tc = -(p_[0] * (q_[0] - p_[0]) + p_[1] * (q_[1] - p_[1])) / (L_ or 1)          # le pied de la perpendiculaire
+            h_ = math.sqrt(max(0.0, (R_ + 3) ** 2 - d_ * d_))
+            return max(tc - h_ - tp, L_ - tq - tc - h_) >= largeur(unites([o["critere"]]), AK_TRAIT) + 2 * TROU + 2 * MARGE_MOT
+
         def distances(c, tt, plus=0.0):
             """RG-28 (22 décembre) : chaque cercle au plus près de la pile : son trait (ou son lien) hors de la pile a la place de
             son mot et une petite marge, et le cercle ne touche pas la pile ; sur l'axe vertical, chacun à sa distance (pas
             d'équilibre à garder) ; une paire en miroir à la même distance ; RG-10 : à partir de trois, tous à la même distance
-            (polygone régulier), des voisins qui ne se touchent pas, et un polygone (RS-04) qui passe hors de la pile."""
+            (polygone régulier), des voisins qui ne se touchent pas ; RG-29 : les côtés du polygone passent sous la pile s'il le faut."""
             depart = self.r_depart(o["niveau"])
             ds = [max(self.distance_gardee(a_, x_, t_, L_, depart), m.extra.get(("trait", getattr(x_, "id", None)), 0.0)) + plus
                   for a_, x_, t_, L_ in zip(c, o["membres"], tt, mots)]
@@ -3016,7 +3144,7 @@ class Pile:
                         pi_, pj = TR.pt(ds[i], c[i]), TR.pt(ds[j], c[j])
                         if math.hypot(pi_[0] - pj[0], pi_[1] - pj[1]) < tt[i] + tt[j] + 14:
                             ok = False
-                        if G.dist_point_segment(0.0, 0.0, *pi_, *pj) < self.r_ext + COTE_PILE:
+                        if not cote_convient(pi_, pj, tt[i], tt[j]):
                             ok = False
                     if ok:
                         break
@@ -3096,7 +3224,12 @@ class Pile:
             # sur les quatre points cardinaux, leur polygone sur les diagonales), le groupe s'éloigne sur ses diagonales, juste assez
             # pour passer à l'extérieur du polygone ; à éloignement égal, l'ordre des places ne change pas
             # (pas au premier tour, où les mesures sont encore provisoires)
-            for plus, c in [(e_ * 12.0, c_) for e_ in range(0, 81 if m.traits_connus else 1) for c_ in cands]:
+            loins = range(0, 81 if m.traits_connus else 1)
+            ordre_ = [(e_ * 12.0, c_) for e_ in loins for c_ in cands]
+            if len(o["membres"]) == 2:             # RG-07 (24 décembre) : une paire se fait face, même un peu plus loin ; sinon les diagonales
+                faces = [c_ for c_ in cands if abs(ecart(c_[0], c_[1]) - 180) < 1]
+                ordre_ = [(e_ * 12.0, c_) for e_ in list(loins)[:21] for c_ in faces] + [(e_ * 12.0, c_) for e_ in loins for c_ in cands if c_ not in faces]
+            for plus, c in ordre_:
                 essai = self.essai_orbite(o, c, plus, k_)
                 if self.place_convient(o, essai, p_, k_):
                     choix = essai
@@ -3166,7 +3299,10 @@ class Pile:
                     essai = essais[cle]
                     if self.place_convient(o, essai, p_, k_, net=COTE_PILE if loin else 6.0):
                         trouve = True
-                        suite(i + 1, plan + [(o, essai, min(rang, 8))], *self.ajouter_place(essai, p_, k_))
+                        # RG-07 : deux cercles en miroir de tailles différentes comptent autant que trois rangs
+                        inegales = sum(1 for i_ in range(len(c)) for j_ in range(i_ + 1, len(c)) if abs(math.cos(math.radians(c[i_]))) > 0.02
+                                       and ecart(c[i_], 180 - c[j_]) < 1 and max(o["r"][i_], o["r"][j_]) > SEMBLABLE * min(o["r"][i_], o["r"][j_]) + 0.5)
+                        suite(i + 1, plan + [(o, essai, min(rang, 8) + 3 * inegales + (10 if len(c) == 2 and abs(ecart(c[0], c[1]) - 180) > 1 else 0))], *self.ajouter_place(essai, p_, k_))
                         if not poly:
                             break
                 gardes += trouve
@@ -3211,8 +3347,24 @@ class Pile:
                     for jj in ((j - 1) % n, (j + 1) % n):
                         qx, qy = TR.pt(dists[jj], choisi[jj])
                         arrivees.append(angle_de(ox + qx - cx, oy + qy - cy))
-                self.placer_satellites(x, cx, cy, x.r_formes, x.r_formes + x.r_bande / 2, x.r_formes + x.r_bande, None, None, None,
+                self.placer_satellites(x, cx, cy, x.r_formes, x.r_formes + x.trace(), x.r_formes + x.r_bande, None, None, None,
                                        prec=0, arrivee=arrivees)
+        # les satellites, à leur vraie place, ne mordent pas la pile (mesurés avant la pose, ils pouvaient être ailleurs) : on éloigne au tour suivant
+        for x, ang, dist in zip(o["membres"], choisi, dists):
+            if isinstance(x, Pile) or not (x.satellites or x.symboles):
+                continue
+            ux, uy = TR.pt(1.0, ang)
+            besoin = 0.0
+            for s, a_s in zip(list(x.satellites) + list(x.symboles), x.angles_sat):
+                sx, sy = TR.pt(x.r_formes + x.trace(), a_s)
+                for px, py, r_s in self.disques_de(s, sx, sy):
+                    qx, qy = px, py
+                    us, R = ux * qx + uy * qy, self.r_anneaux() + r_s + JEU
+                    disc = us * us - (qx * qx + qy * qy) + R * R
+                    if disc > 0:
+                        besoin = max(besoin, -us + math.sqrt(disc))
+            if besoin > dist + 0.5:
+                m.sg_besoin[("trait", x.id)] = max(m.sg_besoin.get(("trait", x.id), 0.0), besoin)
         # SY-03 amendé (RG-02) : un trait de structure dans l'axe d'une branche est signalé, sans rien tourner
         for ang in choisi:
             for k, a in enumerate(self.anneaux):
@@ -3250,7 +3402,16 @@ class Pile:
                     tot += 1000                               # il cacherait le trait qui arrive
             return tot
 
-        angles = angles_satellites(c, rayons[:len(autres)], couvert, m, sommets=self.sommets_a_eviter(c), eviter=self.voisins_rg30(c))
+        angles = angles_satellites(c, rayons[:len(autres)], couvert, m, sommets=self.sommets_a_eviter(c), eviter=self.voisins_rg30(c),
+                                   dehors=self.dehors(c))
+        prevus = self.motif(c)
+        if autres and len(prevus) == len(angles) and any(ecart(a, b) > 0.5 for a, b in zip(angles, prevus)):
+            # RG-24 : le cercle a été mesuré avec d'autres places ; si celles-ci cachent une forme que les autres laissent lire, on les garde
+            rf_ = rin - (c.retrait() if c.place == "satellite" else 0.0)
+            lu = lambda A: self.forme_illisible(c, rf_, [(x, y, rr, "satellite") for s, a in zip(autres, A)
+                                                         for x, y, rr in self.disques_de(s, *G.pt_math(0.0, 0.0, rmid, a))]) is None
+            if not lu(angles) and lu(prevus) and sum(couvert(a, r) >= 1000 for a, r in zip(prevus, rayons)) <= sum(couvert(a, r) >= 1000 for a, r in zip(angles, rayons)):
+                angles = list(prevus)
         c.angles_sat = list(angles)
         m.angles_vus[c.id] = tuple(round(a, 1) for a in angles)
         # RG-24 : les sommets qu'aucune répartition permise n'évite (le satellite est posé dessus) ; dit au contrôle du dessin
@@ -3271,8 +3432,8 @@ class Pile:
             s.cx, s.cy, s.angle = sx, sy, ang
             m.ancres[s.id] = {"x": sx, "y": sy, "r": s.r_out, "genre": "satellite", "pile": self, "niveau": k if k is not None else 0,
                               "porteur": c.id, "porteur_obj": c, "id_obj": s.id}
-            m.disques.append(Disque(s.id, sx, sy, s.r_out, "satellite", s.ascendants))
-            self.placer_satellites(s, sx, sy, s.r_base, s.r_base + s.bande() / 2, s.r_out, k, None, None, prec=0)
+            m.disques.append(Disque(s.id, sx, sy, s.r_out, "satellite", s.ascendants, s.r_texte + 4.0 if s.etiquette else 0.0))
+            self.placer_satellites(s, sx, sy, s.r_base, s.r_base + s.trace(), s.r_out, k, None, None, prec=0)
 
     def au_niveau(self, k, chose):
         self.niveaux.setdefault(k, []).append(chose)
@@ -3377,22 +3538,43 @@ class Pile:
                 if coupes:
                     besoin = seg["dist"] + max(coupes) + 2 + largeur(u, AK_TRAIT) + 2 * TROU + 2 * MARGE_MOT - t1
                     if besoin > seg["dist"] + 0.5:
-                        m.sg_besoin[("trait", getattr(seg["membre"], "id", None))] = besoin
+                        k_ = ("trait", getattr(seg["membre"], "id", None))
+                        m.sg_besoin[k_] = max(m.sg_besoin.get(k_, 0.0), besoin)
+
+    def peindre_cotes(self, o):
+        """RG-29 (24 décembre) : les côtés du polygone d'une orbite, peints avant la pile : ils passent sous elle. Le nom de l'étage s'écrit
+        sur ce qui en reste à l'extérieur : une copie par portion (RG-27)."""
+        m = self.m
+        u = unites([o["critere"]])
         for j, seg in enumerate(o["cotes"]):
             # RG-27 (lot 1 de 5e, Tempête vengeresse) : le nom d'un côté s'écrit sur ce qui s'en voit, d'un satellite à l'autre ; s'il n'a
             # pas la place, l'orbite s'éloigne juste assez au tour suivant
             L, ra, va, vb = seg["_vu"]
             t0, t1 = va - ra, L - vb - ra
             if not self.trait_annote(seg, u, t0, t1, "côté de polygone", o["critere"]):
-                manque = largeur(u, AK_TRAIT) + 2 * TROU + 2 * MARGE_MOT + 2 - (t1 - t0)
+                x1, y1, x2, y2 = seg["x1"], seg["y1"], seg["x2"], seg["y2"]
+                Ls = math.hypot(x2 - x1, y2 - y1) or 1
+                debut_, plus_long = t0, 0.0            # la plus longue portion qui reste visible
+                for a_, b_ in sorted(self.bouts_caches(seg, x1, y1, (x2 - x1) / Ls, (y2 - y1) / Ls, t0, t1)) + [(t1, t1)]:
+                    plus_long, debut_ = max(plus_long, a_ - debut_), max(debut_, b_)
+                manque = largeur(u, AK_TRAIT) + 2 * TROU + 2 * MARGE_MOT + 2 - plus_long
                 demi = ecart(o["angles"][j], o["angles"][(j + 1) % len(o["angles"])]) / 2
                 if manque > 0 and demi > 1:
-                    m.sg_besoin[("trait", getattr(o["membres"][j], "id", None))] = o["dists"][j] + manque / (2 * math.sin(math.radians(demi)))
+                    k_ = ("trait", getattr(o["membres"][j], "id", None))
+                    m.sg_besoin[k_] = max(m.sg_besoin.get(k_, 0.0), o["dists"][j] + manque / (2 * math.sin(math.radians(demi))))
 
     def bouts_caches(self, seg, x1, y1, ux, uy, t0, t1):
         """Les intervalles [t, t'] du trait seg que cache le papier d'un cercle d'orbite, d'une petite pile ou de leurs satellites, autres
         que ceux de ses bouts (ils se peignent tous après les traits de la pile)."""
         out = []
+        if str(seg.get("cle", "")).startswith("cote:"):       # RG-29 : la pile, et ses satellites, passent par-dessus les côtés
+            for P in [self] + ([self.pile_mere] if getattr(self, "pile_mere", None) is not None else []) + [p for sg, p in self.sous_glyphes]:
+                for x, y, rr in [(P.ox, P.oy, P.r_anneaux() + 3 + abs(H_HAUT - H_BAS) / 2 * AK_TRAIT)] + [(P.ox + sx, P.oy - sy, r_s) for sx, sy, r_s in P._sats_pile()]:
+                    tc, d = (x - x1) * ux + (y - y1) * uy, abs(-(x - x1) * uy + (y - y1) * ux)
+                    if d < rr:
+                        h = math.sqrt(rr * rr - d * d)
+                        if tc + h > t0 and tc - h < t1:
+                            out.append((tc - h, tc + h))
         for D in self.m.disques:
             if D.quoi == "symbole" or D.id in seg.get("proprietaires", ()) or any(i in seg.get("proprietaires", ()) for i in D.dans if i):
                 continue
@@ -3466,7 +3648,7 @@ class Pile:
         if debut_ < t1:
             espaces.append((debut_, t1))
         places = [p for p in (chercher(a_e, b_e) for a_e, b_e in espaces) if p is not None] if len(espaces) > 1 or caches else []
-        if not places:
+        if not places and not (caches and quoi == "côté de polygone"):        # un nom ne s'écrit pas là où la pile le cacherait
             p = chercher(t0, t1, seg.get("t_milieu"))
             places = [p] if p is not None else []
         trous = []
@@ -3525,9 +3707,20 @@ class Pile:
         return bool(places)
 
     # -------------------------------------------------------------- peinture : les couches (RS-02, RS-02 bis, RL-04)
+    def peindre_dessous(self):
+        """RG-29 (24 décembre) : ce qui passe sous la pile : les côtés de ses polygones, et ceux de son sous-glyphe."""
+        for etage in self.niveaux.values():
+            for genre, chose in etage:
+                if genre == "traits":
+                    self.peindre_cotes(chose)
+        for sg, p in self.sous_glyphes:
+            p.peindre_dessous()
+
     def peindre(self):
         m = self.m
         ox, oy = self.ox, self.oy
+        if getattr(self, "pile_mere", None) is None:
+            self.peindre_dessous()
         for k in reversed(range(len(self.anneaux))):         # du plus extérieur (le plus bas) au plus intérieur (le plus haut)
             a = self.anneaux[k]
             c = a.get("cercle")
@@ -3579,7 +3772,7 @@ class Pile:
                     if any(ecart(ang, e) < demi for e in c.disp.copies):
                         ext = a["rext_texte"]
                 for a_s, r_s in zip(getattr(c, "angles_sat", ()) or (), getattr(c, "rayons_sat", ()) or ()):
-                    sx, sy = G.pt_math(0.0, 0.0, c.r_formes + c.r_bande / 2, a_s)
+                    sx, sy = G.pt_math(0.0, 0.0, c.r_formes + c.trace(), a_s)
                     le_long, perp = sens * (sx * ux + sy * uy), abs(-sx * uy + sy * ux)
                     if le_long > 0 and perp < r_s + LARGEUR_LIEN / 2:
                         ext = max(ext, le_long + r_s)
@@ -3628,6 +3821,20 @@ class Pile:
                 out.append((s.cx, s.cy, s.r_out + 2.5))
         return out
 
+    def r_papier(self):
+        """Jusqu'où va le papier des anneaux de la pile : un cercle vide n'en a pas, celui d'une étiquette s'arrête à son trait."""
+        for a in reversed(self.anneaux):
+            c = a.get("cercle")
+            if c is not None and not c.vide:
+                return a["rin"] if c.etiquette else a["rout"]
+        return self.r0 or 0.0
+
+    def cache_un_cote(self, s, x, y):
+        """RG-29 : le point (x, y) du côté de polygone s est-il sous le papier de cette pile ? (les côtés se peignent avant tout le reste)"""
+        P = s.get("pile")
+        return (str(s.get("cle", "")).startswith("cote:") and P is not None and (P is self or getattr(P, "pile_mere", None) is self or getattr(self, "pile_mere", None) is P)
+                and math.hypot(x - self.ox, y - self.oy) < self.r_papier())
+
     def papier_d_orbite(self, c, cx, cy, rin, rout):
         """RS-02 bis (lot 1 de 5e) : les cercles d'orbite d'une pile, et les petites piles posées en orbite, se peignent après ses traits et
         les côtés de ses polygones : ce que leur papier en cache ne compte ni comme élément ni comme obstacle, et ne fait pas grandir
@@ -3666,7 +3873,7 @@ class Pile:
             for k in range(n + 1):
                 x, y = x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n
                 d = math.hypot(x - cx, y - cy)
-                if r_lo - hw - 1 <= d <= r_hi + hw + 1 and (hw != EP_S or d >= papier) and not couvre(s, x, y):
+                if r_lo - hw - 1 <= d <= r_hi + hw + 1 and (hw != EP_S or d >= papier) and not couvre(s, x, y) and not c.pile.cache_un_cote(s, x, y):
                     run.append((x, y))
                 elif run:
                     runs.append(run)
@@ -3688,7 +3895,7 @@ class Pile:
                     gardes.append(rr)
             vus = s["_pts"] if gardes or runs else []
             if vus and s.get("pile") is not None:
-                vus = [p for p in vus if not couvre(s, p[0], p[1])]
+                vus = [p for p in vus if not couvre(s, p[0], p[1]) and not c.pile.cache_un_cote(s, p[0], p[1])]
             if gardes:
                 pts += [p for p in vus if r_lo - 12 <= math.hypot(p[0] - cx, p[1] - cy) <= r_hi + 12]
             elif runs:                          # il touche seulement : ses points hors de la couronne restent des obstacles
@@ -3701,9 +3908,12 @@ class Pile:
         et liens réellement tracés qui traversent son annotation (RG-22). Gardée pour la planche et pour la mesure du tour
         suivant."""
         m = self.m
-        rm = rin + c.bande() / 2
+        rm = rin + c.trace()
         genres = ["satellite complexe" if isinstance(s, Pile) else "satellite" for s in c.satellites] + ["symbole"] * len(c.symboles)
-        sats = [(ang, *G.pt_math(cx, cy, rm, ang), rr + 0.5, gg) for ang, rr, gg in zip(c.angles_sat, c.rayons_sat, genres)]
+        sats = []
+        for ang, gg, s in zip(c.angles_sat, genres, list(c.satellites) + list(c.symboles)):
+            x, y, rr = self.disques_de(s, *G.pt_math(cx, cy, rm, ang))[0]       # leurs propres satellites viennent avec les voisins, plus bas
+            sats.append((ang, x, y, rr + 0.5, gg))
         r_lo, r_hi = self.anneau_texte(c, rin, rout)
         formes_dessus, pts_dessus = [], []
         if c.etiquette and suivant is not None and suivant.get("cercle") is not None:
@@ -3750,14 +3960,19 @@ class Pile:
                     if r_lo - 1 <= math.hypot(x - cx, y - cy) <= r_hi + 3:
                         pts_dessus.append((x, y, EP_S))
         # les satellites des autres cercles qui avancent jusqu'à son annotation : obstacles et éléments de la répartition (RG-22)
+        prof = max(c.profondeur_angles()) + 1
         propres = {getattr(s, "id", None) for s in c.satellites} | {f"symbole {x} de {c.id}" for x in c.symboles}
         for D in m.disques:
             if D.quoi not in ("satellite", "symbole", "satellite complexe") or D.id in propres or D.id == c.id or D.id in c.ascendants:
                 continue
             dd = math.hypot(D.x - cx, D.y - cy)
-            rr = D.r + 3.0
+            rr = max(D.r + 3.0, D.piece)
             if dd + rr >= r_lo - 1 and dd - rr <= r_hi + 1 and dd > 1:
-                sats.append((angle_de(D.x - cx, D.y - cy), D.x, D.y, rr, "satellite voisin"))
+                po_ = m.ancres.get(D.id, {}).get("porteur_obj")          # le satellite d'un satellite : un obstacle, pas un élément à lui seul
+                sats.append((angle_de(D.x - cx, D.y - cy), D.x, D.y, rr, "satellite voisin" if po_ is None or po_.pile is c.pile and po_.porteur is None
+                             else "obstacle voisin"))
+            elif dd + rr >= rin - prof and dd - rr <= r_hi + 1 and dd > 1:     # il n'atteint que ses arcs ou ses bandeaux, à l'intérieur
+                sats.append((angle_de(D.x - cx, D.y - cy), D.x, D.y, rr, "obstacle voisin"))
         structs, pts = self.structures_sur(c, cx, cy, r_lo, r_hi, rin)
         structs += formes_dessus
         pts += pts_dessus
@@ -3841,6 +4056,14 @@ class Pile:
             for ce in d.copies:
                 svg, it = ecrire_cercle(cx, cy, d.rb, ce, u, ak, groupe=grp, quoi="cercle vide", id=c.id, mots=mots, vide=True,
                                         base=d.base, emplacement=ce, raison=d.raison)
+                if getattr(self, "en_satellite", False):
+                    # RS-06 : dans un satellite complexe, le tracé du cercle qualifié passerait entre ses mots : une pièce de papier sous chacun
+                    z = it["hull"]
+                    dd = math.degrees(1.5 / max(z["r0"], 1))
+                    pts = [G.pt_math(cx, cy, z["r1"] + 1.5, z["a0"] - dd + (z["a1"] - z["a0"] + 2 * dd) * j / 16) for j in range(17)] + \
+                          [G.pt_math(cx, cy, max(0.0, z["r0"] - 1.5), z["a1"] + dd - (z["a1"] - z["a0"] + 2 * dd) * j / 16) for j in range(17)]
+                    m.emit('<polygon points="%s" class="paper-f"/>' % " ".join(f"{x:.2f},{y:.2f}" for x, y in pts),
+                           {"t": "papier", "forme": "poly", "pts": pts, "quoi": "pièce sous une étiquette", "id": c.id, "groupe": grp, "sous_texte": True})
                 m.emit(svg, it)
             if not d.copies:
                 m.demandes.add(c.id)
@@ -3885,6 +4108,10 @@ class Pile:
 
     def peindre_satellites(self, c):
         m = self.m
+        poses = [(f"{nom} de {c.id}", sx, sy, R_SYMBOLE) for nom, sx, sy in getattr(c, "pos_syms", [])]
+        poses += [(s.id, s.ox, s.oy, s.r_pile) if isinstance(s, Pile) else (s.id, s.cx, s.cy, s.r_out) for s in c.satellites if hasattr(s, "ox") or hasattr(s, "cx")]
+        for i_, x_, y_, r_ in poses:                     # pour le contrôle du dessin (RS-06) : qui est posé sur qui
+            m.emit("", {"t": "pose", "id": i_, "porteur": c.id, "cx": x_, "cy": y_, "r": r_, "dans": list(c.ascendants) + [c.id]})
         for nom, sx, sy in getattr(c, "pos_syms", []):
             m.emit(f'<circle cx="{sx:.2f}" cy="{sy:.2f}" r="{R_SYMBOLE + 2.5}" class="paper-f"/>',
                    {"t": "papier", "forme": "disque", "cx": sx, "cy": sy, "r": R_SYMBOLE + 2.5, "quoi": "symbole", "id": f"{nom} de {c.id}"})
@@ -3976,7 +4203,7 @@ TABLE_S15 = {(1, 1): ([90], [270]), (4, 1): ([90], [135, 225, 315, 45]), (4, 2):
              (5, 1): ([90], [135, 225, 315, 45]), (2, 1): ([90], [225, 315]), (1, 2): ([225, 315], [90])}
 
 
-def angles_satellites(c, rayons, couvert, m=None, sommets=(), eviter=()):
+def angles_satellites(c, rayons, couvert, m=None, sommets=(), eviter=(), dehors=None):
     """Les angles des satellites (dans l'ordre de c.satellites) puis des symboles (dans l'ordre de c.symboles).
     - deux satellites liés entre eux se font face de part et d'autre de l'axe vertical, à l'ouest et à l'est (RG-07, RG-04) ;
       les autres prennent le nord et le sud (un symbole au nord : proposition de Claude pour « vent », à confirmer) ;
@@ -4051,7 +4278,9 @@ def angles_satellites(c, rayons, couvert, m=None, sommets=(), eviter=()):
         return (*p, round(sum(cv(a, r) for a, r in zip(angs, rs)), 3))
     if n == 1:
         # RG-06 : au nord ou au sud ; RG-30 : à l'opposé du satellite de l'anneau voisin ; RG-24 puis ce qu'il cache ; le nord à égalité
-        return min(([90], [270]), key=lambda a: (cle(a), a[0] != 90))
+        # RG-06, RS-06 (24 décembre) : le satellite d'un satellite va vers l'extérieur, là où il ne cache aucun autre cercle
+        vers = 0.0 if dehors is None else round(math.sin(math.radians(dehors)), 2)
+        return min(([90], [270]), key=lambda a: (vers * (1 if a[0] == 90 else -1) < 0, cle(a), a[0] != 90))
     if n == 2 and n_a == 2 and all(isinstance(s, Cercle) and s.critere == "durée" for s in autres):
         return [90, 270]                                   # S-16 : deux Durées au nord et au sud
     if n_a == 0 and n == 4:
@@ -4074,7 +4303,9 @@ def angles_satellites(c, rayons, couvert, m=None, sommets=(), eviter=()):
     return min(enumerate(cands), key=lambda t: (cle(t[1]), t[0]))[1]
 
 
-RAYON_POINTE = 4.0    # RG-28 : la pointe d'une étoile se lit si l'on y loge un rond de 4 unités (critère de Claude)
+# RG-28 : la pointe d'une étoile se lit si l'on y loge un rond de ce rayon, selon le nombre de côtés (critère de Claude Code, abaissé le
+# 24 décembre : « les cercles sont déjà trop grands » ; relu à l'œil : 5 + 5 à 37 de rayon, 7 + 7 à 43, 9 + 9 à 58 ; avant, 47, 85 et 137)
+RAYON_POINTE = {3: 3.2, 4: 3.2, 5: 3.2, 6: 2.0, 7: 2.0, 8: 1.7, 9: 1.7}
 
 
 def finesse_etoile(spec):
@@ -4122,11 +4353,15 @@ NB_COTE = 24                # le nombre de points où on le regarde
 BLANC_FORME = 2.5     # RS-06 : le blanc entre le milieu d'un côté et le cercle où la forme s'inscrit, pour 7 côtés et plus
 BLANC_SAT = 1.5       # le même dans un satellite (réponse du 22 décembre, 13 h 15) ; ses formes s'inscrivent 2,5 en deçà de son cercle
                       # tracé : on y voit donc 4 de blanc (5 avant)
-R_EXCEPTION = 1200.0  # RG-28 : jusqu'où l'on cherche un cercle qui donne l'arc d'une exception entier et fermé
-COTE_PILE = 20.0      # un côté de polygone d'orbite passe à 20 au moins du bord d'une pile (à 12, il semblait la toucher)
+R_EXCEPTION = 195.0   # RG-28 : jusqu'où un cercle grandit pour l'arc d'une exception ; au-delà, l'arc passe sur les autres formes
+COTE_PILE = 20.0      # le blanc qu'on garde, au second essai de placement, entre un cercle et le côté d'une autre orbite
+COTE_DESSOUS = 18.0   # RG-29 : un côté passe sous la pile d'au moins 18 : moins, il semble tangent à son bord (relecture du 24 décembre)
+BLANC_TANGENT = 5.0   # RS-06 : le blanc entre le bord d'un satellite et le tracé d'un anneau qu'il ne recouvre pas
+COTE_RAS = 10.0        # RG-29 : un côté de polygone passe franchement sous la pile, ou à 10 au moins de son bord (sinon il semble le frôler)
 JEU = 8.0             # RG-28 : le blanc entre une pile et un cercle d'orbite posé au plus près
 MARGE_MOT = 6.0       # RG-28 : la petite marge de chaque côté du mot d'un trait ou d'un lien
-COPIE_MAX = 2.0       # RG-13, RG-28 : une seconde copie ne double pas la taille d'un cercle (critère de Claude Code)
+COPIE_MAX = 1.25      # RG-13, RG-28 : une seconde copie, ou des copies mieux centrées, n'agrandissent pas un cercle de plus d'un quart
+                      # (critère de Claude Code ; 2 avant le 24 décembre : « les cercles sont déjà trop grands »)
 COPIE_SAT = 1.08      # RG-27 : un satellite grandit de 8 % au plus pour qu'une copie retrouve son miroir (critère de Claude Code)
 ECART_CENTRE = 5.0    # RG-27 : une copie est centrée dans son espace libre à 5° près (sinon on cherche une base qui la centre mieux)
 SEMBLABLE = 1.22     # RG-07 : rangées par taille, une nouvelle classe commence quand une taille dépasse la précédente de plus de 22 % (critère de Claude)

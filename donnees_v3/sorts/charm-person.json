@@ -69,6 +69,22 @@
         "tantque",
         "sans",
         "hostilité"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "fin-subie",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           1
+          ]
+         },
+         "mots": [
+          "contre"
+         ]
+        }
        ]
       }
      ]
@@ -272,9 +288,10 @@
    "texte": "Si le lanceur ou ses compagnons lui font du mal, de quelque façon que ce soit, le charme cesse.",
    "devenir": "écrite",
    "cercles": [
-    "fin"
+    "fin",
+    "fin-subie"
    ],
-   "jeu": "or until you or your companions do anything harmful to it (E79, RE-04)"
+   "jeu": "or until you or your companions do anything harmful to it (E79, RE-04) ; Cible 1 « contre » : il subit l'hostilité, il ne la porte pas (réponse Q3-2)"
   },
   {
    "n": 9,

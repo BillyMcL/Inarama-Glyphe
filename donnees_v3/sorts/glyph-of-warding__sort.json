@@ -189,6 +189,19 @@
        "mots": [
         "usage"
        ]
+      },
+      {
+       "type": "simple",
+       "id": "rang",
+       "critere": "interaction",
+       "valeur": {
+        "sorte": "attente",
+        "mot": "interaction",
+        "ancienne": {
+         "sorte": "degre",
+         "forme": 4
+        }
+       }
       }
      ]
     }
@@ -341,9 +354,12 @@
   {
    "n": 11,
    "texte": "Ce sort doit être l'un de ceux qu'il a préparés, et n'être pas trop puissant.",
-   "devenir": "non écrite",
-   "regle": "RN-09",
-   "jeu": "a prepared spell of 3rd level or lower"
+   "devenir": "écrite",
+   "jeu": "a prepared spell of 3rd level or lower (un degré : le niveau plus un, 4, en attente du barème ; RO-03, IN-02 ; « prepared » : RN-01)",
+   "cercles": [
+    "sort-garde",
+    "rang"
+   ]
   },
   {
    "n": 12,

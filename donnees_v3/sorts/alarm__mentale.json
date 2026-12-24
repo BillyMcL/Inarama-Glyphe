@@ -222,7 +222,7 @@
        "valeur": {
         "sorte": "nombre",
         "formes": [
-         2
+         1
         ],
         "operation": "somme"
        },
@@ -309,7 +309,7 @@
     "declencheur",
     "duree"
    ],
-   "jeu": "Until the spell ends, an alarm alerts you whenever a ... creature touches or enters the warded area (« déclencheur intrus contact », X109 ; Cible 4, un être quelconque, C-04 ; elle peut recommencer : rien à écrire, X112)"
+   "jeu": "Until the spell ends, an alarm alerts you whenever a ... creature touches or enters the warded area (« déclencheur intrus contact » 1 : toucher ou entrer, l'un des deux suffit, RC-25 ; Cible 4, un être quelconque, C-04 ; elle peut recommencer : rien à écrire, X112)"
   },
   {
    "n": 5,

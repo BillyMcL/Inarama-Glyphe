@@ -287,7 +287,7 @@
        "valeur": {
         "sorte": "nombre",
         "formes": [
-         2
+         1
         ],
         "operation": "somme"
        },
@@ -501,7 +501,7 @@
     "effroi-portee",
     "effroi-distance"
    ],
-   "jeu": "When such a creature can see the target or comes within 60 feet of it (Condition 2 : RC-25 compte les deux conditions citées ; l'une des deux suffit, question Q3-5)"
+   "jeu": "When such a creature can see the target or comes within 60 feet of it (Condition 1 : l'une des deux suffit, RC-25)"
   },
   {
    "n": 13,

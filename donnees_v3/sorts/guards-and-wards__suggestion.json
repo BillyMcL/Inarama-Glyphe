@@ -840,6 +840,22 @@
           "tantque",
           "sans",
           "hostilité"
+         ],
+         "satellites": [
+          {
+           "type": "simple",
+           "id": "suggestion-fin-subie",
+           "critere": "cible",
+           "valeur": {
+            "sorte": "barrieres",
+            "formes": [
+             1
+            ]
+           },
+           "mots": [
+            "contre"
+           ]
+          }
          ]
         }
        ]
@@ -1308,9 +1324,10 @@
    "texte": "Elle cesse aussi si le lanceur ou l'un des siens le blesse.",
    "devenir": "écrite",
    "cercles": [
-    "suggestion-fin"
+    "suggestion-fin",
+    "suggestion-fin-subie"
    ],
-   "jeu": "suggestion : If you or any of your companions damage the target, the spell ends"
+   "jeu": "suggestion : If you or any of your companions damage the target, the spell ends ; Cible 1 « contre » : il subit l'hostilité, il ne la porte pas (réponse Q3-2)"
   },
   {
    "n": 48,

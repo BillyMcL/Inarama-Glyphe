@@ -303,12 +303,6 @@
            "mots": [
             "choc"
            ],
-           "angles": [
-            {
-             "mot": "imparable",
-             "porte": "cercle"
-            }
-           ],
            "satellites": [
             {
              "type": "simple",
@@ -373,7 +367,7 @@
   }
  ],
  "source": "Black Tentacles. Level 4, conjuration. Casting time: 1 action. Range: 90 feet. Components: V, S, M (A piece of tentacle from a giant octopus or a giant squid). Duration: Up to 1 minute. Concentration: yes. Squirming, ebony tentacles fill a 20-foot square on ground that you can see within range. For the duration, these tentacles turn the ground in the area into difficult terrain. When a creature enters the affected area for the first time on a turn or starts its turn there, the creature must succeed on a Dexterity saving throw or take 3d6 bludgeoning damage and be restrained by the tentacles until the spell ends. A creature that starts its turn in the area and is already restrained by the tentacles takes 3d6 bludgeoning damage. A creature restrained by the tentacles can use its action to make a Strength or Dexterity check (its choice) against your spell save DC. On a success, it frees itself.",
- "ressenti": "Il te faut un morceau de tentacule, pris à une pieuvre géante ou à un calmar géant ; il ne vaut presque rien, et le sort ne le détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, les yeux sur l'endroit du sol que tu vises, à vingt-sept mètres au plus. Des tentacules noirs qui se tordent y emplissent un carré de six mètres de côté. On n'y avance plus qu'à la moitié de son allure, et personne n'y échappe. Dès qu'un être y entre ou s'y trouve, les tentacules se jettent sur lui, ami ou ennemi : ils le frappent et le saisissent d'un même mouvement. S'il est assez vif, il esquive tout, mais ils recommencent toutes les six secondes tant qu'il reste là. S'il est pris, il ne peut plus quitter sa place, et l'étreinte le meurtrit encore à chaque fois sans qu'il puisse s'en garder. Ils le gardent ainsi jusqu'à la fin du sort, à moins qu'il ne s'arrache, par la force ou par l'adresse ; il est alors libre, mais ils peuvent le reprendre s'il reste dans le carré. Cela dure une minute au plus, tant que tu restes concentré.",
+ "ressenti": "Il te faut un morceau de tentacule, pris à une pieuvre géante ou à un calmar géant ; il ne vaut presque rien, et le sort ne le détruit pas. En deux secondes, tu traces le glyphe et tu prononces la formule, les yeux sur l'endroit du sol que tu vises, à vingt-sept mètres au plus. Des tentacules noirs qui se tordent y emplissent un carré de six mètres de côté. On n'y avance plus qu'à la moitié de son allure, et personne n'y échappe. Dès qu'un être y entre ou s'y trouve, les tentacules se jettent sur lui, ami ou ennemi : ils le frappent et le saisissent d'un même mouvement. S'il est assez vif, il esquive tout, mais ils recommencent toutes les six secondes tant qu'il reste là. S'il est pris, il ne peut plus quitter sa place, et l'étreinte le meurtrit encore à chaque fois. Ils le gardent ainsi jusqu'à la fin du sort, à moins qu'il ne s'arrache, par la force ou par l'adresse ; il est alors libre, mais ils peuvent le reprendre s'il reste dans le carré. Cela dure une minute au plus, tant que tu restes concentré.",
  "clauses": [
   {
    "n": 1,
@@ -473,7 +467,7 @@
   },
   {
    "n": 11,
-   "texte": "Tant qu'ils le tiennent, ils le serrent et le meurtrissent de nouveau à chaque instant, et il ne peut rien contre cette étreinte.",
+   "texte": "Tant qu'ils le tiennent, ils le serrent et le meurtrissent de nouveau à chaque instant.",
    "devenir": "écrite",
    "cercles": [
     "serre",
@@ -481,7 +475,7 @@
     "etreinte",
     "etreinte-rythme"
    ],
-   "jeu": "A creature that starts its turn in the area and is already restrained by the tentacles takes 3d6 bludgeoning damage (11 ; aucun jet : « imparable »)"
+   "jeu": "A creature that starts its turn in the area and is already restrained by the tentacles takes 3d6 bludgeoning damage (11 ; il a déjà échoué contre la prise, dont cet Impact est la suite : pas d'« imparable », RS-01)"
   },
   {
    "n": 12,

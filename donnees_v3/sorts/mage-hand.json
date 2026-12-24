@@ -4,26 +4,9 @@
  "jeu": "5e",
  "forme": "Forme arcane",
  "noyau": {
-  "verbe": "déplacer"
+  "verbe": "créer"
  },
  "etages": [
-  {
-   "critere": "cible",
-   "cercles": [
-    {
-     "id": "cible",
-     "valeur": {
-      "sorte": "barrieres",
-      "formes": [
-       1
-      ]
-     },
-     "mots": [
-      "objet"
-     ]
-    }
-   ]
-  },
   {
    "critere": "localisation",
    "cercles": [
@@ -131,95 +114,82 @@
    "critere": "impact",
    "cercles": [
     {
-     "id": "creation",
-     "noyau": {
-      "verbe": "créer"
+     "id": "main",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
      },
-     "etages": [
+     "mots": [
+      "création",
+      "main"
+     ],
+     "satellites": [
       {
-       "critere": "impact",
-       "cercles": [
+       "type": "complexe",
+       "id": "pas",
+       "anneaux": [
         {
-         "id": "main",
-         "valeur": {
-          "sorte": "plein",
-          "nature": "degre"
-         },
-         "mots": [
-          "création",
-          "main"
-         ],
-         "satellites": [
+         "critere": "localisation",
+         "cercles": [
           {
-           "type": "complexe",
-           "id": "pas",
-           "anneaux": [
+           "id": "pas-localisation",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             9
+            ],
+            "operation": "somme"
+           },
+           "unite": "mètres"
+          }
+         ]
+        },
+        {
+         "critere": "durée",
+         "cercles": [
+          {
+           "id": "pas-duree",
+           "valeur": {
+            "sorte": "nombre",
+            "formes": [
+             1
+            ],
+            "operation": "somme"
+           },
+           "mots": [
+            "chaque"
+           ],
+           "unite": "instants"
+          }
+         ]
+        },
+        {
+         "critere": "impact",
+         "cercles": [
+          {
+           "id": "pas-impact",
+           "valeur": {
+            "sorte": "plein",
+            "nature": "degre"
+           },
+           "mots": [
+            "vol"
+           ],
+           "satellites": [
             {
-             "critere": "localisation",
-             "cercles": [
-              {
-               "id": "pas-localisation",
-               "valeur": {
-                "sorte": "nombre",
-                "formes": [
-                 9
-                ],
-                "operation": "somme"
-               },
-               "unite": "mètres"
-              }
-             ]
-            },
-            {
-             "critere": "durée",
-             "cercles": [
-              {
-               "id": "pas-duree",
-               "valeur": {
-                "sorte": "nombre",
-                "formes": [
-                 1
-                ],
-                "operation": "somme"
-               },
-               "mots": [
-                "chaque"
-               ],
-               "unite": "instants"
-              }
-             ]
-            },
-            {
-             "critere": "impact",
-             "cercles": [
-              {
-               "id": "pas-impact",
-               "valeur": {
-                "sorte": "plein",
-                "nature": "degre"
-               },
-               "mots": [
-                "vol"
-               ],
-               "satellites": [
-                {
-                 "type": "simple",
-                 "id": "charge",
-                 "critere": "condition",
-                 "valeur": {
-                  "sorte": "nombre",
-                  "formes": [
-                   5
-                  ],
-                  "operation": "somme"
-                 },
-                 "mots": [
-                  "seuil",
-                  "kilo"
-                 ]
-                }
-               ]
-              }
+             "type": "simple",
+             "id": "charge",
+             "critere": "condition",
+             "valeur": {
+              "sorte": "nombre",
+              "formes": [
+               5
+              ],
+              "operation": "somme"
+             },
+             "mots": [
+              "seuil",
+              "kilo"
              ]
             }
            ]
@@ -275,11 +245,10 @@
    "texte": "Une main paraît à l'endroit que choisit le lanceur, à 9 m de lui au plus.",
    "devenir": "écrite",
    "cercles": [
-    "creation",
     "main",
     "localisation"
    ],
-   "jeu": "A … hand appears at a point you choose within range (30 feet = 9 m) ; un médaillon sous Créer : le verbe du sort est Déplacer (RS-09)"
+   "jeu": "A … hand appears at a point you choose within range (30 feet = 9 m) ; le verbe du sort est Créer, sans Cible, comme Serviteur invisible"
   },
   {
    "n": 2,
@@ -344,13 +313,9 @@
   {
    "n": 9,
    "texte": "La main peut manier un objet, ouvrir une porte ou un récipient qui n'est pas verrouillé, ranger une chose dans un récipient ouvert ou l'y prendre, vider une fiole.",
-   "devenir": "écrite",
-   "jeu": "You can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial (Déplacer, verbe d'aujourd'hui : l'objet est ce que le sort déplace)",
-   "cercles": [
-    "cible",
-    "creation",
-    "main"
-   ]
+   "devenir": "non écrite",
+   "jeu": "You can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial (ce que fait toute main, comme les tâches de Serviteur invisible)",
+   "regle": "RE-24"
   },
   {
    "n": 10,

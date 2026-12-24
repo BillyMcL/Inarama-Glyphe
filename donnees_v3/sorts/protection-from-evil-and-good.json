@@ -251,7 +251,7 @@
        "valeur": {
         "sorte": "nombre",
         "formes": [
-         3
+         1
         ],
         "operation": "somme"
        },
@@ -346,7 +346,7 @@
     "lutte-contre",
     "lutte-mal"
    ],
-   "jeu": "If the target is already charmed, frightened, or possessed by such a creature, the target has advantage on any new saving throw against the relevant effect (« vigueur », RD-17)"
+   "jeu": "If the target is already charmed, frightened, or possessed by such a creature, the target has advantage on any new saving throw against the relevant effect (« vigueur », RD-17) ; trois maux, un seul suffit : 1, RC-25"
   },
   {
    "n": 6,

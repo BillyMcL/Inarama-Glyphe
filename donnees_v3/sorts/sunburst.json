@@ -138,17 +138,9 @@
      },
      "mots": [
       "feu",
-      "pierre"
+      "pierre de soleil"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "pierre"
-       ],
-       "exact": "pierre de soleil"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -215,7 +207,7 @@
        "mots": [
         "tantque",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       }
      ]
@@ -266,7 +258,8 @@
         "operation": "somme"
        },
        "mots": [
-        "mortvivant"
+        "mortvivant",
+        "vasevivante"
        ]
       }
      ]
@@ -327,7 +320,8 @@
       "operation": "somme"
      },
      "mots": [
-      "éclat"
+      "éclat",
+      "soleil"
      ]
     }
    ]
@@ -348,12 +342,11 @@
   {
    "n": 2,
    "texte": "C'est la lumière du soleil.",
-   "devenir": "manque",
-   "absents": [
-    "soleil"
-   ],
-   "manque": "le mot « soleil », absent du lexique ; le jour venu, il ira à côté de « éclat »",
-   "jeu": "sunlight"
+   "devenir": "écrite",
+   "jeu": "sunlight ; « soleil »",
+   "cercles": [
+    "cosmetique"
+   ]
   },
   {
    "n": 3,
@@ -442,12 +435,11 @@
   {
    "n": 12,
    "texte": "Les vases, ces êtres sans forme, s'en gardent moins bien aussi.",
-   "devenir": "manque",
-   "absents": [
-    "vase"
-   ],
-   "manque": "le nom de ces êtres : ni « vase », ni « gelée », ni « limon » ne sont au lexique ; le jour venu, le mot ira à côté de « mortvivant », et la Condition vaudra 2",
-   "jeu": "and oozes have disadvantage on this saving throw"
+   "devenir": "écrite",
+   "jeu": "and oozes have disadvantage on this saving throw ; « vasevivante » : le « vase » de l'Alde est un récipient ; deux mots et la valeur 1 : l'un ou l'autre",
+   "cercles": [
+    "faiblesse-qui"
+   ]
   },
   {
    "n": 13,
@@ -456,7 +448,7 @@
    "cercles": [
     "aveuglement-fin"
    ],
-   "jeu": "On a successful save, it is no longer blinded (« tantque · sans · sursaut », sur l'Impact car le sort est instantané : RC-21, RE-04)"
+   "jeu": "On a successful save, it is no longer blinded (« tantque · sans · arrachement », sur l'Impact car le sort est instantané : RC-21, RE-04)"
   },
   {
    "n": 14,

@@ -151,24 +151,10 @@
      },
      "mots": [
       "cendre",
-      "plante",
-      "arbre"
+      "gui",
+      "épicéa"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "gui"
-      },
-      {
-       "mots": [
-        "arbre"
-       ],
-       "exact": "épicéa"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

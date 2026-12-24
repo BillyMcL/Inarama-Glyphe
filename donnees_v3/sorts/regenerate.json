@@ -101,19 +101,9 @@
      "mots": [
       "eau",
       "bénite",
-      "instrument",
-      "foi"
+      "moulin à prières"
      ],
-     "unite": "or",
-     "approches": [
-      {
-       "mots": [
-        "instrument",
-        "foi"
-       ],
-       "exact": "moulin à prières"
-      }
-     ]
+     "unite": "or"
     }
    ]
   },

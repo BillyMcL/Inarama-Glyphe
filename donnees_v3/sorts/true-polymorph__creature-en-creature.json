@@ -33,6 +33,20 @@
         "sauf",
         "métamorphose"
        ]
+      },
+      {
+       "type": "simple",
+       "id": "affaires",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "ce qu'il porte"
+       ]
       }
      ]
     }
@@ -140,18 +154,10 @@
      },
      "mots": [
       "mercure",
-      "sève",
+      "gomme arabique",
       "fumée"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "sève"
-       ],
-       "exact": "gomme arabique"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -231,15 +237,7 @@
         ]
        },
        "mots": [
-        "identité"
-       ],
-       "approches": [
-        {
-         "mots": [
-          "identité"
-         ],
-         "exact": "caractère"
-        }
+        "personnalité"
        ]
       }
      ]
@@ -380,7 +378,7 @@
     "caractere",
     "ce-qui-reste"
    ],
-   "jeu": "It retains its alignment and personality (Y2, comme Réincarnation ; « caractère » manque, le cercle dit « identité »)"
+   "jeu": "It retains its alignment and personality (Y2, comme Réincarnation ; « caractère » manque, le cercle dit « personnalité »)"
   },
   {
    "n": 13,
@@ -420,12 +418,11 @@
   {
    "n": 18,
    "texte": "Ce que l'être porte se fond dans sa nouvelle forme, et il ne peut plus s'en servir.",
-   "devenir": "manque",
-   "manque": "un mot : aucun ne nomme ce qu'un être porte sur lui",
-   "absents": [
-    "ce qu'il porte"
-   ],
-   "jeu": "The target's gear melds into the new form. The creature can't activate, use, wield, or otherwise benefit from any of its equipment (Y12, X98)"
+   "devenir": "écrite",
+   "jeu": "The target's gear melds into the new form. The creature can't activate, use, wield, or otherwise benefit from any of its equipment (Y12, X98) ; satellite Cible 1 sur la Cible : l'être, avec « ce qu'il porte » (RC-09, RP-04 bis)",
+   "cercles": [
+    "affaires"
+   ]
   },
   {
    "n": 19,

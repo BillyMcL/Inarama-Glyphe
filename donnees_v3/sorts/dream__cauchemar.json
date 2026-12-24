@@ -272,17 +272,9 @@
         "operation": "somme"
        },
        "mots": [
-        "chair",
+        "membre",
+        "ongle",
         "cheveu"
-       ],
-       "approches": [
-        {
-         "mots": [
-          "chair"
-         ],
-         "exact": "ongle",
-         "reste": true
-        }
        ]
       }
      ]

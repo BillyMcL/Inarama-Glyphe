@@ -68,7 +68,7 @@
        "mots": [
         "tantque",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       }
      ]
@@ -128,15 +128,7 @@
      "mots": [
       "faiblesse",
       "maladie",
-      "chaleur"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "chaleur"
-       ],
-       "exact": "fièvre"
-      }
+      "fièvre"
      ]
     }
    ]

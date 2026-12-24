@@ -123,24 +123,10 @@
       "operation": "somme"
      },
      "mots": [
-      "insecte",
-      "plante"
+      "luciole",
+      "mousse phosphorescente"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "insecte"
-       ],
-       "exact": "luciole"
-      },
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "mousse phosphorescente"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

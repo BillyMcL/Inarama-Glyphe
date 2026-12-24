@@ -1,0 +1,20 @@
+{
+ "armuremétal": {"alde": "soulwabailsa", "fabrication": "armure + métal", "sens": "une armure de métal"},
+ "grandeau": {"alde": "beslid", "fabrication": "eau + -id (le grand)", "sens": "une vaste étendue d'eau"},
+ "rivière": {"alde": "rakobesla", "fabrication": "chemin + eau", "sens": "une eau qui court, ruisseau ou rivière (mot déjà posé dans le document 04 de l'Alde)"},
+ "planteordinaire": {"alde": "rablapreirta", "fabrication": "plante + ordinaire", "sens": "une plante sans rien de magique"},
+ "langueconnue": {"alde": "ligramirsi", "fabrication": "langue + savoir", "sens": "une langue que l'on sait"},
+ "métier": {"alde": "kata", "fabrication": "métier (racine)", "sens": "un métier, avec son savoir-faire et ses outils"},
+ "organevital": {"alde": "glulmaglina", "fabrication": "entrailles + vivre", "sens": "une partie du corps sans laquelle on ne vit pas"},
+ "objetdulieu": {"alde": "geildaralge", "fabrication": "chose + lieu", "sens": "une chose qui vient d'un lieu"},
+ "runeconnue": {"alde": "wounramirsi", "fabrication": "signe + savoir", "sens": "les signes d'un cercle, que l'on sait par cœur"},
+ "planéthéré": {"alde": "maidranoubla", "fabrication": "plan + vapeur", "sens": "le plan éthéré"},
+ "personnalité": {"alde": "galnim", "fabrication": "personne + -im (la qualité)", "sens": "ce qui fait qu'une personne est elle-même : son caractère"},
+ "vasevivante": {"alde": "troirbaglina", "fabrication": "pâte + vivre", "sens": "un être fait d'une pâte vivante, sans forme (comme « golem », argile + vivre)"},
+ "hyacinthe": {"alde": "bleiswablesa", "fabrication": "gemme + braise", "sens": "la pierre fine orangée ; « jacinthe », dans mots.json, est la fleur"},
+ "coupure": {"alde": "kepik", "fabrication": "couper + -ik (l'acte)", "sens": "le fait de couper"},
+ "gaze": {"alde": "bralwabinpa", "fabrication": "tissu + air", "sens": "un tissu si léger que l'air y passe"},
+ "suivi": {"alde": "rerkik", "fabrication": "suivre + -ik (l'acte)", "sens": "le fait de suivre quelqu'un"},
+ "motdepasse": {"alde": "palwemupra", "fabrication": "mot + secret", "sens": "le mot secret qui laisse passer"},
+ "planteconnue": {"alde": "rablamirsi", "fabrication": "plante + savoir", "sens": "une plante que l'on connaît (comme « lieuconnu » et « runeconnue »)"}
+}

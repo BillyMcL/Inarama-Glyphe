@@ -103,23 +103,10 @@
       "operation": "somme"
      },
      "mots": [
-      "bois"
+      "écorce",
+      "chêne"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "bois"
-       ],
-       "exact": "écorce"
-      },
-      {
-       "mots": [
-        "bois"
-       ],
-       "exact": "chêne"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -172,15 +159,7 @@
      },
      "mots": [
       "peau",
-      "bois"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "bois"
-       ],
-       "exact": "écorce"
-      }
+      "écorce"
      ]
     }
    ]
@@ -269,7 +248,7 @@
    "cercles": [
     "matiere"
    ],
-   "jeu": "M : A handful of oak bark (« écorce » et « chêne » manquent au lexique : le cercle dit « bois »)"
+   "jeu": "M : A handful of oak bark (« écorce » et « chêne » manquent au lexique : le cercle dit « écorce · chêne »)"
   },
   {
    "n": 10,

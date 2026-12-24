@@ -327,6 +327,7 @@
      },
      "mots": [
       "fumée",
+      "tournoiement",
       "braise",
       "blanc"
      ]
@@ -369,12 +370,11 @@
   {
    "n": 4,
    "texte": "La fumée tourbillonne.",
-   "devenir": "manque",
-   "absents": [
-    "tourbillon"
-   ],
-   "manque": "mot qui manque : « tourbillon » n'est pas au lexique ; le jour venu, il ira sur la Cosmétique, à côté de « fumée »",
-   "jeu": "A swirling cloud"
+   "devenir": "écrite",
+   "jeu": "A swirling cloud ; « tournoiement » : en Alde, « tourbillon » est celui de l'eau",
+   "cercles": [
+    "cosmetique"
+   ]
   },
   {
    "n": 5,

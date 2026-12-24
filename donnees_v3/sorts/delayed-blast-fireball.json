@@ -220,26 +220,11 @@
       "operation": "somme"
      },
      "mots": [
-      "terre",
+      "guano",
       "chauvesouris",
-      "minéral"
+      "soufre"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "terre",
-        "chauvesouris"
-       ],
-       "exact": "guano"
-      },
-      {
-       "mots": [
-        "minéral"
-       ],
-       "exact": "soufre"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -377,7 +362,7 @@
       "operation": "somme"
      },
      "mots": [
-      "lueur",
+      "rayon",
       "jaune"
      ],
      "satellites": [

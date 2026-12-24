@@ -13,9 +13,9 @@ from functools import lru_cache
 import alde_v3 as AL
 
 ALW = 34
-BIAIS = math.tan(math.radians(-14))      # skewX(-14) : x' = x + tan(-14°) · y
-DECALE_X = -ALW / 2 + 4                   # translate(-ALW/2 + 4, ·) avant le biais (comme gen_glyphs.label_alde)
-DEMI_TRAIT = 3.5                          # .alde .s : stroke-width 7
+BIAIS = 0.0                               # les signes sont livrés déjà inclinés (donnees_v3/alde/signes.json)
+DECALE_X = 0.0                            # et déjà centrés
+DEMI_TRAIT = AL.TRAIT / 2                  # .alde .s
 
 _NOMBRE = r"-?\d+(?:\.\d+)?"
 
@@ -103,16 +103,7 @@ def points_syllabe(cons, voy, longue):
 
 
 def toutes_les_syllabes():
-    cons = [None] + list("pbfvmtdnkglrsyw") + ["kh", "dh", "gh", "ng"]
-    voys = [None] + list("aeiou")
-    out = []
-    for c in cons:
-        for v in voys:
-            if c is None and v is None:
-                continue
-            for lg in ((False, True) if v == "e" else (False,)):
-                out.append((c, v, lg))
-    return out
+    return list(AL.SIGNES)
 
 
 @lru_cache(maxsize=None)

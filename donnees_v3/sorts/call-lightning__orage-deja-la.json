@@ -173,7 +173,7 @@
         "formes": "plein"
        },
        "mots": [
-        "ciel"
+        "orage"
        ]
       }
      ]
@@ -250,7 +250,7 @@
       "operation": "somme"
      },
      "mots": [
-      "éclat"
+      "éclair"
      ]
     }
    ]
@@ -370,7 +370,7 @@
     "saisie-ciel",
     "duree"
    ],
-   "jeu": "the spell gives you control over the existing storm instead of creating a new one (« saisie », au plein, RC-36 ; symbole de l'Orage ; Cible « ciel », comme Contrôle du climat)"
+   "jeu": "the spell gives you control over the existing storm instead of creating a new one (« saisie », au plein, RC-36 ; symbole de l'Orage ; Cible « orage », comme Contrôle du climat)"
   },
   {
    "n": 13,

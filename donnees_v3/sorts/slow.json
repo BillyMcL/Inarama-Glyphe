@@ -125,7 +125,7 @@
        "mots": [
         "tantque",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       }
      ]
@@ -178,17 +178,9 @@
       "operation": "somme"
      },
      "mots": [
-      "nourriture"
+      "mélasse"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "nourriture"
-       ],
-       "exact": "mélasse"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

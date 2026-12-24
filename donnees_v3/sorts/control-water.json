@@ -183,8 +183,7 @@
        },
        "mots": [
         "sauf",
-        "grand",
-        "eau"
+        "grandeau"
        ]
       },
       {
@@ -223,8 +222,7 @@
             "operation": "somme"
            },
            "mots": [
-            "grand",
-            "eau"
+            "grandeau"
            ]
           }
          ]
@@ -609,7 +607,7 @@
            "mots": [
             "tantque",
             "sans",
-            "sursaut"
+            "arrachement"
            ]
           },
           {
@@ -866,7 +864,7 @@
     "grande-eau",
     "vague"
    ],
-   "jeu": "If you choose an area in a large body of water, you instead create a 20-foot tall wave (Impact sous condition, RE-17 ; « instead » : les deux cas « sauf · grand · eau » et « grand · eau », charte FO-13 ; 20 pieds = 6 m sur l'anneau, RE-25)"
+   "jeu": "If you choose an area in a large body of water, you instead create a 20-foot tall wave (Impact sous condition, RE-17 ; « instead » : les deux cas « sauf · grandeau » et « grandeau », charte FO-13 ; 20 pieds = 6 m sur l'anneau, RE-25)"
   },
   {
    "n": 11,
@@ -1135,7 +1133,7 @@
     "cage-fin",
     "duree"
    ],
-   "jeu": "caught in the vortex until the spell ends ; A creature caught in the vortex can use its action to try to swim away (« tantque · sans · sursaut » sur l'Impact qui retient, RE-04, charte D-30)"
+   "jeu": "caught in the vortex until the spell ends ; A creature caught in the vortex can use its action to try to swim away (« tantque · sans · arrachement » sur l'Impact qui retient, RE-04, charte D-30)"
   },
   {
    "n": 40,

@@ -101,20 +101,12 @@
       "operation": "somme"
      },
      "mots": [
-      "nourriture",
+      "rayon de miel",
       "poussière",
       "jade",
       "consommé"
      ],
-     "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "nourriture"
-       ],
-       "exact": "rayon de miel"
-      }
-     ]
+     "unite": "platine"
     }
    ]
   },

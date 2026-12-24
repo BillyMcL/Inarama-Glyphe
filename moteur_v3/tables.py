@@ -19,24 +19,24 @@ def norm(mot):
                    if unicodedata.category(c) != "Mn").replace("'", "").replace("-", "")
 
 
-# ---------------------------------------------------------------- le lexique fermé (RP-04, charte G-27)
+# ---------------------------------------------------------------- les mots (RP-04 ; RG-16 bis, 24 décembre)
+# Un mot est permis quand il a son Alde : donnees_v3/alde/mots.json (chantier de l'Alde) ou mots_ajoutes.json (mots fabriqués ici).
+# C'est alde_v3.MOTS qui le dit. L'ancienne liste fermée reste là pour ceux qui la citent (outil_homographes.py).
 LEXIQUE = frozenset(json.load(open(os.path.join(DEPOT, "donnees", "lexique_1001.json"), encoding="utf-8")))
 
-# Annexe B du document de règles : mots ABSENTS du lexique, admis pour l'essai mais listés à part.
-PROVISOIRES_ABSENTS = {norm(m): m for m in ("côté", "largeur", "humanoïde", "résolution", "tissu",
-                                             "tout", "pure", "astrale", "ordinaire")}      # les quatre derniers : annexe F bis (23 décembre)
-# Annexe B : mots AU LEXIQUE, mais dont l'emploi est un choix provisoire (« à choisir »), listés à part eux aussi.
-PROVISOIRES_A_CHOISIR = {
-    norm("sursaut"): "sursaut (le mot de la résistance, à choisir)",
-    norm("réserve"): "réserve (le mot du lien d'un sort stocké, à choisir)",
-}
-# « sens · psyché » (le mot de l'ancrage d'un sens) : listé à part quand les deux mots sont sur le même cercle.
+# Deux mots remplacés par une décision de l'utilisateur (24 décembre) : les écrire encore est une faute.
+REMPLACES = {norm("sursaut"): "« arrachement » est le mot de la résistance (RE-04)"}
+# L'ancrage d'un sens s'écrit « sens » seul (RC-34).
 ANCRAGE_SENS = (norm("sens"), norm("psyché"))
 
 
 # ---------------------------------------------------------------- les critères (charte G-13 : ordre canonique)
-CRITERES = ["cible", "forme", "ampleur", "durée", "localisation", "condition", "impact", "quantité",
-            "composante", "interaction", "cosmétique"]
+class Critere(str):
+    """Le nom d'un critère : le même texte, mais l'Alde ne confond pas le cercle « forme » et le mot « forme »."""
+
+
+CRITERES = [Critere(c) for c in ("cible", "forme", "ampleur", "durée", "localisation", "condition", "impact", "quantité",
+                                 "composante", "interaction", "cosmétique")]
 CRITERE_DE = {norm(c): c for c in CRITERES}      # « duree », « DURÉE »… → « durée »
 
 

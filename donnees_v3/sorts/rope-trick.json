@@ -126,25 +126,11 @@
      },
      "mots": [
       "poudre",
-      "plante",
-      "parchemin"
+      "maïs",
+      "parchemin",
+      "boucle"
      ],
-     "unite": "argent",
-     "approches": [
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "maïs"
-      },
-      {
-       "mots": [
-        "parchemin"
-       ],
-       "exact": "boucle",
-       "reste": true
-      }
-     ]
+     "unite": "argent"
     }
    ]
   },

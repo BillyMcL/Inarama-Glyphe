@@ -116,17 +116,9 @@
       "operation": "somme"
      },
      "mots": [
-      "bois"
+      "brindille"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "bois"
-       ],
-       "exact": "brindille"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

@@ -118,17 +118,9 @@
       "operation": "somme"
      },
      "mots": [
-      "bois"
+      "liège"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "bois"
-       ],
-       "exact": "liège"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

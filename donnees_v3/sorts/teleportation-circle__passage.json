@@ -70,12 +70,10 @@
      },
      "mots": [
       "parole",
-      "rune",
-      "connu"
+      "runeconnue"
      ],
      "au_lancement": [
-      "rune",
-      "connu"
+      "runeconnue"
      ]
     }
    ]
@@ -251,7 +249,7 @@
    "cercles": [
     "condition"
    ],
-   "jeu": "of your choice whose sigil sequence you know (« rune · connu » : une seule condition, au lancement, P5)"
+   "jeu": "of your choice whose sigil sequence you know (« runeconnue » : une seule condition, au lancement, P5)"
   },
   {
    "n": 7,

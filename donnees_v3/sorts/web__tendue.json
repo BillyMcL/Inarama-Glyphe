@@ -198,7 +198,7 @@
         "tantque",
         "zone",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       },
       {
@@ -276,7 +276,7 @@
        },
        "mots": [
         "déclencheur",
-        "flamme"
+        "feu"
        ]
       },
       {
@@ -431,7 +431,7 @@
     "feu",
     "feu-cause"
    ],
-   "jeu": "The webs are flammable. Any 5-foot cube of webs exposed to fire (« déclencheur · flamme » : RC-26)"
+   "jeu": "The webs are flammable. Any 5-foot cube of webs exposed to fire (« déclencheur · feu » : RC-26)"
   },
   {
    "n": 10,

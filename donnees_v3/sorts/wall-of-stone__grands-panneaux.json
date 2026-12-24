@@ -179,17 +179,9 @@
       "operation": "somme"
      },
      "mots": [
-      "roche"
+      "granite"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "roche"
-       ],
-       "exact": "granite"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

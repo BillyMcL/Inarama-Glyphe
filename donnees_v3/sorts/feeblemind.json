@@ -65,7 +65,7 @@
        "mots": [
         "tantque",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       },
       {
@@ -199,7 +199,7 @@
       "operation": "somme"
      },
      "mots": [
-      "terre",
+      "argile",
       "cristal",
       "verre",
       "minéral"
@@ -228,14 +228,6 @@
          }
         }
        ]
-      }
-     ],
-     "approches": [
-      {
-       "mots": [
-        "terre"
-       ],
-       "exact": "argile"
       }
      ]
     }
@@ -411,7 +403,7 @@
     "duree",
     "fin"
    ],
-   "jeu": "If it succeeds on its saving throw, the spell ends (« tantque · sans · sursaut », sur la Durée de la pile : RE-04, RC-21)"
+   "jeu": "If it succeeds on its saving throw, the spell ends (« tantque · sans · arrachement », sur la Durée de la pile : RE-04, RC-21)"
   },
   {
    "n": 18,

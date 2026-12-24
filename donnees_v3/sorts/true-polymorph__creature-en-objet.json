@@ -33,6 +33,20 @@
         "sauf",
         "métamorphose"
        ]
+      },
+      {
+       "type": "simple",
+       "id": "affaires",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "ce qu'il porte"
+       ]
       }
      ]
     }
@@ -140,18 +154,10 @@
      },
      "mots": [
       "mercure",
-      "sève",
+      "gomme arabique",
       "fumée"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "sève"
-       ],
-       "exact": "gomme arabique"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -345,12 +351,11 @@
   {
    "n": 10,
    "texte": "Ce que l'être porte et tient se change avec lui, dans le même objet.",
-   "devenir": "manque",
-   "manque": "un mot : aucun ne nomme ce qu'un être porte sur lui",
-   "absents": [
-    "ce qu'il porte"
-   ],
-   "jeu": "it transforms along with whatever it is wearing and carrying into that form (Y12, M50)"
+   "devenir": "écrite",
+   "jeu": "it transforms along with whatever it is wearing and carrying into that form (Y12, M50) ; satellite Cible 1 sur la Cible : l'être, avec « ce qu'il porte » (RC-09, RP-04 bis)",
+   "cercles": [
+    "affaires"
+   ]
   },
   {
    "n": 11,

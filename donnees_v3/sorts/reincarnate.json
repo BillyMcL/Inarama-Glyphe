@@ -121,18 +121,10 @@
      },
      "mots": [
       "huile",
+      "onguent",
       "consommé"
      ],
-     "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "huile"
-       ],
-       "exact": "onguent",
-       "reste": true
-      }
-     ]
+     "unite": "platine"
     }
    ]
   },
@@ -147,7 +139,8 @@
      },
      "mots": [
       "création",
-      "corps"
+      "corps",
+      "adulte"
      ],
      "satellites": [
       {
@@ -310,12 +303,11 @@
   {
    "n": 5,
    "texte": "Ce corps est celui d'un adulte.",
-   "devenir": "manque",
-   "absents": [
-    "adulte"
-   ],
-   "manque": "mot absent du lexique : « adulte » ; « jeunesse » dirait autre chose",
-   "jeu": "a new adult body"
+   "devenir": "écrite",
+   "jeu": "a new adult body ; « adulte »",
+   "cercles": [
+    "corps"
+   ]
   },
   {
    "n": 6,

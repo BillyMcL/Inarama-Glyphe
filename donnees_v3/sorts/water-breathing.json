@@ -118,23 +118,10 @@
       "operation": "somme"
      },
      "mots": [
-      "herbe"
+      "roseau",
+      "paille"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "herbe"
-       ],
-       "exact": "roseau"
-      },
-      {
-       "mots": [
-        "herbe"
-       ],
-       "exact": "paille"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

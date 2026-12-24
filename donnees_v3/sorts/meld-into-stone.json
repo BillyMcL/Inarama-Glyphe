@@ -17,7 +17,23 @@
       "formes": [
        1
       ]
-     }
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "affaires",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "ce qu'il porte"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -356,12 +372,11 @@
   {
    "n": 5,
    "texte": "Tout ce qu'il porte se fond avec lui dans la pierre.",
-   "devenir": "manque",
-   "manque": "aucun mot du lexique ne dit « ce que l'on porte sur soi »",
-   "absents": [
-    "ce qu'il porte"
-   ],
-   "jeu": "and all the equipment you carry (M50)"
+   "devenir": "écrite",
+   "jeu": "and all the equipment you carry (M50) ; satellite Cible 1 sur la Cible : l'être, avec « ce qu'il porte » (RC-09, RP-04 bis)",
+   "cercles": [
+    "affaires"
+   ]
   },
   {
    "n": 6,

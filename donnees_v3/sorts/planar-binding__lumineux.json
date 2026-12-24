@@ -106,18 +106,10 @@
       "operation": "produit"
      },
      "mots": [
-      "gemme",
+      "joyau",
       "consommé"
      ],
-     "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "gemme"
-       ],
-       "exact": "joyau"
-      }
-     ]
+     "unite": "platine"
     }
    ]
   },

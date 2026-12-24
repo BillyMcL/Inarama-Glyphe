@@ -159,6 +159,20 @@
            4
           ]
          }
+        },
+        {
+         "type": "simple",
+         "id": "affaires",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           1
+          ]
+         },
+         "mots": [
+          "ce qu'il porte"
+         ]
         }
        ]
       },
@@ -292,12 +306,11 @@
   {
    "n": 8,
    "texte": "Il reprend aussi dès que cela touche une chose qu'un autre que lui porte ou tient.",
-   "devenir": "manque",
-   "manque": "aucun mot ne dit la chose qu'un être porte ou tient",
-   "absents": [
-    "ce qu'il porte"
-   ],
-   "jeu": "« or an object being worn or carried by someone other than you » (M50)"
+   "devenir": "écrite",
+   "jeu": "« or an object being worn or carried by someone other than you » (M50) ; second satellite Cible de « tantque · sans · influence » (RC-09)",
+   "cercles": [
+    "affaires"
+   ]
   },
   {
    "n": 9,

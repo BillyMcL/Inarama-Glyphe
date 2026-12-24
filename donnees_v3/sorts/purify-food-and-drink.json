@@ -18,16 +18,8 @@
      },
      "mots": [
       "nourriture",
-      "liquide",
+      "boisson",
       "ordinaire"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "liquide"
-       ],
-       "exact": "boisson"
-      }
      ]
     }
    ]

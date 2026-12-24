@@ -105,17 +105,9 @@
      },
      "mots": [
       "objet",
-      "horreur"
+      "dégoût"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "horreur"
-       ],
-       "exact": "dégoût"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

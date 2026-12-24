@@ -251,26 +251,10 @@
       "operation": "somme"
      },
      "mots": [
-      "nourriture",
-      "pourriture",
-      "plante"
+      "œuf pourri",
+      "chou puant"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "nourriture",
-        "pourriture"
-       ],
-       "exact": "œuf pourri"
-      },
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "chou puant"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

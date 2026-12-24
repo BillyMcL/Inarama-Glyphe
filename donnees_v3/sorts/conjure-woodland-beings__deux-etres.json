@@ -107,18 +107,10 @@
       "operation": "somme"
      },
      "mots": [
-      "baie"
+      "baie",
+      "houx"
      ],
      "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "baie"
-       ],
-       "exact": "houx",
-       "reste": true
-      }
-     ],
      "satellites": [
       {
        "type": "simple",

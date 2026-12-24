@@ -270,23 +270,9 @@
     },
     "mots": [
      "animation",
-     "liane"
-    ],
-    "approches": [
-     {
-      "mots": [
-       "liane"
-      ],
-      "exact": "branche",
-      "reste": true
-     },
-     {
-      "mots": [
-       "liane"
-      ],
-      "exact": "tige",
-      "reste": true
-     }
+     "liane",
+     "branche",
+     "tige"
     ]
    }
   },

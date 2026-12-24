@@ -250,24 +250,10 @@
      "mots": [
       "poudre",
       "fer",
-      "huile",
-      "minéral"
+      "suif",
+      "soufre"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "huile"
-       ],
-       "exact": "suif"
-      },
-      {
-       "mots": [
-        "minéral"
-       ],
-       "exact": "soufre"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

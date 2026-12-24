@@ -6,7 +6,7 @@
 Il ne corrige rien et n'arrondit rien (RF-05) : il relève. Chaque constat cite la règle qui le fonde.
   REFUS          le glyphe est refusé (un seul suffit)
   AVERTISSEMENT  à regarder, le glyphe passe
-  PROVISOIRE     un mot de l'annexe B (absent du lexique, ou choix provisoire), ou un degré en attente du barème, admis pour l'essai
+  PROVISOIRE     un degré en attente du barème, admis pour l'essai
   INDICATION     une indication de placement est écrite : le moteur la signalera à chaque emploi
 Le contrôle ne plante jamais sur un glyphe mal formé : il le refuse.
 """
@@ -536,27 +536,22 @@ class Controle:
             return corps
         return f"{corps} + {exc['forme']}" if op == "produit" else f"({corps}) × {exc['forme']}"
 
-    # ------------------------------------------------------------ les mots (lexique fermé)
+    # ------------------------------------------------------------ les mots (RP-04 : tout mot qui a son Alde)
     def un_mot(self, mot, ch, ou):
         if not isinstance(mot, str) or not mot.strip():
             self.add(REFUS, "format 2.3", ch, f"{ou} : mot vide ou qui n'est pas un texte ({mot!r})")
             return None
-        if " " in mot.strip():
-            self.add(REFUS, "charte G-27", ch, f"{ou} : « {mot} » : un mot par entrée (le lexique écrit « tantque », « mortvivant »)")
-            return None
         n = T.norm(mot)
-        if n in T.PROVISOIRES_ABSENTS:
-            self.add(PROV, "annexe B", ch, f"{ou} : « {mot} » est absent du lexique, admis pour l'essai (refonte du lexique)")
-        elif n not in T.LEXIQUE:
-            self.add(REFUS, "charte G-27, RP-04", ch, f"{ou} : « {mot} » n'est pas l'un des 1 001 mots du lexique")
-        else:
-            if "-" in mot or "'" in mot:
-                self.add(AVERT, "charte G-27", ch, f"{ou} : « {mot} » est écrit autrement qu'au lexique (« {n.lower()} »)")
-            if n in T.PROVISOIRES_A_CHOISIR:
-                self.add(PROV, "annexe B", ch, f"{ou} : {T.PROVISOIRES_A_CHOISIR[n]}")
-        if n in alde_v3.HOMOGRAPHES:
-            autres = ", ".join(f"« {x.lower()} »" for x in alde_v3.HOMOGRAPHES[n])
-            self.add(AVERT, "RG-16 bis", ch, f"{ou} : « {mot} » a le même dessin en Alde que {autres} (transcription provisoire)")
+        if n in T.REMPLACES:
+            self.add(REFUS, "RP-04 bis", ch, f"{ou} : « {mot} » est remplacé : {T.REMPLACES[n]}")
+        elif n not in alde_v3.MOTS:
+            if " " in mot.strip():
+                self.add(REFUS, "charte G-27", ch, f"{ou} : « {mot} » : un mot par entrée (le lexique écrit « tantque », « mortvivant »)")
+                return None
+            self.add(REFUS, "RP-04, RG-16 bis", ch, f"{ou} : « {mot} » n'a pas d'Alde (ni dans mots.json, ni dans mots_ajoutes.json)")
+        autres = [x for x in alde_v3.HOMOGRAPHES.get(n, ()) if {x, n} != {"TOUT", "TOUTES"}]      # ces deux-là ont le même mot, c'est voulu
+        if autres:
+            self.add(AVERT, "RG-16 bis", ch, f"{ou} : « {mot} » a le même mot d'Alde que " + ", ".join(f"« {x.lower()} »" for x in autres))
         return n
 
     def mots(self, o):
@@ -567,7 +562,7 @@ class Controle:
             mots = []
         ns = [self.un_mot(m, ch, "mots") for m in mots]
         if all(x in ns for x in T.ANCRAGE_SENS):
-            self.add(PROV, "annexe B", ch, "« sens · psyché » : le mot de l'ancrage d'un sens, à choisir")
+            self.add(REFUS, "RC-34", ch, "« sens · psyché » : l'ancrage d'un sens s'écrit « sens » seul")
         self.marques(o, ns)
         if "unite" in d:
             self.un_mot(d["unite"], ch, "unité")
@@ -589,8 +584,8 @@ class Controle:
             for m in mots:
                 if T.norm(m) not in ns:
                     self.add(REFUS, "RC-30, charte LX-08", ch, f"mot approché « {m} » : il n'est pas dans les mots du cercle")
-            if T.norm(exact) in T.LEXIQUE:
-                self.add(REFUS, "RC-30, charte LX-08", ch, f"mot approché : le mot exact « {exact} » est au lexique, il faut l'écrire")
+            if T.norm(exact) in alde_v3.MOTS:
+                self.add(REFUS, "RP-04 bis", ch, f"mot approché : le mot exact « {exact} » a son Alde, il faut l'écrire")
         for champ in ("au_lancement", "tenue"):
             if champ not in d:
                 continue
@@ -794,8 +789,8 @@ class Controle:
                 for m in self.doit_etre_liste(c, "absents", "RC-30", ch, objets=False):
                     if not isinstance(m, str) or not m.strip():
                         self.add(REFUS, "RC-30", ch, f"« absents » : {m!r} n'est pas un mot")
-                    elif T.norm(m) in T.LEXIQUE:
-                        self.add(REFUS, "RC-30", ch, f"« absents » : « {m} » est au lexique")
+                    elif T.norm(m) in alde_v3.MOTS:
+                        self.add(REFUS, "RP-04 bis", ch, f"« absents » : « {m} » a son Alde")
         for n_, fois in numeros.items():
             if fois > 1:
                 self.add(REFUS, "format 2.11", "clauses", f"le numéro {n_} est donné à {fois} clauses")

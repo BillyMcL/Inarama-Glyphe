@@ -676,6 +676,7 @@
      },
      "mots": [
       "nuage",
+      "bouillonnement",
       "éclair",
       "tonnerre",
       "vent"
@@ -700,12 +701,11 @@
   {
    "n": 2,
    "texte": "Le nuage bouillonne.",
-   "devenir": "manque",
-   "absents": [
-    "bouillonnement"
-   ],
-   "manque": "mot qui manque : ni « tourbillon » ni « bouillonnement » ne sont au lexique ; le jour venu, il ira sur la Cosmétique, à côté de « nuage » (comme pour Nuage incendiaire)",
-   "jeu": "churning"
+   "devenir": "écrite",
+   "jeu": "churning ; « bouillonnement »",
+   "cercles": [
+    "cosmetique"
+   ]
   },
   {
    "n": 3,

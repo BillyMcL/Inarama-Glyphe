@@ -87,24 +87,10 @@
      },
      "mots": [
       "phosphore",
-      "bois",
-      "insecte"
+      "orme",
+      "ver luisant"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "bois"
-       ],
-       "exact": "orme"
-      },
-      {
-       "mots": [
-        "insecte"
-       ],
-       "exact": "ver luisant"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

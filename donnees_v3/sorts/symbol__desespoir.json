@@ -265,7 +265,7 @@
          },
          "mots": [
           "sauf",
-          "secret"
+          "motdepasse"
          ]
         }
        ]
@@ -498,7 +498,7 @@
     "passe",
     "declencheur"
    ],
-   "jeu": "You can also specify creatures that don't trigger the glyph, such as those who say a certain password (« sauf · secret », sur le déclencheur : S-52, K16)"
+   "jeu": "You can also specify creatures that don't trigger the glyph, such as those who say a certain password (« sauf · motdepasse », sur le déclencheur : S-52, K16)"
   },
   {
    "n": 12,

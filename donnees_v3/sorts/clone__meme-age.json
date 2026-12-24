@@ -116,18 +116,10 @@
       "operation": "produit"
      },
      "mots": [
-      "récipient"
+      "récipient",
+      "scellé"
      ],
-     "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "récipient"
-       ],
-       "exact": "scellé",
-       "reste": true
-      }
-     ]
+     "unite": "platine"
     }
    ]
   },
@@ -168,15 +160,7 @@
        "mots": [
         "tantque",
         "sans",
-        "trouble"
-       ],
-       "approches": [
-        {
-         "mots": [
-          "trouble"
-         ],
-         "exact": "dérangement"
-        }
+        "dérangement"
        ]
       }
      ]
@@ -452,7 +436,7 @@
     "diamant",
     "vase"
    ],
-   "jeu": "A diamond and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel that has a sealable lid ; « récipient » dit le vase, « scellé » manque au lexique"
+   "jeu": "A diamond and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel that has a sealable lid ; « récipient · scellé » dit le vase, « scellé » manque au lexique"
   },
   {
    "n": 22,

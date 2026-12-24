@@ -107,19 +107,11 @@
       "operation": "somme"
      },
      "mots": [
-      "minéral",
+      "chaux",
       "eau",
       "terre"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "minéral"
-       ],
-       "exact": "chaux"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -150,7 +142,7 @@
        "mots": [
         "tantque",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       }
      ]

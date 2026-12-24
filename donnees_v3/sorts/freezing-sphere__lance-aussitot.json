@@ -392,7 +392,7 @@
                  "mots": [
                   "tantque",
                   "sans",
-                  "sursaut"
+                  "arrachement"
                  ]
                 }
                ]
@@ -438,16 +438,8 @@
       "operation": "somme"
      },
      "mots": [
-      "perle",
+      "globe",
       "givre"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "perle"
-       ],
-       "exact": "globe"
-      }
      ]
     }
    ]
@@ -592,7 +584,7 @@
    "cercles": [
     "prise-fin"
    ],
-   "jeu": "A trapped creature can break free (« tantque · sans · sursaut », RE-04)"
+   "jeu": "A trapped creature can break free (« tantque · sans · arrachement », RE-04)"
   },
   {
    "n": 15,

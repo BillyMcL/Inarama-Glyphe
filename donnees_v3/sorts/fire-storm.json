@@ -230,17 +230,9 @@
       "operation": "somme"
      },
      "mots": [
-      "voile",
+      "nappe",
       "flamme",
       "grondement"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "voile"
-       ],
-       "exact": "nappe"
-      }
      ]
     }
    ]

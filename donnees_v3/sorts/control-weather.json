@@ -148,20 +148,13 @@
      },
      "mots": [
       "encens",
-      "braise",
+      "allumé",
       "terre",
       "bois",
-      "eau"
+      "eau",
+      "mêlé"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "braise"
-       ],
-       "exact": "allumé"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -596,11 +589,10 @@
   {
    "n": 21,
    "texte": "La terre et le bois sont mêlés à l'eau.",
-   "devenir": "manque",
-   "manque": "mot qui manque : le lexique n'a aucun mot pour « mêlé à », ni de mot voisin",
-   "jeu": "bits of earth and wood mixed in water",
-   "absents": [
-    "mêlé"
+   "devenir": "écrite",
+   "jeu": "bits of earth and wood mixed in water ; « mêlé »",
+   "cercles": [
+    "matiere"
    ]
   },
   {

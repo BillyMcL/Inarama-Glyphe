@@ -179,17 +179,9 @@
       "operation": "somme"
      },
      "mots": [
-      "cristal"
+      "quartz"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "cristal"
-       ],
-       "exact": "quartz"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

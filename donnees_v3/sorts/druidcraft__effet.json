@@ -145,18 +145,10 @@
       "operation": "somme"
      },
      "mots": [
-      "plante",
-      "souffle",
+      "feuille",
+      "vent",
       "cri",
       "odeur"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "feuille"
-      }
      ]
     }
    ]

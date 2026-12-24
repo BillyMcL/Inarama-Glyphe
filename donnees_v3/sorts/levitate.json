@@ -106,19 +106,11 @@
      },
      "mots": [
       "cuir",
+      "boucle",
       "fil",
       "or"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "cuir"
-       ],
-       "exact": "boucle",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

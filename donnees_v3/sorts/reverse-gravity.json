@@ -157,18 +157,9 @@
      },
      "mots": [
       "aimant",
-      "poudre",
-      "fer"
+      "limaille"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "poudre"
-       ],
-       "exact": "limaille"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

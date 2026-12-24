@@ -19,16 +19,8 @@
       ]
      },
      "mots": [
-      "porte"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "porte"
-       ],
-       "exact": "fenêtre",
-       "reste": true
-      }
+      "porte",
+      "fenêtre"
      ]
     }
    ]

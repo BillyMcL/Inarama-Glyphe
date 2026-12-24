@@ -96,17 +96,9 @@
      },
      "mots": [
       "phosphore",
-      "insecte"
+      "luciole"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "insecte"
-       ],
-       "exact": "luciole"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

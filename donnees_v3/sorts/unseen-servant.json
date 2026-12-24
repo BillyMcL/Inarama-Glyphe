@@ -120,18 +120,10 @@
       "operation": "somme"
      },
      "mots": [
-      "corde",
+      "ficelle",
       "bois"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "corde"
-       ],
-       "exact": "ficelle"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

@@ -106,17 +106,9 @@
      "mots": [
       "parchemin",
       "écrit",
-      "foi"
+      "sacré"
      ],
-     "unite": "argent",
-     "approches": [
-      {
-       "mots": [
-        "foi"
-       ],
-       "exact": "sacré"
-      }
-     ]
+     "unite": "argent"
     }
    ]
   },

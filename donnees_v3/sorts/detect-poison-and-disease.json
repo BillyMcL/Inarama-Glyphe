@@ -96,24 +96,10 @@
       "operation": "somme"
      },
      "mots": [
-      "plante",
-      "arbre"
+      "feuille",
+      "if"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "feuille"
-      },
-      {
-       "mots": [
-        "arbre"
-       ],
-       "exact": "if"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

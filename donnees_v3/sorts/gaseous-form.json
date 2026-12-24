@@ -33,6 +33,20 @@
        "mots": [
         "sauf"
        ]
+      },
+      {
+       "type": "simple",
+       "id": "affaires",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "ce qu'il porte"
+       ]
       }
      ]
     }
@@ -135,7 +149,7 @@
       "operation": "somme"
      },
      "mots": [
-      "tissu",
+      "gaze",
       "fumée"
      ],
      "unite": "cuivre"
@@ -331,12 +345,11 @@
   {
    "n": 3,
    "texte": "Ce qu'il porte et ce qu'il tient devient brume avec lui ; rien n'en peut être lâché, employé ni touché.",
-   "devenir": "manque",
-   "manque": "aucun mot ne dit « ce qu'il porte », les affaires qui suivent l'être",
-   "absents": [
-    "ce qu'il porte"
-   ],
-   "jeu": "along with everything it's wearing and carrying ; any objects it was carrying or holding can't be dropped, used, or otherwise interacted with (M50, Y12)"
+   "devenir": "écrite",
+   "jeu": "along with everything it's wearing and carrying ; any objects it was carrying or holding can't be dropped, used, or otherwise interacted with (M50, Y12) ; satellite Cible 1 sur la Cible : l'être, avec « ce qu'il porte » (RC-09, RP-04 bis)",
+   "cercles": [
+    "affaires"
+   ]
   },
   {
    "n": 4,

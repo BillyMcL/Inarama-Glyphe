@@ -101,18 +101,9 @@
      },
      "mots": [
       "plume",
-      "oiseau"
+      "colibri"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "oiseau"
-       ],
-       "exact": "colibri",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

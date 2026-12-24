@@ -176,26 +176,12 @@
       "operation": "somme"
      },
      "mots": [
-      "organe",
+      "langue (l'organe)",
       "serpent",
-      "nourriture",
+      "rayon de miel",
       "huile"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "organe"
-       ],
-       "exact": "langue (l'organe)"
-      },
-      {
-       "mots": [
-        "nourriture"
-       ],
-       "exact": "rayon de miel"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

@@ -178,17 +178,9 @@
       "verre",
       "tissu",
       "poudre",
-      "gemme"
+      "chrysolite"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "gemme"
-       ],
-       "exact": "chrysolite"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

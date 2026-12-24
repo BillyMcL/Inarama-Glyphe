@@ -120,7 +120,7 @@ def place(o):
 def regles_montrees(g, objets, autour=()):
     """Les règles que la planche fait voir, tirées de ce que porte le glyphe (autour : comme pour accessoires)."""
     r = ["RS-01, RS-02, RS-02 bis (la pile en couches)", "RT-02, RT-03, RT-09 (cercles annotés, étiquettes, écriture déclarée)",
-         "RG-16 bis (l'Alde, transcription provisoire)"]
+         "RG-16 bis, RG-16 ter (l'Alde, le nom des cercles en une lettre)"]
     vals = [o.donnees.get("valeur") for o in objets if isinstance(o.donnees.get("valeur"), dict)]
     sortes = Counter(v.get("sorte") for v in vals)
     formes = [f for v in vals for f in (v.get("formes") if isinstance(v.get("formes"), list) else [v.get("forme")])]

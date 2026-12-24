@@ -17,7 +17,24 @@
       "formes": [
        1
       ]
-     }
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "affaires",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "choix",
+        "ce qu'il porte"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -419,12 +436,11 @@
   {
    "n": 23,
    "texte": "À chaque changement, il choisit : ce qu'il porte tombe à terre, reste sur lui, ou se fond en lui et ne sert plus.",
-   "devenir": "manque",
-   "manque": "aucun mot du lexique ne dit « ce qu'il porte »",
-   "absents": [
-    "ce qu'il porte"
-   ],
-   "jeu": "When you transform, you choose whether your equipment falls to the ground, merges into the new form, or is worn by it ; Equipment that merges has no effect in that state ; Y12, X98."
+   "devenir": "écrite",
+   "jeu": "When you transform, you choose whether your equipment falls to the ground, merges into the new form, or is worn by it ; Equipment that merges has no effect in that state ; Y12, X98. ; satellite Cible 1 « choix · ce qu'il porte » (RC-09) ; les trois issues sont son choix, fixé au lancement (charte G-49)",
+   "cercles": [
+    "affaires"
+   ]
   },
   {
    "n": 24,

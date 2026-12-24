@@ -191,17 +191,9 @@
       "operation": "somme"
      },
      "mots": [
-      "lentille"
+      "loupe"
      ],
-     "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "lentille"
-       ],
-       "exact": "loupe"
-      }
-     ]
+     "unite": "platine"
     }
    ]
   },
@@ -336,7 +328,8 @@
         "operation": "somme"
        },
        "mots": [
-        "mortvivant"
+        "mortvivant",
+        "vasevivante"
        ]
       }
      ]
@@ -385,7 +378,8 @@
       "operation": "somme"
      },
      "mots": [
-      "lumière"
+      "lumière",
+      "soleil"
      ],
      "satellites": [
       {
@@ -429,7 +423,8 @@
       "operation": "somme"
      },
      "mots": [
-      "lueur"
+      "lueur",
+      "soleil"
      ],
      "satellites": [
       {
@@ -558,12 +553,11 @@
   {
    "n": 10,
    "texte": "Les vases, ces êtres sans forme, s'en gardent moins bien aussi.",
-   "devenir": "manque",
-   "absents": [
-    "vase"
-   ],
-   "manque": "le nom de ces êtres : ni « vase », ni « gelée », ni « limon » ne sont au lexique ; le jour venu, le mot ira à côté de « mortvivant », et la Condition vaudra 2",
-   "jeu": "and oozes have disadvantage on this saving throw"
+   "devenir": "écrite",
+   "jeu": "and oozes have disadvantage on this saving throw ; « vasevivante » : le « vase » de l'Alde est un récipient ; deux mots et la valeur 1 : l'un ou l'autre",
+   "cercles": [
+    "faiblesse-qui"
+   ]
   },
   {
    "n": 11,
@@ -629,12 +623,12 @@
   {
    "n": 17,
    "texte": "Cette lumière est celle du soleil.",
-   "devenir": "manque",
-   "absents": [
-    "soleil"
-   ],
-   "manque": "le mot « soleil », absent du lexique ; le jour venu, il ira à côté de « lumière » et de « lueur »",
-   "jeu": "This light is sunlight"
+   "devenir": "écrite",
+   "jeu": "This light is sunlight ; « soleil »",
+   "cercles": [
+    "lumiere",
+    "lueur"
+   ]
   },
   {
    "n": 18,

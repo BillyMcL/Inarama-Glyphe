@@ -147,25 +147,11 @@
      },
      "mots": [
       "tentacule",
-      "géant"
+      "pieuvre",
+      "calmar",
+      "énorme"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "tentacule"
-       ],
-       "exact": "pieuvre",
-       "reste": true
-      },
-      {
-       "mots": [
-        "tentacule"
-       ],
-       "exact": "calmar",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -246,7 +232,7 @@
        "mots": [
         "tantque",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       },
       {

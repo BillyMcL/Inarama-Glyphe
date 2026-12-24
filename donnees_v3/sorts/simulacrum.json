@@ -105,18 +105,10 @@
       "neige",
       "glace",
       "poil",
-      "griffe",
+      "ongle",
       "chair"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "griffe"
-       ],
-       "exact": "ongle"
-      }
-     ]
+     "unite": "cuivre"
     },
     {
      "id": "rubis",

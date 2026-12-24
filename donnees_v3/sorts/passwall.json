@@ -20,18 +20,10 @@
       ]
      },
      "mots": [
-      "paroi",
+      "surface",
       "bois",
       "pierre",
-      "minéral"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "minéral"
-       ],
-       "exact": "plâtre"
-      }
+      "plâtre"
      ]
     }
    ]
@@ -187,18 +179,9 @@
       "operation": "somme"
      },
      "mots": [
-      "graine"
+      "sésame"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "graine"
-       ],
-       "exact": "sésame",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

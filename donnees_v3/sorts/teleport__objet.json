@@ -80,8 +80,7 @@
       "parole",
       "vue",
       "lieuconnu",
-      "objet",
-      "lieu"
+      "objetdulieu"
      ],
      "satellites": [
       {
@@ -258,7 +257,7 @@
    "cercles": [
     "condition"
    ],
-   "jeu": "\"Associated object\" means that you possess an object taken from the desired destination (« objet · lieu » : deux mots, une seule condition ; la source ne donne aucune composante de matière, c'est donc une Condition, CD-39)"
+   "jeu": "\"Associated object\" means that you possess an object taken from the desired destination (« objetdulieu » : un seul mot collé, une condition ; la source ne donne aucune composante de matière, c'est donc une Condition, CD-39)"
   },
   {
    "n": 11,

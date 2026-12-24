@@ -21,16 +21,8 @@
      },
      "mots": [
       "bougie",
+      "torche",
       "foyer"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "bougie"
-       ],
-       "exact": "torche",
-       "reste": true
-      }
      ]
     }
    ]

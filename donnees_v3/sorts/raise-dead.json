@@ -86,8 +86,7 @@
      "mots": [
       "parole",
       "âme",
-      "organe",
-      "vital",
+      "organevital",
       "sans",
       "mortvivant"
      ]
@@ -375,7 +374,7 @@
    "cercles": [
     "condition"
    ],
-   "jeu": "If the creature is lacking body parts or organs integral for its survival--its head, for instance--the spell automatically fails (une limite qui empêche le sort : Condition « organe · vital », RC-25)"
+   "jeu": "If the creature is lacking body parts or organs integral for its survival--its head, for instance--the spell automatically fails (une limite qui empêche le sort : Condition « organevital », RC-25)"
   },
   {
    "n": 15,

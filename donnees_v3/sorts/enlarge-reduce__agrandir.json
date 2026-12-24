@@ -17,7 +17,23 @@
       "formes": [
        2
       ]
-     }
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "affaires",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "ce qu'il porte"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -201,11 +217,10 @@
   {
    "n": 7,
    "texte": "Tout ce que l'être a sur lui, ses vêtements comme ses armes, grandit avec lui.",
-   "devenir": "manque",
-   "manque": "un mot pour « ce qu'il porte » (annexe B : « port » désigne la charge) ; le jour venu, il ira en satellite Cible sur « stature »",
-   "jeu": "everything it is wearing and carrying changes size with it ; The target's weapons also grow to match its new size",
-   "absents": [
-    "ce qu'il porte"
+   "devenir": "écrite",
+   "jeu": "everything it is wearing and carrying changes size with it ; The target's weapons also grow to match its new size ; satellite Cible 1 sur la Cible : l'être, avec « ce qu'il porte » (RC-09, RP-04 bis)",
+   "cercles": [
+    "affaires"
    ]
   },
   {

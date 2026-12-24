@@ -146,27 +146,13 @@
       "operation": "somme"
      },
      "mots": [
-      "poil",
-      "bâton",
+      "fourrure",
+      "baguette",
       "ambre",
       "cristal",
       "verre"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "poil"
-       ],
-       "exact": "fourrure"
-      },
-      {
-       "mots": [
-        "bâton"
-       ],
-       "exact": "baguette"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

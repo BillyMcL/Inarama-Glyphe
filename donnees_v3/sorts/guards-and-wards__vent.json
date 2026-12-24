@@ -56,7 +56,7 @@
        },
        "mots": [
         "sauf",
-        "secret"
+        "motdepasse"
        ]
       }
      ]
@@ -210,50 +210,17 @@
      },
      "mots": [
       "encens",
-      "braise",
-      "minéral",
+      "allumé",
+      "soufre",
       "huile",
-      "corde",
+      "ficelle",
       "nœud",
       "sang",
       "monstre",
-      "bâton",
+      "baguette",
       "argent"
      ],
-     "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "minéral"
-       ],
-       "exact": "soufre"
-      },
-      {
-       "mots": [
-        "corde"
-       ],
-       "exact": "ficelle"
-      },
-      {
-       "mots": [
-        "monstre"
-       ],
-       "exact": "umber hulk",
-       "reste": true
-      },
-      {
-       "mots": [
-        "bâton"
-       ],
-       "exact": "baguette"
-      },
-      {
-       "mots": [
-        "braise"
-       ],
-       "exact": "allumé"
-      }
-     ]
+     "unite": "platine"
     }
    ]
   },
@@ -289,15 +256,7 @@
         "formes": "plein"
        },
        "mots": [
-        "passage"
-       ],
-       "approches": [
-        {
-         "mots": [
-          "passage"
-         ],
-         "exact": "couloir"
-        }
+        "couloir"
        ]
       }
      ]
@@ -327,15 +286,7 @@
         "formes": "plein"
        },
        "mots": [
-        "chemin"
-       ],
-       "approches": [
-        {
-         "mots": [
-          "chemin"
-         ],
-         "exact": "carrefour"
-        }
+        "carrefour"
        ]
       },
       {
@@ -464,15 +415,7 @@
         "formes": "plein"
        },
        "mots": [
-        "marche"
-       ],
-       "approches": [
-        {
-         "mots": [
-          "marche"
-         ],
-         "exact": "escalier"
-        }
+        "escalier"
        ]
       },
       {
@@ -572,7 +515,7 @@
         "tantque",
         "zone",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       },
       {
@@ -766,15 +709,7 @@
         ]
        },
        "mots": [
-        "passage"
-       ],
-       "approches": [
-        {
-         "mots": [
-          "passage"
-         ],
-         "exact": "couloir"
-        }
+        "couloir"
        ]
       },
       {
@@ -1124,7 +1059,7 @@
     "couloirs",
     "cosmetique"
    ],
-   "jeu": "Corridors. Fog fills all the warded corridors (« couloir » manque au lexique : « passage » le dit à peu près, LX-08)"
+   "jeu": "Corridors. Fog fills all the warded corridors (« couloir » manque au lexique : « couloir » le dit à peu près, LX-08)"
   },
   {
    "n": 13,
@@ -1144,7 +1079,7 @@
     "carrefours",
     "egarement-chance"
    ],
-   "jeu": "at each intersection or branching passage offering a choice of direction, there is a 50 percent chance that a creature … will believe it is going in the opposite direction from the one it chooses (une chance sur deux : RE-10 ; aucun jet : « imparable » ; « carrefour » manque : « chemin »)"
+   "jeu": "at each intersection or branching passage offering a choice of direction, there is a 50 percent chance that a creature … will believe it is going in the opposite direction from the one it chooses (une chance sur deux : RE-10 ; aucun jet : « imparable » ; « carrefour » manque : « carrefour »)"
   },
   {
    "n": 15,
@@ -1221,7 +1156,7 @@
     "escaliers",
     "cosmetique"
    ],
-   "jeu": "Stairs. Webs fill all stairs in the warded area from top to bottom, as the web spell (« escalier » manque : « marche » le dit à peu près)"
+   "jeu": "Stairs. Webs fill all stairs in the warded area from top to bottom, as the web spell (« escalier » manque : « escalier » le dit à peu près)"
   },
   {
    "n": 23,
@@ -1350,7 +1285,7 @@
     "vent",
     "vent-lieu"
    ],
-   "jeu": "Place a constant gust of wind in one corridor (vent fort : 4, RD-16 ; un seul couloir : Cible 1 « passage »)"
+   "jeu": "Place a constant gust of wind in one corridor (vent fort : 4, RD-16 ; un seul couloir : Cible 1 « couloir »)"
   },
   {
    "n": 37,

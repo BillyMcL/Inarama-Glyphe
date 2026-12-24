@@ -164,26 +164,12 @@
      },
      "mots": [
       "encens",
-      "braise",
+      "rougeoyant",
       "cristal",
-      "récipient",
+      "fiole",
       "phosphore"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "récipient"
-       ],
-       "exact": "fiole"
-      },
-      {
-       "mots": [
-        "braise"
-       ],
-       "exact": "rougeoyant"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

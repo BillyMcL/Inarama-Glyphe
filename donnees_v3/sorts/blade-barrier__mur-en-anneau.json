@@ -300,7 +300,8 @@
       "operation": "somme"
      },
      "mots": [
-      "lame"
+      "lame",
+      "tournoiement"
      ]
     }
    ]
@@ -321,12 +322,11 @@
   {
    "n": 2,
    "texte": "Les lames tournoient.",
-   "devenir": "manque",
-   "absents": [
-    "tournoiement"
-   ],
-   "manque": "mot qui manque : ni « tournoiement » ni « tourbillon » ne sont au lexique ; le jour venu, il ira sur la Cosmétique, à côté de « lame » (comme « bouillonne » dans Tempête vengeresse)",
-   "jeu": "whirling"
+   "devenir": "écrite",
+   "jeu": "whirling ; « tournoiement »",
+   "cercles": [
+    "cosmetique"
+   ]
   },
   {
    "n": 3,

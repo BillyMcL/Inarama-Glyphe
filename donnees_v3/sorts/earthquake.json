@@ -170,18 +170,10 @@
      },
      "mots": [
       "terre",
+      "argile",
       "pierre"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "terre"
-       ],
-       "exact": "argile",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -640,7 +632,7 @@
              "mots": [
               "tantque",
               "sans",
-              "sursaut"
+              "arrachement"
              ]
             }
            ]

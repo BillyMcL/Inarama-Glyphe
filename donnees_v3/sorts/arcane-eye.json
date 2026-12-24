@@ -99,18 +99,10 @@
       "operation": "somme"
      },
      "mots": [
-      "poil",
+      "fourrure",
       "chauvesouris"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "poil"
-       ],
-       "exact": "fourrure"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

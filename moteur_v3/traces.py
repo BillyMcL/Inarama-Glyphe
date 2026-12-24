@@ -119,6 +119,6 @@ CSS = """
 .ink-s { fill:none; stroke:var(--ink); stroke-width:1.4; } .ink-f { fill:var(--ink); stroke:none; } .paper-f { fill:var(--paper); }
 .el { fill:none; stroke:var(--ink); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 .pk .p { fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; } .pk .pf { fill:var(--ink); }
-.alde .s { fill:none; stroke:var(--ink); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; } .alde .f { fill:var(--ink); }
+.alde .s { fill:none; stroke:var(--ink); stroke-width:6.125; stroke-linecap:round; stroke-linejoin:round; } .alde .f { fill:var(--ink); }
 .ink-t { fill:none; stroke:var(--ink); stroke-width:0.9; }
 """

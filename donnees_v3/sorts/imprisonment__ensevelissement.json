@@ -119,18 +119,10 @@
      },
      "mots": [
       "portrait",
-      "parchemin",
+      "vélin",
       "statuette"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "parchemin"
-       ],
-       "exact": "vélin"
-      }
-     ]
+     "unite": "cuivre"
     },
     {
      "id": "gage",
@@ -352,7 +344,7 @@
        },
        "mots": [
         "déclencheur",
-        "sursaut"
+        "arrachement"
        ]
       }
      ]

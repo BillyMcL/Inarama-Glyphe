@@ -94,19 +94,11 @@
       "operation": "somme"
      },
      "mots": [
-      "minéral",
+      "talc",
       "poudre",
       "argent"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "minéral"
-       ],
-       "exact": "talc"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -134,15 +126,7 @@
      "mots": [
       "vision",
       "plan",
-      "immatériel"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "immatériel"
-       ],
-       "exact": "éthéré"
-      }
+      "éthéré"
      ]
     }
    ]

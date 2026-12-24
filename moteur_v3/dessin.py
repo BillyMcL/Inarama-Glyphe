@@ -92,7 +92,7 @@ def unites(mots):
 
 
 def largeur(u, ak):
-    return len(u) * adv(ak)
+    return AL.ligne(tuple(u))[0] * ak if u else 0.0
 
 
 def _syll(s):
@@ -100,35 +100,33 @@ def _syll(s):
 
 
 def _etendue(u):
+    """(largeur, places, premier signe, dernier signe, débord à gauche, débord à droite), avant l'échelle."""
+    w, p = AL.ligne(tuple(u))
     idx = [i for i, s in enumerate(u) if s is not None]
-    b0, b1 = G.boite_syllabe(*u[idx[0]]), G.boite_syllabe(*u[idx[-1]])
-    return idx[0], idx[-1], b0[0], b1[2]
+    return w, p, p[idx[0]], p[idx[-1]], G.boite_syllabe(*u[idx[0]])[0], G.boite_syllabe(*u[idx[-1]])[2]
 
 
 def secteur_texte(cx, cy, rb, centre, u, ak):
     """La zone d'une annotation écrite le long d'un cercle (ligne de base rb, centrée sur l'angle « centre », le haut des
     lettres vers l'extérieur), mesurée sur les vrais signes."""
-    n = len(u)
-    pas = math.degrees(adv(ak) / rb)
-    i0, i1, x0, x1 = _etendue(u)
+    w, _, p0, p1, x0, x1 = _etendue(u)
     r0, r1 = rb - H_BAS * ak, rb - H_HAUT * ak
     rr = max(r0, 1.0)
-    base = centre + (n - 1) / 2 * pas
     return {"forme": "secteur", "cx": cx, "cy": cy, "r0": r0, "r1": r1,
-            "a0": base - i1 * pas - math.degrees(x1 * ak / rr), "a1": base - i0 * pas - math.degrees(x0 * ak / rr)}
+            "a0": centre - math.degrees((p1 - w / 2) * ak / rb) - math.degrees(x1 * ak / rr),
+            "a1": centre - math.degrees((p0 - w / 2) * ak / rb) - math.degrees(x0 * ak / rr)}
 
 
 def ecrire_cercle(cx, cy, rb, centre, u, ak, **meta):
-    """Une annotation le long d'un cercle (comme gen_glyphs.label_alde) : (svg, objet texte du dessin)."""
-    n = len(u)
-    pas = math.degrees(adv(ak) / rb)
+    """Une annotation le long d'un cercle : (svg, objet texte du dessin)."""
+    w, places = AL.ligne(tuple(u))
     out, boites = [], []
-    for i, s in enumerate(u):
+    for s, p in zip(u, places):
         if s is None:
             continue
-        phi = -centre - (n - 1) / 2 * pas + i * pas
+        phi = -centre + math.degrees((p - w / 2) * ak / rb)
         x, y = cx + rb * math.cos(math.radians(phi)), cy + rb * math.sin(math.radians(phi))
-        out.append(f'<g transform="translate({x:.2f},{y:.2f}) rotate({phi + 90:.2f}) scale({ak}) translate({-ALW / 2 + 4},0) skewX(-14)" class="alde">{_syll(s)}</g>')
+        out.append(f'<g transform="translate({x:.2f},{y:.2f}) rotate({phi + 90:.2f}) scale({ak})" class="alde">{_syll(s)}</g>')
         boites.append(G.boite_monde(*G.boite_syllabe(*s), x, y, phi + 90, ak))
     it = {"t": "texte", "hull": secteur_texte(cx, cy, rb, centre, u, ak), "boites": boites, "ak": ak, "centre": centre % 360}
     it.update(meta)
@@ -141,11 +139,10 @@ def zone_ligne(x1, y1, x2, y2, u, ak, debut=None, dy=None):
     L = math.hypot(x2 - x1, y2 - y1) or 1
     ux, uy = (x2 - x1) / L, (y2 - y1) / L
     nx, ny = -uy, ux
-    w = largeur(u, ak)
-    s0 = (L - w) / 2 if debut is None else debut
-    i0, i1, bx0, bx1 = _etendue(u)
-    t_lo = s0 + (i0 + 0.5) * adv(ak) + bx0 * ak
-    t_hi = s0 + (i1 + 0.5) * adv(ak) + bx1 * ak
+    w, _, p0, p1, bx0, bx1 = _etendue(u)
+    s0 = (L - w * ak) / 2 if debut is None else debut
+    t_lo = s0 + (p0 + bx0) * ak
+    t_hi = s0 + (p1 + bx1) * ak
     v_lo, v_hi = (dy + H_HAUT) * ak, (dy + H_BAS) * ak
     pts = [(x1 + ux * t + nx * v, y1 + uy * t + ny * v) for t, v in ((t_lo, v_lo), (t_hi, v_lo), (t_hi, v_hi), (t_lo, v_hi))]
     return {"forme": "poly", "pts": pts}, t_lo, t_hi, s0
@@ -159,12 +156,11 @@ def ecrire_ligne(x1, y1, x2, y2, u, ak, debut=None, dy=None, **meta):
     alpha = math.degrees(math.atan2(uy, ux))
     zone, t_lo, t_hi, s0 = zone_ligne(x1, y1, x2, y2, u, ak, debut, dy)
     out, boites = [], []
-    for i, s in enumerate(u):
+    for s, p in zip(u, AL.ligne(tuple(u))[1]):
         if s is None:
             continue
-        d = s0 + (i + 0.5) * adv(ak)
-        x, y = x1 + ux * d, y1 + uy * d
-        out.append(f'<g transform="translate({x:.2f},{y:.2f}) rotate({alpha:.2f}) scale({ak}) translate({-ALW / 2 + 4},{dy:.2f}) skewX(-14)" class="alde">{_syll(s)}</g>')
+        x, y = x1 + ux * (s0 + p * ak), y1 + uy * (s0 + p * ak)
+        out.append(f'<g transform="translate({x:.2f},{y:.2f}) rotate({alpha:.2f}) scale({ak}) translate(0,{dy:.2f})" class="alde">{_syll(s)}</g>')
         boites.append(G.boite_monde(*G.boite_syllabe(*s), x, y, alpha, ak, dy))
     it = {"t": "texte", "hull": zone, "boites": boites, "ak": ak, "centre": None}
     it.update(meta)
@@ -602,6 +598,7 @@ class Moteur:
         self.traits_vus = {}               # le même relevé, fait à ce tour-ci, à la peinture
         self.dispositions = []             # (id, place, disposition, traits) : la base de chaque cercle, pour la planche
         self.bandeaux_etiquette = []       # RG-25 : (id, pourquoi) des étiquettes passées en bandeau
+        self.bandeaux_voulus = set()       # étiquettes de satellites qui feraient trop grandir l'anneau suivant
         self.demandes = set()              # ids des cercles qui doivent grandir
         self.etiquettes = set()            # parmi eux, les étiquettes (RG-25 : en dernier recours, elles passent en bandeau)
         self.places_orbites = {}           # pile → les angles de ses orbites (le tour suivant oublie les traits d'une place quittée)
@@ -669,7 +666,7 @@ class Moteur:
             if isinstance(a, Cercle) and isinstance(b, Cercle) and a.porteur is not None and a.porteur is b.porteur:
                 a.porteur.paires_liees.append((a.id, b.id))
                 if l.get("egaux") is True:
-                    w = 2 * largeur(unites([l.get("mot", "")]), AK_LIEN) + 12
+                    w = 2 * largeur(unites([l.get("mot", "")]), AK_LIEN) + 6 + 2 * DEBUT_EGAUX
                     a.porteur.liens_egaux.append((a.id, b.id, w, 0.0))
                 # RL-04 (23 décembre) : un bras d'un 1 ou d'un 2 du cercle porteur, dans l'axe de ce lien (les deux satellites sont à
                 # l'ouest et à l'est, RG-07), serait caché tout du long : il passe au-dessus, et le mot garde sa place à côté de lui.
@@ -926,11 +923,11 @@ class Moteur:
         barres = self.peindre_dessus(morceaux)
         u = unites([mot])
         ak = AK_LIEN
-        if (2 * largeur(u, ak) + 8 if info["egaux"] else largeur(u, ak) + 6) > L:
+        if (2 * largeur(u, ak) + 2 + 2 * DEBUT_EGAUX if info["egaux"] else largeur(u, ak) + 6) > L:
             self.dire("RL-01", f"lien « {mot} » : la bande est trop courte pour son mot ({L:.0f} unités)")
         if info["egaux"]:      # le mot deux fois, de chaque bout vers le milieu (RL-07)
             for (x1, y1), (x2, y2) in ((p, q), (q, p)):
-                svg, it, _ = ecrire_ligne(x1, y1, x2, y2, u, ak, debut=3, groupe=grp, quoi=quoi_mot, id=info["cle"], mots=mot)
+                svg, it, _ = ecrire_ligne(x1, y1, x2, y2, u, ak, debut=DEBUT_EGAUX, groupe=grp, quoi=quoi_mot, id=info["cle"], mots=mot)
                 self.emit(svg, it)
         else:
             v0, v1 = 0.0, L
@@ -1037,9 +1034,9 @@ class Moteur:
     def homographes(self):
         for m in self.mots_ecrits:
             n = T.norm(m)
-            if n in AL.HOMOGRAPHES:
-                autres = ", ".join(x.lower() for x in AL.HOMOGRAPHES[n])
-                self.dire("RG-16 bis", f"« {m} » a le même dessin en Alde que « {autres} » (transcription provisoire, aucune graphie inventée)")
+            autres = [x.lower() for x in AL.HOMOGRAPHES.get(n, ()) if {x, n} != {"TOUT", "TOUTES"}]      # ces deux-là ont le même mot, c'est voulu
+            if autres:
+                self.dire("RG-16 bis", f"« {m} » a le même mot d'Alde que « {', '.join(autres)} »")
 
 
 # ======================================================================== un cercle (anneau de pile, cercle d'orbite, satellite)
@@ -1781,11 +1778,35 @@ class Pile:
                 else:                              # un trait qui descend droit sur le satellite : grandir n'y change rien (RG-28)
                     rin = r0
                 if rin > r0:
+                    if rin > r0 + ETIQUETTE_CHERE:       # RG-25, RG-28 : l'anneau grandirait beaucoup pour elle : au tour suivant, le nom passe en bandeau
+                        self.m.bandeaux_voulus |= {i for x, y, rr, i in etiq}
                     c.tailles.append((round(rin, 1), f"RT-03 bis : ses formes passent hors de l'étiquette du satellite « {qui} » d'un anneau intérieur"))
         # les derniers agrandissements ont pu ramener un côté au ras de l'anneau intérieur : il y semblerait collé
         for kind, arg, rot in c.val.spec:
             if kind == "poly" and k > 0 and abs(rin * math.cos(math.pi / arg) - prec) < 2.0:
                 rin = g(c, rin, (prec + 8.0) / math.cos(math.pi / arg), "ses côtés ne longent pas le cercle intérieur (8 au moins entre eux)")
+        # de même pour le tracé d'une étiquette (ses mots débordent, prec passe au-delà d'eux), et pour deux côtés parallèles de deux
+        # anneaux, qui se liraient comme une seule ligne
+        for _ in range(4):
+            bouge = None
+            for kind, arg, rot in c.val.spec if k > 0 else ():
+                if kind != "poly":
+                    continue
+                ca = math.cos(math.pi / arg)
+                if abs(rin * ca - c._interieur) < 3.0:
+                    bouge = ((c._interieur + 8.0) / ca, "ses côtés ne longent pas le cercle intérieur (8 au moins entre eux)")
+                for a_ in self.anneaux[:k]:
+                    c2 = a_.get("cercle")
+                    for kind2, arg2, rot2 in (c2.val.spec if c2 is not None and not c2.vide else ()):
+                        if kind2 != "poly" or bouge:
+                            continue
+                        d2 = a_["rin"] * math.cos(math.pi / arg2)
+                        if abs(rin * ca - d2) < 3.0 and any(ecart(rot + 180 / arg + 360 * i_ / arg, rot2 + 180 / arg2 + 360 * j_ / arg2) < 1
+                                                            for i_ in range(arg) for j_ in range(arg2)):
+                            bouge = ((d2 + 6.0) / ca, f"un de ses côtés ne se confond pas avec un côté de « {c2.id} » (6 au moins entre eux)")
+            if not bouge:
+                break
+            rin = g(c, rin, *bouge)
         # RS-06 : un satellite d'un anneau intérieur recouvre franchement le tracé de cet anneau, ou s'arrête à BLANC_TANGENT de lui :
         # tangents, les deux traits se confondraient (relecture du 24 décembre)
         if not c.vide and dessus:
@@ -1862,13 +1883,15 @@ class Pile:
             return None
         par_forme = {}
         dedans = getattr(c, "_interieur", 0.0)
+        # RL-04 : le lien entre deux satellites liés (ouest et est) couvre le milieu d'un trait ou d'une croix qu'il coupe
+        lien = LARGEUR_LIEN / 2 + EP_S if c.paires_liees and any(k_ in ("line", "cross") for k_, _, _ in c.val.spec) else 0.0
 
         def cote_se_voit(vx, vy, wx, wy):
             vus = 0
             for k_ in range(NB_COTE):
                 t_ = (k_ + 0.5) / NB_COTE
                 x_, y_ = vx + (wx - vx) * t_, vy + (wy - vy) * t_
-                if math.hypot(x_ - cx, y_ - cy) >= dedans and not any(math.hypot(x_ - x, y_ - y) < rr for x, y, rr, _q in disques):
+                if math.hypot(x_ - cx, y_ - cy) >= dedans and abs(y_ - cy) >= lien and not any(math.hypot(x_ - x, y_ - y) < rr for x, y, rr, _q in disques):
                     vus += 1
             return vus >= PART_COTE * NB_COTE
         for (a, vx, vy, d1, d2), (i, n), cotes in zip(pointes, c.formes_des_pointes(), c.cotes_des_pointes(r, cx, cy)):
@@ -2252,6 +2275,7 @@ class Pile:
         r = g(c, r, self.rayon_pour_texte(c, r), "RG-12 : son annotation ne s'enroule pas (24° par syllabe au plus)")
         if self.m.extra.get(c.id) and not c.vide:
             r = g(c, r, r + self.m.extra[c.id], "agrandi au dessin : son annotation ne trouvait pas de place")
+        etiq = self.m.extra.get(("etiquette", c.id), 0.0)       # RG-25 : ce que l'étiquette demande en plus, le bandeau n'en a pas besoin
         if not (c.val.arcs or c.val.complets or unites(c.mots) or c.satellites or c.symboles):
             return r
         if c.etiquette and self.m.extra.get(("bandeau", c.id)):
@@ -2260,7 +2284,9 @@ class Pile:
             return self._chercher(c, sorte, self.rayon_pour_texte(c, r))
         if c.etiquette and unites(c.mots):
             n0 = len(c.tailles)
-            r_trait = self._chercher(c, sorte, r, exige_texte=True)
+            if etiq:
+                g(c, r, r + etiq, "agrandi au dessin : son annotation ne trouvait pas de place")
+            r_trait = self._chercher(c, sorte, r + etiq, exige_texte=True)
             essai_trait = c.tailles[n0:]
             del c.tailles[n0:]
             c.etiquette = False
@@ -2987,8 +3013,9 @@ class Pile:
                 bord_x = max(bord_x, le_long + math.sqrt(r_s * r_s - perp * perp))
         return bord_x
 
-    def bout_pose(self, x, retour):
-        """Comme bout_membre, une fois les satellites posés : du centre d'un cercle d'orbite à la fin visible de son trait."""
+    def bout_pose(self, x, retour, haut=0.0):
+        """Comme bout_membre, une fois les satellites posés : du centre d'un cercle d'orbite à la fin visible de son trait (haut : la
+        demi-hauteur du nom qu'il porte)."""
         bord = x.r_pile if isinstance(x, Pile) else self.bord_cercle(x)
         ux, uy = math.cos(math.radians(retour)), math.sin(math.radians(retour))
         sats = (x._sats_pile() if isinstance(x, Pile) else
@@ -2996,6 +3023,7 @@ class Pile:
                  for a_, r_ in zip(x.angles_sat, x.rayons_sat)])
         for sx, sy, r_s in sats:
             le_long, perp = sx * ux + sy * uy, abs(-sx * uy + sy * ux)
+            r_s += haut
             if le_long > 0 and perp < r_s:
                 bord = max(bord, le_long + math.sqrt(r_s * r_s - perp * perp))
         return bord
@@ -3367,6 +3395,8 @@ class Pile:
                                                   f"{' et '.join(f'{a_:.0f}°' for a_ in choix[0])} pour passer hors du polygone"))
             if choix[4]:                           # une orbite éloignée pour en laisser passer une autre : peut-être tiennent-elles mieux autrement
                 manque = True
+            if len(o["membres"]) == 2 and abs(ecart(choix[0][0], choix[0][1]) - 180) > 1:      # RG-07 : une paire qui ne se fait pas face : l'autre orbite peut lui laisser l'axe
+                manque = True
             if self.passages(o, choix, p_, k_):    # un côté sous un cercle : seulement si le glyphe y gagne vraiment
                 manque = True
             p_, k_ = self.ajouter_place(o, choix, p_, k_)
@@ -3634,8 +3664,8 @@ class Pile:
                        "ep": EP_S, "proprietaires": proprietaires(x1m) | proprietaires(x2m), "pile": self,
                        "t_milieu": L / 2 - ra}     # le milieu du côté entre les centres : les noms des côtés restent en miroir
                 # RG-27 : le milieu de ce qui s'en voit, d'un cercle (ou de son satellite) à l'autre
-                va = self.bout_pose(x1m, angle_de(bx - ax, by - ay))
-                vb = self.bout_pose(x2m, angle_de(ax - bx, ay - by))
+                va = self.bout_pose(x1m, angle_de(bx - ax, by - ay), abs(H_HAUT - H_BAS) / 2 * AK_TRAIT)
+                vb = self.bout_pose(x2m, angle_de(ax - bx, ay - by), abs(H_HAUT - H_BAS) / 2 * AK_TRAIT)
                 seg["_vu"] = (L, ra, max(va, ra), max(vb, rb))
                 m.ajouter_structure(seg)
                 o["cotes"].append(seg)
@@ -4554,6 +4584,8 @@ COTE_DESSOUS = 18.0   # RG-29 : un côté passe sous la pile d'au moins 18 : moi
 BLANC_TANGENT = 5.0   # RS-06 : le blanc entre le bord d'un satellite et le tracé d'un anneau qu'il ne recouvre pas
 COTE_RAS = 18.0        # RG-29 : un côté de polygone passe franchement sous la pile, ou à 18 au moins de son bord (sinon il semble le frôler)
 JEU = 8.0             # RG-28 : le blanc entre une pile et un cercle d'orbite posé au plus près
+ETIQUETTE_CHERE = 15.0  # RG-25, RG-28 : ce qu'un anneau grandit au plus pour laisser une étiquette de satellite sur son trait (critère de Claude)
+DEBUT_EGAUX = 6.0     # RL-07, RG-13 : le mot écrit de chaque bout d'un lien commence à 6 du satellite, hors de son papier
 MARGE_MOT = 6.0       # RG-28 : la petite marge de chaque côté du mot d'un trait ou d'un lien
 COPIE_MAX = 1.25      # RG-13, RG-28 : une seconde copie, ou des copies mieux centrées, n'agrandissent pas un cercle de plus d'un quart
                       # (critère de Claude Code ; 2 avant le 24 décembre : « les cercles sont déjà trop grands »)
@@ -4713,7 +4745,7 @@ def dessiner(g, tours=8, avec_moteur=False):
     Un cercle dont l'annotation ne trouve pas sa place grandit, et on refait le dessin (RG-12 : « si le texte est long, on
     agrandit »). Les traits d'orbite et les liens ne sont connus qu'une fois les orbites placées : le tour suivant mesure les
     cercles avec eux (RG-22 : ils comptent dans la répartition), jusqu'à ce que rien ne change."""
-    extra, traits, angles, places = {}, {}, {}, None
+    extra, traits, angles, places, avant, oublis, deplacees = {}, {}, {}, None, 0.0, 0, 0
     for tour in range(5 * tours):       # au-delà de tours, seulement tant qu'un cercle demande encore à grandir (Tempête vengeresse)
         m = Moteur(g, extra, traits, angles)
         svg = m.dessiner()
@@ -4721,15 +4753,30 @@ def dessiner(g, tours=8, avec_moteur=False):
         # bandeau, peut osciller d'un tour à l'autre) : stable quand ce tour n'apprend rien de nouveau
         vus = {k: sorted(set(map(tuple, traits.get(k, []))) | set(map(tuple, v))) for k, v in m.traits_vus.items() if v}
         vus.update({k: v for k, v in traits.items() if k not in vus})
-        if places is not None and m.places_orbites != places and tour < tours // 2:
+        if places is not None and m.places_orbites != places and (tour < tours // 2 or deplacees < 2):       # ensuite, deux fois au plus
+            deplacees += tour >= tours // 2
             vus = {k: v for k, v in m.traits_vus.items() if v}       # une orbite a changé de place : les traits de l'ancienne ne comptent plus
         stable = vus == traits and (tour >= tours // 2 or m.angles_vus == angles)
         places = m.places_orbites
         if tour < tours // 2:
             angles = m.angles_vus
+        # RG-28 : ce que les tours d'avant demandaient d'éloigner valait pour une pile plus grosse (ses traits n'étaient pas connus,
+        # ou une étiquette vient de passer en bandeau) ; au-delà des premiers tours, deux fois au plus, pour ne pas osciller
+        taille = m.pile.r_ext
+        if taille < avant - 4.0 and (tour < tours // 2 or oublis < 2):
+            oublis += tour >= tours // 2
+            loin = [k for k in extra if isinstance(k, tuple) and k[0] == "trait"]
+            for k in loin:
+                del extra[k]
+            stable = stable and not loin
+        avant = taille
         for k, v in m.sg_besoin.items():
             if v > extra.get(k, 0.0) + 0.5:
                 extra[k] = v
+                stable = False
+        for cid in sorted(m.bandeaux_voulus):
+            if ("bandeau", cid) not in extra:
+                extra[("bandeau", cid)] = True
                 stable = False
         for k, v in m.poses_vues.items():
             if not v <= extra.get(k, set()):
@@ -4741,10 +4788,12 @@ def dessiner(g, tours=8, avec_moteur=False):
             for cid in m.demandes & m.etiquettes:
                 extra[("bandeau", cid)] = True
                 extra.pop(cid, None)
+                extra.pop(("etiquette", cid), None)
         if stable:                       # les traits étaient connus : le cercle doit vraiment grandir
             for cid in m.demandes:
                 if ("bandeau", cid) not in extra or tour >= 2 * tours:
-                    extra[cid] = extra.get(cid, 0.0) + (10.0 if tour < 2 * tours else 20.0)
+                    cle = ("etiquette", cid) if cid in m.etiquettes else cid
+                    extra[cle] = extra.get(cle, 0.0) + (10.0 if tour < 2 * tours else 20.0)
         traits = vus
         if tour >= tours - 1 and not m.demandes and (stable or tour >= 2 * tours):
             break

@@ -70,12 +70,10 @@
       "operation": "somme"
      },
      "mots": [
-      "langue",
-      "connu"
+      "langueconnue"
      ],
      "au_lancement": [
-      "langue",
-      "connu"
+      "langueconnue"
      ]
     }
    ]

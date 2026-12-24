@@ -91,20 +91,12 @@
      },
      "mots": [
       "coquilles",
+      "œuf",
       "gant",
       "peau",
       "serpent"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "coquilles"
-       ],
-       "exact": "œuf",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -249,7 +241,7 @@
        "mots": [
         "tantque",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       },
       {
@@ -892,7 +884,7 @@
     "prise",
     "prise-fin"
    ],
-   "jeu": "to grapple (l'évasion de celui qui est agrippé : « tantque · sans · sursaut » sur l'Impact, lui seul cesse ; E26, RE-04)"
+   "jeu": "to grapple (l'évasion de celui qui est agrippé : « tantque · sans · arrachement » sur l'Impact, lui seul cesse ; E26, RE-04)"
   },
   {
    "n": 34,

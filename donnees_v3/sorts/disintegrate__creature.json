@@ -172,6 +172,20 @@
               "sauf",
               "talisman"
              ]
+            },
+            {
+             "type": "simple",
+             "id": "affaires",
+             "critere": "cible",
+             "valeur": {
+              "sorte": "barrieres",
+              "formes": [
+               1
+              ]
+             },
+             "mots": [
+              "ce qu'il porte"
+             ]
             }
            ]
           }
@@ -352,11 +366,10 @@
   {
    "n": 13,
    "texte": "Tout ce que l'être porte sur lui et avec lui tombe en poussière comme lui.",
-   "devenir": "manque",
-   "manque": "mot à trouver : « ce qu'il porte » (annexe B ; « port » désigne la charge). Sa place est prête : un satellite Cible sur « destruction »",
-   "jeu": "everything it is wearing and carrying",
-   "absents": [
-    "ce qu'il porte"
+   "devenir": "écrite",
+   "jeu": "everything it is wearing and carrying ; satellite Cible 1 sur « destruction », à côté de « sauf · talisman » (RC-09)",
+   "cercles": [
+    "affaires"
    ]
   },
   {

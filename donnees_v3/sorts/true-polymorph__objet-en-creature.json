@@ -127,18 +127,10 @@
      },
      "mots": [
       "mercure",
-      "sève",
+      "gomme arabique",
       "fumée"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "sève"
-       ],
-       "exact": "gomme arabique"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

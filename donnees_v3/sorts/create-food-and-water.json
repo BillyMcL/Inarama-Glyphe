@@ -209,17 +209,7 @@
       "operation": "somme"
      },
      "mots": [
-      "sans",
-      "goût"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "sans",
-        "goût"
-       ],
-       "exact": "fade"
-      }
+      "fade"
      ]
     }
    ]
@@ -289,7 +279,7 @@
    "cercles": [
     "cosmetique"
    ],
-   "jeu": "The food is bland (un sens touché, le goût : 1, CS-02 ; « fade » manque au lexique : « sans · goût », LX-08)"
+   "jeu": "The food is bland (un sens touché, le goût : 1, CS-02 ; « fade » manque au lexique : « fade », LX-08)"
   },
   {
    "n": 8,

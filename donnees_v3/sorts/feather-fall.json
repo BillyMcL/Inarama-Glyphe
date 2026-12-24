@@ -119,18 +119,10 @@
       "operation": "somme"
      },
      "mots": [
-      "plume"
+      "plume",
+      "duvet"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "plume"
-       ],
-       "exact": "duvet",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

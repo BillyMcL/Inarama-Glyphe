@@ -90,24 +90,10 @@
       "operation": "somme"
      },
      "mots": [
-      "poil",
-      "molosse"
+      "fourrure",
+      "limier"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "poil"
-       ],
-       "exact": "fourrure"
-      },
-      {
-       "mots": [
-        "molosse"
-       ],
-       "exact": "limier"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

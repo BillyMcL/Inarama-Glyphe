@@ -55,22 +55,22 @@ def relever(fichiers):
 def remplacer(g, table):
     n = 0
     for c in cercles([g.get("etages", []), g.get("sous_glyphes", [])]):
-        reste = []
-        for a in c.get("approches", []):
-            neuf = table.get(T.norm(a["exact"]))
-            if neuf is None:
-                reste.append(a)
-                continue
-            place = min(c["mots"].index(m) for m in a["mots"])
-            gardes = set(a["mots"]) if a.get("reste") else {m for b in c["approches"] if b is not a and T.norm(b["exact"]) not in table for m in b["mots"]}   # un mot qui sert aussi pour une autre chose
-            mots = [m for m in c["mots"] if m not in a["mots"] or m in gardes]
-            place += a.get("reste", False)
-            c["mots"] = mots[:place] + [m for m in neuf if m not in mots] + mots[place:]
-            n += 1
-        if "approches" in c:
-            c["approches"] = reste
-            if not reste:
-                del c["approches"]
+        approches = c.get("approches", [])
+        poses = [(a, table[T.norm(a["exact"])]) for a in approches if T.norm(a["exact"]) in table]
+        if not poses:
+            continue
+        # un mot écrit reste s'il est encore vrai à côté du mot exact, ou s'il sert aussi à une chose qui attend toujours son mot
+        gardes = {m for a, _ in poses if a.get("reste") for m in a["mots"]} | {m for a in approches if T.norm(a["exact"]) not in table for m in a["mots"]}
+        partent = {m for a, _ in poses for m in a["mots"]} - gardes
+        mots = []
+        for m in c["mots"]:                       # chaque mot exact prend la place du premier mot qui le disait ; plusieurs peuvent venir d'un seul
+            neufs = [x for a, neuf in poses if min(a["mots"], key=c["mots"].index) == m for x in neuf]
+            mots += [x for x in ([] if m in partent else [m]) + neufs if x not in mots]
+        c["mots"] = mots
+        n += len(poses)
+        c["approches"] = [a for a in approches if T.norm(a["exact"]) not in table]
+        if not c["approches"]:
+            del c["approches"]
     return n
 
 

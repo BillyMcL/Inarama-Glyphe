@@ -96,35 +96,15 @@
       "operation": "somme"
      },
      "mots": [
-      "poil",
-      "bâton",
+      "fourrure",
       "ambre",
-      "cristal",
       "verre",
-      "aiguille",
+      "baguette",
+      "cristal",
+      "épingle",
       "argent"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "poil"
-       ],
-       "exact": "fourrure"
-      },
-      {
-       "mots": [
-        "bâton"
-       ],
-       "exact": "baguette"
-      },
-      {
-       "mots": [
-        "aiguille"
-       ],
-       "exact": "épingle"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

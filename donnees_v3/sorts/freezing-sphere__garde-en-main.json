@@ -496,7 +496,7 @@
                  "mots": [
                   "tantque",
                   "sans",
-                  "sursaut"
+                  "arrachement"
                  ]
                 }
                ]
@@ -542,16 +542,8 @@
       "operation": "somme"
      },
      "mots": [
-      "perle",
+      "globe",
       "givre"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "perle"
-       ],
-       "exact": "globe"
-      }
      ]
     }
    ]
@@ -577,7 +569,7 @@
    "cercles": [
     "cosmetique"
    ],
-   "jeu": "about the size of a sling stone, cool to the touch (« perle · givre » ; la vue et le toucher, 2 : CS-02)"
+   "jeu": "about the size of a sling stone, cool to the touch (« globe · givre » ; la vue et le toucher, 2 : CS-02)"
   },
   {
    "n": 3,
@@ -743,7 +735,7 @@
    "cercles": [
     "prise-fin"
    ],
-   "jeu": "A trapped creature can break free (« tantque · sans · sursaut », RE-04)"
+   "jeu": "A trapped creature can break free (« tantque · sans · arrachement », RE-04)"
   },
   {
    "n": 20,

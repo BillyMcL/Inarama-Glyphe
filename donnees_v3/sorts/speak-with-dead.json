@@ -185,17 +185,9 @@
      },
      "mots": [
       "encens",
-      "braise"
+      "allumé"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "braise"
-       ],
-       "exact": "allumé"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

@@ -98,18 +98,9 @@
       "operation": "somme"
      },
      "mots": [
-      "cuir"
+      "lanière"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "cuir"
-       ],
-       "exact": "lanière",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

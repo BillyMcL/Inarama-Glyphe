@@ -91,17 +91,9 @@
       "minuscule",
       "platine",
       "cuivre",
-      "métal"
+      "zinc"
      ],
-     "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "métal"
-       ],
-       "exact": "zinc"
-      }
-     ]
+     "unite": "platine"
     }
    ]
   },

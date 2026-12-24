@@ -31,6 +31,20 @@
         ],
         "operation": "somme"
        }
+      },
+      {
+       "type": "simple",
+       "id": "affaires",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "ce qu'il porte"
+       ]
       }
      ]
     }
@@ -270,12 +284,11 @@
   {
    "n": 9,
    "texte": "Ce que le lanceur et son compagnon portent part avec eux.",
-   "devenir": "manque",
-   "manque": "aucun mot du lexique ne dit « ce qu'il porte » (M50)",
-   "absents": [
-    "ce qu'il porte"
-   ],
-   "jeu": "« You can bring along objects » ; « who is carrying gear » : de même pour l'être emmené"
+   "devenir": "écrite",
+   "jeu": "« You can bring along objects » ; « who is carrying gear » : de même pour l'être emmené ; satellite Cible 1 sur la Cible : l'être, avec « ce qu'il porte » (RC-09, RP-04 bis)",
+   "cercles": [
+    "affaires"
+   ]
   },
   {
    "n": 10,

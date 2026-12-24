@@ -123,17 +123,9 @@
       "operation": "somme"
      },
      "mots": [
-      "terre"
+      "argile"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "terre"
-       ],
-       "exact": "argile"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -497,7 +489,7 @@
    "cercles": [
     "matiere"
    ],
-   "jeu": "M : soft clay for earth (l'argile n'a pas de mot : « terre » ; rien ne dit que le sort la détruit)"
+   "jeu": "M : soft clay for earth (l'argile n'a pas de mot : « argile » ; rien ne dit que le sort la détruit)"
   },
   {
    "n": 25,

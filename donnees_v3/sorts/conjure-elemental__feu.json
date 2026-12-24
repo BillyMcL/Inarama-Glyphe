@@ -123,18 +123,10 @@
       "operation": "somme"
      },
      "mots": [
-      "minéral",
+      "soufre",
       "phosphore"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "minéral"
-       ],
-       "exact": "soufre"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

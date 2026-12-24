@@ -147,18 +147,10 @@
      },
      "mots": [
       "pierre",
-      "bois",
+      "brindille",
       "plante"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "bois"
-       ],
-       "exact": "brindille"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

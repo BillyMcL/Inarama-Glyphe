@@ -230,7 +230,7 @@
      },
      "mots": [
       "épine",
-      "bois",
+      "brindille",
       "pointe"
      ],
      "unite": "cuivre",
@@ -246,14 +246,6 @@
         ],
         "operation": "somme"
        }
-      }
-     ],
-     "approches": [
-      {
-       "mots": [
-        "bois"
-       ],
-       "exact": "brindille"
       }
      ]
     },

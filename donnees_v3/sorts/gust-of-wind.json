@@ -321,18 +321,10 @@
       "operation": "somme"
      },
      "mots": [
-      "graine"
+      "graine",
+      "légumineuse"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "graine"
-       ],
-       "exact": "légumineuse",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     },
     {
      "id": "incantation",
@@ -572,7 +564,7 @@
    "n": 20,
    "texte": "C'est une graine de légumineuse.",
    "devenir": "écrite",
-   "jeu": "legume seed (« graine » : mot approché, RC-30, charte LX-08)",
+   "jeu": "legume seed (« graine · légumineuse » : mot approché, RC-30, charte LX-08)",
    "cercles": [
     "matiere"
    ]

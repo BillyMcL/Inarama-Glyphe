@@ -173,19 +173,9 @@
       "operation": "somme"
      },
      "mots": [
-      "poudre",
-      "fer"
+      "limaille"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "poudre"
-       ],
-       "exact": "limaille",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

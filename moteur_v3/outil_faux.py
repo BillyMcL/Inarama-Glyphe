@@ -15,12 +15,12 @@ def cercle(g, i):
             if c.get("id") == i: return c
 B = lire("blessure.json"); E = lire("ennemi_subconscient.json")
 
-# 1. mots hors du lexique (et un mot provisoire de l'annexe B, admis mais listé)
+# 1. mots sans Alde (« humanoïde », lui, a le sien)
 g = copy.deepcopy(B); g["sort"] += " (faux : lexique)"
 cercle(g, "impact")["mots"] = ["vampirisme"]
 cercle(g, "localisation")["unite"] = "pieds"
 cercle(g, "cible")["mots"] = ["humanoïde"]
-ecrire("faux_1_lexique.json", g, "deux mots hors du lexique (« vampirisme », l'unité « pieds ») ; « humanoïde », absent mais admis par l'annexe B")
+ecrire("faux_1_lexique.json", g, "deux mots sans Alde (« vampirisme », l'unité « pieds ») ; « humanoïde » a le sien")
 
 # 2. nombres mal tracés
 g = copy.deepcopy(E); g["sort"] += " (faux : nombres)"

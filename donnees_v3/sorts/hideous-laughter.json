@@ -68,7 +68,7 @@
        "mots": [
         "tantque",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       }
      ]
@@ -127,18 +127,10 @@
       "operation": "somme"
      },
      "mots": [
-      "nourriture",
+      "tartelette",
       "plume"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "nourriture"
-       ],
-       "exact": "tartelette"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -363,7 +355,7 @@
     "duree",
     "fin"
    ],
-   "jeu": "On a success, the spell ends (« tantque · sans · sursaut » sur la Durée : E75, RE-04)"
+   "jeu": "On a success, the spell ends (« tantque · sans · arrachement » sur la Durée : E75, RE-04)"
   },
   {
    "n": 15,

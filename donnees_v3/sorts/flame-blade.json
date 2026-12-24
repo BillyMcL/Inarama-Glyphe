@@ -85,17 +85,10 @@
       "operation": "somme"
      },
      "mots": [
-      "plante"
+      "feuille",
+      "sumac"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "sumac"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -110,16 +103,7 @@
      },
      "mots": [
       "création",
-      "lame"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "lame"
-       ],
-       "exact": "cimeterre",
-       "reste": true
-      }
+      "cimeterre"
      ],
      "satellites": [
       {
@@ -347,7 +331,7 @@
    "cercles": [
     "lame"
    ],
-   "jeu": "The blade is similar in size and shape to a scimitar (« création · lame »)"
+   "jeu": "The blade is similar in size and shape to a scimitar (« création · cimeterre »)"
   },
   {
    "n": 4,
@@ -476,7 +460,7 @@
    "cercles": [
     "matiere"
    ],
-   "jeu": "M : Leaf of sumac (« sumac » manque au lexique : le cercle dit « plante », LX-08)"
+   "jeu": "M : Leaf of sumac (« feuille · sumac » manque au lexique : le cercle dit « feuille · sumac », LX-08)"
   },
   {
    "n": 18,

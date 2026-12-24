@@ -100,17 +100,9 @@
      },
      "mots": [
       "cristal",
-      "sève"
+      "gomme arabique"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "sève"
-       ],
-       "exact": "gomme arabique"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

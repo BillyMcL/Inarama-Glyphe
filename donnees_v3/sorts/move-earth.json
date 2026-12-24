@@ -19,16 +19,8 @@
      },
      "mots": [
       "terre",
+      "argile",
       "sable"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "terre"
-       ],
-       "exact": "argile",
-       "reste": true
-      }
      ]
     }
    ]
@@ -180,33 +172,12 @@
      "mots": [
       "lame",
       "fer",
-      "récipient",
-      "terre",
+      "sac",
+      "argile",
+      "limon",
       "sable"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "récipient"
-       ],
-       "exact": "sac"
-      },
-      {
-       "mots": [
-        "terre"
-       ],
-       "exact": "argile",
-       "reste": true
-      },
-      {
-       "mots": [
-        "terre"
-       ],
-       "exact": "limon",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

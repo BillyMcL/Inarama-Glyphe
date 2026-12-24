@@ -88,17 +88,9 @@
       "operation": "somme"
      },
      "mots": [
-      "plante"
+      "végétal"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "végétal"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -114,19 +106,11 @@
      "mots": [
       "création",
       "objet",
-      "plante"
+      "végétal"
      ],
      "symboles": [
       {
        "face": "ténébreux"
-      }
-     ],
-     "approches": [
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "végétal"
       }
      ],
      "satellites": [
@@ -344,7 +328,7 @@
    "cercles": [
     "matiere"
    ],
-   "jeu": "M : A tiny piece of matter of the same type of the item you plan to create (« végétal » manque au lexique : « plante » le dit à peu près, LX-08)"
+   "jeu": "M : A tiny piece of matter of the same type of the item you plan to create (« végétal » manque au lexique : « végétal » le dit à peu près, LX-08)"
   },
   {
    "n": 16,

@@ -30,6 +30,20 @@
         ],
         "operation": "somme"
        }
+      },
+      {
+       "type": "simple",
+       "id": "affaires",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "ce qu'il porte"
+       ]
       }
      ]
     }
@@ -129,7 +143,7 @@
       "operation": "produit"
      },
      "mots": [
-      "jacinthe",
+      "hyacinthe",
       "consommé"
      ],
      "unite": "platine",
@@ -159,19 +173,11 @@
       "operation": "somme"
      },
      "mots": [
+      "lingot",
       "argent",
       "consommé"
      ],
      "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "argent"
-       ],
-       "exact": "lingot",
-       "reste": true
-      }
-     ],
      "satellites": [
       {
        "type": "simple",
@@ -270,7 +276,7 @@
            },
            "mots": [
             "déclencheur",
-            "déchirure"
+            "coupure"
            ]
           }
          ]
@@ -463,12 +469,11 @@
   {
    "n": 10,
    "texte": "Ce que chacun porte est copié avec lui.",
-   "devenir": "manque",
-   "manque": "aucun mot du lexique ne dit « ce qu'il porte » (M50, comme Agrandissement)",
-   "absents": [
-    "ce qu'il porte"
-   ],
-   "jeu": "and possessions"
+   "devenir": "écrite",
+   "jeu": "and possessions ; satellite Cible 1 sur la Cible : l'être, avec « ce qu'il porte » (RC-09, RP-04 bis)",
+   "cercles": [
+    "affaires"
+   ]
   },
   {
    "n": 11,
@@ -541,12 +546,11 @@
   {
    "n": 19,
    "texte": "Ce que le corps de chair porte le suit.",
-   "devenir": "manque",
-   "manque": "aucun mot du lexique ne dit « ce qu'il porte » (M50, comme Agrandissement)",
-   "absents": [
-    "ce qu'il porte"
-   ],
-   "jeu": "your body and possessions are transported"
+   "devenir": "écrite",
+   "jeu": "your body and possessions are transported ; satellite Cible 1 sur la Cible : l'être, avec « ce qu'il porte » (RC-09, RP-04 bis)",
+   "cercles": [
+    "affaires"
+   ]
   },
   {
    "n": 20,

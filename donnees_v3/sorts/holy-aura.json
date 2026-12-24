@@ -323,23 +323,10 @@
       "operation": "produit"
      },
      "mots": [
-      "talisman"
+      "reliquaire",
+      "relique"
      ],
-     "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "talisman"
-       ],
-       "exact": "reliquaire"
-      },
-      {
-       "mots": [
-        "talisman"
-       ],
-       "exact": "relique"
-      }
-     ]
+     "unite": "platine"
     }
    ]
   },
@@ -598,7 +585,7 @@
    "cercles": [
     "matiere"
    ],
-   "jeu": "M : A tiny reliquary (« talisman » : charte LX-08 nomme ce cas ; la source ne dit pas que le sort le consomme)"
+   "jeu": "M : A tiny reliquary (« reliquaire · relique » : charte LX-08 nomme ce cas ; la source ne dit pas que le sort le consomme)"
   },
   {
    "n": 19,
@@ -613,7 +600,7 @@
    "n": 20,
    "texte": "Il renferme une relique sacrée, par exemple un bout de la robe d'un saint ou un morceau d'un texte religieux.",
    "devenir": "écrite",
-   "jeu": "containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text (« talisman » dit aussi, à peu près, la relique : RC-30, charte LX-08)",
+   "jeu": "containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text (« reliquaire · relique » dit aussi, à peu près, la relique : RC-30, charte LX-08)",
    "cercles": [
     "matiere"
    ]

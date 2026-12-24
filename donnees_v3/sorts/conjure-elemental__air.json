@@ -39,17 +39,9 @@
       "operation": "produit"
      },
      "mots": [
-      "vent"
+      "air"
      ],
      "unite": "mètres",
-     "approches": [
-      {
-       "mots": [
-        "vent"
-       ],
-       "exact": "air"
-      }
-     ],
      "satellites": [
       {
        "type": "simple",
@@ -132,17 +124,9 @@
      },
      "mots": [
       "encens",
-      "braise"
+      "allumé"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "braise"
-       ],
-       "exact": "allumé"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -471,7 +455,7 @@
     "localisation",
     "puissance"
    ],
-   "jeu": "an area of air (l'air n'a pas de mot : « vent ») ; an elemental … appropriate to the area you chose (le symbole sur la puissance, RX-04)"
+   "jeu": "an area of air (l'air n'a pas de mot : « air ») ; an elemental … appropriate to the area you chose (le symbole sur la puissance, RX-04)"
   },
   {
    "n": 21,

@@ -125,20 +125,12 @@
       "operation": "somme"
      },
      "mots": [
-      "instrument",
+      "sifflet",
       "argent",
       "os",
       "fil"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "instrument"
-       ],
-       "exact": "sifflet"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -207,15 +199,7 @@
        "mots": [
         "vision",
         "plan",
-        "immatériel"
-       ],
-       "approches": [
-        {
-         "mots": [
-          "immatériel"
-         ],
-         "exact": "éthéré"
-        }
+        "éthéré"
        ]
       }
      ]
@@ -286,7 +270,7 @@
        },
        "mots": [
         "sauf",
-        "secret"
+        "motdepasse"
        ]
       }
      ]
@@ -402,16 +386,7 @@
       "operation": "somme"
      },
      "mots": [
-      "cri"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "cri"
-       ],
-       "exact": "aboiement",
-       "reste": true
-      }
+      "aboiement"
      ],
      "satellites": [
       {
@@ -541,7 +516,7 @@
    "cercles": [
     "motdepasse"
    ],
-   "jeu": "without first speaking the password that you specify when you cast this spell (« sauf · secret », S-52, M35)"
+   "jeu": "without first speaking the password that you specify when you cast this spell (« sauf · motdepasse », S-52, M35)"
   },
   {
    "n": 13,

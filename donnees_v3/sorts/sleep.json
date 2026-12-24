@@ -215,17 +215,9 @@
       "sable",
       "pétale",
       "rose",
-      "criquet"
+      "grillon"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "criquet"
-       ],
-       "exact": "grillon"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

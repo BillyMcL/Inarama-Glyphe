@@ -21,22 +21,8 @@
      },
      "mots": [
       "fleur",
-      "graine",
-      "plante"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "graine"
-       ],
-       "exact": "cosse"
-      },
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "bourgeon"
-      }
+      "cosse",
+      "bourgeon"
      ]
     }
    ]

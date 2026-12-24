@@ -79,8 +79,7 @@
      "mots": [
       "parole",
       "contact",
-      "rune",
-      "connu"
+      "runeconnue"
      ]
     }
    ]
@@ -115,7 +114,7 @@
      "mots": [
       "diapason",
       "métal",
-      "accord",
+      "lien",
       "plan"
      ],
      "unite": "platine"
@@ -190,7 +189,7 @@
    "cercles": [
     "condition"
    ],
-   "jeu": "if you know the sigil sequence of a teleportation circle on another plane of existence (« rune · connu » : deux mots, une seule condition, P5)"
+   "jeu": "if you know the sigil sequence of a teleportation circle on another plane of existence (« runeconnue » : un seul mot collé, une condition, P5)"
   },
   {
    "n": 4,

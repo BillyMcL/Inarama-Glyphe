@@ -99,33 +99,14 @@
       "operation": "produit"
      },
      "mots": [
-      "huile",
+      "onguent",
+      "graisse",
       "poudre",
       "champignon",
-      "épice",
+      "safran",
       "consommé"
      ],
-     "unite": "or",
-     "approches": [
-      {
-       "mots": [
-        "huile"
-       ],
-       "exact": "onguent"
-      },
-      {
-       "mots": [
-        "huile"
-       ],
-       "exact": "graisse"
-      },
-      {
-       "mots": [
-        "épice"
-       ],
-       "exact": "safran"
-      }
-     ]
+     "unite": "or"
     }
    ]
   },
@@ -169,15 +150,7 @@
      "mots": [
       "vision",
       "plan",
-      "immatériel"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "immatériel"
-       ],
-       "exact": "éthéré"
-      }
+      "éthéré"
      ],
      "satellites": [
       {

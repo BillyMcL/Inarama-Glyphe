@@ -177,27 +177,9 @@
      },
      "mots": [
       "création",
-      "cuir"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "cuir"
-       ],
-       "exact": "selle"
-      },
-      {
-       "mots": [
-        "cuir"
-       ],
-       "exact": "mors"
-      },
-      {
-       "mots": [
-        "cuir"
-       ],
-       "exact": "bride"
-      }
+      "selle",
+      "mors",
+      "bride"
      ],
      "satellites": [
       {

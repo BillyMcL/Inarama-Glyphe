@@ -94,18 +94,10 @@
       "operation": "somme"
      },
      "mots": [
-      "cendre",
+      "suie",
       "sel"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "cendre"
-       ],
-       "exact": "suie"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

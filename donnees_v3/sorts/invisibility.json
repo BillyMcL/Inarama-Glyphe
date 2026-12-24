@@ -17,7 +17,23 @@
       "formes": [
        2
       ]
-     }
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "affaires",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "ce qu'il porte"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -99,24 +115,10 @@
       "operation": "somme"
      },
      "mots": [
-      "poil",
-      "sève"
+      "cil",
+      "gomme arabique"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "poil"
-       ],
-       "exact": "cil"
-      },
-      {
-       "mots": [
-        "sève"
-       ],
-       "exact": "gomme arabique"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -169,12 +171,11 @@
   {
    "n": 2,
    "texte": "Ce qu'il porte ou tient devient invisible avec lui, tant qu'il le garde sur lui.",
-   "devenir": "manque",
-   "manque": "un mot : aucun ne nomme ce qu'un être porte sur lui",
-   "absents": [
-    "ce qu'il porte"
-   ],
-   "jeu": "« Anything the target is wearing or carrying is invisible as long as it is on the target's person. »"
+   "devenir": "écrite",
+   "jeu": "« Anything the target is wearing or carrying is invisible as long as it is on the target's person. » ; satellite Cible 1 sur la Cible : l'être, avec « ce qu'il porte » (RC-09, RP-04 bis)",
+   "cercles": [
+    "affaires"
+   ]
   },
   {
    "n": 3,

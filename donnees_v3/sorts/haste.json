@@ -103,18 +103,9 @@
       "operation": "somme"
      },
      "mots": [
-      "racine"
+      "réglisse"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "racine"
-       ],
-       "exact": "réglisse",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

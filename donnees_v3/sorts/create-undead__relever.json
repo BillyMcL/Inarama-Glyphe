@@ -203,11 +203,11 @@
       "operation": "produit"
      },
      "mots": [
-      "récipient",
+      "pot",
       "terre",
       "tombe",
       "eau",
-      "sel",
+      "saumâtre",
       "onyx",
       "noir"
      ],
@@ -224,27 +224,6 @@
         ],
         "operation": "somme"
        }
-      }
-     ],
-     "approches": [
-      {
-       "mots": [
-        "récipient"
-       ],
-       "exact": "pot"
-      },
-      {
-       "mots": [
-        "terre"
-       ],
-       "exact": "argile",
-       "reste": true
-      },
-      {
-       "mots": [
-        "sel"
-       ],
-       "exact": "saumâtre"
       }
      ]
     },

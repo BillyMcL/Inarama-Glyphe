@@ -175,17 +175,9 @@
       "operation": "somme"
      },
      "mots": [
-      "poil"
+      "laine"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "poil"
-       ],
-       "exact": "laine"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -238,7 +230,7 @@
      },
      "mots": [
       "image",
-      "voix",
+      "son",
       "odeur",
       "chaleur"
      ]

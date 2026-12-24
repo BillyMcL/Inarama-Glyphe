@@ -99,18 +99,10 @@
       "operation": "somme"
      },
      "mots": [
-      "goudron",
+      "bitume",
       "araignée"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "goudron"
-       ],
-       "exact": "bitume"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

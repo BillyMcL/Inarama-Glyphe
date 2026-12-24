@@ -116,18 +116,10 @@
       "operation": "somme"
      },
      "mots": [
-      "coquilles"
+      "coquilles",
+      "œuf"
      ],
      "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "coquilles"
-       ],
-       "exact": "œuf",
-       "reste": true
-      }
-     ],
      "satellites": [
       {
        "type": "simple",

@@ -88,18 +88,10 @@
      "mots": [
       "parole",
       "concentration",
-      "vermine"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "vermine"
-       ],
-       "exact": "scorpion"
-      }
+      "scorpion"
      ],
      "au_lancement": [
-      "vermine"
+      "scorpion"
      ]
     }
    ]

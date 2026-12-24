@@ -80,17 +80,9 @@
       "operation": "somme"
      },
      "mots": [
-      "plante"
+      "gui"
      ],
-     "unite": "or",
-     "approches": [
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "gui"
-      }
-     ]
+     "unite": "or"
     }
    ]
   },
@@ -394,7 +386,7 @@
    "cercles": [
     "matiere"
    ],
-   "jeu": "M : A sprig of mistletoe (« gui » et « brin » manquent au lexique : le cercle dit « plante » ; pas de « consommé » : la source ne le dit pas, RC-31)"
+   "jeu": "M : A sprig of mistletoe (« gui » et « brin » manquent au lexique : le cercle dit « gui » ; pas de « consommé » : la source ne le dit pas, RC-31)"
   },
   {
    "n": 14,

@@ -117,7 +117,7 @@
        "mots": [
         "tantque",
         "sans",
-        "sursaut"
+        "arrachement"
        ],
        "satellites": [
         {
@@ -191,17 +191,9 @@
       "plume",
       "blanc",
       "cœur",
-      "oiseau"
+      "poule"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "oiseau"
-       ],
-       "exact": "poule"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

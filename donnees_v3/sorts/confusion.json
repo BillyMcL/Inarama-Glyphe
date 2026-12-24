@@ -111,7 +111,7 @@
        "mots": [
         "tantque",
         "sans",
-        "sursaut"
+        "arrachement"
        ]
       }
      ]
@@ -165,17 +165,9 @@
      },
      "mots": [
       "coquilles",
-      "graine"
+      "noix"
      ],
      "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "graine"
-       ],
-       "exact": "noix"
-      }
-     ],
      "satellites": [
       {
        "type": "simple",

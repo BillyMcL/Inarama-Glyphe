@@ -98,24 +98,10 @@
       "operation": "somme"
      },
      "mots": [
-      "terre",
-      "statuette"
+      "argile",
+      "ziggourat"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "terre"
-       ],
-       "exact": "argile"
-      },
-      {
-       "mots": [
-        "statuette"
-       ],
-       "exact": "ziggourat"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

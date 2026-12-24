@@ -172,25 +172,11 @@
       "operation": "somme"
      },
      "mots": [
-      "outil",
+      "éventail",
       "plume",
-      "lointain"
+      "exotique"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "outil"
-       ],
-       "exact": "éventail"
-      },
-      {
-       "mots": [
-        "lointain"
-       ],
-       "exact": "exotique"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

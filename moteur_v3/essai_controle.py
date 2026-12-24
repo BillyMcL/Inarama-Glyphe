@@ -22,7 +22,7 @@ DONNEES = os.path.join(T.DEPOT, "donnees_v3")
 
 # Pour chaque glyphe faux : les règles citées par ses REFUS, avec leur nombre (rien de plus, rien de moins).
 ATTENDU = {
-    "faux_1_lexique.json": {"charte G-27, RP-04": 2},
+    "faux_1_lexique.json": {"RP-04, RG-16 bis": 2},
     "faux_2_nombres.json": {"charte NB-06 (RF-04 ter)": 2, "RF-03": 2, "RD-01": 1, "RF-11": 1},
     "faux_3_symboles.json": {"RX-04": 1, "charte SY-23": 1},
     "faux_4_structures.json": {"RC-03": 1, "RS-14": 1},

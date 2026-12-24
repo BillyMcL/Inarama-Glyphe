@@ -79,8 +79,7 @@
      "mots": [
       "parole",
       "vue",
-      "rune",
-      "connu"
+      "runeconnue"
      ]
     }
    ]
@@ -239,7 +238,7 @@
     "condition",
     "teleportation"
    ],
-   "jeu": "\"Permanent circle\" means a permanent teleportation circle whose sigil sequence you know (« rune · connu » : deux mots, une seule condition)"
+   "jeu": "\"Permanent circle\" means a permanent teleportation circle whose sigil sequence you know (« runeconnue » : un seul mot collé, une condition)"
   },
   {
    "n": 11,

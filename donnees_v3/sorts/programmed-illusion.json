@@ -125,19 +125,11 @@
       "operation": "produit"
      },
      "mots": [
-      "poil",
+      "laine",
       "poussière",
       "jade"
      ],
-     "unite": "or",
-     "approches": [
-      {
-       "mots": [
-        "poil"
-       ],
-       "exact": "laine"
-      }
-     ]
+     "unite": "or"
     }
    ]
   },
@@ -257,7 +249,7 @@
      },
      "mots": [
       "image",
-      "voix"
+      "son"
      ]
     }
    ]

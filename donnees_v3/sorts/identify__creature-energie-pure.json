@@ -93,18 +93,9 @@
      "mots": [
       "perle",
       "plume",
-      "oiseau"
+      "chouette"
      ],
-     "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "oiseau"
-       ],
-       "exact": "chouette",
-       "reste": true
-      }
-     ]
+     "unite": "platine"
     }
    ]
   },

@@ -115,19 +115,11 @@
      "mots": [
       "gemme",
       "cristal",
-      "talisman",
+      "reliquaire",
       "récipient",
       "consommé"
      ],
      "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "talisman"
-       ],
-       "exact": "reliquaire"
-      }
-     ],
      "satellites": [
       {
        "type": "simple",
@@ -346,7 +338,7 @@
                  },
                  "mots": [
                   "sauf",
-                  "sursaut",
+                  "arrachement",
                   "proximité"
                  ],
                  "satellites": [
@@ -472,7 +464,7 @@
        },
        "mots": [
         "déclencheur",
-        "sursaut"
+        "arrachement"
        ]
       },
       {

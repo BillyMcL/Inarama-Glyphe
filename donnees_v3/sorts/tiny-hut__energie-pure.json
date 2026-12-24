@@ -208,18 +208,10 @@
       "operation": "somme"
      },
      "mots": [
-      "perle",
+      "bille",
       "cristal"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "perle"
-       ],
-       "exact": "bille"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

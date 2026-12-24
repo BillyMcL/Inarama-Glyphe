@@ -96,31 +96,11 @@
      },
      "mots": [
       "poudre",
-      "plante",
-      "organe",
-      "serpent"
+      "rhubarbe",
+      "estomac",
+      "vipère"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "plante"
-       ],
-       "exact": "rhubarbe"
-      },
-      {
-       "mots": [
-        "organe"
-       ],
-       "exact": "estomac"
-      },
-      {
-       "mots": [
-        "serpent"
-       ],
-       "exact": "vipère"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -219,7 +199,7 @@
      },
      "mots": [
       "flèche",
-      "scintillement",
+      "chatoiement",
       "vert"
      ]
     }

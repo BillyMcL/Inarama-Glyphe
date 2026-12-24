@@ -99,19 +99,10 @@
       "operation": "somme"
      },
      "mots": [
-      "racine",
+      "carotte",
       "agate"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "racine"
-       ],
-       "exact": "carotte",
-       "reste": true
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

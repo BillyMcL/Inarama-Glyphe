@@ -152,7 +152,7 @@
   }
  ],
  "source": "Inflict Wounds. Level 1, necromancy. Casting time: 1 action. Range: Touch. Components: V, S. Duration: Instantaneous. Make a melee spell attack against a creature you can reach. On a hit, the target takes 3d10 necrotic damage. At higher levels: When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d10 for each slot level above 1st.",
- "ressenti": "Le lanceur touche un être, et une force de mort le blesse aussitôt. L'être peut esquiver ; alors il n'arrive rien.",
+ "ressenti": "Deux secondes te suffisent : tu traces le glyphe, tu prononces la formule et tu tends la main vers un être assez proche pour que tu le touches. Aucune matière à prévoir. Au contact, une force de mort passe de ta main dans son corps et le blesse d'un seul coup ; après cela, il ne reste du sort que la blessure. S'il esquive ou écarte ta main, il ne lui arrive rien.",
  "clauses": [
   {
    "n": 1,

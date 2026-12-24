@@ -144,31 +144,11 @@
       "operation": "somme"
      },
      "mots": [
-      "graine",
-      "huile",
-      "nourriture"
+      "sucre",
+      "céréale",
+      "graisse"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "graine"
-       ],
-       "exact": "céréale"
-      },
-      {
-       "mots": [
-        "huile"
-       ],
-       "exact": "graisse"
-      },
-      {
-       "mots": [
-        "nourriture"
-       ],
-       "exact": "sucre"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },
@@ -189,7 +169,7 @@
      "mots": [
       "perce",
       "morsure",
-      "insecte"
+      "criquet"
      ],
      "angles": [
       {

@@ -83,20 +83,12 @@
       "operation": "somme"
      },
      "mots": [
-      "braise",
+      "charbon",
       "encens",
       "herbe",
       "consommé"
      ],
-     "unite": "platine",
-     "approches": [
-      {
-       "mots": [
-        "braise"
-       ],
-       "exact": "charbon"
-      }
-     ]
+     "unite": "platine"
     },
     {
      "id": "brasero",
@@ -108,26 +100,10 @@
       "operation": "somme"
      },
      "mots": [
-      "récipient",
-      "braise",
-      "métal"
+      "brasero",
+      "laiton"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "récipient",
-        "braise"
-       ],
-       "exact": "brasero"
-      },
-      {
-       "mots": [
-        "métal"
-       ],
-       "exact": "laiton"
-      }
-     ]
+     "unite": "cuivre"
     },
     {
      "id": "incantation",
@@ -792,7 +768,7 @@
    "cercles": [
     "brasero"
    ],
-   "jeu": "by fire in a brass brazier (« récipient · braise · métal » : « brasero » n'est pas au lexique ; pas de prix dans la source ni dans la liste : 1 cuivre, RC-30)"
+   "jeu": "by fire in a brass brazier (« brasero · laiton » : « brasero » n'est pas au lexique ; pas de prix dans la source ni dans la liste : 1 cuivre, RC-30)"
   },
   {
    "n": 37,

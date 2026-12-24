@@ -142,32 +142,12 @@
       "operation": "somme"
      },
      "mots": [
-      "poil",
+      "fourrure",
       "chauvesouris",
-      "goudron",
-      "braise"
+      "poix",
+      "charbon"
      ],
-     "unite": "cuivre",
-     "approches": [
-      {
-       "mots": [
-        "poil"
-       ],
-       "exact": "fourrure"
-      },
-      {
-       "mots": [
-        "goudron"
-       ],
-       "exact": "poix"
-      },
-      {
-       "mots": [
-        "braise"
-       ],
-       "exact": "charbon"
-      }
-     ]
+     "unite": "cuivre"
     }
    ]
   },

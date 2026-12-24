@@ -103,17 +103,9 @@
       "operation": "somme"
      },
      "mots": [
-      "pierre"
+      "marbre"
      ],
-     "unite": "or",
-     "approches": [
-      {
-       "mots": [
-        "pierre"
-       ],
-       "exact": "marbre"
-      }
-     ]
+     "unite": "or"
     },
     {
      "id": "cuillere",
@@ -125,18 +117,10 @@
       "operation": "somme"
      },
      "mots": [
-      "outil",
+      "cuillère",
       "argent"
      ],
-     "unite": "or",
-     "approches": [
-      {
-       "mots": [
-        "outil"
-       ],
-       "exact": "cuillère"
-      }
-     ]
+     "unite": "or"
     }
    ]
   },
@@ -152,7 +136,8 @@
      "mots": [
       "création",
       "demiplan",
-      "manoir"
+      "manoir",
+      "magnificence"
      ],
      "satellites": [
       {
@@ -419,7 +404,7 @@
            },
            "mots": [
             "tantque",
-            "demeure"
+            "manoir"
            ]
           }
          ]
@@ -494,7 +479,7 @@
        },
        "mots": [
         "tantque",
-        "demeure"
+        "manoir"
        ]
       }
      ]
@@ -508,16 +493,8 @@
      "mots": [
       "création",
       "décor",
-      "objet"
-     ],
-     "approches": [
-      {
-       "mots": [
-        "objet"
-       ],
-       "exact": "meuble",
-       "reste": true
-      }
+      "objet",
+      "meuble"
      ],
      "satellites": [
       {
@@ -533,7 +510,7 @@
        },
        "mots": [
         "tantque",
-        "demeure"
+        "manoir"
        ]
       }
      ]
@@ -678,7 +655,7 @@
        },
        "mots": [
         "sans",
-        "demeure"
+        "manoir"
        ]
       }
      ]
@@ -792,12 +769,11 @@
   {
    "n": 11,
    "texte": "Cette entrée est magnifique.",
-   "devenir": "manque",
-   "absents": [
-    "magnificence"
-   ],
-   "manque": "mot qui manque, comme dans Festin des héros : ni « splendeur », ni « magnificence », ni « faste » ne sont au lexique ; le jour venu, il ira à côté de « manoir »",
-   "jeu": "« magnificent »"
+   "devenir": "écrite",
+   "jeu": "« magnificent » ; « magnificence »",
+   "cercles": [
+    "manoir"
+   ]
   },
   {
    "n": 12,
@@ -921,7 +897,7 @@
    "cercles": [
     "service-lieu"
    ],
-   "jeu": "« but can't leave it » ; P18 : « tantque · demeure »."
+   "jeu": "« but can't leave it » ; P18 : « tantque · manoir »."
   },
   {
    "n": 26,
@@ -985,7 +961,7 @@
     "marbre",
     "cuillere"
    ],
-   "jeu": "« A miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon » ; « marbre » et « cuillère » n'ont pas de mot au lexique : « pierre » et « outil · argent » (LX-08)."
+   "jeu": "« A miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon » ; « marbre » et « cuillère » n'ont pas de mot au lexique : « marbre » et « cuillère · argent » (LX-08)."
   },
   {
    "n": 33,

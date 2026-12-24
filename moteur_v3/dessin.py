@@ -2747,8 +2747,8 @@ class Pile:
         return f"base {d.base} ({pourquoi}) ; annotation sur la {couche}", elems
 
     def disposer_vide(self, c, cx, cy, rin, spec_suivant, rin_suivant, sats, pts_struct, voisins=()):
-        """RG-17 : le mot du cercle vide est répété jusqu'à remplir le tour, sur les emplacements d'une base (RG-21) ; le nom du cercle,
-        qui n'a qu'une lettre, 6 fois au moins et 12 au plus, à écarts aussi égaux que la place le permet (24 décembre, 7 h 59) ;
+        """RG-17 : le mot du cercle vide est répété sur les emplacements d'une base (RG-21), 6 fois au moins et 12 au plus,
+        à écarts aussi égaux que la place le permet (24 décembre) ;
         RG-18 à RG-20 : entre les côtés de la forme suivante qui le croisent, jamais le long d'un côté, parallèle à lui."""
         u = unites(c.mots)
         ak = c.ak
@@ -2804,13 +2804,15 @@ class Pile:
             return zones[e][0]
 
         def place(e):
-            """Pour le nom seul d'un cercle vide : « libre » ; « seule » (rien ne touche la lettre, mais elle longe un côté : RG-18 à RG-20
-            visent une suite de mots, une lettre seule ne dessine pas de ligne) ; « satellite » ; « prise »."""
+            """Une place d'un cercle vide : « libre » ; « seule » (rien ne touche la lettre, mais elle longe un côté : RG-18 à RG-20
+            visent une suite de mots, une lettre seule ne dessine pas de ligne : confirmé le 24 décembre, 10 h 38) ; « satellite » ; « prise »."""
             if libre(e):
                 return "libre"
             z = zones[e][1]
             if any(G.dist_zone(z, x, y) < rr + 0.5 for x, y, rr in disques):
                 return "satellite"
+            if len(c.mots) > 1:                       # un vrai mot reste soumis à RG-18 : jamais le long d'un côté
+                return "prise"
             if any(touche[int(round((z["a0"] + (z["a1"] - z["a0"]) * j / 20) * 2)) % 720] for j in range(21)) or zone_touche(z, pts_struct, 0.5):
                 return "prise"
             return "seule"
@@ -2858,8 +2860,7 @@ class Pile:
                 if meilleur is None or cle < meilleur[0]:
                     meilleur = (cle, b, ok)
         b, copies = (meilleur[1], meilleur[2]) if meilleur else (4, [])
-        if len(c.mots) == 1:
-            b, copies = self.repartir_nom(b, copies, place, chevauche, decentrage)
+        b, copies = self.repartir_vide(b, copies, place, chevauche, decentrage)
         occ = {e: [] for e in B.emplacements(b)}
         for e in copies:
             occ[B.accrocher(e, b)[0]].append("annotation")
@@ -2870,11 +2871,13 @@ class Pile:
         return d
 
     @staticmethod
-    def repartir_nom(b, copies, place, chevauche, decentrage):
-        """RG-17 (24 décembre, 7 h 59, puis 10 h) : le nom d'un cercle vide, 6 fois au moins et 12 au plus, à écarts égaux, en miroir. L'égalité
+    def repartir_vide(b, copies, place, chevauche, decentrage):
+        """RG-17 (24 décembre, 7 h 59, puis 10 h 38) : ce que répète un cercle vide (son nom, un vrai mot, ou un groupe de mots, qui compte
+        pour une copie), 6 fois au moins et 12 au plus, à écarts égaux, en miroir. L'égalité
         des écarts passe avant le nombre ; à égalité, le nombre le plus proche de ce que la place donnait. Un satellite posé sur une place
         du rythme en tient lieu. Une lettre seule peut longer un côté (« seule ») si l'égalité le demande. À défaut d'écarts égaux,
-        les moins inégaux. Un cercle qui en donnait moins de 6 et n'en loge pas 6 à écarts égaux reste tel quel."""
+        les moins inégaux. Un cercle où 6 ne tiennent pas en garde le plus possible à écarts égaux ; si
+        rien n'est égal, il reste tel quel."""
         bas, haut = COPIES_VIDE
         n0 = len(copies)
         but = min(max(n0, bas), haut)
@@ -2887,16 +2890,16 @@ class Pile:
         def serre(ens):
             s = sorted(ens)
             return min((y - x) % 360 for x, y in zip(s, s[1:] + s[:1])) < 180 / len(s)
-        choix = []
+        choix, moins = [], []
         for rang, b_ in enumerate(B.ORDRE_BASES):         # les écarts égaux : une couche entière d'une base
             for ens in B.couches(b_):
                 etats = [place(e) for e in ens]
                 reste = [e for e, s in zip(ens, etats) if s != "satellite"]
                 manque = [k for k, s in enumerate(etats) if s == "satellite"]
-                if ("prise" in etats or not bas <= len(reste) <= haut or len(manque) > 2 or chevauche(reste)
+                if ("prise" in etats or not 2 <= len(reste) <= haut or len(manque) > 2 or chevauche(reste)
                         or any(abs(k - k2) in (1, b_ - 1) for k in manque for k2 in manque) or len(B.symetrique(reste)) != len(reste)):
                     continue
-                choix.append(((0, len(manque), abs(len(reste) - but), etats.count("seule"), round(decentrage(reste) / 3.0), rang), b_, sorted(reste)))
+                (choix if len(reste) >= bas else moins).append(((0, len(manque), abs(len(reste) - but), etats.count("seule"), round(decentrage(reste) / 3.0), rang), b_, sorted(reste)))
         if not choix and n0 >= bas:
             if n0 <= haut:
                 choix.append(((inegal(copies), 0, 0, 0, round(decentrage(copies) / 3.0), -1), b, copies))
@@ -2911,6 +2914,8 @@ class Pile:
                             ens = B.symetrique(ens)
                             if len(ens) == n and not chevauche(ens) and not serre(ens):      # deux copies serrées n'en font pas une de plus
                                 choix.append(((inegal(ens), abs(n - but), 0, 0 if strict else 1, round(decentrage(ens) / 3.0), rang), b_, sorted(ens)))
+        if not choix and moins:                           # 6 ne tiennent pas : autant de copies que possible, à écarts égaux quand même
+            choix = [((abs(len(x[2]) - but), x[0]), *x[1:]) for x in moins]
         if not choix:
             return b, copies
         cle, b, copies = min(choix, key=lambda x: x[0])
@@ -4657,7 +4662,7 @@ BLANC_TANGENT = 5.0   # RS-06 : le blanc entre le bord d'un satellite et le trac
 COTE_RAS = 18.0        # RG-29 : un côté de polygone passe franchement sous la pile, ou à 18 au moins de son bord (sinon il semble le frôler)
 JEU = 8.0             # RG-28 : le blanc entre une pile et un cercle d'orbite posé au plus près
 ETIQUETTE_CHERE = 15.0  # RG-25, RG-28 : ce qu'un anneau grandit au plus pour laisser une étiquette de satellite sur son trait (critère de Claude)
-COPIES_VIDE = (6, 12)  # RG-17 : le nom d'un cercle vide se répète 6 fois au moins, 12 fois au plus (24 décembre 2026, 7 h 59)
+COPIES_VIDE = (6, 12)  # RG-17 : ce que répète un cercle vide l'est 6 fois au moins, 12 fois au plus (24 décembre 2026, 7 h 59 et 10 h 38)
 DEBUT_EGAUX = 6.0     # RL-07, RG-13 : le mot écrit de chaque bout d'un lien commence à 6 du satellite, hors de son papier
 MARGE_MOT = 6.0       # RG-28 : la petite marge de chaque côté du mot d'un trait ou d'un lien
 COPIE_MAX = 1.25      # RG-13, RG-28 : une seconde copie, ou des copies mieux centrées, n'agrandissent pas un cercle de plus d'un quart

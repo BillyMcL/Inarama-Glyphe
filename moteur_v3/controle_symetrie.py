@@ -41,6 +41,19 @@ def toutes(m):
     return out
 
 
+def axe_pris(p, o, axe):
+    """RG-09 bis : l'axe (0 : est-ouest, 90 : nord-sud) est-il pris pour la paire o ? Il l'est quand, à l'un de ses deux bouts, le cercle de la
+    paire tomberait sur le trait d'une autre orbite (ou l'inverse), sur un sous-glyphe, ou sur l'arrivée du trait de la pile."""
+    larg = max(math.degrees(math.asin(min(1.0, ((x.r_pile if isinstance(x, D.Pile) else x.r_formes + x.r_bande) + 6) / max(d, 1.0))))
+               for x, d in zip(o["membres"], o["dists"]))
+    autres = [(y, larg) for o2 in p.orbites if o2 is not o and "angles" in o2 for y in o2["angles"]]
+    if p.sous_glyphes:
+        autres.append((90, larg))
+    if p.arrivee is not None:
+        autres.append((p.arrivee, larg))
+    return any(D.ecart(b, y) < l for b in (axe, axe + 180) for y, l in autres)
+
+
 def orbites(m):
     """Les défauts d'orbite : (pile, étage, règle, texte)."""
     out = []
@@ -53,7 +66,15 @@ def orbites(m):
             t = [x.r_pile if isinstance(x, D.Pile) else x.r_formes + x.r_bande for x in o["membres"]]
             dire = lambda r, s: out.append((p.id or "glyphe", o["critere"], r, s))
             if n == 2 and abs(D.ecart(a[0], a[1]) - 180) > TOL_A:
-                dire("RG-07 paire", f"{qui[0]} et {qui[1]} ne se font pas face ({a[0]:.0f}° et {a[1]:.0f}°)")
+                # RG-09 bis (24 décembre) : une paire dont l'est-ouest et le nord-sud sont pris va sur les diagonales, en miroir
+                if not (D.ecart(a[0], 180 - a[1]) < TOL_A and axe_pris(p, o, 0) and axe_pris(p, o, 90)):
+                    dire("RG-07 paire", f"{qui[0]} et {qui[1]} ne se font pas face ({a[0]:.0f}° et {a[1]:.0f}°)")
+            for o2 in p.orbites:
+                # RG-09 bis (24 décembre) : deux orbites sur un même rayon : leurs traits vers l'ancrage se confondraient
+                if o2 is not o and "angles" in o2 and p.orbites.index(o2) < p.orbites.index(o):
+                    for i, x in enumerate(a):
+                        if any(D.ecart(x, y) < 3 for y in o2["angles"]):
+                            dire("RG-09 bis axe", f"{qui[i]} est sur le même axe que l'orbite {o2['critere']} ({x:.0f}°)")
             if n == 2 and D.ecart(a[0], 90) > 1 and D.ecart(a[0], 270) > 1 and abs(d[0] - d[1]) > TOL_D:
                 dire("RG-10 distance", f"{qui} à {d[0]:.0f} et {d[1]:.0f}")
             if n >= 3:

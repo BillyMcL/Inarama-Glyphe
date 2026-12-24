@@ -1,0 +1,362 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Détection de la magie",
+ "jeu": "5e",
+ "forme": "Forme arcane, énergie pure",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "unite": "minutes"
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole",
+      "concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       2
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "secondes"
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "presence",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 2
+     },
+     "mots": [
+      "savoir",
+      "présence"
+     ]
+    },
+    {
+     "id": "aura",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "vision",
+      "aura"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "aura-vue",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "vue"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "lecture",
+       "critere": "impact",
+       "valeur": {
+        "sorte": "degre",
+        "forme": 7
+       },
+       "mots": [
+        "savoir",
+        "lecture",
+        "école"
+       ]
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "sens",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "sens"
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "sens-magie",
+      "critere": "cible",
+      "valeur": {
+       "sorte": "barrieres",
+       "formes": "plein"
+      },
+      "mots": [
+       "énergie",
+       "pure"
+      ]
+     },
+     {
+      "type": "simple",
+      "id": "sens-portee",
+      "critere": "ampleur",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        9
+       ],
+       "operation": "somme"
+      },
+      "mesure": "distance",
+      "unite": "mètres"
+     },
+     {
+      "type": "simple",
+      "id": "sens-obstacle",
+      "critere": "condition",
+      "valeur": {
+       "sorte": "nombre",
+       "formes": [
+        4
+       ],
+       "operation": "somme"
+      },
+      "mots": [
+       "sans",
+       "pierre",
+       "métal",
+       "bois",
+       "terre"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Detect Magic. Level 1, divination. Casting time: 1 action. Range: Self. Components: V, S. Duration: Up to 10 minutes. Concentration: yes. For the duration, you sense the presence of magic within 30 feet of you. If you sense magic in this way, you can use your action to see a faint aura around any visible creature or object in the area that bears magic, and you learn its school of magic, if any. The spell can penetrate most barriers, but it is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt.",
+ "ressenti": "Tu n'as aucune matière à prévoir. En deux secondes, tu traces le glyphe et tu prononces la formule, et un sens de plus s'ouvre en toi : tu sens s'il y a de la magie de l'Arcane à moins de neuf mètres de toi. À ce moment-là, tu sais qu'elle est là, rien de plus ; et si c'est une autre magie, tu ne sens rien. Si tu sens de l'Arcane, regarde autour de toi avec attention, quelques secondes suffisent : une faible aura entoure chaque être et chaque objet visible qui en porte, et tu y lis à quelle école elle appartient, si elle en a une. Ce qui est caché à tes yeux, tu le sens encore, mais tu n'en vois pas l'aura. La plupart des obstacles ne gênent pas ce sens. Il faut trente centimètres de pierre, deux centimètres et demi de métal commun, une simple feuille de plomb, ou un mètre de bois ou de terre pour l'arrêter : un coffret doublé de plomb peut donc te tromper. Le sens t'accompagne quand tu marches. Il dure dix minutes au plus, tant que tu restes concentré ; quand le sort finit, il se referme et les auras s'effacent.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Pendant toute la durée du sort, le lanceur reçoit un sens de plus, celui de la magie de l'Arcane.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "sens",
+    "sens-magie",
+    "duree"
+   ],
+   "jeu": "Range: Self ; For the duration, you sense magic ; « énergie · pure » ; l'Arcane n'agit que sur l'Arcane (annexe F bis, NY-47)"
+  },
+  {
+   "n": 2,
+   "texte": "Ce sens part de lui et porte jusqu'à neuf mètres.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "sens-portee"
+   ],
+   "jeu": "within 30 feet of you : 30 feet = 9 m ; une portée, pas un diamètre (V3)"
+  },
+  {
+   "n": 3,
+   "texte": "Il sent s'il y a de la magie de l'Arcane à cette distance.",
+   "devenir": "écrite",
+   "cercles": [
+    "presence",
+    "sens-magie"
+   ],
+   "jeu": "you sense the presence of magic ; M103"
+  },
+  {
+   "n": 4,
+   "texte": "Quand il en sent, il peut voir une aura autour de chaque être ou de chaque objet qui la porte.",
+   "devenir": "écrite",
+   "cercles": [
+    "aura",
+    "sens-magie"
+   ],
+   "jeu": "If you sense magic in this way, you can see an aura around any creature or object in the area that bears magic ; V11"
+  },
+  {
+   "n": 5,
+   "texte": "Cette aura est faible.",
+   "devenir": "non écrite",
+   "regle": "RN-11",
+   "jeu": "a faint aura ; il la voit quand même tout entière : « vision » reste au plein"
+  },
+  {
+   "n": 6,
+   "texte": "Il faut que cet être ou cet objet soit visible.",
+   "devenir": "écrite",
+   "cercles": [
+    "aura-vue"
+   ],
+   "jeu": "any visible creature or object ; la condition de l'aura seule, non du sort (RC-25)"
+  },
+  {
+   "n": 7,
+   "texte": "Chercher l'aura lui demande un instant d'attention.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "you can use your action"
+  },
+  {
+   "n": 8,
+   "texte": "Dans l'aura, il lit de quelle école est cette magie.",
+   "devenir": "écrite",
+   "cercles": [
+    "aura",
+    "lecture"
+   ],
+   "jeu": "and you learn its school of magic ; V11"
+  },
+  {
+   "n": 9,
+   "texte": "Une magie qui n'est d'aucune école n'en montre aucune.",
+   "devenir": "non écrite",
+   "regle": "RN-06",
+   "jeu": "if any ; il n'y a alors rien à lire"
+  },
+  {
+   "n": 10,
+   "texte": "Ce sens traverse la plupart des obstacles, mais la pierre, le métal, le bois et la terre l'arrêtent quand ils sont assez épais.",
+   "devenir": "écrite",
+   "cercles": [
+    "sens",
+    "sens-obstacle"
+   ],
+   "jeu": "The spell can penetrate most barriers, but it is blocked by stone, common metal, lead, wood or dirt ; M105 : le plomb est un métal"
+  },
+  {
+   "n": 11,
+   "texte": "Il faut trente centimètres de pierre, deux centimètres et demi de métal commun, une mince feuille de plomb, ou un mètre de bois ou de terre pour l'arrêter.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt ; les épaisseurs (M105)"
+  },
+  {
+   "n": 12,
+   "texte": "Le sort dure dix minutes au plus, tant que le lanceur se concentre.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "condition"
+   ],
+   "jeu": "Duration: Up to 10 minutes ; Concentration: yes"
+  },
+  {
+   "n": 13,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 14,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 15,
+   "texte": "Le sort se lance le temps d'une action.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 action (charte NB-54 ; RC-28)"
+  }
+ ]
+}

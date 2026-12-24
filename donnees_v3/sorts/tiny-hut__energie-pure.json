@@ -2,7 +2,7 @@
  "format": "glyphe-essai-2",
  "sort": "Petite hutte",
  "jeu": "5e",
- "forme": "Forme arcane",
+ "forme": "Forme arcane, énergie pure",
  "noyau": {
   "verbe": "séparer"
  },
@@ -265,8 +265,8 @@
      },
      "mots": [
       "barrière",
-      "tout",
-      "énergie"
+      "énergie",
+      "pure"
      ]
     },
     {
@@ -402,7 +402,7 @@
   }
  ],
  "source": "Tiny Hut. Level 3, evocation. Casting time: 1 minute. Range: Self. Components: V, S, M (A small crystal bead.). Duration: 8 hours. Concentration: no. A 10-foot-radius immobile dome of force springs into existence around and above you and remains stationary for the duration. The spell ends if you leave its area. Nine creatures of Medium size or smaller can fit inside the dome with you. The spell fails if its area includes a larger creature or more than nine creatures. Creatures and objects within the dome when you cast this spell can move through it freely. All other creatures and objects are barred from passing through it. Spells and other magical effects can't extend through the dome or be cast through it. The atmosphere inside the space is comfortable and dry, regardless of the weather outside. Until the spell ends, you can command the interior to become dimly lit or dark. The dome is opaque from the outside, of any color you choose, but it is transparent from the inside.",
- "ressenti": "Il te faut une petite bille de cristal, qui ne vaut presque rien et que le sort ne détruit pas. Fais d'abord venir près de toi ceux que tu veux abriter, avec leurs affaires : neuf au plus, et personne de beaucoup plus grand qu'un homme, sinon le sort échoue. Il te faut une minute : tu traces le glyphe et tu prononces la formule. Un dôme de force surgit alors autour de toi et au-dessus de ta tête, à trois mètres de chaque côté, de la couleur que tu veux. Il ne bouge plus de là. Ceux qui étaient dedans avec toi entrent et sortent comme ils veulent ; tous les autres sont arrêtés, et leurs flèches aussi. Aucun sort ne traverse la paroi, ni du dehors ni du dedans : les tiens non plus. Du dehors, on ne voit qu'un dôme opaque ; du dedans, tu vois au travers. L'air y est sec et agréable, quel que soit le temps. Quand tu le veux, tu commandes à l'intérieur de passer dans la pénombre, ou dans le noir. Le dôme tient huit heures, sans que tu aies à rester concentré. Mais toi, n'en sors pas : dès que tu le quittes, le sort finit.",
+ "ressenti": "Il te faut une petite bille de cristal, qui ne vaut presque rien et que le sort ne détruit pas. Fais d'abord venir près de toi ceux que tu veux abriter, avec leurs affaires : neuf au plus, et personne de beaucoup plus grand qu'un homme, sinon le sort échoue. Il te faut une minute : tu traces le glyphe et tu prononces la formule. Un dôme de force surgit alors autour de toi et au-dessus de ta tête, à trois mètres de chaque côté, de la couleur que tu veux. Il ne bouge plus de là. Ceux qui étaient dedans avec toi entrent et sortent comme ils veulent ; tous les autres sont arrêtés, et leurs flèches aussi. Aucun sort d'Arcane ne traverse la paroi, ni du dehors ni du dedans : les tiens non plus. Ceux d'une autre magie, elle ne les arrête pas. Du dehors, on ne voit qu'un dôme opaque ; du dedans, tu vois au travers. L'air y est sec et agréable, quel que soit le temps. Quand tu le veux, tu commandes à l'intérieur de passer dans la pénombre, ou dans le noir. Le dôme tient huit heures, sans que tu aies à rester concentré. Mais toi, n'en sors pas : dès que tu le quittes, le sort finit.",
  "clauses": [
   {
    "n": 1,
@@ -495,12 +495,12 @@
   },
   {
    "n": 10,
-   "texte": "Aucun sort, aucun effet magique ne passe au travers du dôme, et l'on ne peut pas en lancer un à travers lui, ni du dehors ni du dedans.",
+   "texte": "Aucun sort d'Arcane, aucun effet arcanique ne passe au travers du dôme, et l'on ne peut pas en lancer un à travers lui, ni du dehors ni du dedans.",
    "devenir": "écrite",
    "cercles": [
     "sorts"
    ],
-   "jeu": "Spells and other magical effects can't extend through the dome or be cast through it (les deux sens : pas de « contre », P19 ; rien sur un effet qui agit sur des sorts, EV-07)"
+   "jeu": "Spells and other magical effects can't extend through the dome or be cast through it (les deux sens : pas de « contre », P19 ; rien sur un effet qui agit sur des sorts, EV-07) ; « énergie · pure » : l'Arcane n'agit que sur l'Arcane (annexe F bis, NY-47)"
   },
   {
    "n": 11,

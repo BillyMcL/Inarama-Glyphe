@@ -29,6 +29,8 @@ Pour chaque glyphe, il liste :
      garde son tracé (RL-04, correction de l'utilisateur du 23 décembre, Vague tonnante).
  16. tout satellite dont le centre n'est pas exactement sur le tracé du cercle qu'il qualifie (RS-06, règle de l'utilisateur du 24 décembre) :
      le milieu des deux cercles de la bande, le trait de l'étiquette, le milieu des mots d'un cercle vide.
+ 18. tout côté d'un polygone d'orbite qui passe par le centre d'un cercle d'une autre orbite, ou d'un satellite qui en dépasse, ou tout près
+     (moins de 0,6 rayon), qui longe son bord, ou qui ressort de sous lui au pied de son trait (RG-29, précision de l'utilisateur du 24 décembre).
  17. deux satellites qui se recouvrent sans que l'un porte l'autre (RG-11 bis).
 Un objet du dessin peut porter une explication pour un contrôle (« expl ») : c'est un conflit réel entre deux règles, que le
 moteur a dû trancher en le disant ; la ligne est alors donnée avec son explication.
@@ -43,6 +45,11 @@ import bases as B
 
 SEUIL_AK = 0.15        # taille d'écriture minimale : 75 % de celle des anneaux (0,2) ; une syllabe y fait 13,4 unités de haut, marques comprises
 CELLULE = 8.0
+CENTRE_COTE = 0.59     # RG-29 : un côté passe au moins à 0,6 rayon du centre d'un cercle d'une autre orbite (choix de Claude, révocable)
+BORD_COTE = 13.0       # RG-29 : dehors, à 13 au moins de son bord (le moteur en prend 14)
+SOUS_COTE = 9.0        # RG-29 : dessous, à 9 au moins de son bord (le moteur en prend 10)
+SAT_COTE = 5.0         # RG-29 : et à 5 au moins du bord d'un satellite qui dépasse (le moteur en prend 6)
+ATTACHE_COTE = 11.0    # RG-29 : et à 11 au moins du pied du trait de ce cercle (le moteur en prend 12)
 TOL_TOUCHE = 0.3       # un trait à moins de 0,3 unité (au-delà de sa demi-épaisseur) d'une zone de texte la touche
 TOL_LIEN = 1.0         # un lien « touche » son cercle si son bout est à moins d'une unité du bord
 PENETRATION = 1.0      # un lien est « au-dessus » d'un satellite s'il entre de plus d'une unité dans son disque
@@ -346,9 +353,37 @@ def controler(geo):
             if s.get("quoi") == "lien" or not any(c_.isdigit() and len(c_) > 6 for c_ in cle) or pl["orbite"] in cle:
                 continue
             e = G.dist_point_segment(pl["cx"], pl["cy"], s["x1"], s["y1"], s["x2"], s["y2"])
+            if s.get("quoi") == "côté de polygone" and not pl.get("vide"):
+                continue                                  # contrôle 18
             if e < pl["r"] + 2 and _nom(s) not in vus_:
                 vus_.add(_nom(s))
                 ajouter("aligné", "RG-29", f"le cercle d'orbite « {pl['id']} » ({pl['critere']}) est posé sur un {_nom(s)} d'une autre orbite")
+    # 18 : RG-29 (24 décembre) : un côté peut passer sous un cercle d'une autre orbite, mais ni par son centre (ou tout près), ni au ras de son bord ;
+    # de même pour les satellites qui dépassent de ce cercle. On mesure la droite entière du côté, peinte ou cachée.
+    lieux = [it for it in geo if it["t"] == "place" and not it.get("vide")]
+    cotes_ = {}
+    for s in (it for it in droits if it.get("quoi") == "côté de polygone"):
+        cotes_.setdefault(str(s.get("groupe") or s.get("id")), []).append(s)
+    for pl in lieux:
+        cercles_ = [(pl["id"], pl["cx"], pl["cy"], pl["r"])]
+        cercles_ += [(it["id"], it["cx"], it["cy"], it["r"]) for it in geo if it["t"] == "pose" and pl["id"] in it["dans"]
+                     and math.hypot(it["cx"] - pl["cx"], it["cy"] - pl["cy"]) + it["r"] > pl["r"] + 1]
+        for cle, morceaux in cotes_.items():
+            if pl["orbite"] in cle.split(":"):
+                continue
+            bouts = [(s_["x1"], s_["y1"]) for s_ in morceaux] + [(s_["x2"], s_["y2"]) for s_ in morceaux]
+            a_, b_ = max(((u, v) for u in bouts for v in bouts), key=lambda uv: math.hypot(uv[0][0] - uv[1][0], uv[0][1] - uv[1][1]))
+            for i_, x_, y_, r_ in cercles_:
+                e = G.dist_point_segment(x_, y_, *a_, *b_)
+                if e < CENTRE_COTE * r_:
+                    ajouter("centre", "RG-29", f"un côté d'une autre orbite passe à {e:.0f} du centre de « {i_} » (rayon {r_:.0f}) : il en semble un sommet")
+                elif r_ - (SOUS_COTE if i_ == pl["id"] else SAT_COTE) < e < r_ + (BORD_COTE if i_ == pl["id"] else SAT_COTE):
+                    ajouter("tangent", "RG-29", f"un côté d'une autre orbite passe à {abs(e - r_):.0f} du bord de « {i_} » : il semble tangent")
+                elif e < r_ and i_ == pl["id"]:
+                    pieds = [(x1, y1) for s_ in droits if s_.get("quoi") == "trait d'orbite" for x1, y1 in ((s_["x1"], s_["y1"]), (s_["x2"], s_["y2"]))
+                             if abs(math.hypot(x1 - x_, y1 - y_) - r_) < 1.5]
+                    if any(G.dist_point_segment(x1, y1, *a_, *b_) < ATTACHE_COTE for x1, y1 in pieds):
+                        ajouter("sommet", "RG-29", f"un côté d'une autre orbite ressort de « {i_} » au pied de son trait : il en semble un sommet")
     # 15 : RL-04 : les deux traits d'une bande dans la paroi d'un anneau qui passe au-dessus d'elle
     anneaux_ = defaultdict(list)
     for it in geo:

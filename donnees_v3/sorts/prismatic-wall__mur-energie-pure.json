@@ -2,7 +2,7 @@
  "format": "glyphe-essai-2",
  "sort": "Mur prismatique",
  "jeu": "5e",
- "forme": "Sphère",
+ "forme": "Mur, énergie pure",
  "noyau": {
   "verbe": "séparer"
  },
@@ -68,7 +68,7 @@
      "id": "forme",
      "valeur": {
       "sorte": "silhouette",
-      "forme": "plein"
+      "forme": 4
      },
      "mots": [
       "paroi"
@@ -76,7 +76,19 @@
      "satellites": [
       {
        "type": "simple",
-       "id": "forme-proportion",
+       "id": "forme-longueur",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         3
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "forme-hauteur",
        "critere": "forme",
        "valeur": {
         "sorte": "nombre",
@@ -98,11 +110,12 @@
      "valeur": {
       "sorte": "nombre",
       "formes": [
-       9
+       9,
+       3
       ],
-      "operation": "somme"
+      "operation": "produit"
      },
-     "mesure": "diamètre",
+     "mesure": "longueur",
      "unite": "mètres"
     }
    ]
@@ -149,12 +162,16 @@
      "valeur": {
       "sorte": "nombre",
       "formes": [
-       1
+       2
       ],
       "operation": "somme"
      },
      "mots": [
-      "parole"
+      "parole",
+      "vue"
+     ],
+     "au_lancement": [
+      "vue"
      ]
     }
    ]
@@ -1048,8 +1065,8 @@
        "mots": [
         "contre",
         "projectile",
-        "tout",
-        "énergie"
+        "énergie",
+        "pure"
        ]
       },
       {
@@ -1265,7 +1282,7 @@
   }
  ],
  "source": "Prismatic Wall. Level 9, abjuration. Casting time: 1 action. Range: 60 feet. Components: V, S. Duration: 10 minutes. Concentration: no. A shimmering, multicolored plane of light forms a vertical opaque wall--up to 90 feet long, 30 feet high, and 1 inch thick--centered on a point you can see within range. Alternatively, you can shape the wall into a sphere up to 30 feet in diameter centered on a point you choose within range. The wall remains in place for the duration. If you position the wall so that it passes through a space occupied by a creature, the spell fails, and your action and the spell slot are wasted. The wall sheds bright light out to a range of 100 feet and dim light for an additional 100 feet. You and creatures you designate at the time you cast the spell can pass through and remain near the wall without harm. If another creature that can see the wall moves to within 20 feet of it or starts its turn there, the creature must succeed on a constitution saving throw or become blinded for 1 minute. The wall consists of seven layers, each with a different color. When a creature attempts to reach into or pass through the wall, it does so one layer at a time through all the wall's layers. As it passes or reaches through each layer, the creature must make a dexterity saving throw or be affected by that layer's properties as described below. The wall can be destroyed, also one layer at a time, in order from red to violet, by means specific to each layer. Once a layer is destroyed, it remains so for the duration of the spell. A rod of cancellation destroys a prismatic wall, but an antimagic field has no effect on it. ***1. Red.*** The creature takes 10d6 fire damage on a failed save, or half as much damage on a successful one. While this layer is in place, nonmagical ranged attacks can't pass through the wall. The layer can be destroyed by dealing at least 25 cold damage to it. ***2. Orange.*** The creature takes 10d6 acid damage on a failed save, or half as much damage on a successful one. While this layer is in place, magical ranged attacks can't pass through the wall. The layer is destroyed by a strong wind. ***3. Yellow.*** The creature takes 10d6 lightning damage on a failed save, or half as much damage on a successful one. This layer can be destroyed by dealing at least 60 force damage to it. ***4. Green.*** The creature takes 10d6 poison damage on a failed save, or half as much damage on a successful one. A passwall spell, or another spell of equal or greater level that can open a portal on a solid surface, destroys this layer. ***5. Blue.*** The creature takes 10d6 cold damage on a failed save, or half as much damage on a successful one. This layer can be destroyed by dealing at least 25 fire damage to it. ***6. Indigo.*** On a failed save, the creature is restrained. It must then make a constitution saving throw at the end of each of its turns. If it successfully saves three times, the spell ends. If it fails its save three times, it permanently turns to stone and is subjected to the petrified condition. The successes and failures don't need to be consecutive; keep track of both until the creature collects three of a kind. While this layer is in place, spells can't be cast through the wall. The layer is destroyed by bright light shed by a daylight spell or a similar spell of equal or higher level. ***7. Violet.*** On a failed save, the creature is blinded. It must then make a wisdom saving throw at the start of your next turn. A successful save ends the blindness. If it fails that save, the creature is transported to another plane of the GM's choosing and is no longer blinded. (Typically, a creature that is on a plane that isn't its home plane is banished home, while other creatures are usually cast into the Astral or Ethereal planes.) This layer is destroyed by a dispel magic spell or a similar spell of equal or higher level that can end spells and magical effects.",
- "ressenti": "Aucune matière à prévoir. Décide d'abord qui le mur épargnera : toi, tu l'es toujours, et avec toi tous ceux que tu choisis en lançant le sort. Choisis ensuite le point où tu le veux, à dix-huit mètres de toi au plus ; tu n'as pas besoin de le voir. Tu traces le glyphe, tu prononces la formule, et en deux secondes une paroi de lumière se referme en sphère autour de ce point : elle est creuse, elle a neuf mètres de diamètre au plus, et sa paroi deux centimètres et demi d'épaisseur. Veille à ce que la paroi ne passe sur personne, sinon le sort échoue et tu l'as lancé pour rien. Elle chatoie de toutes les couleurs et l'on ne voit pas au travers. Elle éclaire vivement jusqu'à trente mètres, et jette encore une faible lueur jusqu'à soixante. Ceux que tu as choisis passent au travers et se tiennent à côté sans aucun mal. Les autres, s'ils la voient et s'en approchent à six mètres ou moins, sont aveuglés pour une minute, sauf si leur corps tient bon ; et cela recommence toutes les six secondes tant qu'ils y restent. Elle est faite de sept couches, une par couleur, et celui qui la traverse, ou qui y plonge seulement la main, les subit toutes, qu'il veuille entrer ou sortir. La rouge le brûle, l'orange le ronge comme un acide, la jaune le frappe d'une décharge électrique, la verte l'empoisonne, la bleue le glace : pour ces cinq-là, même s'il s'en garde, il est blessé à moitié. Les deux dernières ne lui font rien s'il s'en garde. Sinon, l'indigo l'entrave : il lutte, et s'il s'en arrache, il est délivré ; s'il n'y parvient pas, il est changé en pierre, pour toujours, trois instants plus tard au plus tôt. La violette l'aveugle, et il doit alors résister une seconde fois, par l'esprit : un instant plus tard, ou bien il retrouve la vue, ou bien il est jeté sur un autre plan, que tu ne choisis pas. D'ordinaire, celui qui n'est pas chez lui y retourne, et les autres finissent sur le plan astral ou sur le plan éthéré. La sphère arrête aussi ce qu'on lance : les projectiles ordinaires tant que la rouge tient, les projectiles magiques tant que l'orange tient, et les sorts tant que l'indigo tient. On peut la détruire, mais couche par couche, dans l'ordre, du rouge au violet, et une couche tombée ne revient pas. La rouge cède à un grand froid, l'orange à un vent fort, la jaune à un coup très violent de force magique, la bleue à un grand feu. Les trois autres ne cèdent qu'à un autre sort : la verte à celui qui ouvre un passage dans un mur, l'indigo à celui qui donne la clarté du jour, la violette à celui qui dissipe la magie. Un bâton d'annulation emporte le tout, mais un champ qui éteint la magie n'y fait rien. La sphère tient dix minutes, sans que tu aies à rester concentré. Quand le sort finit, elle s'efface ; ceux qu'elle a changés en pierre le restent, et ceux qu'elle a jetés ailleurs n'en reviennent pas pour autant. Avec un autre glyphe, tu en fais un mur droit.",
+ "ressenti": "Aucune matière à prévoir. Décide d'abord qui le mur épargnera : toi, tu l'es toujours, et avec toi tous ceux que tu choisis en lançant le sort. Regarde ensuite le point où tu le veux, à dix-huit mètres de toi au plus. Tu traces le glyphe, tu prononces la formule, et en deux secondes une paroi de lumière se dresse, toute droite, avec ce point en son milieu : vingt-sept mètres de long et neuf de haut au plus, et deux centimètres et demi d'épaisseur. Veille à ce qu'elle ne passe sur personne, sinon le sort échoue et tu l'as lancé pour rien. Elle chatoie de toutes les couleurs et l'on ne voit pas au travers. Elle éclaire vivement jusqu'à trente mètres, et jette encore une faible lueur jusqu'à soixante. Ceux que tu as choisis passent au travers et se tiennent à côté sans aucun mal. Les autres, s'ils la voient et s'en approchent à six mètres ou moins, sont aveuglés pour une minute, sauf si leur corps tient bon ; et cela recommence toutes les six secondes tant qu'ils y restent. Elle est faite de sept couches, une par couleur, et celui qui la traverse, ou qui y plonge seulement la main, les subit toutes. La rouge le brûle, l'orange le ronge comme un acide, la jaune le frappe d'une décharge électrique, la verte l'empoisonne, la bleue le glace : pour ces cinq-là, même s'il s'en garde, il est blessé à moitié. Les deux dernières ne lui font rien s'il s'en garde. Sinon, l'indigo l'entrave : il lutte, et s'il s'en arrache, il est délivré ; s'il n'y parvient pas, il est changé en pierre, pour toujours, trois instants plus tard au plus tôt. La violette l'aveugle, et il doit alors résister une seconde fois, par l'esprit : un instant plus tard, ou bien il retrouve la vue, ou bien il est jeté sur un autre plan, que tu ne choisis pas. D'ordinaire, celui qui n'est pas chez lui y retourne, et les autres finissent sur le plan astral ou sur le plan éthéré. Le mur arrête aussi ce qu'on lance : les projectiles ordinaires tant que la rouge tient, les projectiles chargés d'énergie pure tant que l'orange tient (ceux d'une autre magie passent), et les sorts tant que l'indigo tient. On peut le détruire, mais couche par couche, dans l'ordre, du rouge au violet, et une couche tombée ne revient pas. La rouge cède à un grand froid, l'orange à un vent fort, la jaune à un coup très violent de force magique, la bleue à un grand feu. Les trois autres ne cèdent qu'à un autre sort : la verte à celui qui ouvre un passage dans un mur, l'indigo à celui qui donne la clarté du jour, la violette à celui qui dissipe la magie. Un bâton d'annulation emporte le tout, mais un champ qui éteint la magie n'y fait rien. Le mur tient dix minutes, sans que tu aies à rester concentré. Quand le sort finit, il s'efface ; ceux qu'il a changés en pierre le restent, et ceux qu'il a jetés ailleurs n'en reviennent pas pour autant. Avec un autre glyphe, tu en fais une sphère.",
  "clauses": [
   {
    "n": 1,
@@ -1543,14 +1560,14 @@
   },
   {
    "n": 26,
-   "texte": "Tant qu'elle tient, aucun projectile magique ne passe le mur.",
+   "texte": "Tant qu'elle tient, aucun projectile chargé d'énergie pure ne passe le mur.",
    "devenir": "écrite",
    "cercles": [
     "traits-magie",
     "traits-magie-contre",
     "traits-magie-tant"
    ],
-   "jeu": "While this layer is in place, magical ranged attacks can't pass through the wall (« tout · énergie », annexe F bis)"
+   "jeu": "While this layer is in place, magical ranged attacks can't pass through the wall (« énergie · pure », annexe F bis) ; l'Arcane n'agit que sur l'Arcane (annexe F bis, NY-47)"
   },
   {
    "n": 27,
@@ -1755,18 +1772,19 @@
   },
   {
    "n": 48,
-   "texte": "Le mur est une sphère creuse, de 9 m de diamètre au plus.",
+   "texte": "Le mur est droit et dressé : 27 m de long et 9 m de haut au plus.",
    "devenir": "écrite",
    "cercles": [
     "forme",
-    "forme-proportion",
+    "forme-longueur",
+    "forme-hauteur",
     "ampleur"
    ],
-   "jeu": "Alternatively, you can shape the wall into a sphere up to 30 feet in diameter (« paroi », U4 ; « up to » : RN-12)"
+   "jeu": "a vertical … wall--up to 90 feet long, 30 feet high (rapports 3, 1 : U5 ; « up to » : RN-12)"
   },
   {
    "n": 49,
-   "texte": "Sa paroi est très mince : 2,5 cm.",
+   "texte": "Il est très mince : 2,5 cm.",
    "devenir": "écrite",
    "cercles": [
     "forme"
@@ -1775,22 +1793,31 @@
   },
   {
    "n": 50,
-   "texte": "Son centre est un point que le lanceur choisit, à 18 m au plus.",
+   "texte": "Son milieu est un point que le lanceur choisit, à 18 m au plus.",
    "devenir": "écrite",
    "cercles": [
     "localisation"
    ],
-   "jeu": "centered on a point you choose within range ; Range: 60 feet (la source ne demande pas de voir ce point)"
+   "jeu": "centered on a point … within range ; Range: 60 feet"
   },
   {
    "n": 51,
-   "texte": "Un mur droit, c'est un autre glyphe.",
-   "devenir": "non écrite",
-   "regle": "RS-16",
-   "jeu": "forms a vertical opaque wall … Alternatively …"
+   "texte": "Ce point, le lanceur doit le voir.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "a point you can see (« vue », au lancement seulement)"
   },
   {
    "n": 52,
+   "texte": "Une sphère, c'est un autre glyphe.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "Alternatively, you can shape the wall into a sphere"
+  },
+  {
+   "n": 53,
    "texte": "Le sort dure dix minutes.",
    "devenir": "écrite",
    "cercles": [
@@ -1799,7 +1826,7 @@
    "jeu": "Duration: 10 minutes"
   },
   {
-   "n": 53,
+   "n": 54,
    "texte": "Le lanceur prononce des paroles.",
    "devenir": "écrite",
    "cercles": [
@@ -1808,14 +1835,14 @@
    "jeu": "V (Condition « parole », RC-25)"
   },
   {
-   "n": 54,
+   "n": 55,
    "texte": "Le lanceur fait un geste.",
    "devenir": "non écrite",
    "regle": "NE-01",
    "jeu": "S (le glyphe tracé est le geste)"
   },
   {
-   "n": 55,
+   "n": 56,
    "texte": "Le sort se lance le temps d'une action.",
    "devenir": "écrite",
    "cercles": [

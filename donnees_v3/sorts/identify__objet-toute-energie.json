@@ -1,0 +1,315 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Identification",
+ "jeu": "5e",
+ "forme": "Objet, toute énergie",
+ "noyau": {
+  "verbe": "révéler"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     }
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       5,
+       5
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "perle",
+      "plume",
+      "oiseau"
+     ],
+     "unite": "platine",
+     "approches": [
+      {
+       "mots": [
+        "oiseau"
+       ],
+       "exact": "chouette",
+       "reste": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "savoir",
+     "valeur": {
+      "sorte": "degre",
+      "forme": 9
+     },
+     "mots": [
+      "savoir"
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "objet",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": [
+         1
+        ]
+       },
+       "mots": [
+        "objet",
+        "tout",
+        "énergie"
+       ]
+      },
+      {
+       "type": "simple",
+       "id": "contact",
+       "critere": "ampleur",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mesure": "distance",
+       "unite": "mètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "source": "Identify. Level 1, divination. Casting time: 1 minute. Range: Touch. Components: V, S, M (A pearl worth at least 100gp and an owl feather.). Duration: Instantaneous. Concentration: no. You choose one object that you must touch throughout the casting of the spell. If it is a magic item or some other magic-imbued object, you learn its properties and how to use them, whether it requires attunement to use, and how many charges it has, if any. You learn whether any spells are affecting the item and what they are. If the item was created by a spell, you learn which spell created it. If you instead touch a creature throughout the casting, you learn what spells, if any, are currently affecting it.",
+ "ressenti": "Prends une perle d'au moins dix pièces de platine et une plume de chouette ; tu les gardes, elles resserviront. Pose la main sur un objet, un seul, et ne la retire plus : il te faut une minute entière pour tracer le glyphe et dire la formule, et tu dois le toucher tout du long. La minute passée, le savoir est là. S'il y a de la magie dans cet objet, tu connais ce qu'il fait et comment t'en servir, s'il faut d'abord te lier à lui, et combien de charges il lui reste s'il en a. Tu sais aussi quels sorts agissent sur lui, et, si c'est un sort qui l'a créé, tu sais lequel. D'un objet banal, tu apprends seulement qu'il n'y a pas de magie en lui. Le sort est fini aussitôt ; il ne te reste que ce que tu as appris. Le glyphe a une autre forme, la créature, qui te dit quels sorts pèsent sur un être.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "C'est le lanceur qui apprend quelque chose, et le sort part de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "localisation"
+   ],
+   "jeu": "« you learn » : Cible 1 nue (V1) ; Localisation vide (V3)"
+  },
+  {
+   "n": 2,
+   "texte": "Le lanceur choisit, avant de lancer, de toucher un objet ou une créature : il n'apprend pas la même chose, et c'est une forme pour chacun.",
+   "devenir": "non écrite",
+   "regle": "RS-16",
+   "jeu": "You choose one object… ; If you instead touch a creature (M37)"
+  },
+  {
+   "n": 3,
+   "texte": "Le lanceur choisit un seul objet, et il doit le toucher pendant toute la minute que dure l'incantation.",
+   "devenir": "écrite",
+   "cercles": [
+    "objet",
+    "contact",
+    "incantation"
+   ],
+   "jeu": "You choose one object that you must touch throughout the casting of the spell ; Range: Touch (V3)"
+  },
+  {
+   "n": 4,
+   "texte": "Ce savoir ne porte que sur la magie, quelle qu'elle soit : celle d'un objet magique, ou d'un objet chargé de magie.",
+   "devenir": "écrite",
+   "cercles": [
+    "objet"
+   ],
+   "jeu": "If it is a magic item or some other magic-imbued object (« tout · énergie », M48)"
+  },
+  {
+   "n": 5,
+   "texte": "Le lanceur apprend les propriétés de l'objet et la façon de s'en servir.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir"
+   ],
+   "jeu": "you learn its properties and how to use them (tout savoir d'une chose : 9, X43)"
+  },
+  {
+   "n": 6,
+   "texte": "Il apprend s'il faut se lier à l'objet pour pouvoir s'en servir.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir"
+   ],
+   "jeu": "whether it requires attunement to use"
+  },
+  {
+   "n": 7,
+   "texte": "Il apprend combien de charges il lui reste, s'il en a.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir"
+   ],
+   "jeu": "and how many charges it has, if any"
+  },
+  {
+   "n": 8,
+   "texte": "Il apprend si des sorts agissent sur l'objet, et lesquels.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir",
+    "objet"
+   ],
+   "jeu": "You learn whether any spells are affecting the item and what they are"
+  },
+  {
+   "n": 9,
+   "texte": "Si un sort a créé l'objet, il apprend lequel.",
+   "devenir": "écrite",
+   "cercles": [
+    "savoir",
+    "objet"
+   ],
+   "jeu": "If the item was created by a spell, you learn which spell created it"
+  },
+  {
+   "n": 10,
+   "texte": "Le sort est instantané.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: Instantaneous (Durée vide, RC-20)"
+  },
+  {
+   "n": 11,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 12,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 13,
+   "texte": "Il faut avoir une perle et une plume de chouette ; le sort ne les détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A pearl worth at least 100gp and an owl feather."
+  },
+  {
+   "n": 14,
+   "texte": "La perle vaut au moins dix pièces de platine ; la plume ne compte presque pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "A pearl worth at least 100gp : 10 platine (charte NB-61) ; la plume est sans prix à côté d'une matière chère : un seul cercle (V24)"
+  },
+  {
+   "n": 15,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "format": "glyphe-essai-2",
  "sort": "Identification",
  "jeu": "5e",
- "forme": "Créature",
+ "forme": "Créature, toute énergie",
  "noyau": {
   "verbe": "révéler"
  },

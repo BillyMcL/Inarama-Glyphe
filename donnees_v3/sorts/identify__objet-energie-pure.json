@@ -2,7 +2,7 @@
  "format": "glyphe-essai-2",
  "sort": "Identification",
  "jeu": "5e",
- "forme": "Objet",
+ "forme": "Objet, énergie pure",
  "noyau": {
   "verbe": "révéler"
  },
@@ -133,8 +133,8 @@
        },
        "mots": [
         "objet",
-        "tout",
-        "énergie"
+        "énergie",
+        "pure"
        ]
       },
       {
@@ -173,7 +173,7 @@
   }
  ],
  "source": "Identify. Level 1, divination. Casting time: 1 minute. Range: Touch. Components: V, S, M (A pearl worth at least 100gp and an owl feather.). Duration: Instantaneous. Concentration: no. You choose one object that you must touch throughout the casting of the spell. If it is a magic item or some other magic-imbued object, you learn its properties and how to use them, whether it requires attunement to use, and how many charges it has, if any. You learn whether any spells are affecting the item and what they are. If the item was created by a spell, you learn which spell created it. If you instead touch a creature throughout the casting, you learn what spells, if any, are currently affecting it.",
- "ressenti": "Prends une perle d'au moins dix pièces de platine et une plume de chouette ; tu les gardes, elles resserviront. Pose la main sur un objet, un seul, et ne la retire plus : il te faut une minute entière pour tracer le glyphe et dire la formule, et tu dois le toucher tout du long. La minute passée, le savoir est là. S'il y a de la magie dans cet objet, tu connais ce qu'il fait et comment t'en servir, s'il faut d'abord te lier à lui, et combien de charges il lui reste s'il en a. Tu sais aussi quels sorts agissent sur lui, et, si c'est un sort qui l'a créé, tu sais lequel. D'un objet banal, tu apprends seulement qu'il n'y a pas de magie en lui. Le sort est fini aussitôt ; il ne te reste que ce que tu as appris. Le glyphe a une autre forme, la créature, qui te dit quels sorts pèsent sur un être.",
+ "ressenti": "Prends une perle d'au moins dix pièces de platine et une plume de chouette ; tu les gardes, elles resserviront. Pose la main sur un objet, un seul, et ne la retire plus : il te faut une minute entière pour tracer le glyphe et dire la formule, et tu dois le toucher tout du long. La minute passée, le savoir est là. S'il y a de l'Arcane dans cet objet, tu connais ce qu'il fait et comment t'en servir, s'il faut d'abord te lier à lui, et combien de charges il lui reste s'il en a. Tu sais aussi quels sorts d'Arcane agissent sur lui, et, si c'est l'un d'eux qui l'a créé, tu sais lequel. D'un objet banal, ou qui tient d'une autre magie, tu apprends seulement qu'il n'y a pas d'Arcane en lui. Le sort est fini aussitôt ; il ne te reste que ce que tu as appris. Le glyphe a une autre forme, la créature, qui te dit quels sorts d'Arcane pèsent sur un être.",
  "clauses": [
   {
    "n": 1,
@@ -205,12 +205,12 @@
   },
   {
    "n": 4,
-   "texte": "Ce savoir ne porte que sur la magie, quelle qu'elle soit : celle d'un objet magique, ou d'un objet chargé de magie.",
+   "texte": "Ce savoir ne porte que sur la magie de l'Arcane : celle d'un objet arcanique, ou d'un objet chargé d'énergie pure.",
    "devenir": "écrite",
    "cercles": [
     "objet"
    ],
-   "jeu": "If it is a magic item or some other magic-imbued object (« tout · énergie », M48)"
+   "jeu": "If it is a magic item or some other magic-imbued object (« énergie · pure ») ; l'Arcane n'agit que sur l'Arcane (annexe F bis, NY-47)"
   },
   {
    "n": 5,
@@ -241,7 +241,7 @@
   },
   {
    "n": 8,
-   "texte": "Il apprend si des sorts agissent sur l'objet, et lesquels.",
+   "texte": "Il apprend si des sorts d'Arcane agissent sur l'objet, et lesquels.",
    "devenir": "écrite",
    "cercles": [
     "savoir",
@@ -251,7 +251,7 @@
   },
   {
    "n": 9,
-   "texte": "Si un sort a créé l'objet, il apprend lequel.",
+   "texte": "Si un sort d'Arcane a créé l'objet, il apprend lequel.",
    "devenir": "écrite",
    "cercles": [
     "savoir",

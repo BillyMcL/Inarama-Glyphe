@@ -1,0 +1,612 @@
+{
+ "format": "glyphe-essai-2",
+ "sort": "Petite hutte",
+ "jeu": "5e",
+ "forme": "Forme arcane, toute énergie",
+ "noyau": {
+  "verbe": "séparer"
+ },
+ "etages": [
+  {
+   "critere": "cible",
+   "cercles": [
+    {
+     "id": "cible",
+     "valeur": {
+      "sorte": "barrieres",
+      "formes": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "nombre",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         5,
+         5
+        ],
+        "operation": "somme"
+       },
+       "angles": [
+        {
+         "mot": "plafond",
+         "porte": "cercle"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "forme",
+   "cercles": [
+    {
+     "id": "forme",
+     "valeur": {
+      "sorte": "silhouette",
+      "forme": "plein"
+     },
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "forme-proportion",
+       "critere": "forme",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       }
+      },
+      {
+       "type": "simple",
+       "id": "moitie",
+       "critere": "quantité",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         2
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "forme",
+        "fractionné"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "ampleur",
+   "cercles": [
+    {
+     "id": "ampleur",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       3,
+       3
+      ],
+      "operation": "somme"
+     },
+     "mesure": "diamètre",
+     "unite": "mètres"
+    }
+   ]
+  },
+  {
+   "critere": "localisation",
+   "cercles": [
+    {
+     "id": "localisation",
+     "valeur": {
+      "sorte": "vide",
+      "nature": "nombre"
+     },
+     "mots": [
+      "immobilité"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "durée",
+   "cercles": [
+    {
+     "id": "duree",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       4,
+       4
+      ],
+      "operation": "somme"
+     },
+     "unite": "heures",
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "presence",
+       "critere": "condition",
+       "valeur": {
+        "sorte": "nombre",
+        "formes": [
+         1
+        ],
+        "operation": "somme"
+       },
+       "mots": [
+        "tantque",
+        "présence"
+       ],
+       "satellites": [
+        {
+         "type": "simple",
+         "id": "presence-soi",
+         "critere": "cible",
+         "valeur": {
+          "sorte": "barrieres",
+          "formes": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "condition",
+   "cercles": [
+    {
+     "id": "condition",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "parole"
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "composante",
+   "cercles": [
+    {
+     "id": "incantation",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "incantation"
+     ],
+     "unite": "minutes"
+    },
+    {
+     "id": "matiere",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "perle",
+      "cristal"
+     ],
+     "unite": "cuivre",
+     "approches": [
+      {
+       "mots": [
+        "perle"
+       ],
+       "exact": "bille"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "critere": "impact",
+   "cercles": [
+    {
+     "id": "vue",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "vue"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "cercle"
+      }
+     ],
+     "satellites": [
+      {
+       "type": "simple",
+       "id": "vue-dehors",
+       "critere": "cible",
+       "valeur": {
+        "sorte": "barrieres",
+        "formes": "plein"
+       },
+       "mots": [
+        "contre"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sorts",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "barrière",
+      "tout",
+      "énergie"
+     ]
+    },
+    {
+     "id": "climat",
+     "valeur": {
+      "sorte": "plein",
+      "nature": "degre"
+     },
+     "mots": [
+      "immunité",
+      "climat"
+     ]
+    },
+    {
+     "id": "penombre",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "pénombre",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 2
+      }
+     },
+     "mots": [
+      "pénombre"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    },
+    {
+     "id": "obscurite",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "obscurité",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 7
+      }
+     },
+     "mots": [
+      "obscurité"
+     ],
+     "angles": [
+      {
+       "mot": "imparable",
+       "porte": "forme"
+      }
+     ]
+    }
+   ],
+   "ancrage": {
+    "id": "corps",
+    "valeur": {
+     "sorte": "plein",
+     "nature": "degre"
+    },
+    "mots": [
+     "barrière",
+     "créature",
+     "objet"
+    ],
+    "angles": [
+     {
+      "mot": "imparable",
+      "porte": "cercle"
+     }
+    ],
+    "satellites": [
+     {
+      "type": "simple",
+      "id": "corps-dehors",
+      "critere": "cible",
+      "valeur": {
+       "sorte": "barrieres",
+       "formes": "plein"
+      },
+      "mots": [
+       "contre"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "critere": "interaction",
+   "cercles": [
+    {
+     "id": "interaction",
+     "valeur": {
+      "sorte": "attente",
+      "mot": "interaction",
+      "ancienne": {
+       "sorte": "degre",
+       "forme": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "critere": "cosmétique",
+   "cercles": [
+    {
+     "id": "cosmetique",
+     "valeur": {
+      "sorte": "nombre",
+      "formes": [
+       1
+      ],
+      "operation": "somme"
+     },
+     "mots": [
+      "couleur"
+     ]
+    }
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "de": "penombre",
+   "vers": "corps",
+   "mot": "choix"
+  },
+  {
+   "de": "obscurite",
+   "vers": "corps",
+   "mot": "choix"
+  }
+ ],
+ "source": "Tiny Hut. Level 3, evocation. Casting time: 1 minute. Range: Self. Components: V, S, M (A small crystal bead.). Duration: 8 hours. Concentration: no. A 10-foot-radius immobile dome of force springs into existence around and above you and remains stationary for the duration. The spell ends if you leave its area. Nine creatures of Medium size or smaller can fit inside the dome with you. The spell fails if its area includes a larger creature or more than nine creatures. Creatures and objects within the dome when you cast this spell can move through it freely. All other creatures and objects are barred from passing through it. Spells and other magical effects can't extend through the dome or be cast through it. The atmosphere inside the space is comfortable and dry, regardless of the weather outside. Until the spell ends, you can command the interior to become dimly lit or dark. The dome is opaque from the outside, of any color you choose, but it is transparent from the inside.",
+ "ressenti": "Il te faut une petite bille de cristal, qui ne vaut presque rien et que le sort ne détruit pas. Fais d'abord venir près de toi ceux que tu veux abriter, avec leurs affaires : neuf au plus, et personne de beaucoup plus grand qu'un homme, sinon le sort échoue. Il te faut une minute : tu traces le glyphe et tu prononces la formule. Un dôme de force surgit alors autour de toi et au-dessus de ta tête, à trois mètres de chaque côté, de la couleur que tu veux. Il ne bouge plus de là. Ceux qui étaient dedans avec toi entrent et sortent comme ils veulent ; tous les autres sont arrêtés, et leurs flèches aussi. Aucun sort, aucun effet magique ne traverse la paroi, quelle que soit la magie, ni du dehors ni du dedans : les tiens non plus. Du dehors, on ne voit qu'un dôme opaque ; du dedans, tu vois au travers. L'air y est sec et agréable, quel que soit le temps. Quand tu le veux, tu commandes à l'intérieur de passer dans la pénombre, ou dans le noir. Le dôme tient huit heures, sans que tu aies à rester concentré. Mais toi, n'en sors pas : dès que tu le quittes, le sort finit.",
+ "clauses": [
+  {
+   "n": 1,
+   "texte": "Un dôme de force surgit autour du lanceur et au-dessus de lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "forme",
+    "forme-proportion",
+    "moitie",
+    "localisation",
+    "corps"
+   ],
+   "jeu": "A … dome of force springs into existence around and above you (une demi-sphère, P21 ; la force pure n'a pas de mot, RC-37)"
+  },
+  {
+   "n": 2,
+   "texte": "Il a 6 m de diamètre, soit 3 m de chaque côté du lanceur.",
+   "devenir": "écrite",
+   "cercles": [
+    "ampleur"
+   ],
+   "jeu": "10-foot-radius"
+  },
+  {
+   "n": 3,
+   "texte": "Il ne bouge pas : il reste là où il est apparu, tant que le sort dure.",
+   "devenir": "écrite",
+   "cercles": [
+    "localisation",
+    "duree"
+   ],
+   "jeu": "immobile … and remains stationary for the duration (« immobilité », P22)"
+  },
+  {
+   "n": 4,
+   "texte": "Le sort finit si le lanceur sort du dôme.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree",
+    "presence",
+    "presence-soi"
+   ],
+   "jeu": "The spell ends if you leave its area (P22, RE-04)"
+  },
+  {
+   "n": 5,
+   "texte": "Le dôme abrite tout ce qui est dedans : le lanceur, et neuf êtres avec lui.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "nombre"
+   ],
+   "jeu": "Nine creatures … can fit inside the dome with you (dix avec le lanceur, P20)"
+  },
+  {
+   "n": 6,
+   "texte": "S'il s'y trouve plus d'êtres que cela, le sort échoue.",
+   "devenir": "écrite",
+   "cercles": [
+    "nombre"
+   ],
+   "jeu": "The spell fails if its area includes … more than nine creatures (« plafond », RA-14)"
+  },
+  {
+   "n": 7,
+   "texte": "Un être beaucoup plus grand qu'un homme n'y tient pas : s'il est là, le sort échoue.",
+   "devenir": "non écrite",
+   "regle": "RN-01",
+   "jeu": "of Medium size or smaller ; The spell fails if its area includes a larger creature (M43)"
+  },
+  {
+   "n": 8,
+   "texte": "Les êtres et les choses qui étaient dedans au moment du lancement passent la paroi comme ils veulent.",
+   "devenir": "écrite",
+   "cercles": [
+    "cible",
+    "corps-dehors"
+   ],
+   "jeu": "Creatures and objects within the dome when you cast this spell can move through it freely (ils sont la Cible ; la paroi n'arrête que les autres, P19)"
+  },
+  {
+   "n": 9,
+   "texte": "Aucun autre être, aucune autre chose ne peut la traverser.",
+   "devenir": "écrite",
+   "cercles": [
+    "corps",
+    "corps-dehors"
+   ],
+   "jeu": "All other creatures and objects are barred from passing through it (RL-14, I-36)"
+  },
+  {
+   "n": 10,
+   "texte": "Aucun sort, aucun effet magique ne passe au travers du dôme, et l'on ne peut pas en lancer un à travers lui, ni du dehors ni du dedans.",
+   "devenir": "écrite",
+   "cercles": [
+    "sorts"
+   ],
+   "jeu": "Spells and other magical effects can't extend through the dome or be cast through it (les deux sens : pas de « contre », P19 ; rien sur un effet qui agit sur des sorts, EV-07)"
+  },
+  {
+   "n": 11,
+   "texte": "Dedans, l'air est sec et agréable, quel que soit le temps qu'il fait dehors.",
+   "devenir": "écrite",
+   "cercles": [
+    "climat"
+   ],
+   "jeu": "The atmosphere inside the space is comfortable and dry, regardless of the weather outside (P23)"
+  },
+  {
+   "n": 12,
+   "texte": "Jusqu'à la fin du sort, le lanceur peut commander que l'intérieur soit dans la pénombre, ou dans le noir.",
+   "devenir": "écrite",
+   "cercles": [
+    "penombre",
+    "obscurite"
+   ],
+   "jeu": "Until the spell ends, you can command the interior to become dimly lit or dark (l'un ou l'autre, à changer en route : un seul glyphe, RS-17 ; deux liens « choix » vers le dôme, qui sert d'ancrage, RE-07, X126)"
+  },
+  {
+   "n": 13,
+   "texte": "Du dehors, le dôme est opaque : on ne voit pas ce qu'il abrite.",
+   "devenir": "écrite",
+   "cercles": [
+    "vue",
+    "vue-dehors"
+   ],
+   "jeu": "The dome is opaque from the outside (M107, P19)"
+  },
+  {
+   "n": 14,
+   "texte": "Du dedans, il est transparent : on voit ce qui se passe dehors.",
+   "devenir": "écrite",
+   "cercles": [
+    "vue-dehors"
+   ],
+   "jeu": "but it is transparent from the inside (la barrière ne vaut que contre ceux du dehors)"
+  },
+  {
+   "n": 15,
+   "texte": "Il a une couleur.",
+   "devenir": "écrite",
+   "cercles": [
+    "cosmetique"
+   ],
+   "jeu": "of any color (la vue seule, CS-02)"
+  },
+  {
+   "n": 16,
+   "texte": "Cette couleur est au choix du lanceur.",
+   "devenir": "non écrite",
+   "regle": "G-49",
+   "jeu": "you choose (X129)"
+  },
+  {
+   "n": 17,
+   "texte": "Le sort dure huit heures.",
+   "devenir": "écrite",
+   "cercles": [
+    "duree"
+   ],
+   "jeu": "Duration: 8 hours"
+  },
+  {
+   "n": 18,
+   "texte": "Le lanceur prononce des paroles.",
+   "devenir": "écrite",
+   "cercles": [
+    "condition"
+   ],
+   "jeu": "V (Condition « parole », RC-25)"
+  },
+  {
+   "n": 19,
+   "texte": "Le lanceur fait un geste.",
+   "devenir": "non écrite",
+   "regle": "NE-01",
+   "jeu": "S (le glyphe tracé est le geste)"
+  },
+  {
+   "n": 20,
+   "texte": "Il faut une petite bille de cristal ; le sort ne la détruit pas.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "M : A small crystal bead (« perle » dit la bille à peu près, LX-08, comme Globe d'invulnérabilité)"
+  },
+  {
+   "n": 21,
+   "texte": "Elle ne vaut presque rien : une pièce de cuivre.",
+   "devenir": "écrite",
+   "cercles": [
+    "matiere"
+   ],
+   "jeu": "aucun prix dans la source : 1 cuivre pour toute la composante (RC-30)"
+  },
+  {
+   "n": 22,
+   "texte": "Il faut une minute pour lancer le sort.",
+   "devenir": "écrite",
+   "cercles": [
+    "incantation"
+   ],
+   "jeu": "Casting time: 1 minute (charte NB-54 ; RC-28)"
+  }
+ ]
+}

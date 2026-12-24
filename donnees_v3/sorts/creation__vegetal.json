@@ -287,7 +287,7 @@
    "cercles": [
     "creation"
    ],
-   "jeu": "object of vegetable matter (« végétal » manque au lexique : « plante », LX-08)"
+   "jeu": "object of vegetable matter"
   },
   {
    "n": 11,
@@ -328,7 +328,7 @@
    "cercles": [
     "matiere"
    ],
-   "jeu": "M : A tiny piece of matter of the same type of the item you plan to create (« végétal » manque au lexique : « végétal » le dit à peu près, LX-08)"
+   "jeu": "M : A tiny piece of matter of the same type of the item you plan to create"
   },
   {
    "n": 16,

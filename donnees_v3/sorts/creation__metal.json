@@ -287,7 +287,7 @@
    "cercles": [
     "creation"
    ],
-   "jeu": "You can also use this spell to create mineral objects such as … metal ; Precious metals (la source permet tout métal, mais son tableau ne donne aucune durée au métal commun : aucune n'est inventée ; « métal précieux » manque au lexique : « or · argent », LX-08)"
+   "jeu": "You can also use this spell to create mineral objects such as … metal ; Precious metals (la source permet tout métal, mais son tableau ne donne aucune durée au métal commun : aucune n'est inventée)"
   },
   {
    "n": 11,
@@ -321,7 +321,7 @@
    "cercles": [
     "matiere"
    ],
-   "jeu": "M : A tiny piece of matter of the same type of the item you plan to create (« métal précieux » manque au lexique : « métal précieux » le dit à peu près, LX-08)"
+   "jeu": "M : A tiny piece of matter of the same type of the item you plan to create"
   },
   {
    "n": 15,

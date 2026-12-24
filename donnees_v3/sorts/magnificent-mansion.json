@@ -808,7 +808,7 @@
    "cercles": [
     "decor"
    ],
-   "jeu": "« The place is furnished and decorated » ; X100 ; « meuble » manque au lexique : « objet »."
+   "jeu": "« The place is furnished and decorated » ; X100"
   },
   {
    "n": 16,
@@ -961,7 +961,7 @@
     "marbre",
     "cuillere"
    ],
-   "jeu": "« A miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon » ; « marbre » et « cuillère » n'ont pas de mot au lexique : « marbre » et « cuillère · argent » (LX-08)."
+   "jeu": "« A miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon »."
   },
   {
    "n": 33,

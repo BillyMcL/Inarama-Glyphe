@@ -417,13 +417,13 @@
     "matiere",
     "matiere-nombre"
    ],
-   "jeu": "or seven small twigs, each sharpened to a point (l'une ou l'autre composante, une seule valeur, comme « poil · plume » ; « bois » dit la chose à peu près, charte LX-08 ; « pointe » vaut pour les épines comme pour le bois, RC-30)"
+   "jeu": "or seven small twigs, each sharpened to a point (l'une ou l'autre composante, une seule valeur, comme « poil · plume » ; « pointe » vaut pour les épines comme pour le bois, RC-30)"
   },
   {
    "n": 14,
    "texte": "Ces bouts de bois sont des brindilles.",
    "devenir": "écrite",
-   "jeu": "twigs (« bois » : mot approché, RC-30, charte LX-08)",
+   "jeu": "twigs",
    "cercles": [
     "matiere"
    ]

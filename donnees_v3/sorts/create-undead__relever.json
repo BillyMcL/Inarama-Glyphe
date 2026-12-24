@@ -297,7 +297,7 @@
    "cercles": [
     "cible"
    ],
-   "jeu": "of Medium or Small humanoids (« humanoïde » : mot provisoire, absent du lexique, annexe B)"
+   "jeu": "of Medium or Small humanoids"
   },
   {
    "n": 5,
@@ -474,13 +474,13 @@
    "cercles": [
     "matiere"
    ],
-   "jeu": "brackish water (« eau · sel », de l'eau salée : « saumâtre » n'est pas au lexique, le mot qui le dit à peu près, charte LX-08)"
+   "jeu": "brackish water"
   },
   {
    "n": 26,
    "texte": "Les deux pots sont en argile.",
    "devenir": "écrite",
-   "jeu": "clay pot (« terre » : mot approché pour l'argile, comme dans Débilité ; il dit aussi la terre de la tombe ; RC-30, charte LX-08)",
+   "jeu": "clay pot",
    "cercles": [
     "matiere"
    ]

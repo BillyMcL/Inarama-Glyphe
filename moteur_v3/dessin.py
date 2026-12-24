@@ -2747,7 +2747,8 @@ class Pile:
         return f"base {d.base} ({pourquoi}) ; annotation sur la {couche}", elems
 
     def disposer_vide(self, c, cx, cy, rin, spec_suivant, rin_suivant, sats, pts_struct, voisins=()):
-        """RG-17 : le mot du cercle vide est répété jusqu'à remplir le tour, sur les emplacements d'une base (RG-21) ;
+        """RG-17 : le mot du cercle vide est répété jusqu'à remplir le tour, sur les emplacements d'une base (RG-21) ; le nom du cercle,
+        qui n'a qu'une lettre, 6 fois au moins et 12 au plus, à écarts aussi égaux que la place le permet (24 décembre, 7 h 59) ;
         RG-18 à RG-20 : entre les côtés de la forme suivante qui le croisent, jamais le long d'un côté, parallèle à lui."""
         u = unites(c.mots)
         ak = c.ak
@@ -2820,6 +2821,13 @@ class Pile:
                 if dans:
                     pire = max(pire, abs(sum(dans) / len(dans) - (lo + hi) / 2))
             return pire
+        ecart_min = math.degrees(adv(ak) * 0.8 / rb)
+
+        def chevauche(ok):
+            zs = sorted((zones[e][1] for e in ok), key=lambda z: (z["a0"] + z["a1"]) / 2)
+            return len(zs) > 1 and any(
+                ecart((zs[i]["a0"] + zs[i]["a1"]) / 2, (zs[i - 1]["a0"] + zs[i - 1]["a1"]) / 2)
+                < (zs[i]["a1"] - zs[i]["a0"] + zs[i - 1]["a1"] - zs[i - 1]["a0"]) / 2 + ecart_min for i in range(len(zs)))
         meilleur = None
         z_ = secteur_texte(cx, cy, rb, 90.0, u, ak)
         for rang, b in enumerate(B.ORDRE_BASES):
@@ -2828,17 +2836,14 @@ class Pile:
                 break
             for ens in (B.emplacements(b),) + B.couches(b):
                 ok = B.symetrique([e for e in ens if libre(e)])
-                zs = sorted((zones[e][1] for e in ok), key=lambda z: (z["a0"] + z["a1"]) / 2)
-                ecart_min = math.degrees(adv(ak) * 0.8 / rb)
-                chev = len(zs) > 1 and any(
-                    ecart((zs[i]["a0"] + zs[i]["a1"]) / 2, (zs[i - 1]["a0"] + zs[i - 1]["a1"]) / 2)
-                    < (zs[i]["a1"] - zs[i]["a0"] + zs[i - 1]["a1"] - zs[i - 1]["a0"]) / 2 + ecart_min for i in range(len(zs)))
-                if chev:
+                if chevauche(ok):
                     continue
                 cle = (-len(ok), round(decentrage(ok) / 3.0), rang)
                 if meilleur is None or cle < meilleur[0]:
                     meilleur = (cle, b, ok)
         b, copies = (meilleur[1], meilleur[2]) if meilleur else (4, [])
+        if len(c.mots) == 1:
+            b, copies = self.repartir_nom(b, copies, libre, chevauche, decentrage)
         occ = {e: [] for e in B.emplacements(b)}
         for e in copies:
             occ[B.accrocher(e, b)[0]].append("annotation")
@@ -2847,6 +2852,42 @@ class Pile:
         d = Disposition(b, occ, [], copies, 0 if copies else -1, [], 0, raison, [], rb)
         d.elements = [f"{e:.0f}° annotation" for e in sorted(copies, key=lambda a: (a - 90) % 360)]
         return d
+
+    @staticmethod
+    def repartir_nom(b, copies, libre, chevauche, decentrage):
+        """RG-17 (24 décembre, 7 h 59) : le nom d'un cercle vide. Autant de copies que la place en donne, ramenées entre 6 et 12, choisies
+        parmi les emplacements libres des bases pour que les écarts soient les plus égaux, en gardant la symétrie verticale. Si aucune base
+        n'en loge 6 (sans en serrer deux à moins d'un demi-écart), le cercle reste tel quel."""
+        bas, haut = COPIES_VIDE
+        libres = {b_: B.symetrique([e for e in B.emplacements(b_) if libre(e)]) for b_ in B.ORDRE_BASES}
+        n0 = len(copies)
+        nombres = [n0] if bas <= n0 <= haut else range(haut, bas - 1, -1)
+
+        def inegal(ens):
+            s = sorted(ens)
+            pas = 360 / len(s)                            # le plus grand défaut d'un écart, en part de l'écart égal, par crans d'un septième
+            return round(max(abs((y - x) % 360 - pas) for x, y in zip(s, s[1:] + s[:1])) / pas * 7)
+
+        def serre(ens):
+            s = sorted(ens)
+            return min((y - x) % 360 for x, y in zip(s, s[1:] + s[:1])) < 180 / len(s)
+        choix = [((inegal(copies), 0, round(decentrage(copies) / 3.0), -1), b, copies)] if n0 in nombres else []
+        for n in nombres:
+            for rang, b_ in enumerate(B.ORDRE_BASES):
+                if len(libres[b_]) < n:
+                    continue
+                for dep in (90.0, 90.0 + 180.0 / n):          # une copie au nord, ou le nord entre deux copies
+                    ens = {min(libres[b_], key=lambda e: (round(ecart(e, dep + k * 360 / n), 3), abs(ecart(e, 90)))) for k in range(n)}
+                    ens = B.symetrique(ens)
+                    if len(ens) != n or chevauche(ens) or (n0 < bas and serre(ens)):      # deux copies l'une contre l'autre n'en font pas une de plus
+                        continue
+                    choix.append(((inegal(ens), n0 - n if n0 > haut else 0, round(decentrage(ens) / 3.0), rang), b_, sorted(ens)))
+            if n0 < bas and choix:                            # la place n'en donnait pas 6 : une base plus fine en loge assez
+                break
+        if not choix:
+            return b, copies
+        cle, b, copies = min(choix, key=lambda x: x[0])
+        return b, copies
 
     # -------------------------------------------------------------- placement
     def placer(self, ox, oy, reserves=(), arrivee=None):
@@ -4191,7 +4232,11 @@ class Pile:
         m.traits_vus[(c.id, bool(c.etiquette))] = sorted((round(a, 1), round(hw, 2), gg) for a, hw, gg in structs)
         c.disp = d
         m.dispositions.append((c.id, c.place, d, [(round(a), gg) for a, hw, gg in structs], rin, rout))
+        demi_ = [secteur_texte(cx, cy, d.rb, ce, unites(c.mots), c.ak) for ce in d.copies] if d.hors_base else []
         for a, gg in d.hors_base:
+            # RG-21 (24 décembre, 8 h 37) : un élément hors de toute base n'est signalé que s'il touche le mot
+            if not any((a - z["a0"]) % 360 <= z["a1"] - z["a0"] for z in demi_):
+                continue
             m.dire("RG-21", f"« {c.id} » : un {gg} tombe à {a:.0f}°, sur aucun emplacement d'une base ; il compte comme obstacle seulement")
         return d
 
@@ -4585,6 +4630,7 @@ BLANC_TANGENT = 5.0   # RS-06 : le blanc entre le bord d'un satellite et le trac
 COTE_RAS = 18.0        # RG-29 : un côté de polygone passe franchement sous la pile, ou à 18 au moins de son bord (sinon il semble le frôler)
 JEU = 8.0             # RG-28 : le blanc entre une pile et un cercle d'orbite posé au plus près
 ETIQUETTE_CHERE = 15.0  # RG-25, RG-28 : ce qu'un anneau grandit au plus pour laisser une étiquette de satellite sur son trait (critère de Claude)
+COPIES_VIDE = (6, 12)  # RG-17 : le nom d'un cercle vide se répète 6 fois au moins, 12 fois au plus (24 décembre 2026, 7 h 59)
 DEBUT_EGAUX = 6.0     # RL-07, RG-13 : le mot écrit de chaque bout d'un lien commence à 6 du satellite, hors de son papier
 MARGE_MOT = 6.0       # RG-28 : la petite marge de chaque côté du mot d'un trait ou d'un lien
 COPIE_MAX = 1.25      # RG-13, RG-28 : une seconde copie, ou des copies mieux centrées, n'agrandissent pas un cercle de plus d'un quart

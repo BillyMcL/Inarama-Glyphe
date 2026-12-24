@@ -756,7 +756,7 @@
    "n": 35,
    "texte": "Il faut aussi du charbon.",
    "devenir": "écrite",
-   "jeu": "charcoal (« braise » : mot approché, le charbon déjà en feu ; sa valeur est comptée dans la pièce de platine ; RC-30, charte LX-08)",
+   "jeu": "charcoal (sa valeur est comptée dans la pièce de platine ; RC-30, charte LX-08)",
    "cercles": [
     "matiere"
    ]
@@ -768,13 +768,13 @@
    "cercles": [
     "brasero"
    ],
-   "jeu": "by fire in a brass brazier (« brasero · laiton » : « brasero » n'est pas au lexique ; pas de prix dans la source ni dans la liste : 1 cuivre, RC-30)"
+   "jeu": "by fire in a brass brazier (pas de prix dans la source ni dans la liste : 1 cuivre, RC-30)"
   },
   {
    "n": 37,
    "texte": "Ce brasero est de laiton.",
    "devenir": "écrite",
-   "jeu": "a brass brazier (« métal » : mot approché, RC-30, charte LX-08)",
+   "jeu": "a brass brazier",
    "cercles": [
     "brasero"
    ]

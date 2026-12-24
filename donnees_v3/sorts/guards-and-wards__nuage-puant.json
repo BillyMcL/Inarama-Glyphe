@@ -1140,7 +1140,7 @@
     "couloirs",
     "cosmetique"
    ],
-   "jeu": "Corridors. Fog fills all the warded corridors (« couloir » manque au lexique : « couloir » le dit à peu près, LX-08)"
+   "jeu": "Corridors. Fog fills all the warded corridors"
   },
   {
    "n": 13,
@@ -1160,7 +1160,7 @@
     "carrefours",
     "egarement-chance"
    ],
-   "jeu": "at each intersection or branching passage offering a choice of direction, there is a 50 percent chance that a creature … will believe it is going in the opposite direction from the one it chooses (une chance sur deux : RE-10 ; aucun jet : « imparable » ; « carrefour » manque : « carrefour »)"
+   "jeu": "at each intersection or branching passage offering a choice of direction, there is a 50 percent chance that a creature … will believe it is going in the opposite direction from the one it chooses (une chance sur deux : RE-10 ; aucun jet : « imparable »)"
   },
   {
    "n": 15,
@@ -1237,7 +1237,7 @@
     "escaliers",
     "cosmetique"
    ],
-   "jeu": "Stairs. Webs fill all stairs in the warded area from top to bottom, as the web spell (« escalier » manque : « escalier » le dit à peu près)"
+   "jeu": "Stairs. Webs fill all stairs in the warded area from top to bottom, as the web spell"
   },
   {
    "n": 23,
@@ -1531,7 +1531,7 @@
    "cercles": [
     "matiere"
    ],
-   "jeu": "M : Burning incense, a small measure of brimstone and oil, a knotted string, a small amount of umber hulk blood, and a small silver rod (« soufre », « ficelle », « baguette » manquent au lexique : « minéral », « corde », « bâton » ; l'umber hulk est un « monstre » ; LX-08)"
+   "jeu": "M : Burning incense, a small measure of brimstone and oil, a knotted string, a small amount of umber hulk blood, and a small silver rod (l'umber hulk est un « monstre » ; LX-08)"
   },
   {
    "n": 55,

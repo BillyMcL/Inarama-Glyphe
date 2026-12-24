@@ -1,0 +1,802 @@
+[
+ {
+  "sort": "magic-circle",
+  "clause": "Avec un emplacement de niveau 4 ou plus, la durée augmente de 1 heure par niveau au-dessus du 3e.",
+  "grandit": "durée",
+  "combien": "+1 heure par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "magic-circle__geole-elementaires",
+    "id": "duree"
+   },
+   {
+    "fichier": "magic-circle__geole-fees",
+    "id": "duree"
+   },
+   {
+    "fichier": "magic-circle__geole-lumiere",
+    "id": "duree"
+   },
+   {
+    "fichier": "magic-circle__geole-morts-vivants",
+    "id": "duree"
+   },
+   {
+    "fichier": "magic-circle__geole-tenebres",
+    "id": "duree"
+   },
+   {
+    "fichier": "magic-circle__refuge-elementaires",
+    "id": "duree"
+   },
+   {
+    "fichier": "magic-circle__refuge-fees",
+    "id": "duree"
+   },
+   {
+    "fichier": "magic-circle__refuge-lumiere",
+    "id": "duree"
+   },
+   {
+    "fichier": "magic-circle__refuge-morts-vivants",
+    "id": "duree"
+   },
+   {
+    "fichier": "magic-circle__refuge-tenebres",
+    "id": "duree"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "animate-objects",
+  "clause": "Avec un emplacement de niveau 6 ou plus, on peut animer deux objets de plus par niveau au-dessus du 5e.",
+  "grandit": "êtres appelés ou animés",
+  "combien": "+2 objets par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "animate-objects__grands",
+    "id": "nombre"
+   },
+   {
+    "fichier": "animate-objects__moyens",
+    "id": "nombre"
+   },
+   {
+    "fichier": "animate-objects__petits",
+    "id": "nombre"
+   },
+   {
+    "fichier": "animate-objects__tres-grand",
+    "id": "cible"
+   }
+  ],
+  "note": "La source compte un objet moyen pour deux objets, un grand pour quatre, un très grand pour huit ; pour la forme « Un très grand objet », pas de satellite Quantité sur la Cible : il faudrait l'ajouter."
+ },
+ {
+  "sort": "conjure-elemental",
+  "clause": "Avec un emplacement de niveau 6 ou plus, le facteur de puissance augmente de 1 par niveau au-dessus du 5e.",
+  "grandit": "êtres appelés ou animés",
+  "combien": "+1 de facteur de puissance par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "conjure-elemental__air",
+    "id": "puissance"
+   },
+   {
+    "fichier": "conjure-elemental__eau",
+    "id": "puissance"
+   },
+   {
+    "fichier": "conjure-elemental__feu",
+    "id": "puissance"
+   },
+   {
+    "fichier": "conjure-elemental__terre",
+    "id": "puissance"
+   }
+  ],
+  "note": "C'est la puissance de l'être appelé qui grandit, pas le nombre d'êtres."
+ },
+ {
+  "sort": "freezing-sphere",
+  "clause": "Avec un emplacement de niveau 7 ou plus, les dégâts augmentent de 1d6 par niveau au-dessus du 6e.",
+  "grandit": "dégâts",
+  "combien": "+1d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "freezing-sphere__garde-en-main",
+    "id": "froid"
+   },
+   {
+    "fichier": "freezing-sphere__lance-aussitot",
+    "id": "froid"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "creation",
+  "clause": "Avec un emplacement de niveau 6 ou plus, le cube augmente de 1,5 m par niveau au-dessus du 5e.",
+  "grandit": "zone",
+  "combien": "+1,5 m de côté par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "creation__adamantium",
+    "id": "bloc"
+   },
+   {
+    "fichier": "creation__gemme",
+    "id": "bloc"
+   },
+   {
+    "fichier": "creation__metal",
+    "id": "bloc"
+   },
+   {
+    "fichier": "creation__pierre",
+    "id": "bloc"
+   },
+   {
+    "fichier": "creation__vegetal",
+    "id": "bloc"
+   }
+  ],
+  "note": "C'est la taille maximale de l'objet créé qui grandit."
+ },
+ {
+  "sort": "animate-dead",
+  "clause": "Avec un emplacement de niveau 4 ou plus, on anime deux morts-vivants de plus, ou on reprend le contrôle de deux de plus, par niveau au-dessus du 3e ; chacun vient d'un cadavre ou d'un tas d'os différent.",
+  "grandit": "êtres appelés ou animés",
+  "combien": "+2 morts-vivants par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "animate-dead__reprendre-l-emprise",
+    "id": "cible-nombre"
+   },
+   {
+    "fichier": "animate-dead__squelette",
+    "id": "cible"
+   },
+   {
+    "fichier": "animate-dead__zombi",
+    "id": "cible"
+   }
+  ],
+  "note": "Pour les formes « Squelette » et « Zombi », pas de satellite Quantité sur la Cible : il faudrait l'ajouter."
+ },
+ {
+  "sort": "conjure-woodland-beings",
+  "clause": "Avec certains emplacements de plus haut niveau, plus de créatures apparaissent : deux fois plus au niveau 6, trois fois plus au niveau 8.",
+  "grandit": "êtres appelés ou animés",
+  "combien": "paliers : nombre × 2 au 6e, × 3 au 8e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "conjure-woodland-beings__deux-etres",
+    "id": "nombre"
+   },
+   {
+    "fichier": "conjure-woodland-beings__huit-etres",
+    "id": "nombre"
+   },
+   {
+    "fichier": "conjure-woodland-beings__quatre-etres",
+    "id": "nombre"
+   },
+   {
+    "fichier": "conjure-woodland-beings__un-etre",
+    "id": "appel"
+   }
+  ],
+  "note": "Pour la forme « Un être », pas de satellite Quantité sur l'appel : il faudrait l'ajouter ; la source demande une baie de houx par créature, donc le cercle « baies » suit aussi le nombre."
+ },
+ {
+  "sort": "spirit-guardians",
+  "clause": "Avec un emplacement de niveau 4 ou plus, les dégâts augmentent de 1d8 par niveau au-dessus du 3e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "spirit-guardians__esprits-fees",
+    "id": "blessure"
+   },
+   {
+    "fichier": "spirit-guardians__esprits-lumineux",
+    "id": "blessure"
+   },
+   {
+    "fichier": "spirit-guardians__esprits-tenebreux",
+    "id": "blessure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "conjure-animals",
+  "clause": "Avec certains emplacements de plus haut niveau, plus de créatures apparaissent : deux fois plus au niveau 5, trois fois plus au niveau 7.",
+  "grandit": "êtres appelés ou animés",
+  "combien": "paliers : nombre × 2 au 5e, × 3 au 7e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "conjure-animals__deux-etres",
+    "id": "nombre"
+   },
+   {
+    "fichier": "conjure-animals__huit-etres",
+    "id": "nombre"
+   },
+   {
+    "fichier": "conjure-animals__quatre-etres",
+    "id": "nombre"
+   },
+   {
+    "fichier": "conjure-animals__un-etre",
+    "id": "appel"
+   }
+  ],
+  "note": "Pour la forme « Un être », pas de satellite Quantité sur l'appel : il faudrait l'ajouter ; la phrase de la source semble coupée à la fin (« with a 7th-level. »)."
+ },
+ {
+  "sort": "wall-of-fire",
+  "clause": "Avec un emplacement de niveau 5 ou plus, les dégâts augmentent de 1d8 par niveau au-dessus du 4e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "wall-of-fire__mur-droit",
+    "id": "apparition"
+   },
+   {
+    "fichier": "wall-of-fire__mur-droit",
+    "id": "brulure"
+   },
+   {
+    "fichier": "wall-of-fire__mur-en-anneau",
+    "id": "apparition"
+   },
+   {
+    "fichier": "wall-of-fire__mur-en-anneau",
+    "id": "brulure"
+   }
+  ],
+  "note": "La clause dit « les dégâts » sans distinguer : ceux de l'apparition et ceux de chaque tour sont tous deux portés par un cercle."
+ },
+ {
+  "sort": "animal-messenger",
+  "clause": "Avec un emplacement de niveau 3 ou plus, la durée du sort augmente de 48 heures par niveau au-dessus du 2e.",
+  "grandit": "durée",
+  "combien": "+48 heures par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "animal-messenger__aile",
+    "id": "duree"
+   },
+   {
+    "fichier": "animal-messenger__terre",
+    "id": "duree"
+   }
+  ],
+  "note": "Coquille de la source : « 3nd level » pour « 3rd level »."
+ },
+ {
+  "sort": "call-lightning",
+  "clause": "Avec un emplacement de niveau 4 ou plus, les dégâts augmentent de 1d10 par niveau au-dessus du 3e.",
+  "grandit": "dégâts",
+  "combien": "+1d10 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "call-lightning__orage-cree",
+    "id": "foudre"
+   },
+   {
+    "fichier": "call-lightning__orage-deja-la",
+    "id": "foudre"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "delayed-blast-fireball",
+  "clause": "Avec un emplacement de niveau 8 ou plus, les dégâts de base augmentent de 1d6 par niveau au-dessus du 7e.",
+  "grandit": "dégâts",
+  "combien": "+1d6 aux dégâts de base par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "delayed-blast-fireball",
+    "id": "brulure"
+   }
+  ],
+  "note": "Seuls les dégâts de base grandissent, pas l'ajout de chaque tour d'attente."
+ },
+ {
+  "sort": "moonbeam",
+  "clause": "Avec un emplacement de niveau 3 ou plus, les dégâts augmentent de 1d10 par niveau au-dessus du 2e.",
+  "grandit": "dégâts",
+  "combien": "+1d10 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "moonbeam",
+    "id": "brulure"
+   }
+  ],
+  "note": "Coquille de la source : « 1dl0 » (lettre l) pour « 1d10 »."
+ },
+ {
+  "sort": "etherealness",
+  "clause": "Avec un emplacement de niveau 8 ou plus, on peut viser jusqu'à trois créatures consentantes (soi compris) par niveau au-dessus du 7e ; elles doivent être à 3 m ou moins du lanceur au moment du sort.",
+  "grandit": "cible",
+  "combien": "jusqu'à 3 créatures par niveau au-dessus du 7e, lanceur compris (3 au 8e, 6 au 9e)",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "etherealness",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible : il faudrait l'ajouter ; le lanceur est compris dans le compte, et aucun cercle ne porte la distance de 3 m."
+ },
+ {
+  "sort": "confusion",
+  "clause": "Avec un emplacement de niveau 5 ou plus, le rayon de la sphère augmente de 1,5 m par niveau au-dessus du 4e.",
+  "grandit": "zone",
+  "combien": "+1,5 m de rayon par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "confusion",
+    "id": "ampleur"
+   }
+  ],
+  "note": "La source parle du rayon, le cercle porte le diamètre : 1,5 m de rayon font 3 m de diamètre."
+ },
+ {
+  "sort": "major-image",
+  "clause": "Avec un emplacement de niveau 6 ou plus, le sort dure jusqu'à ce qu'il soit dissipé.",
+  "grandit": "durée",
+  "combien": "palier : jusqu'à dissipation au 6e et plus",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "major-image",
+    "id": "duree"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "major-image",
+  "clause": "Avec un emplacement de niveau 6 ou plus, le sort ne demande plus de concentration.",
+  "grandit": "concentration",
+  "combien": "palier : plus de concentration au 6e et plus",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "major-image",
+    "id": "condition"
+   }
+  ],
+  "note": "Le cercle Condition porte aussi « parole » et « vue » : seul le mot « concentration » est touché."
+ },
+ {
+  "sort": "dominate-monster",
+  "clause": "Avec un emplacement de niveau 9, la durée est : concentration, jusqu'à 8 heures.",
+  "grandit": "durée",
+  "combien": "palier : 8 heures au 9e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "dominate-monster",
+    "id": "duree"
+   }
+  ],
+  "note": "La concentration reste demandée."
+ },
+ {
+  "sort": "cloudkill",
+  "clause": "Avec un emplacement de niveau 6 ou plus, les dégâts augmentent de 1d8 par niveau au-dessus du 5e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "cloudkill",
+    "id": "poison"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "banishment",
+  "clause": "Avec un emplacement de niveau 5 ou plus, on peut viser une créature de plus par niveau au-dessus du 4e.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "banishment",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible : il faudrait l'ajouter."
+ },
+ {
+  "sort": "flame-blade",
+  "clause": "Avec un emplacement de niveau 4 ou plus, les dégâts augmentent de 1d6 tous les deux niveaux au-dessus du 2e.",
+  "grandit": "dégâts",
+  "combien": "+1d6 tous les deux niveaux",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "flame-blade",
+    "id": "coup"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "insect-plague",
+  "clause": "Avec un emplacement de niveau 6 ou plus, les dégâts augmentent de 1d10 par niveau au-dessus du 5e.",
+  "grandit": "dégâts",
+  "combien": "+1d10 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "insect-plague",
+    "id": "morsure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "spiritual-weapon",
+  "clause": "Avec un emplacement de niveau 3 ou plus, les dégâts augmentent de 1d8 tous les deux niveaux au-dessus du 2e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 tous les deux niveaux",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "spiritual-weapon",
+    "id": "coup"
+   }
+  ],
+  "note": "La source dit « niveau 3 ou plus », mais l'ajout se compte tous les deux niveaux au-dessus du 2e."
+ },
+ {
+  "sort": "chain-lightning",
+  "clause": "Avec un emplacement de niveau 7 ou plus, un éclair de plus bondit de la première cible vers une autre cible par niveau au-dessus du 6e.",
+  "grandit": "cible",
+  "combien": "+1 éclair, donc +1 cible, par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "chain-lightning",
+    "id": "autres-nombre"
+   }
+  ],
+  "note": "Le cercle touché est la Quantité des autres cibles (la suite), pas celle de la première cible."
+ },
+ {
+  "sort": "shatter",
+  "clause": "Avec un emplacement de niveau 3 ou plus, les dégâts augmentent de 1d8 par niveau au-dessus du 2e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "shatter",
+    "id": "blessure"
+   }
+  ],
+  "note": "Phrase de la source mal formée : « for each level of higher spell slot 2 », lu « par niveau au-dessus du 2e »."
+ },
+ {
+  "sort": "hunters-mark",
+  "clause": "Avec un emplacement de niveau 3 ou 4, on peut garder la concentration jusqu'à 8 heures ; de niveau 5 ou plus, jusqu'à 24 heures.",
+  "grandit": "durée",
+  "combien": "paliers : 8 heures aux 3e et 4e, 24 heures au 5e et plus",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "hunters-mark",
+    "id": "duree"
+   }
+  ],
+  "note": "La concentration reste demandée : c'est le temps pendant lequel on peut la garder qui s'allonge."
+ },
+ {
+  "sort": "cone-of-cold",
+  "clause": "Avec un emplacement de niveau 6 ou plus, les dégâts augmentent de 1d8 par niveau au-dessus du 5e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "cone-of-cold",
+    "id": "froid"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "blindness-deafness",
+  "clause": "Avec un emplacement de niveau 3 ou plus, on peut viser une créature de plus par niveau au-dessus du 2e.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "blindness-deafness__cecite",
+    "id": "cible"
+   },
+   {
+    "fichier": "blindness-deafness__surdite",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible dans les deux formes : il faudrait l'ajouter."
+ },
+ {
+  "sort": "conjure-celestial",
+  "clause": "Avec un emplacement de niveau 9, on appelle un céleste de facteur de puissance 5 ou moins.",
+  "grandit": "êtres appelés ou animés",
+  "combien": "palier : facteur de puissance 5 au 9e (au lieu de 4)",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "conjure-celestial",
+    "id": "puissance"
+   }
+  ],
+  "note": "C'est la puissance de l'être appelé qui grandit, pas le nombre d'êtres."
+ },
+ {
+  "sort": "fireball",
+  "clause": "Avec un emplacement de niveau 4 ou plus, les dégâts augmentent de 1d6 par niveau au-dessus du 3e.",
+  "grandit": "dégâts",
+  "combien": "+1d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "fireball",
+    "id": "brulure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "flame-strike",
+  "clause": "Avec un emplacement de niveau 6 ou plus, les dégâts de feu ou les dégâts radiants (au choix) augmentent de 1d6 par niveau au-dessus du 5e.",
+  "grandit": "dégâts",
+  "combien": "+1d6 par niveau, au feu ou au radiant, au choix",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "flame-strike",
+    "id": "brulure"
+   },
+   {
+    "fichier": "flame-strike",
+    "id": "lumiere"
+   }
+  ],
+  "note": "L'ajout va à l'un ou à l'autre des deux cercles, au choix, pas aux deux à la fois."
+ },
+ {
+  "sort": "acid-arrow",
+  "clause": "Avec un emplacement de niveau 3 ou plus, les dégâts (immédiats et suivants) augmentent de 1d4 par niveau au-dessus du 2e.",
+  "grandit": "dégâts",
+  "combien": "+1d4 par niveau aux dégâts immédiats et +1d4 par niveau aux dégâts suivants",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "acid-arrow",
+    "id": "blessure"
+   },
+   {
+    "fichier": "acid-arrow",
+    "id": "morsure"
+   }
+  ],
+  "note": "L'ajout va aux deux cercles à la fois."
+ },
+ {
+  "sort": "phantasmal-killer",
+  "clause": "Avec un emplacement de niveau 5 ou plus, les dégâts augmentent de 1d10 par niveau au-dessus du 4e.",
+  "grandit": "dégâts",
+  "combien": "+1d10 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "phantasmal-killer",
+    "id": "blessure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "hold-monster",
+  "clause": "Avec un emplacement de niveau 6 ou plus, on peut viser une créature de plus par niveau au-dessus du 5e ; les créatures doivent être à 9 m ou moins les unes des autres.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "hold-monster",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible : il faudrait l'ajouter ; aucun cercle ne porte l'écart de 9 m entre les cibles ; la source écrit « location » pour « slot » et « o f » pour « of »."
+ },
+ {
+  "sort": "counterspell",
+  "clause": "Avec un emplacement de niveau 4 ou plus, le sort interrompu n'a aucun effet si son niveau est inférieur ou égal à celui de l'emplacement utilisé.",
+  "grandit": "seuil de sort",
+  "combien": "seuil égal au niveau de l'emplacement, soit +1 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "counterspell",
+    "id": "arret-seuil"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "burning-hands",
+  "clause": "Avec un emplacement de niveau 2 ou plus, les dégâts augmentent de 1d6 par niveau au-dessus du 1er.",
+  "grandit": "dégâts",
+  "combien": "+1d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "burning-hands",
+    "id": "brulure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "heal",
+  "clause": "Avec un emplacement de niveau 7 ou plus, les points de vie rendus augmentent de 10 par niveau au-dessus du 6e.",
+  "grandit": "soin",
+  "combien": "+10 points de vie par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "heal",
+    "id": "vie"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "bane",
+  "clause": "Avec un emplacement de niveau 2 ou plus, on peut viser une créature de plus par niveau au-dessus du 1er.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "bane",
+    "id": "nombre"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "magic-weapon",
+  "clause": "Avec un emplacement de niveau 4 ou plus, le bonus passe à +2 ; de niveau 6 ou plus, à +3.",
+  "grandit": "bonus",
+  "combien": "paliers : +2 au 4e, +3 au 6e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "magic-weapon",
+    "id": "justesse"
+   },
+   {
+    "fichier": "magic-weapon",
+    "id": "mordant"
+   }
+  ],
+  "note": "Le même bonus vaut pour les jets d'attaque et les jets de dégâts : les deux cercles grandissent ensemble."
+ },
+ {
+  "sort": "fly",
+  "clause": "Avec un emplacement de niveau 4 ou plus, on peut viser une créature de plus par niveau au-dessus du 3e.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "fly",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible : il faudrait l'ajouter."
+ },
+ {
+  "sort": "magic-missile",
+  "clause": "Avec un emplacement de niveau 2 ou plus, le sort crée une fléchette de plus par niveau au-dessus du 1er.",
+  "grandit": "nombre de coups",
+  "combien": "+1 fléchette par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "magic-missile",
+    "id": "quantite"
+   }
+  ],
+  "note": "C'est le nombre de fléchettes qui grandit ; elles peuvent frapper une seule créature ou plusieurs."
+ },
+ {
+  "sort": "mass-healing-word",
+  "clause": "Avec un emplacement de niveau 4 ou plus, les soins augmentent de 1d4 par niveau au-dessus du 3e.",
+  "grandit": "soin",
+  "combien": "+1d4 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "mass-healing-word",
+    "id": "vie"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "longstrider",
+  "clause": "Avec un emplacement de niveau 2 ou plus, on peut viser une créature de plus par niveau au-dessus du 1er.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "longstrider",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible : il faudrait l'ajouter ; la source écrit « each spell slot above 1st » au lieu de « each slot level above 1st »."
+ },
+ {
+  "sort": "healing-word",
+  "clause": "Avec un emplacement de niveau 2 ou plus, les soins augmentent de 1d4 par niveau au-dessus du 1er.",
+  "grandit": "soin",
+  "combien": "+1d4 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "healing-word",
+    "id": "vie"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "inflict-wounds",
+  "clause": "Avec un emplacement de niveau 2 ou plus, les dégâts augmentent de 1d10 par niveau au-dessus du 1er.",
+  "grandit": "dégâts",
+  "combien": "+1d10 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "inflict-wounds",
+    "id": "impact"
+   }
+  ],
+  "note": ""
+ }
+]

@@ -1,0 +1,930 @@
+[
+ {
+  "sort": "glyph-of-warding",
+  "clause": "À partir du 4e niveau, les dégâts des runes explosives augmentent de 1d8 par niveau d'emplacement au-delà du 3e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "glyph-of-warding__acide",
+    "id": "rongement"
+   },
+   {
+    "fichier": "glyph-of-warding__eclair",
+    "id": "decharge"
+   },
+   {
+    "fichier": "glyph-of-warding__feu",
+    "id": "brulure"
+   },
+   {
+    "fichier": "glyph-of-warding__froid",
+    "id": "gel"
+   },
+   {
+    "fichier": "glyph-of-warding__objet",
+    "id": "brulure"
+   },
+   {
+    "fichier": "glyph-of-warding__tonnerre",
+    "id": "onde"
+   }
+  ],
+  "note": "Ne vaut que pour les runes explosives, pas pour la forme « Sort gardé »."
+ },
+ {
+  "sort": "glyph-of-warding",
+  "clause": "Un glyphe à sort peut garder un sort dont le niveau va jusqu'à celui de l'emplacement utilisé.",
+  "grandit": "seuil de sort",
+  "combien": "+1 niveau de sort gardé par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "glyph-of-warding__sort",
+    "id": "rang"
+   }
+  ],
+  "note": "Ne vaut que pour la forme « Sort gardé »."
+ },
+ {
+  "sort": "modify-memory",
+  "clause": "À partir du 6e niveau, l'événement modifié peut remonter à 7 jours (6e), 30 jours (7e), 1 an (8e) ou n'importe quand dans le passé de la créature (9e).",
+  "grandit": "ancienneté du souvenir",
+  "combien": "paliers : 7 jours au 6e, 30 jours au 7e, 1 an au 8e, tout le passé au 9e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "modify-memory__oubli",
+    "id": "age"
+   },
+   {
+    "fichier": "modify-memory__souvenir-change",
+    "id": "age"
+   },
+   {
+    "fichier": "modify-memory__souvenir-cree",
+    "id": "age"
+   },
+   {
+    "fichier": "modify-memory__souvenir-net",
+    "id": "age"
+   }
+  ],
+  "note": "C'est l'ancienneté du souvenir qui grandit, pas la durée du sort ; le cercle « age » est un satellite Durée."
+ },
+ {
+  "sort": "wall-of-ice",
+  "clause": "À partir du 7e niveau, les dégâts du mur à son apparition augmentent de 2d6 par niveau d'emplacement au-delà du 6e.",
+  "grandit": "dégâts",
+  "combien": "+2d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "wall-of-ice__dome",
+    "id": "froid"
+   },
+   {
+    "fichier": "wall-of-ice__panneaux",
+    "id": "froid"
+   },
+   {
+    "fichier": "wall-of-ice__sphere",
+    "id": "froid"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "wall-of-ice",
+  "clause": "À partir du 7e niveau, les dégâts subis en traversant la nappe d'air glacial augmentent de 1d6 par niveau d'emplacement au-delà du 6e.",
+  "grandit": "dégâts",
+  "combien": "+1d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "wall-of-ice__dome",
+    "id": "air-glace"
+   },
+   {
+    "fichier": "wall-of-ice__panneaux",
+    "id": "air-glace"
+   },
+   {
+    "fichier": "wall-of-ice__sphere",
+    "id": "air-glace"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "bestow-curse",
+  "clause": "La durée passe à 10 minutes (4e niveau), 8 heures (5e), 24 heures (7e), puis jusqu'à dissipation (9e).",
+  "grandit": "durée",
+  "combien": "paliers : 10 minutes au 4e, 8 heures au 5e, 24 heures au 7e, jusqu'à dissipation au 9e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "bestow-curse__adresse",
+    "id": "duree"
+   },
+   {
+    "fichier": "bestow-curse__attaques-contre-toi",
+    "id": "duree"
+   },
+   {
+    "fichier": "bestow-curse__chatiment",
+    "id": "duree"
+   },
+   {
+    "fichier": "bestow-curse__endurance",
+    "id": "duree"
+   },
+   {
+    "fichier": "bestow-curse__force",
+    "id": "duree"
+   },
+   {
+    "fichier": "bestow-curse__geste-perdu",
+    "id": "duree"
+   },
+   {
+    "fichier": "bestow-curse__lucidite",
+    "id": "duree"
+   },
+   {
+    "fichier": "bestow-curse__prestance",
+    "id": "duree"
+   },
+   {
+    "fichier": "bestow-curse__raison",
+    "id": "duree"
+   }
+  ],
+  "note": "La source ne dit rien de propre au 6e ni au 8e niveau : le palier d'avant y vaut encore."
+ },
+ {
+  "sort": "bestow-curse",
+  "clause": "À partir du 5e niveau, la durée ne demande plus de concentration.",
+  "grandit": "concentration",
+  "combien": "palier : plus de concentration dès le 5e (encore demandée au 4e)",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "bestow-curse__adresse",
+    "id": "condition"
+   },
+   {
+    "fichier": "bestow-curse__attaques-contre-toi",
+    "id": "condition"
+   },
+   {
+    "fichier": "bestow-curse__chatiment",
+    "id": "condition"
+   },
+   {
+    "fichier": "bestow-curse__endurance",
+    "id": "condition"
+   },
+   {
+    "fichier": "bestow-curse__force",
+    "id": "condition"
+   },
+   {
+    "fichier": "bestow-curse__geste-perdu",
+    "id": "condition"
+   },
+   {
+    "fichier": "bestow-curse__lucidite",
+    "id": "condition"
+   },
+   {
+    "fichier": "bestow-curse__prestance",
+    "id": "condition"
+   },
+   {
+    "fichier": "bestow-curse__raison",
+    "id": "condition"
+   }
+  ],
+  "note": "Le mot « concentration » du cercle Condition disparaît ; la parole reste."
+ },
+ {
+  "sort": "arcane-hand",
+  "clause": "À partir du 6e niveau, les dégâts du poing serré augmentent de 2d8 par niveau d'emplacement au-delà du 5e.",
+  "grandit": "dégâts",
+  "combien": "+2d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "arcane-hand",
+    "id": "poing"
+   }
+  ],
+  "note": "Ne vaut que pour l'option du poing serré."
+ },
+ {
+  "sort": "arcane-hand",
+  "clause": "À partir du 6e niveau, les dégâts de la main qui agrippe augmentent de 2d6 par niveau d'emplacement au-delà du 5e.",
+  "grandit": "dégâts",
+  "combien": "+2d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "arcane-hand",
+    "id": "etreinte"
+   }
+  ],
+  "note": "Ne vaut que pour l'option de la main qui agrippe, quand elle broie sa cible."
+ },
+ {
+  "sort": "enhance-ability",
+  "clause": "À partir du 3e niveau, une créature de plus par niveau d'emplacement au-delà du 2e.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "enhance-ability__endurance-de-l-ours",
+    "id": "cible"
+   },
+   {
+    "fichier": "enhance-ability__force-du-taureau",
+    "id": "cible"
+   },
+   {
+    "fichier": "enhance-ability__grace-du-felin",
+    "id": "cible"
+   },
+   {
+    "fichier": "enhance-ability__ruse-du-renard",
+    "id": "cible"
+   },
+   {
+    "fichier": "enhance-ability__sagesse-du-hibou",
+    "id": "cible"
+   },
+   {
+    "fichier": "enhance-ability__splendeur-de-l-aigle",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible : il faudrait l'ajouter."
+ },
+ {
+  "sort": "planar-binding",
+  "clause": "La durée passe à 10 jours (6e niveau), 30 jours (7e), 180 jours (8e), un an et un jour (9e).",
+  "grandit": "durée",
+  "combien": "paliers : 10 jours au 6e, 30 jours au 7e, 180 jours au 8e, un an et un jour au 9e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "planar-binding__elementaire",
+    "id": "duree"
+   },
+   {
+    "fichier": "planar-binding__fee",
+    "id": "duree"
+   },
+   {
+    "fichier": "planar-binding__lumineux",
+    "id": "duree"
+   },
+   {
+    "fichier": "planar-binding__tenebreux",
+    "id": "duree"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "create-undead",
+  "clause": "On anime ou reprend quatre goules au 7e niveau, cinq au 8e, six au 9e.",
+  "grandit": "êtres appelés ou animés",
+  "combien": "+1 goule par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "create-undead__relever",
+    "id": "cible-nombre"
+   },
+   {
+    "fichier": "create-undead__reprendre-l-emprise",
+    "id": "cible-nombre"
+   }
+  ],
+  "note": "La source demande les matières pour chaque cadavre : le cercle « matiere-nombre » suivrait, mais la clause ne le dit pas."
+ },
+ {
+  "sort": "create-undead",
+  "clause": "Au lieu des goules : deux blêmes ou nécrophages au 8e niveau ; trois blêmes ou nécrophages, ou deux momies, au 9e.",
+  "grandit": "êtres appelés ou animés",
+  "combien": "paliers : 2 blêmes ou nécrophages au 8e ; 3 blêmes ou nécrophages, ou 2 momies, au 9e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "create-undead__relever",
+    "id": "puissance"
+   },
+   {
+    "fichier": "create-undead__relever",
+    "id": "cible-nombre"
+   },
+   {
+    "fichier": "create-undead__reprendre-l-emprise",
+    "id": "cible"
+   },
+   {
+    "fichier": "create-undead__reprendre-l-emprise",
+    "id": "cible-nombre"
+   }
+  ],
+  "note": "C'est l'espèce de mort-vivant qui change, au choix, à la place des goules ; le nombre change avec elle."
+ },
+ {
+  "sort": "conjure-minor-elementals",
+  "clause": "Il apparaît deux fois plus de créatures avec un emplacement du 6e niveau, trois fois plus avec un emplacement du 8e.",
+  "grandit": "êtres appelés ou animés",
+  "combien": "paliers : nombre × 2 au 6e, × 3 au 8e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "conjure-minor-elementals__deux-etres",
+    "id": "nombre"
+   },
+   {
+    "fichier": "conjure-minor-elementals__huit-etres",
+    "id": "nombre"
+   },
+   {
+    "fichier": "conjure-minor-elementals__quatre-etres",
+    "id": "nombre"
+   },
+   {
+    "fichier": "conjure-minor-elementals__un-etre",
+    "id": "appel"
+   }
+  ],
+  "note": "Dans la forme « Un être », pas de satellite Quantité sur l'appel : il faudrait l'ajouter."
+ },
+ {
+  "sort": "private-sanctum",
+  "clause": "À partir du 5e niveau, le côté du cube peut grandir de 30 m par niveau d'emplacement au-delà du 4e.",
+  "grandit": "zone",
+  "combien": "+30 m de côté par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "private-sanctum__pour-toujours",
+    "id": "ampleur"
+   },
+   {
+    "fichier": "private-sanctum__un-jour",
+    "id": "ampleur"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "wall-of-thorns",
+  "clause": "À partir du 7e niveau, les dégâts perforants de l'apparition du mur augmentent de 1d8 par niveau d'emplacement au-delà du 6e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "wall-of-thorns__mur-droit",
+    "id": "percee"
+   },
+   {
+    "fichier": "wall-of-thorns__mur-en-anneau",
+    "id": "percee"
+   }
+  ],
+  "note": "La source dit que les deux types de dégâts augmentent chacun de 1d8."
+ },
+ {
+  "sort": "wall-of-thorns",
+  "clause": "À partir du 7e niveau, les dégâts tranchants subis dans le mur augmentent de 1d8 par niveau d'emplacement au-delà du 6e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "wall-of-thorns__mur-droit",
+    "id": "coupure"
+   },
+   {
+    "fichier": "wall-of-thorns__mur-en-anneau",
+    "id": "coupure"
+   }
+  ],
+  "note": "La source dit que les deux types de dégâts augmentent chacun de 1d8."
+ },
+ {
+  "sort": "create-or-destroy-water",
+  "clause": "À partir du 2e niveau, on crée ou détruit 10 gallons d'eau de plus par niveau d'emplacement au-delà du 1er.",
+  "grandit": "quantité de matière",
+  "combien": "+10 gallons d'eau par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "create-or-destroy-water__eau-detruite",
+    "id": "destruction-quantite"
+   },
+   {
+    "fichier": "create-or-destroy-water__eau",
+    "id": "eau-quantite"
+   },
+   {
+    "fichier": "create-or-destroy-water__pluie",
+    "id": "eau-quantite"
+   }
+  ],
+  "note": "La source dit « ou » : la quantité d'eau, ou bien la taille du cube."
+ },
+ {
+  "sort": "create-or-destroy-water",
+  "clause": "Ou bien, à partir du 2e niveau, le côté du cube grandit de 1,5 m par niveau d'emplacement au-delà du 1er.",
+  "grandit": "zone",
+  "combien": "+1,5 m de côté par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "create-or-destroy-water__brouillard-detruit",
+    "id": "ampleur"
+   },
+   {
+    "fichier": "create-or-destroy-water__pluie",
+    "id": "ampleur"
+   }
+  ],
+  "note": "Ne vaut que pour les formes en cube : pluie et brouillard détruit."
+ },
+ {
+  "sort": "disintegrate",
+  "clause": "À partir du 7e niveau, les dégâts augmentent de 3d6 par niveau d'emplacement au-delà du 6e.",
+  "grandit": "dégâts",
+  "combien": "+3d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "disintegrate__creature",
+    "id": "blessure"
+   }
+  ],
+  "note": "Ne vaut que pour la forme « Créature » : la forme « Chose » n'a pas de dégâts."
+ },
+ {
+  "sort": "conjure-fey",
+  "clause": "À partir du 7e niveau, l'facteur de puissance augmente de 1 par niveau d'emplacement au-delà du 6e.",
+  "grandit": "êtres appelés ou animés",
+  "combien": "+1 d'facteur de puissance par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "conjure-fey__bete",
+    "id": "puissance"
+   },
+   {
+    "fichier": "conjure-fey__fee",
+    "id": "puissance"
+   }
+  ],
+  "note": "C'est la puissance de l'être appelé qui grandit, pas le nombre."
+ },
+ {
+  "sort": "flaming-sphere",
+  "clause": "À partir du 3e niveau, les dégâts augmentent de 1d6 par niveau d'emplacement au-delà du 2e.",
+  "grandit": "dégâts",
+  "combien": "+1d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "flaming-sphere",
+    "id": "brulure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "dominate-person",
+  "clause": "La durée, avec concentration, passe à 10 minutes (6e niveau), 1 heure (7e), 8 heures (8e et plus).",
+  "grandit": "durée",
+  "combien": "paliers : 10 minutes au 6e, 1 heure au 7e, 8 heures au 8e et au-delà",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "dominate-person",
+    "id": "duree"
+   }
+  ],
+  "note": "La concentration reste demandée."
+ },
+ {
+  "sort": "mass-suggestion",
+  "clause": "La durée passe à 10 jours (7e niveau), 30 jours (8e), un an et un jour (9e).",
+  "grandit": "durée",
+  "combien": "paliers : 10 jours au 7e, 30 jours au 8e, un an et un jour au 9e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "mass-suggestion",
+    "id": "duree"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "dominate-beast",
+  "clause": "Avec un emplacement du 9e niveau, la durée, avec concentration, passe à 8 heures.",
+  "grandit": "durée",
+  "combien": "palier : 8 heures au 9e",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "dominate-beast",
+    "id": "duree"
+   }
+  ],
+  "note": "La source ne donne rien du 5e au 8e niveau : coquille ou oubli possible. La concentration reste demandée."
+ },
+ {
+  "sort": "heat-metal",
+  "clause": "À partir du 3e niveau, les dégâts augmentent de 1d8 par niveau d'emplacement au-delà du 2e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "heat-metal",
+    "id": "brulure"
+   }
+  ],
+  "note": "Le cercle « chaleur » de l'objet porte la même valeur que « brulure », mais la clause ne parle que des dégâts."
+ },
+ {
+  "sort": "sleep",
+  "clause": "À partir du 2e niveau, on lance 2d8 de plus par niveau d'emplacement au-delà du 1er.",
+  "grandit": "points de vie touchés",
+  "combien": "+2d8 points de vie touchés par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "sleep",
+    "id": "reserve"
+   }
+  ],
+  "note": "C'est le total de points de vie des créatures touchées qui grandit, pas des dégâts."
+ },
+ {
+  "sort": "command",
+  "clause": "À partir du 2e niveau, une créature de plus par niveau d'emplacement au-delà du 1er ; elles doivent être à 9 m au plus les unes des autres.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "command",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible : il faudrait l'ajouter. Aucun cercle ne porte l'écart de 9 m entre les cibles."
+ },
+ {
+  "sort": "color-spray",
+  "clause": "À partir du 2e niveau, on lance 2d10 de plus par niveau d'emplacement au-delà du 1er.",
+  "grandit": "points de vie touchés",
+  "combien": "+2d10 points de vie touchés par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "color-spray",
+    "id": "reserve"
+   }
+  ],
+  "note": "C'est le total de points de vie des créatures touchées qui grandit, pas des dégâts."
+ },
+ {
+  "sort": "geas",
+  "clause": "La durée passe à 1 an (7e ou 8e niveau), puis jusqu'à ce qu'un des sorts cités y mette fin (9e).",
+  "grandit": "durée",
+  "combien": "paliers : 1 an au 7e et au 8e, sans fin au 9e (jusqu'à l'un des sorts cités)",
+  "regulier": false,
+  "cercles": [
+   {
+    "fichier": "geas",
+    "id": "duree"
+   }
+  ],
+  "note": "La source ne donne rien pour le 6e niveau."
+ },
+ {
+  "sort": "blight",
+  "clause": "À partir du 5e niveau, les dégâts augmentent de 1d8 par niveau d'emplacement au-delà du 4e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "blight",
+    "id": "blessure"
+   }
+  ],
+  "note": "Contre une plante, les dés sont au maximum : le cercle « surcroit » suit. Coquille dans la source : « 5th level of higher » pour « or higher »."
+ },
+ {
+  "sort": "globe-of-invulnerability",
+  "clause": "À partir du 7e niveau, la barrière bloque les sorts d'un niveau de plus par niveau d'emplacement au-delà du 6e.",
+  "grandit": "seuil de sort",
+  "combien": "+1 niveau de sort bloqué par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "globe-of-invulnerability",
+    "id": "seuil"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "branding-smite",
+  "clause": "À partir du 3e niveau, les dégâts supplémentaires augmentent de 1d6 par niveau d'emplacement au-delà du 2e.",
+  "grandit": "dégâts",
+  "combien": "+1d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "branding-smite",
+    "id": "blessure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "thunderwave",
+  "clause": "À partir du 2e niveau, les dégâts augmentent de 1d8 par niveau d'emplacement au-delà du 1er.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "thunderwave",
+    "id": "blessure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "ice-storm",
+  "clause": "À partir du 5e niveau, les dégâts contondants augmentent de 1d8 par niveau d'emplacement au-delà du 4e.",
+  "grandit": "dégâts",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "ice-storm",
+    "id": "choc"
+   }
+  ],
+  "note": "Seuls les dégâts contondants grandissent, pas les dégâts de froid."
+ },
+ {
+  "sort": "charm-person",
+  "clause": "À partir du 2e niveau, une créature de plus par niveau d'emplacement au-delà du 1er ; elles doivent être à 9 m au plus les unes des autres.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "charm-person",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible : il faudrait l'ajouter. Aucun cercle ne porte l'écart de 9 m entre les cibles."
+ },
+ {
+  "sort": "vampiric-touch",
+  "clause": "À partir du 4e niveau, les dégâts augmentent de 1d6 par niveau d'emplacement au-delà du 3e.",
+  "grandit": "dégâts",
+  "combien": "+1d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "vampiric-touch",
+    "id": "blessure"
+   }
+  ],
+  "note": "Le soin (cercle « vie ») vaut la moitié des dégâts : il suit."
+ },
+ {
+  "sort": "lightning-bolt",
+  "clause": "À partir du 4e niveau, les dégâts augmentent de 1d6 par niveau d'emplacement au-delà du 3e.",
+  "grandit": "dégâts",
+  "combien": "+1d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "lightning-bolt",
+    "id": "decharge"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "guiding-bolt",
+  "clause": "À partir du 2e niveau, les dégâts augmentent de 1d6 par niveau d'emplacement au-delà du 1er.",
+  "grandit": "dégâts",
+  "combien": "+1d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "guiding-bolt",
+    "id": "blessure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "dispel-magic",
+  "clause": "À partir du 4e niveau, on met fin d'office aux sorts dont le niveau est inférieur ou égal à celui de l'emplacement utilisé.",
+  "grandit": "seuil de sort",
+  "combien": "+1 niveau de sort dissipé d'office par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "dispel-magic",
+    "id": "dissipation-seuil"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "hold-person",
+  "clause": "À partir du 3e niveau, un humanoïde de plus par niveau d'emplacement au-delà du 2e ; ils doivent être à 9 m au plus les uns des autres.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "hold-person",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible : il faudrait l'ajouter. Aucun cercle ne porte l'écart de 9 m entre les cibles."
+ },
+ {
+  "sort": "fog-cloud",
+  "clause": "À partir du 2e niveau, le rayon du brouillard augmente de 6 m par niveau d'emplacement au-delà du 1er.",
+  "grandit": "zone",
+  "combien": "+6 m de rayon par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "fog-cloud",
+    "id": "ampleur"
+   }
+  ],
+  "note": "La source compte en rayon, le cercle Ampleur en diamètre : 6 m de rayon font 12 m de diamètre."
+ },
+ {
+  "sort": "circle-of-death",
+  "clause": "À partir du 7e niveau, les dégâts augmentent de 2d6 par niveau d'emplacement au-delà du 6e.",
+  "grandit": "dégâts",
+  "combien": "+2d6 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "circle-of-death",
+    "id": "blessure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "mass-cure-wounds",
+  "clause": "À partir du 6e niveau, les soins augmentent de 1d8 par niveau d'emplacement au-delà du 5e.",
+  "grandit": "soin",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "mass-cure-wounds",
+    "id": "vie"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "aid",
+  "clause": "À partir du 3e niveau, les points de vie de la cible augmentent de 5 de plus par niveau d'emplacement au-delà du 2e.",
+  "grandit": "vie provisoire ou maximale",
+  "combien": "+5 points de vie par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "aid",
+    "id": "vie"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "invisibility",
+  "clause": "À partir du 3e niveau, une créature de plus par niveau d'emplacement au-delà du 2e.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "invisibility",
+    "id": "cible"
+   }
+  ],
+  "note": "Pas de satellite Quantité sur la Cible : il faudrait l'ajouter."
+ },
+ {
+  "sort": "bless",
+  "clause": "À partir du 2e niveau, une créature de plus par niveau d'emplacement au-delà du 1er.",
+  "grandit": "cible",
+  "combien": "+1 cible par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "bless",
+    "id": "nombre"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "scorching-ray",
+  "clause": "À partir du 3e niveau, un rayon de plus par niveau d'emplacement au-delà du 2e.",
+  "grandit": "nombre de coups",
+  "combien": "+1 rayon par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "scorching-ray",
+    "id": "quantite"
+   }
+  ],
+  "note": "C'est le nombre de rayons qui grandit ; ils peuvent viser une seule cible ou plusieurs."
+ },
+ {
+  "sort": "hellish-rebuke",
+  "clause": "À partir du 2e niveau, les dégâts augmentent de 1d10 par niveau d'emplacement au-delà du 1er.",
+  "grandit": "dégâts",
+  "combien": "+1d10 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "hellish-rebuke",
+    "id": "brulure"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "prayer-of-healing",
+  "clause": "À partir du 3e niveau, les soins augmentent de 1d8 par niveau d'emplacement au-delà du 2e.",
+  "grandit": "soin",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "prayer-of-healing",
+    "id": "vie"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "false-life",
+  "clause": "À partir du 2e niveau, 5 points de vie temporaires de plus par niveau d'emplacement au-delà du 1er.",
+  "grandit": "vie provisoire ou maximale",
+  "combien": "+5 points de vie temporaires par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "false-life",
+    "id": "vie"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "sort": "cure-wounds",
+  "clause": "À partir du 2e niveau, les soins augmentent de 1d8 par niveau d'emplacement au-delà du 1er.",
+  "grandit": "soin",
+  "combien": "+1d8 par niveau",
+  "regulier": true,
+  "cercles": [
+   {
+    "fichier": "cure-wounds",
+    "id": "vie"
+   }
+  ],
+  "note": ""
+ }
+]

@@ -1,0 +1,770 @@
+[
+{
+"k": "D2",
+"n": 4,
+"extrait": "The creature becomes stable",
+"sur": true
+},
+{
+"k": "D4",
+"n": 4,
+"extrait": "an alarm alerts you",
+"sur": true
+},
+{
+"k": "D20",
+"n": 2,
+"extrait": "You briefly stop the flow of time for everyone",
+"sur": true
+},
+{
+"k": "D21",
+"n": 9,
+"extrait": "feel an intense urge to approach the target",
+"sur": true
+},
+{
+"k": "D26",
+"n": 13,
+"extrait": "can't move or travel using teleportation or by extradimensional or interplanar means",
+"sur": true
+},
+{
+"k": "D28",
+"n": 8,
+"extrait": "foils wish spells and spells or effects of similar power used to affect the target's mind",
+"sur": true
+},
+{
+"k": "D29",
+"n": 38,
+"extrait": "is caught in the vortex",
+"sur": true
+},
+{
+"k": "D30",
+"n": 6,
+"extrait": "You can see and hear through the sensor as if you were there",
+"sur": true
+},
+{
+"k": "D31",
+"n": 1,
+"extrait": "You create an … sensor",
+"sur": true
+},
+{
+"k": "D32",
+"n": 7,
+"extrait": "The eye can look in every direction",
+"sur": true
+},
+{
+"k": "D37",
+"n": 4,
+"extrait": "end one effect that charmed the target",
+"sur": true
+},
+{
+"k": "D38",
+"n": 4,
+"extrait": "regards you as a friendly acquaintance",
+"sur": true
+},
+{
+"k": "D40",
+"n": 15,
+"extrait": "fall in",
+"sur": true
+},
+{
+"k": "D43",
+"n": 10,
+"extrait": "Storm",
+"sur": true
+},
+{
+"k": "D45",
+"n": 11,
+"extrait": "behaves as if under the effects of the confusion spell",
+"sur": true
+},
+{
+"k": "D46",
+"n": 4,
+"extrait": "provoking uncontrolled action",
+"sur": true
+},
+{
+"k": "D48",
+"n": 12,
+"extrait": "It retains its alignment and personality",
+"sur": true
+},
+{
+"k": "D49",
+"n": 12,
+"extrait": "recalls its former life and experiences",
+"sur": true
+},
+{
+"k": "D50",
+"n": 16,
+"extrait": "grows to full size and maturity",
+"sur": true
+},
+{
+"k": "D51",
+"n": 7,
+"extrait": "become thick and overgrown",
+"sur": true
+},
+{
+"k": "D59",
+"n": 5,
+"extrait": "you can change the direction in which the line blasts from you",
+"sur": true
+},
+{
+"k": "D60",
+"n": 20,
+"extrait": "bickers and argues with other creatures",
+"sur": true
+},
+{
+"k": "D66",
+"n": 7,
+"extrait": "the creature's concentration is broken",
+"sur": true
+},
+{
+"k": "D67",
+"n": 11,
+"extrait": "lose concentration",
+"sur": true
+},
+{
+"k": "D70",
+"n": 10,
+"extrait": "mentally command any creature you made",
+"sur": true
+},
+{
+"k": "D72",
+"n": 3,
+"extrait": "Your astral form is a separate incarnation",
+"sur": true
+},
+{
+"k": "D73",
+"n": 12,
+"extrait": "has the same personality, memories, and abilities",
+"sur": true
+},
+{
+"k": "D74",
+"n": 20,
+"extrait": "excruciating pain",
+"sur": true
+},
+{
+"k": "D75",
+"n": 7,
+"extrait": "you move the creature up to 30 feet in any direction",
+"sur": true
+},
+{
+"k": "D76",
+"n": 20,
+"extrait": "overwhelmed with despair",
+"sur": true
+},
+{
+"k": "D78",
+"n": 2,
+"extrait": "You ward a creature … against attack",
+"sur": false
+},
+{
+"k": "D80",
+"n": 13,
+"extrait": "frightened",
+"sur": true
+},
+{
+"k": "D81",
+"n": 22,
+"extrait": "must move … away from the glyph",
+"sur": true
+},
+{
+"k": "D82",
+"n": 10,
+"extrait": "feel an intense urge to leave the area and avoid the target",
+"sur": true
+},
+{
+"k": "D85",
+"n": 28,
+"extrait": "attempts to grapple",
+"sur": true
+},
+{
+"k": "D86",
+"n": 3,
+"extrait": "move up, down, and across vertical surfaces",
+"sur": true
+},
+{
+"k": "D88",
+"n": 13,
+"extrait": "transports the target into a tiny demiplane",
+"sur": true
+},
+{
+"k": "D89",
+"n": 3,
+"extrait": "it is transported to … the plane of existence you specify",
+"sur": true
+},
+{
+"k": "D90",
+"n": 21,
+"extrait": "transported to another plane of existence",
+"sur": true
+},
+{
+"k": "D91",
+"n": 7,
+"extrait": "that spell's duration is extended to match the duration of this spell",
+"sur": true
+},
+{
+"k": "D96",
+"n": 4,
+"extrait": "end any reduction to one of the target's ability scores",
+"sur": true
+},
+{
+"k": "D97",
+"n": 9,
+"extrait": "-5",
+"sur": true
+},
+{
+"k": "D100",
+"n": 3,
+"extrait": "You can reshape dirt, sand, or clay in the area in any manner you choose",
+"sur": true
+},
+{
+"k": "D103",
+"n": 20,
+"extrait": "driven insane",
+"sur": true
+},
+{
+"k": "D104",
+"n": 7,
+"extrait": "are insane",
+"sur": true
+},
+{
+"k": "D105",
+"n": 40,
+"extrait": "If its Strength score is higher than the hand's Strength score",
+"sur": true
+},
+{
+"k": "D107",
+"n": 5,
+"extrait": "assume a gaseous form",
+"sur": true
+},
+{
+"k": "D108",
+"n": 13,
+"extrait": "the target retains its alignment and Intelligence, Wisdom, and Charisma scores",
+"sur": true
+},
+{
+"k": "D111",
+"n": 1,
+"extrait": "This spell reverses gravity",
+"sur": true
+},
+{
+"k": "D115",
+"n": 3,
+"extrait": "you can take the Dash action",
+"sur": true
+},
+{
+"k": "D116",
+"n": 7,
+"extrait": "it gains an additional action on each of its turns",
+"sur": true
+},
+{
+"k": "D117",
+"n": 8,
+"extrait": "It seems completely real, including sounds, smells, and temperature",
+"sur": true
+},
+{
+"k": "D119",
+"n": 1,
+"extrait": "You create the image",
+"sur": false
+},
+{
+"k": "D120",
+"n": 7,
+"extrait": "how the illusion behaves and what sounds it makes",
+"sur": true
+},
+{
+"k": "D125",
+"n": 1,
+"extrait": "you use an animal to deliver a message",
+"sur": true
+},
+{
+"k": "D129",
+"n": 1,
+"extrait": "becomes invisible",
+"sur": true
+},
+{
+"k": "D130",
+"n": 3,
+"extrait": "it becomes invisible",
+"sur": true
+},
+{
+"k": "D138",
+"n": 7,
+"extrait": "its speed is reduced by 10 feet",
+"sur": true
+},
+{
+"k": "D149",
+"n": 6,
+"extrait": "drop whatever it is holding",
+"sur": true
+},
+{
+"k": "D150",
+"n": 11,
+"extrait": "drop the object",
+"sur": true
+},
+{
+"k": "D151",
+"n": 3,
+"extrait": "rises into the air",
+"sur": true
+},
+{
+"k": "D152",
+"n": 4,
+"extrait": "rises vertically, up to 20 feet",
+"sur": true
+},
+{
+"k": "D158",
+"n": 4,
+"extrait": "end one curse",
+"sur": true
+},
+{
+"k": "D159",
+"n": 4,
+"extrait": "move across any liquid surface",
+"sur": true
+},
+{
+"k": "D160",
+"n": 4,
+"extrait": "leaves an … mark on its surface",
+"sur": true
+},
+{
+"k": "D163",
+"n": 11,
+"extrait": "the messenger appears in the target's dreams",
+"sur": true
+},
+{
+"k": "D167",
+"n": 10,
+"extrait": "simply withers and dies",
+"sur": true
+},
+{
+"k": "D170",
+"n": 2,
+"extrait": "Your familiar transforms into the chosen creature",
+"sur": true
+},
+{
+"k": "D171",
+"n": 11,
+"extrait": "The target's game statistics, including mental ability scores, are replaced by the statistics of the chosen beast",
+"sur": true
+},
+{
+"k": "D172",
+"n": 7,
+"extrait": "gain a swimming speed equal to your walking speed",
+"sur": true
+},
+{
+"k": "D173",
+"n": 40,
+"extrait": "the creature spends its action that turn retching and reeling",
+"sur": true
+},
+{
+"k": "D174",
+"n": 9,
+"extrait": "the creature spends its action that turn retching and reeling",
+"sur": true
+},
+{
+"k": "D178",
+"n": 12,
+"extrait": "the creature has no memory of time spent in this form",
+"sur": true
+},
+{
+"k": "D179",
+"n": 23,
+"extrait": "eliminate all memory of the event",
+"sur": true
+},
+{
+"k": "D181",
+"n": 4,
+"extrait": "becomes unlocked",
+"sur": true
+},
+{
+"k": "D184",
+"n": 8,
+"extrait": "You can use the chosen sense through the sensor as if you were in its space",
+"sur": true
+},
+{
+"k": "D186",
+"n": 4,
+"extrait": "be paralyzed",
+"sur": true
+},
+{
+"k": "D187",
+"n": 5,
+"extrait": "be paralyzed",
+"sur": true
+},
+{
+"k": "D189",
+"n": 7,
+"extrait": "you take the same amount of damage",
+"sur": true
+},
+{
+"k": "D190",
+"n": 18,
+"extrait": "cause water in the area to move apart and create a trench",
+"sur": true
+},
+{
+"k": "D195",
+"n": 4,
+"extrait": "end one effect reducing the target's hit point maximum",
+"sur": true
+},
+{
+"k": "D196",
+"n": 9,
+"extrait": "you end all effects on them described in the greater restoration spell",
+"sur": true
+},
+{
+"k": "D203",
+"n": 4,
+"extrait": "the door leads to a demiplane",
+"sur": true
+},
+{
+"k": "D204",
+"n": 3,
+"extrait": "its one entrance",
+"sur": false
+},
+{
+"k": "D205",
+"n": 5,
+"extrait": "link your location to a permanent teleportation circle",
+"sur": true
+},
+{
+"k": "D206",
+"n": 12,
+"extrait": "you control it",
+"sur": true
+},
+{
+"k": "D207",
+"n": 9,
+"extrait": "preventing a creature of the specified type from leaving the cylinder",
+"sur": true
+},
+{
+"k": "D208",
+"n": 7,
+"extrait": "can't leave it by nonmagical means",
+"sur": true
+},
+{
+"k": "D209",
+"n": 15,
+"extrait": "is imprisoned inside a gemstone",
+"sur": true
+},
+{
+"k": "D217",
+"n": 9,
+"extrait": "whose challenge rating is equal to or less than the target's",
+"sur": true
+},
+{
+"k": "D223",
+"n": 6,
+"extrait": "it is turned to stone",
+"sur": true
+},
+{
+"k": "D227",
+"n": 4,
+"extrait": "Three bolts then leap from that target to other targets",
+"sur": true
+},
+{
+"k": "D236",
+"n": 9,
+"extrait": "knocked prone",
+"sur": true
+},
+{
+"k": "D240",
+"n": 19,
+"extrait": "automatically collapse",
+"sur": true
+},
+{
+"k": "D244",
+"n": 2,
+"extrait": "This spell repairs",
+"sur": true
+},
+{
+"k": "D246",
+"n": 5,
+"extrait": "forcing a reroll of any roll",
+"sur": true
+},
+{
+"k": "D253",
+"n": 1,
+"extrait": "You assume a different form",
+"sur": false
+},
+{
+"k": "D260",
+"n": 5,
+"extrait": "+10 bonus to Dexterity (Stealth) checks",
+"sur": true
+},
+{
+"k": "D268",
+"n": 3,
+"extrait": "no sound can be created within",
+"sur": true
+},
+{
+"k": "D269",
+"n": 13,
+"extrait": "falls asleep and can't be awoken",
+"sur": true
+},
+{
+"k": "D270",
+"n": 1,
+"extrait": "falls unconscious",
+"sur": true
+},
+{
+"k": "D271",
+"n": 20,
+"extrait": "falls unconscious",
+"sur": true
+},
+{
+"k": "D272",
+"n": 15,
+"extrait": "the spell doesn't take effect until the creature's next turn",
+"sur": true
+},
+{
+"k": "D273",
+"n": 13,
+"extrait": "The spell being stored has no immediate effect",
+"sur": true
+},
+{
+"k": "D274",
+"n": 7,
+"extrait": "the contingent spell doesn't come into effect",
+"sur": true
+},
+{
+"k": "D276",
+"n": 6,
+"extrait": "You can breathe underwater",
+"sur": true
+},
+{
+"k": "D277",
+"n": 5,
+"extrait": "duplicate any other spell",
+"sur": true
+},
+{
+"k": "D279",
+"n": 23,
+"extrait": "change its memory of the details of the event",
+"sur": true
+},
+{
+"k": "D284",
+"n": 13,
+"extrait": "a spider becomes a giant spider",
+"sur": true
+},
+{
+"k": "D285",
+"n": 14,
+"extrait": "The target shrinks to a height of 1 inch",
+"sur": true
+},
+{
+"k": "D286",
+"n": 9,
+"extrait": "You can ask the creature to perform a service …, but it isn't obliged to do so",
+"sur": true
+},
+{
+"k": "D287",
+"n": 39,
+"extrait": "it pursues the course of action you described to the best of its ability",
+"sur": true
+},
+{
+"k": "D288",
+"n": 11,
+"extrait": "it pursues the course of action you described to the best of its ability",
+"sur": true
+},
+{
+"k": "D295",
+"n": 8,
+"extrait": "You can suppress any effect causing a target to be charmed or frightened",
+"sur": true
+},
+{
+"k": "D296",
+"n": 3,
+"extrait": "an intense tremor rips through the ground",
+"sur": true
+},
+{
+"k": "D301",
+"n": 10,
+"extrait": "can pass through small holes, narrow openings, and even mere cracks",
+"sur": true
+},
+{
+"k": "D304",
+"n": 1,
+"extrait": "You teleport yourself from your current location to any other spot",
+"sur": true
+},
+{
+"k": "D305",
+"n": 17,
+"extrait": "the object is more difficult to break or force open",
+"sur": true
+},
+{
+"k": "D306",
+"n": 9,
+"extrait": "the DC to break it or pick any locks on it increases by 10",
+"sur": true
+},
+{
+"k": "D319",
+"n": 8,
+"extrait": "You can use the chosen sense through the sensor as if you were in its space",
+"sur": true
+},
+{
+"k": "D321",
+"n": 13,
+"extrait": "have vulnerability to one damage type",
+"sur": true
+},
+{
+"k": "D323",
+"n": 4,
+"extrait": "you can use your spellcasting ability instead of Strength for the attack and damage rolls",
+"sur": true
+},
+{
+"k": "D324",
+"n": 1,
+"extrait": "multicolored rays of light flash from your hand",
+"sur": true
+},
+{
+"k": "D326",
+"n": 8,
+"extrait": "the spell carries the target to the surface of the liquid",
+"sur": true
+},
+{
+"k": "D330",
+"n": 4,
+"extrait": "reduce the target's exhaustion level by one",
+"sur": true
+},
+{
+"k": "D331",
+"n": 11,
+"extrait": "it is stunned",
+"sur": true
+},
+{
+"k": "D332",
+"n": 10,
+"extrait": "stunned",
+"sur": true
+},
+{
+"k": "D333",
+"n": 20,
+"extrait": "becomes stunned",
+"sur": true
+}
+]

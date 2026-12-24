@@ -1,0 +1,3017 @@
+[
+ {
+  "mot": "(sans mot)",
+  "sort": "Sphère glacée",
+  "fichier": "freezing-sphere__garde-en-main",
+  "cercle": "glace",
+  "dit": "plein [Glace]",
+  "extrait": "If the globe strikes a body of water or a liquid that is principally water, it freezes the liquid",
+  "clause_entiere": "If the globe strikes a body of water or a liquid that is principally water, it freezes the liquid (un autre verbe, médaillon : RS-09 ; la glace s'écrit par son symbole, RX-02)"
+ },
+ {
+  "mot": "agonie",
+  "sort": "Épargner les mourants",
+  "fichier": "spare-the-dying",
+  "cercle": "agonie",
+  "dit": "plein « agonie »",
+  "extrait": "The creature becomes stable",
+  "clause_entiere": "The creature becomes stable. (« agonie » au plein sous Stabiliser : charte M-74, DG-49, I-79)"
+ },
+ {
+  "mot": "alerte",
+  "sort": "Molosse fidèle",
+  "fichier": "faithful-hound",
+  "cercle": "alerte",
+  "dit": "plein « alerte »",
+  "extrait": "When a ... creature comes within 30 feet of it ..., the hound starts barking loudly",
+  "clause_entiere": "When a ... creature comes within 30 feet of it ..., the hound starts barking loudly (« alerte » ; X109, X116 ; Cible 4, un être quelconque, C-04 ; il peut recommencer : rien à écrire, X112) ; le bruit : l'ouïe, 1 sens, CS-02"
+ },
+ {
+  "mot": "alerte",
+  "sort": "Alarme",
+  "fichier": "alarm__mentale",
+  "cercle": "alerte",
+  "dit": "plein « alerte »",
+  "extrait": "an alarm alerts you",
+  "clause_entiere": "Until the spell ends, an alarm alerts you whenever a ... creature touches or enters the warded area (« déclencheur intrus contact » 1 : toucher ou entrer, l'un des deux suffit, RC-25 ; Cible 4, un être quelconque, C-04 ; elle peut recommencer : rien à écrire, X112)"
+ },
+ {
+  "mot": "allumage",
+  "sort": "Druidisme",
+  "fichier": "druidcraft__allumer",
+  "cercle": "allumage",
+  "dit": "plein « allumage » [feu]",
+  "extrait": "You instantly light ... a candle, a torch, or a small campfire",
+  "clause_entiere": "You instantly light ... a candle, a torch, or a small campfire (« foyer » pour le feu de camp)"
+ },
+ {
+  "mot": "allumage",
+  "sort": "Prestidigitation",
+  "fichier": "prestidigitation__allumer",
+  "cercle": "allumage",
+  "dit": "plein « allumage » [feu]",
+  "extrait": "You instantaneously light … a candle, a torch, or a small campfire",
+  "clause_entiere": "You instantaneously light … a candle, a torch, or a small campfire (K4)"
+ },
+ {
+  "mot": "allure",
+  "sort": "Messager animal",
+  "fichier": "animal-messenger__aile",
+  "cercle": "retour",
+  "dit": "plein « allure · origine »",
+  "extrait": "and the beast makes its way back to where you cast this spell",
+  "clause_entiere": "and the beast makes its way back to where you cast this spell (seulement si elle n'est pas arrivée : « échec » ; il agit après la fin du sort, donc il s'écrit, RN-14 ; « déclencheur · arrêt », RC-22)"
+ },
+ {
+  "mot": "allure",
+  "sort": "Grande foulée",
+  "fichier": "longstrider",
+  "cercle": "allure",
+  "dit": "plein « allure · ajout »",
+  "extrait": "The target's speed increases by 10 feet until the spell ends",
+  "clause_entiere": "The target's speed increases by 10 feet until the spell ends (10 pieds = 3 mètres ; une vitesse en plus, par instant de 6 secondes : L-10)"
+ },
+ {
+  "mot": "allure",
+  "sort": "Image majeure",
+  "fichier": "major-image",
+  "cercle": "pas-impact",
+  "dit": "plein « allure »",
+  "extrait": "As long as you are within range of the illusion, you can … cause the image to move to any other spot within range",
+  "clause_entiere": "As long as you are within range of the illusion, you can … cause the image to move to any other spot within range (X67, I9 : la portée du sort est la borne)"
+ },
+ {
+  "mot": "animation",
+  "sort": "Animation des objets",
+  "fichier": "animate-objects__grands",
+  "cercle": "animation",
+  "dit": "plein « animation »",
+  "extrait": "Objects come to life at your command ; Each target animates and becomes a creature",
+  "clause_entiere": "Objects come to life at your command ; Each target animates and becomes a creature (« animation » plein, X78 ; RC-36)"
+ },
+ {
+  "mot": "animation",
+  "sort": "Création de mort-vivant",
+  "fichier": "create-undead__relever",
+  "cercle": "animation",
+  "dit": "plein « animation »",
+  "extrait": "Each corpse becomes a ghoul",
+  "clause_entiere": "Each corpse becomes a ghoul"
+ },
+ {
+  "mot": "animation",
+  "sort": "Doigt de mort",
+  "fichier": "finger-of-death",
+  "cercle": "animation",
+  "dit": "plein « animation »",
+  "extrait": "rises",
+  "clause_entiere": "rises ; le corps est un cadavre : Cible 1 (charte C-42)"
+ },
+ {
+  "mot": "apparence",
+  "sort": "Éloquence",
+  "fichier": "glibness__energie-pure",
+  "cercle": "vrai",
+  "dit": "plein « apparence · vérité »",
+  "extrait": "no matter what you say, magic that would determine if you are telling the truth indicates that you are being truthful",
+  "clause_entiere": "« no matter what you say, magic that would determine if you are telling the truth indicates that you are being truthful » (R22) ; l'Arcane seul : « énergie · pure » ; l'Arcane n'agit que sur l'Arcane (annexe F bis, NY-47)"
+ },
+ {
+  "mot": "apparence",
+  "sort": "Prestidigitation",
+  "fichier": "prestidigitation__marque",
+  "cercle": "marque",
+  "dit": "2 « apparence · couleur · marque · symbole »",
+  "extrait": "You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour",
+  "clause_entiere": "You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour (K10 ; 2 : un seul trait change)"
+ },
+ {
+  "mot": "apparence",
+  "sort": "Simulacre",
+  "fichier": "simulacrum",
+  "cercle": "apparence",
+  "dit": "9 « apparence »",
+  "extrait": "It appears to be the same as the original",
+  "clause_entiere": "It appears to be the same as the original (9 : elle tient au toucher, échelle 5.2)"
+ },
+ {
+  "mot": "appel",
+  "sort": "Invocation d'animaux",
+  "fichier": "conjure-animals__deux-etres",
+  "cercle": "appel",
+  "dit": "plein « appel »",
+  "extrait": "Two beasts ... appear",
+  "clause_entiere": "Two beasts ... appear"
+ },
+ {
+  "mot": "appel",
+  "sort": "Invocation d'être astral",
+  "fichier": "conjure-celestial",
+  "cercle": "appel",
+  "dit": "plein « appel »",
+  "extrait": "You summon a celestial",
+  "clause_entiere": "You summon a celestial (Cible 9 et la face lumineuse, sans mot : M5, RX-06 ; la source n'en nomme qu'une sorte : une seule forme, RX-05)"
+ },
+ {
+  "mot": "appel",
+  "sort": "Invocation de fée",
+  "fichier": "conjure-fey__bete",
+  "cercle": "appel",
+  "dit": "plein « appel »",
+  "extrait": "You summon … a fey spirit",
+  "clause_entiere": "You summon … a fey spirit (Cible 9 « fée », même en forme de bête : M23)"
+ },
+ {
+  "mot": "arrêt",
+  "sort": "Contresort",
+  "fichier": "counterspell",
+  "cercle": "arret",
+  "dit": "plein « arrêt »",
+  "extrait": "If the creature is casting a spell of 3rd level or lower, its spell fails",
+  "clause_entiere": "If the creature is casting a spell of 3rd level or lower, its spell fails ; seuil : niveau 3 + 1 = 4 (charte IN-07), en attente du barème ; aucun angle, l'effet porte sur un sort (EV-07)"
+ },
+ {
+  "mot": "arrêt",
+  "sort": "Arrêt du temps",
+  "fichier": "time-stop",
+  "cercle": "arret",
+  "dit": "plein « arrêt » (imparable)",
+  "extrait": "You briefly stop the flow of time for everyone",
+  "clause_entiere": "« You briefly stop the flow of time for everyone » ; ni jet ni attaque : imparable (EV-07)."
+ },
+ {
+  "mot": "attraction",
+  "sort": "Antipathie/sympathie",
+  "fichier": "antipathy-sympathy__sympathie-lieu",
+  "cercle": "attraction",
+  "dit": "plein « attraction »",
+  "extrait": "feel an intense urge to approach the target",
+  "clause_entiere": "feel an intense urge to approach the target ; use its movement on each of its turns to enter the area"
+ },
+ {
+  "mot": "aveuglement",
+  "sort": "Appel de familier",
+  "fichier": "find-familiar__esprit-fee",
+  "cercle": "sens-aveuglement",
+  "dit": "plein « aveuglement »",
+  "extrait": "During this time, you are deaf and blind with regard to your own senses",
+  "clause_entiere": "During this time, you are deaf and blind with regard to your own senses (conséquence du lien, RE-16 ; « surdité », RC-41 bis)"
+ },
+ {
+  "mot": "aveuglement",
+  "sort": "Guérison",
+  "fichier": "heal",
+  "cercle": "aveuglement",
+  "dit": "plein « aveuglement · délivrance »",
+  "extrait": "This spell also ends blindness",
+  "clause_entiere": "This spell also ends blindness"
+ },
+ {
+  "mot": "aveuglement",
+  "sort": "Restauration partielle",
+  "fichier": "lesser-restoration__cecite",
+  "cercle": "aveuglement",
+  "dit": "plein « aveuglement »",
+  "extrait": "can end one condition afflicting it : blinded",
+  "clause_entiere": "can end one condition afflicting it : blinded (levée entière : plein, charte DG-56 ; le verbe Purifier dit qu'on lève, I-79)"
+ },
+ {
+  "mot": "barrière",
+  "sort": "Emprisonnement",
+  "fichier": "imprisonment__prison-close",
+  "cercle": "barriere",
+  "dit": "plein « barrière · téléportation · passage · plan » (imparable)",
+  "extrait": "that is warded against teleportation and planar travel",
+  "clause_entiere": "that is warded against teleportation and planar travel (M67)"
+ },
+ {
+  "mot": "barrière",
+  "sort": "Sanctification",
+  "fichier": "hallow__interference",
+  "cercle": "interference",
+  "dit": "9 « barrière · téléportation · passage · plan »",
+  "extrait": "can't move or travel using teleportation or by extradimensional or interplanar means",
+  "clause_entiere": "Extradimensional Interference. Affected creatures can't move or travel using teleportation or by extradimensional or interplanar means (M67 : 9 et sans angle, un jet en libère)"
+ },
+ {
+  "mot": "barrière",
+  "sort": "Mur prismatique",
+  "fichier": "prismatic-wall__mur-energie-pure",
+  "cercle": "ecran",
+  "dit": "plein « barrière · vue » (imparable)",
+  "extrait": "opaque wall",
+  "clause_entiere": "opaque wall (« barrière · vue », M107)"
+ },
+ {
+  "mot": "blessure",
+  "sort": "Esprit impénétrable",
+  "fichier": "mind-blank",
+  "cercle": "garde-esprit",
+  "dit": "plein « blessure · charme »",
+  "extrait": "foils wish spells and spells or effects of similar power used to affect the target's mind",
+  "clause_entiere": "The spell even foils wish spells and spells or effects of similar power used to affect the target's mind (le plein : l'absolu, RD-03 ; charte DG-31)"
+ },
+ {
+  "mot": "cage",
+  "sort": "Contrôle de l'eau",
+  "fichier": "control-water",
+  "cercle": "cage",
+  "dit": "5 « cage »",
+  "extrait": "is caught in the vortex",
+  "clause_entiere": "is caught in the vortex ; On a successful save … isn't caught in the vortex (la cage ne vient que si l'être n'a pas échappé au choc, RS-01 ; elle ne prend que les créatures, pas les objets : satellite Cible, RC-09)"
+ },
+ {
+  "mot": "capteur",
+  "sort": "Scrutation",
+  "fichier": "scrying__lieu",
+  "cercle": "capteur",
+  "dit": "plein « capteur · vue · ouïe »",
+  "extrait": "You can see and hear through the sensor as if you were there",
+  "clause_entiere": "You can see and hear through the sensor as if you were there (V1, RC-06 ; « vue · ouïe »)"
+ },
+ {
+  "mot": "capteur",
+  "sort": "Clairvoyance",
+  "fichier": "clairvoyance",
+  "cercle": "capteur",
+  "dit": "plein « capteur »",
+  "extrait": "You create an … sensor",
+  "clause_entiere": "You create an … sensor within range (1 mile) (M100, V15)"
+ },
+ {
+  "mot": "capteur",
+  "sort": "Œil magique",
+  "fichier": "arcane-eye",
+  "cercle": "oeil",
+  "dit": "plein « capteur · vue »",
+  "extrait": "The eye can look in every direction",
+  "clause_entiere": "The eye can look in every direction ; le capteur au plein"
+ },
+ {
+  "mot": "chaleur",
+  "sort": "Chauffer le métal",
+  "fichier": "heat-metal",
+  "cercle": "chaleur",
+  "dit": "9 « chaleur »",
+  "extrait": "You cause the object to glow red-hot ; Until the spell ends",
+  "clause_entiere": "You cause the object to glow red-hot ; Until the spell ends (« chaleur » 9, insoutenable, RD-13, RD-14 ; c'est l'objet, Cible du sort, qui le subit)"
+ },
+ {
+  "mot": "chaleur",
+  "sort": "Manoir somptueux",
+  "fichier": "magnificent-mansion",
+  "cercle": "air",
+  "dit": "5 « chaleur » [air · pureté]",
+  "extrait": "The atmosphere is clean, fresh, and warm",
+  "clause_entiere": "« The atmosphere is clean, fresh, and warm » ; P23 : « chaleur » 5, tiède (RD-14) ; « clean, fresh » : la manière « pureté » du symbole de l'air (RX-02, RX-03, comme l'eau pure de Création de nourriture et d'eau)."
+ },
+ {
+  "mot": "chaleur",
+  "sort": "Prestidigitation",
+  "fichier": "prestidigitation__rafraichir",
+  "cercle": "fraicheur",
+  "dit": "3 « chaleur »",
+  "extrait": "You chill … material for 1 hour",
+  "clause_entiere": "You chill … material for 1 hour (K9, RD-14 : 3, frais)"
+ },
+ {
+  "mot": "charme",
+  "sort": "Éveil",
+  "fichier": "awaken__bete",
+  "cercle": "charme",
+  "dit": "4 « charme » (imparable)",
+  "extrait": "The awakened beast ... is charmed by you",
+  "clause_entiere": "The awakened beast ... is charmed by you (E13 : 4, en attente ; aucun jet : imparable, E1, EV-07)"
+ },
+ {
+  "mot": "charme",
+  "sort": "Restauration supérieure",
+  "fichier": "greater-restoration__charme",
+  "cercle": "mal",
+  "dit": "plein « charme » [lumineux]",
+  "extrait": "end one effect that charmed the target",
+  "clause_entiere": "end one effect that charmed the target (levée entière : plein, charte DG-56 ; un seul effet : satellite Quantité 1)"
+ },
+ {
+  "mot": "charme",
+  "sort": "Charme-personne",
+  "fichier": "charm-person",
+  "cercle": "charme",
+  "dit": "4 « charme »",
+  "extrait": "regards you as a friendly acquaintance",
+  "clause_entiere": "The charmed creature regards you as a friendly acquaintance (E13 : 4, en attente du barème)"
+ },
+ {
+  "mot": "chute",
+  "sort": "Brume mortelle",
+  "fichier": "cloudkill",
+  "cercle": "descente",
+  "dit": "plein « chute · trou »",
+  "extrait": "The vapors, being heavier than air, sink to the lowest level of the land, even pouring down openings",
+  "clause_entiere": "The vapors, being heavier than air, sink to the lowest level of the land, even pouring down openings (un satellite à part : les 3 m par instant ne valent pas pour la descente, RS-07 bis)"
+ },
+ {
+  "mot": "chute",
+  "sort": "Tremblement de terre",
+  "fichier": "earthquake",
+  "cercle": "gouffre-chute",
+  "dit": "plein « chute »",
+  "extrait": "fall in",
+  "clause_entiere": "A creature standing on a spot where a fissure opens must succeed … or fall in (RE-16 ; une seule chute, à l'ouverture : Durée vide, RC-22)"
+ },
+ {
+  "mot": "climat",
+  "sort": "Brume mortelle",
+  "fichier": "cloudkill",
+  "cercle": "vent-force",
+  "dit": "4 « climat » [air · vent]",
+  "extrait": "or until strong wind disperses the fog, ending the spell",
+  "clause_entiere": "or until strong wind disperses the fog, ending the spell (Z16 : RE-04 ; vent fort : 4, RD-16 et DG-68)"
+ },
+ {
+  "mot": "climat",
+  "sort": "Nappe de brouillard",
+  "fichier": "fog-cloud",
+  "cercle": "vent-force",
+  "dit": "2 « climat » [air · vent]",
+  "extrait": "It lasts for the duration or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it",
+  "clause_entiere": "It lasts for the duration or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it (M128 : RE-04 ; vent modéré : 2, qui dit la vitesse)"
+ },
+ {
+  "mot": "climat",
+  "sort": "Contrôle du climat",
+  "fichier": "control-weather",
+  "cercle": "vent",
+  "dit": "7 « climat » [air · vent] (plafond)",
+  "extrait": "Storm",
+  "clause_entiere": "Wind : 1 Calm → vide ; 2 Moderate wind → 2 ; 3 Strong wind → 4 ; 4 Gale → 5 ; 5 Storm → 7 (RD-16)"
+ },
+ {
+  "mot": "conduit",
+  "sort": "Appel de familier",
+  "fichier": "find-familiar__esprit-fee",
+  "cercle": "conduit",
+  "dit": "plein « conduit · sort · contact »",
+  "extrait": "when you cast a spell with a range of touch, your familiar can deliver the spell as if it had cast the spell",
+  "clause_entiere": "when you cast a spell with a range of touch, your familiar can deliver the spell as if it had cast the spell (« conduit · sort · contact »)"
+ },
+ {
+  "mot": "confusion",
+  "sort": "Contagion",
+  "fichier": "contagion__feu-de-l-esprit",
+  "cercle": "confusion",
+  "dit": "7 « confusion · maladie »",
+  "extrait": "behaves as if under the effects of the confusion spell",
+  "clause_entiere": "the creature behaves as if under the effects of the confusion spell during combat (degré 7, RD-07 ; « during combat » : satellite Condition, RL-16)"
+ },
+ {
+  "mot": "confusion",
+  "sort": "Confusion",
+  "fichier": "confusion",
+  "cercle": "confusion",
+  "dit": "7 « confusion »",
+  "extrait": "provoking uncontrolled action",
+  "clause_entiere": "spawning delusions and provoking uncontrolled action ; degré 7 (RD-07)"
+ },
+ {
+  "mot": "conservation",
+  "sort": "Doux repos",
+  "fichier": "gentle-repose",
+  "cercle": "conservation",
+  "dit": "plein « conservation »",
+  "extrait": "For the duration, the target is protected from decay",
+  "clause_entiere": "For the duration, the target is protected from decay"
+ },
+ {
+  "mot": "conservation",
+  "sort": "Métamorphose",
+  "fichier": "polymorph",
+  "cercle": "caractere",
+  "dit": "plein « conservation »",
+  "extrait": "It retains its alignment and personality",
+  "clause_entiere": "It retains its alignment and personality ; Y2."
+ },
+ {
+  "mot": "conservation",
+  "sort": "Réincarnation",
+  "fichier": "reincarnate",
+  "cercle": "memoire",
+  "dit": "plein « conservation »",
+  "extrait": "recalls its former life and experiences",
+  "clause_entiere": "The reincarnated creature recalls its former life and experiences."
+ },
+ {
+  "mot": "croissance",
+  "sort": "Clone",
+  "fichier": "clone__meme-age",
+  "cercle": "croissance",
+  "dit": "plein « croissance »",
+  "extrait": "grows to full size and maturity",
+  "clause_entiere": "grows to full size and maturity after 120 days"
+ },
+ {
+  "mot": "croissance",
+  "sort": "Croissance végétale",
+  "fichier": "plant-growth__foisonnement",
+  "cercle": "croissance",
+  "dit": "plein « croissance »",
+  "extrait": "become thick and overgrown",
+  "clause_entiere": "become thick and overgrown (plein : charte I-19 ; pas d'« imparable » : il ne se pose que sur ce qui gêne un être, charte EV-07, M-34)"
+ },
+ {
+  "mot": "création",
+  "sort": "Appel de la foudre",
+  "fichier": "call-lightning__orage-cree",
+  "cercle": "nuage",
+  "dit": "plein « création » [Orage · nuage]",
+  "extrait": "A storm cloud appears ; creating a new one",
+  "clause_entiere": "A storm cloud appears ; creating a new one (« création », au plein, RC-36 ; symbole de l'Orage, manière « nuage », RX-03)"
+ },
+ {
+  "mot": "création",
+  "sort": "Création ou destruction d'eau",
+  "fichier": "create-or-destroy-water__eau",
+  "cercle": "eau",
+  "dit": "plein « création » [eau · pureté]",
+  "extrait": "You create up to 10 gallons of clean water",
+  "clause_entiere": "You create up to 10 gallons of clean water (10 gallons : 38 litres, T3 ; « up to » : RN-12)"
+ },
+ {
+  "mot": "création",
+  "sort": "Molosse fidèle",
+  "fichier": "faithful-hound",
+  "cercle": "molosse",
+  "dit": "plein « création · molosse »",
+  "extrait": "You conjure a ... watchdog",
+  "clause_entiere": "You conjure a ... watchdog (« création · molosse » plein, sans Cible : RC-07, M25, RC-36)"
+ },
+ {
+  "mot": "destruction",
+  "sort": "Création ou destruction d'eau",
+  "fichier": "create-or-destroy-water__brouillard-detruit",
+  "cercle": "destruction",
+  "dit": "plein « destruction »",
+  "extrait": "Alternatively, you destroy fog",
+  "clause_entiere": "Alternatively, you destroy fog (T6)"
+ },
+ {
+  "mot": "destruction",
+  "sort": "Désintégration",
+  "fichier": "disintegrate__creature",
+  "cercle": "destruction",
+  "dit": "plein « destruction » [Poussière]",
+  "extrait": "it is disintegrated ; reduced to a pile of fine gray dust",
+  "clause_entiere": "it is disintegrated ; reduced to a pile of fine gray dust (la poussière dit la manière, RM-05 ; elle est l'une des 35 combinaisons : son symbole, sans le mot, RX-02)"
+ },
+ {
+  "mot": "direction",
+  "sort": "Contrôle du climat",
+  "fichier": "control-weather",
+  "cercle": "vent-direction",
+  "dit": "plein « direction »",
+  "extrait": "When changing the wind, you can change its direction",
+  "clause_entiere": "When changing the wind, you can change its direction"
+ },
+ {
+  "mot": "direction",
+  "sort": "Rayon astral",
+  "fichier": "sunbeam",
+  "cercle": "tour-direction",
+  "dit": "plein « direction »",
+  "extrait": "a new line",
+  "clause_entiere": "a new line (une nouvelle ligne, donc une nouvelle direction ; le choix change pendant le sort, RS-17 ; comme le tour du vent de Bourrasque)"
+ },
+ {
+  "mot": "direction",
+  "sort": "Bourrasque",
+  "fichier": "gust-of-wind",
+  "cercle": "tour-direction",
+  "dit": "plein « direction »",
+  "extrait": "you can change the direction in which the line blasts from you",
+  "clause_entiere": "on each of your turns before the spell ends, you can change the direction in which the line blasts from you"
+ },
+ {
+  "mot": "discorde",
+  "sort": "Symbole",
+  "fichier": "symbol__discorde",
+  "cercle": "discorde",
+  "dit": "5 « discorde »",
+  "extrait": "bickers and argues with other creatures",
+  "clause_entiere": "a target bickers and argues with other creatures for 1 minute (« discorde » 5 : il va et vient encore, RD-04, K24)"
+ },
+ {
+  "mot": "dissimulation",
+  "sort": "Fusion dans la pierre",
+  "fichier": "meld-into-stone",
+  "cercle": "dissimulation",
+  "dit": "plein « dissimulation · sens · ordinaire »",
+  "extrait": "Nothing of your presence remains visible or otherwise detectable by nonmagical senses",
+  "clause_entiere": "Nothing of your presence remains visible or otherwise detectable by nonmagical senses (« nonmagical » : « ordinaire », annexe F bis)"
+ },
+ {
+  "mot": "dissipation",
+  "sort": "Ténèbres",
+  "fichier": "darkness__objet",
+  "cercle": "dissipation",
+  "dit": "plein « dissipation »",
+  "extrait": "If any of this spell's area overlaps with an area of light created by a spell of 2nd level or lower, the spell that created the light is dispelled",
+  "clause_entiere": "If any of this spell's area overlaps with an area of light created by a spell of 2nd level or lower, the spell that created the light is dispelled (seuil : niveau 2 + 1 = 3, IN-09, en attente du barème ; aucun angle, l'effet porte sur un sort)"
+ },
+ {
+  "mot": "dissipation",
+  "sort": "Lumière du jour",
+  "fichier": "daylight__objet",
+  "cercle": "dissipation",
+  "dit": "plein « dissipation »",
+  "extrait": "If any of this spell's area overlaps with an area of darkness created by a spell of 3rd level or lower, the spell that created the darkness is dispelled",
+  "clause_entiere": "If any of this spell's area overlaps with an area of darkness created by a spell of 3rd level or lower, the spell that created the darkness is dispelled (seuil : niveau 3 + 1 = 4, IN-09, en attente du barème ; aucun angle, l'effet porte sur un sort)"
+ },
+ {
+  "mot": "dissipation",
+  "sort": "Dissipation de la magie",
+  "fichier": "dispel-magic",
+  "cercle": "dissipation",
+  "dit": "plein « dissipation »",
+  "extrait": "Any spell of 3rd level or lower on the target ends",
+  "clause_entiere": "Any spell of 3rd level or lower on the target ends ; seuil : niveau 3 + 1 = 4 (charte IN-07, IN-09), en attente du barème ; aucun angle, l'effet porte sur un sort (EV-07)"
+ },
+ {
+  "mot": "distraction",
+  "sort": "Tempête vengeresse",
+  "fichier": "storm-of-vengeance",
+  "cercle": "distraction",
+  "dit": "3 « distraction » (imparable)",
+  "extrait": "The wind and rain count as a severe distraction for the purposes of maintaining concentration on spells",
+  "clause_entiere": "The wind and rain count as a severe distraction for the purposes of maintaining concentration on spells (3, il gêne nettement : RD-05, en attente du barème ; ce sur quoi l'effet agit va dans la Cible, RC-09)"
+ },
+ {
+  "mot": "distraction",
+  "sort": "Tremblement de terre",
+  "fichier": "earthquake",
+  "cercle": "distraction",
+  "dit": "plein « distraction »",
+  "extrait": "the creature's concentration is broken",
+  "clause_entiere": "Each creature on the ground that is concentrating … On a failed save, the creature's concentration is broken (une seule fois : Durée vide, RC-22)"
+ },
+ {
+  "mot": "distraction",
+  "sort": "Tempête de neige",
+  "fichier": "sleet-storm",
+  "cercle": "distraction",
+  "dit": "plein « distraction »",
+  "extrait": "lose concentration",
+  "clause_entiere": "If a creature is concentrating in the spell's area, the creature must … or lose concentration (N11)"
+ },
+ {
+  "mot": "domination",
+  "sort": "Manoir somptueux",
+  "fichier": "magnificent-mansion",
+  "cercle": "obeissance",
+  "dit": "plein « domination · parole »",
+  "extrait": "They are completely obedient to your orders",
+  "clause_entiere": "« They are completely obedient to your orders » ; M20, RE-23."
+ },
+ {
+  "mot": "domination",
+  "sort": "Simulacre",
+  "fichier": "simulacrum",
+  "cercle": "domination",
+  "dit": "plein « domination · parole »",
+  "extrait": "It obeys your spoken commands",
+  "clause_entiere": "It obeys your spoken commands (« domination · parole » au plein : RE-23, charte I-121)"
+ },
+ {
+  "mot": "domination",
+  "sort": "Animation des morts",
+  "fichier": "animate-dead__reprendre-l-emprise",
+  "cercle": "domination",
+  "dit": "plein « domination · psyché »",
+  "extrait": "mentally command any creature you made",
+  "clause_entiere": "mentally command any creature you made / animated with this spell : « domination · psyché » (RE-23) ; au plein : ils suivent les ordres sans faille (charte I-121)"
+ },
+ {
+  "mot": "double",
+  "sort": "Image miroir",
+  "fichier": "mirror-image",
+  "cercle": "doubles",
+  "dit": "7 « double »",
+  "extrait": "Three illusory duplicates of yourself appear in your space",
+  "clause_entiere": "Three illusory duplicates of yourself appear in your space"
+ },
+ {
+  "mot": "double",
+  "sort": "Projection astrale",
+  "fichier": "astral-projection",
+  "cercle": "double",
+  "dit": "9 « double · astral »",
+  "extrait": "Your astral form is a separate incarnation",
+  "clause_entiere": "project your astral bodies ; Your astral form is a separate incarnation (« double · astral » 9, P26)"
+ },
+ {
+  "mot": "double",
+  "sort": "Clone",
+  "fichier": "clone__meme-age",
+  "cercle": "double",
+  "dit": "plein « double · corps »",
+  "extrait": "has the same personality, memories, and abilities",
+  "clause_entiere": "has the same personality, memories, and abilities : le plein, un double entier"
+ },
+ {
+  "mot": "douleur",
+  "sort": "Symbole",
+  "fichier": "symbol__douleur",
+  "cercle": "douleur",
+  "dit": "5 « douleur »",
+  "extrait": "excruciating pain",
+  "clause_entiere": "with excruciating pain for 1 minute on a failed save (« douleur » 5, K24)"
+ },
+ {
+  "mot": "déplacement",
+  "sort": "Télékinésie",
+  "fichier": "telekinesis",
+  "cercle": "deplacement",
+  "dit": "plein « déplacement »",
+  "extrait": "you move the creature up to 30 feet in any direction",
+  "clause_entiere": "you move the creature up to 30 feet in any direction, including upward ; 30 feet = 9 m ; M88"
+ },
+ {
+  "mot": "désespoir",
+  "sort": "Symbole",
+  "fichier": "symbol__desespoir",
+  "cercle": "desespoir",
+  "dit": "5 « désespoir »",
+  "extrait": "overwhelmed with despair",
+  "clause_entiere": "the target is overwhelmed with despair for 1 minute (« désespoir » 5, K24)"
+ },
+ {
+  "mot": "détournement",
+  "sort": "Image miroir",
+  "fichier": "mirror-image",
+  "cercle": "detournement",
+  "dit": "plein « détournement » (imparable)",
+  "extrait": "shifting position so it's impossible to track which image is real ; Each time a creature targets you with an attack… whether the attack instead targets one of your duplicates",
+  "clause_entiere": "shifting position so it's impossible to track which image is real ; Each time a creature targets you with an attack… whether the attack instead targets one of your duplicates (aucun jet de l'assaillant : imparable, EV-07)"
+ },
+ {
+  "mot": "détournement",
+  "sort": "Sanctuaire",
+  "fichier": "sanctuary",
+  "cercle": "detournement",
+  "dit": "plein « détournement »",
+  "extrait": "You ward a creature … against attack (la source ne gradue pas)",
+  "clause_entiere": "« You ward a creature … against attack »."
+ },
+ {
+  "mot": "effacement",
+  "sort": "Écriture illusoire",
+  "fichier": "illusory-script__faux-message",
+  "cercle": "effacement",
+  "dit": "plein « effacement »",
+  "extrait": "Should the spell be dispelled, the original script… disappear[s]",
+  "clause_entiere": "« Should the spell be dispelled, the original script… disappear[s] » ; I23, RN-14, RC-26, RC-22"
+ },
+ {
+  "mot": "effroi",
+  "sort": "Sanctification",
+  "fichier": "hallow__peur",
+  "cercle": "effroi",
+  "dit": "5 « effroi »",
+  "extrait": "frightened",
+  "clause_entiere": "Fear. Affected creatures are frightened while in the area (E17 ; médaillon sous Corrompre : sous Purifier, « effroi » se lirait « levé », RS-09 ; sans angle : un jet en libère)"
+ },
+ {
+  "mot": "effroi",
+  "sort": "Symbole",
+  "fichier": "symbol__peur",
+  "cercle": "effroi",
+  "dit": "7 « effroi »",
+  "extrait": "must move … away from the glyph",
+  "clause_entiere": "and must move … away from the glyph (le 7 dit la fuite, DG-34)"
+ },
+ {
+  "mot": "effroi",
+  "sort": "Antipathie/sympathie",
+  "fichier": "antipathy-sympathy__antipathie-lieu",
+  "cercle": "effroi",
+  "dit": "7 « effroi »",
+  "extrait": "feel an intense urge to leave the area and avoid the target",
+  "clause_entiere": "feel an intense urge to leave the area and avoid the target ; must use its movement to move (le 7 dit la fuite, RD-04)"
+ },
+ {
+  "mot": "entrave",
+  "sort": "Liberté de mouvement",
+  "fichier": "freedom-of-movement",
+  "cercle": "liens",
+  "dit": "plein « entrave · ordinaire · délivrance »",
+  "extrait": "The target can also … automatically escape from nonmagical restraints, such as manacles or a creature that has it grappled",
+  "clause_entiere": "The target can also … automatically escape from nonmagical restraints, such as manacles or a creature that has it grappled"
+ },
+ {
+  "mot": "entrave",
+  "sort": "Sphère glacée",
+  "fichier": "freezing-sphere__garde-en-main",
+  "cercle": "prise-entrave",
+  "dit": "9 « entrave » (imparable)",
+  "extrait": "Creatures that were swimming on the surface of frozen water are trapped in the ice",
+  "clause_entiere": "Creatures that were swimming on the surface of frozen water are trapped in the ice (Impact sous condition, RE-17 ; 9 : il reste une échappatoire, RD-04 ; aucun jet ne l'évite, « imparable »)"
+ },
+ {
+  "mot": "entrave",
+  "sort": "Main magique",
+  "fichier": "arcane-hand",
+  "cercle": "prise",
+  "dit": "7 « entrave »",
+  "extrait": "attempts to grapple",
+  "clause_entiere": "Grasping Hand. The hand attempts to grapple a … creature within 5 feet of it (agrippé : entrave 7, E26, DG-41)"
+ },
+ {
+  "mot": "escalade",
+  "sort": "Pattes d'araignée",
+  "fichier": "spider-climb",
+  "cercle": "escalade",
+  "dit": "plein « escalade · sans · main »",
+  "extrait": "move up, down, and across vertical surfaces",
+  "clause_entiere": "Until the spell ends, … gains the ability to move up, down, and across vertical surfaces (un mode de déplacement, au plein : I-115)"
+ },
+ {
+  "mot": "espèce",
+  "sort": "Réincarnation",
+  "fichier": "reincarnate",
+  "cercle": "espece",
+  "dit": "plein « espèce »",
+  "extrait": "which likely causes the creature's race to change ; rolls a d 100",
+  "clause_entiere": "which likely causes the creature's race to change ; rolls a d 100 (le hasard est une condition : RC-27)"
+ },
+ {
+  "mot": "exil",
+  "sort": "Emprisonnement",
+  "fichier": "imprisonment__prison-close",
+  "cercle": "exil",
+  "dit": "plein « exil · demiplan · minuscule »",
+  "extrait": "transports the target into a tiny demiplane",
+  "clause_entiere": "The spell transports the target into a tiny demiplane (M59, M61 ; « minuscule » dit la taille, sans mesure dans la source)"
+ },
+ {
+  "mot": "exil",
+  "sort": "Changement de plan",
+  "fichier": "plane-shift__exil",
+  "cercle": "exil",
+  "dit": "plein « exil · plan »",
+  "extrait": "it is transported to … the plane of existence you specify",
+  "clause_entiere": "it is transported to … the plane of existence you specify (P25, M60 ; la tige est accordée à ce plan)"
+ },
+ {
+  "mot": "exil",
+  "sort": "Embruns prismatiques",
+  "fichier": "prismatic-spray",
+  "cercle": "violet-exil",
+  "dit": "plein « exil · plan »",
+  "extrait": "transported to another plane of existence",
+  "clause_entiere": "transported to another plane of existence ; no longer blinded"
+ },
+ {
+  "mot": "extension",
+  "sort": "Lien planaire",
+  "fichier": "planar-binding__elementaire",
+  "cercle": "prolongation",
+  "dit": "plein « extension · durée »",
+  "extrait": "that spell's duration is extended to match the duration of this spell",
+  "clause_entiere": "If the creature was summoned or created by another spell, that spell's duration is extended to match the duration of this spell : un Impact à part, le sort modifié en satellite Cible (S-46, RL-12) ; une action binaire, au plein (RC-36)"
+ },
+ {
+  "mot": "extinction",
+  "sort": "Druidisme",
+  "fichier": "druidcraft__eteindre",
+  "cercle": "extinction",
+  "dit": "plein « extinction » [feu]",
+  "extrait": "You instantly ... snuff out a candle, a torch, or a small campfire",
+  "clause_entiere": "You instantly ... snuff out a candle, a torch, or a small campfire (« foyer » pour le feu de camp)"
+ },
+ {
+  "mot": "extinction",
+  "sort": "Protections et sceaux",
+  "fichier": "guards-and-wards__vent",
+  "cercle": "extinction",
+  "dit": "plein « extinction » [feu]",
+  "extrait": "gust of wind : protected flames, such as those of lanterns … 50 percent chance to extinguish them",
+  "clause_entiere": "gust of wind : protected flames, such as those of lanterns … 50 percent chance to extinguish them (RE-10)"
+ },
+ {
+  "mot": "extinction",
+  "sort": "Bourrasque",
+  "fichier": "gust-of-wind",
+  "cercle": "extinction",
+  "dit": "plein « extinction » [feu]",
+  "extrait": "protected flames, such as those of lanterns … has a 50 percent chance to extinguish them",
+  "clause_entiere": "protected flames, such as those of lanterns … has a 50 percent chance to extinguish them (une chance sur deux : RE-10)"
+ },
+ {
+  "mot": "faiblesse",
+  "sort": "Flétrissement",
+  "fichier": "blight",
+  "cercle": "faiblesse",
+  "dit": "2 « faiblesse » (imparable)",
+  "extrait": "If you target a plant creature or a magical plant, it makes the saving throw with disadvantage",
+  "clause_entiere": "If you target a plant creature or a magical plant, it makes the saving throw with disadvantage (« faiblesse » 2, en attente, RD-17 ; I-135)"
+ },
+ {
+  "mot": "faiblesse",
+  "sort": "Restauration supérieure",
+  "fichier": "greater-restoration__faculte-affaiblie",
+  "cercle": "mal",
+  "dit": "plein « faiblesse » [lumineux]",
+  "extrait": "end any reduction to one of the target's ability scores",
+  "clause_entiere": "end any reduction to one of the target's ability scores (« any » : quelle que soit la baisse, plein, charte DG-56 ; ce sur quoi l'effet agit va dans la Cible, RC-09, comme Débilité ; « aptitude » dit la faculté, charte LX-13 ; une seule : satellite Quantité 1)"
+ },
+ {
+  "mot": "faiblesse",
+  "sort": "Scrutation",
+  "fichier": "scrying__etre",
+  "cercle": "familier",
+  "dit": "3 « faiblesse » (imparable)",
+  "extrait": "-5",
+  "clause_entiere": "Familiar (you know the target well) : -5, soit 3 (DG-11)"
+ },
+ {
+  "mot": "façonnage",
+  "sort": "Songe",
+  "fichier": "dream__message",
+  "cercle": "facon",
+  "dit": "plein « façonnage · rêve »",
+  "extrait": "The messenger can also shape the environment of the dream, creating landscapes, objects, and other images",
+  "clause_entiere": "The messenger can also shape the environment of the dream, creating landscapes, objects, and other images (« façonnage · rêve », plein, RC-36)"
+ },
+ {
+  "mot": "façonnage",
+  "sort": "Façonnage de la pierre",
+  "fichier": "stone-shape",
+  "cercle": "facon",
+  "dit": "plein « façonnage »",
+  "extrait": "form it into any shape that suits your purpose",
+  "clause_entiere": "form it into any shape that suits your purpose (X101, RC-36)"
+ },
+ {
+  "mot": "façonnage",
+  "sort": "Façonnage de la terre",
+  "fichier": "move-earth",
+  "cercle": "facon",
+  "dit": "plein « façonnage »",
+  "extrait": "You can reshape dirt, sand, or clay in the area in any manner you choose",
+  "clause_entiere": "You can reshape dirt, sand, or clay in the area in any manner you choose for the duration (X101, RC-36)"
+ },
+ {
+  "mot": "fissure",
+  "sort": "Tremblement de terre",
+  "fichier": "earthquake",
+  "cercle": "fissure",
+  "dit": "plein « fissure »",
+  "extrait": "Fissures open throughout the spell's area at the start of your next turn after you cast the spell. A total of 1d6 such fissures",
+  "clause_entiere": "Fissures open throughout the spell's area at the start of your next turn after you cast the spell. A total of 1d6 such fissures (moyenne 4 ; délai : D-42)"
+ },
+ {
+  "mot": "floraison",
+  "sort": "Druidisme",
+  "fichier": "druidcraft__eclosion",
+  "cercle": "eclosion",
+  "dit": "plein « floraison »",
+  "extrait": "You instantly make a flower bloom, a seed pod open, or a leaf bud bloom",
+  "clause_entiere": "You instantly make a flower bloom, a seed pod open, or a leaf bud bloom (une seule chose, un même effet : elle s'ouvre ; « graine » pour la cosse, « plante » pour le bourgeon, LX-08)"
+ },
+ {
+  "mot": "folie",
+  "sort": "Symbole",
+  "fichier": "symbol__demence",
+  "cercle": "folie",
+  "dit": "9 « folie »",
+  "extrait": "driven insane",
+  "clause_entiere": "the target is driven insane for 1 minute (« folie » 9, E23)"
+ },
+ {
+  "mot": "folie",
+  "sort": "Contact avec un autre plan",
+  "fichier": "contact-other-plane",
+  "cercle": "folie",
+  "dit": "9 « folie »",
+  "extrait": "are insane",
+  "clause_entiere": "and are insane until you finish a long rest (« folie » 9, E23 ; Durée plein bornée par « tantque · sans · repos », V19)"
+ },
+ {
+  "mot": "force",
+  "sort": "Main magique",
+  "fichier": "arcane-hand",
+  "cercle": "force-main",
+  "dit": "4 « force »",
+  "extrait": "If its Strength score is higher than the hand's Strength score",
+  "clause_entiere": "If its Strength score is higher than the hand's Strength score, the target can move toward you through the hand's space, but that space is difficult terrain for the target (Impact sous condition, RE-17 ; « sauf · seuil » : au-dessus du seuil ; Force 26 : bonus 8, la moitié : 4, DG-11 ; terrain difficile : lenteur 5 « imparable », DG-39)"
+ },
+ {
+  "mot": "forme",
+  "sort": "Forme gazeuse",
+  "fichier": "gaseous-form",
+  "cercle": "nuage",
+  "dit": "9 « forme » [Brume · nuage]",
+  "extrait": "You transform … into a misty cloud for the duration",
+  "clause_entiere": "You transform … into a misty cloud for the duration (M130 : 9, il garde son esprit)"
+ },
+ {
+  "mot": "forme",
+  "sort": "Marche sur le vent",
+  "fichier": "wind-walk",
+  "cercle": "nuage",
+  "dit": "9 « forme » [Brume · nuage]",
+  "extrait": "assume a gaseous form",
+  "clause_entiere": "« assume a gaseous form for the duration » : M130, 9 « forme » (RD-07) ; « cloud » : symbole de la Brume, manière « nuage » (RX-03 et la table des correspondances)"
+ },
+ {
+  "mot": "forme",
+  "sort": "Formes animales",
+  "fichier": "animal-shapes",
+  "cercle": "forme",
+  "dit": "9 « forme · bête »",
+  "extrait": "the target retains its alignment and Intelligence, Wisdom, and Charisma scores",
+  "clause_entiere": "though the target retains its alignment and Intelligence, Wisdom, and Charisma scores ; Y1 : le 9 dit qu'il garde son esprit."
+ },
+ {
+  "mot": "fusion",
+  "sort": "Fusion dans la pierre",
+  "fichier": "meld-into-stone",
+  "cercle": "fusion",
+  "dit": "plein « fusion »",
+  "extrait": "melding yourself… with the stone for the duration",
+  "clause_entiere": "melding yourself… with the stone for the duration"
+ },
+ {
+  "mot": "goût",
+  "sort": "Prestidigitation",
+  "fichier": "prestidigitation__gout",
+  "cercle": "gout",
+  "dit": "plein « goût »",
+  "extrait": "You … flavor … material for 1 hour",
+  "clause_entiere": "You … flavor … material for 1 hour (K9)"
+ },
+ {
+  "mot": "gravité",
+  "sort": "Inversion de la gravité",
+  "fichier": "reverse-gravity",
+  "cercle": "gravite",
+  "dit": "plein « gravité · inversion »",
+  "extrait": "This spell reverses gravity",
+  "clause_entiere": "This spell reverses gravity (N16 : plein, RC-36)"
+ },
+ {
+  "mot": "greffe",
+  "sort": "Régénération",
+  "fichier": "regenerate",
+  "cercle": "recolle-greffe",
+  "dit": "plein « greffe »",
+  "extrait": "If you have the severed part and hold it to the stump, the spell instantaneously causes the limb to knit to the stump : un Impact sous condition",
+  "clause_entiere": "If you have the severed part and hold it to the stump, the spell instantaneously causes the limb to knit to the stump : un Impact sous condition (RE-17), sans délai (Durée vide)"
+ },
+ {
+  "mot": "hostilité",
+  "sort": "Invocation d'élémentaire",
+  "fichier": "conjure-elemental__air",
+  "cercle": "hostilite",
+  "dit": "4 « hostilité »",
+  "extrait": "If your concentration is broken, the elemental doesn't disappear. Instead, you lose control of the elemental, it becomes hostile toward you and your companions",
+  "clause_entiere": "If your concentration is broken, the elemental doesn't disappear. Instead, you lose control of the elemental, it becomes hostile toward you and your companions (M24)"
+ },
+ {
+  "mot": "hostilité",
+  "sort": "Invocation de fée",
+  "fichier": "conjure-fey__bete",
+  "cercle": "hostilite",
+  "dit": "4 « hostilité »",
+  "extrait": "it becomes hostile toward you and your companions",
+  "clause_entiere": "it becomes hostile toward you and your companions"
+ },
+ {
+  "mot": "hâte",
+  "sort": "Repli expéditif",
+  "fichier": "expeditious-retreat",
+  "cercle": "hate",
+  "dit": "3 « hâte · course »",
+  "extrait": "you can take the Dash action",
+  "clause_entiere": "When you cast this spell, and then … on each of your turns until the spell ends, you can take the Dash action (un geste de plus à chaque instant, pour la seule course : E73, DG-55 ; « hâte » dit déjà le rythme)"
+ },
+ {
+  "mot": "hâte",
+  "sort": "Hâte",
+  "fichier": "haste",
+  "cercle": "hate",
+  "dit": "3 « hâte · attaque · course · fuite · discrétion · objet »",
+  "extrait": "it gains an additional action on each of its turns",
+  "clause_entiere": "it gains an additional action on each of its turns (DG-55)"
+ },
+ {
+  "mot": "illusion",
+  "sort": "Image majeure",
+  "fichier": "major-image",
+  "cercle": "image",
+  "dit": "4 « illusion »",
+  "extrait": "It seems completely real, including sounds, smells, and temperature",
+  "clause_entiere": "It seems completely real, including sounds, smells, and temperature appropriate to the thing depicted (I6 ; quatre sens trompés = 4, CS-04)"
+ },
+ {
+  "mot": "image",
+  "sort": "Illusion mineure",
+  "fichier": "minor-illusion__son",
+  "cercle": "image",
+  "dit": "1 « image · son »",
+  "extrait": "You create a sound",
+  "clause_entiere": "You create a sound (I8 ; un son seul, 1 en attente du barème ; l'ouïe seule = 1, CS-02 ; pas de Cible, RC-07 ; « a sound or an image », choisi avant de lancer : une forme, RS-16)"
+ },
+ {
+  "mot": "image",
+  "sort": "Image silencieuse",
+  "fichier": "silent-image",
+  "cercle": "image",
+  "dit": "2 « image »",
+  "extrait": "You create the image (la source ne gradue pas)",
+  "clause_entiere": "You create the image (X58 : vue seule et mobile, 2 en attente du barème ; pas de Cible, RC-07)"
+ },
+ {
+  "mot": "image",
+  "sort": "Illusion programmée",
+  "fichier": "programmed-illusion",
+  "cercle": "image",
+  "dit": "3 « image · scénario »",
+  "extrait": "how the illusion behaves and what sounds it makes",
+  "clause_entiere": "you decide when you cast the spell how the illusion behaves and what sounds it makes ; performs in the manner you described (« scénario » ; la vue et l'ouïe, 2 sens, CS-02)"
+ },
+ {
+  "mot": "immunité",
+  "sort": "Antipathie/sympathie",
+  "fichier": "antipathy-sympathy__antipathie-lieu",
+  "cercle": "immunite",
+  "dit": "plein « immunité · effroi »",
+  "extrait": "A creature that successfully saves against this effect is immune to it for 1 minute",
+  "clause_entiere": "A creature that successfully saves against this effect is immune to it for 1 minute"
+ },
+ {
+  "mot": "immunité",
+  "sort": "Flamme éternelle",
+  "fichier": "continual-flame",
+  "cercle": "inextinguible",
+  "dit": "plein « immunité · extinction »",
+  "extrait": "but not smothered or quenched",
+  "clause_entiere": "but not smothered or quenched (« immunité · extinction » plein sur la lueur, X85, M-50)"
+ },
+ {
+  "mot": "immunité",
+  "sort": "Amélioration des facultés",
+  "fichier": "enhance-ability__grace-du-felin",
+  "cercle": "chute",
+  "dit": "plein « immunité · chute »",
+  "extrait": "doesn't take damage from falling 20 feet or less : 20 pieds = 6 m",
+  "clause_entiere": "doesn't take damage from falling 20 feet or less : 20 pieds = 6 m (RF-07), 3 + 3 (RF-03) ; « immunité · chute » au plein (charte I-102) ; sous un autre verbe, donc en médaillon (RS-09)"
+ },
+ {
+  "mot": "injonction",
+  "sort": "Invocation d'animaux",
+  "fichier": "conjure-animals__deux-etres",
+  "cercle": "injonction",
+  "dit": "7 « injonction »",
+  "extrait": "They obey any verbal commands that you issue to them",
+  "clause_entiere": "They obey any verbal commands that you issue to them (« injonction » 7, M19)"
+ },
+ {
+  "mot": "injonction",
+  "sort": "Messager animal",
+  "fichier": "animal-messenger__aile",
+  "cercle": "ordre",
+  "dit": "5 « injonction »",
+  "extrait": "you use an animal to deliver a message",
+  "clause_entiere": "By means of this spell, you use an animal to deliver a message (Cible 2 : elle devient son messager et n'en souffre pas ; « injonction » 5, un acte simple, DG-52)"
+ },
+ {
+  "mot": "injonction",
+  "sort": "Invocation d'être astral",
+  "fichier": "conjure-celestial",
+  "cercle": "injonction",
+  "dit": "7 « injonction »",
+  "extrait": "It obeys any verbal commands that you issue to it",
+  "clause_entiere": "It obeys any verbal commands that you issue to it (degré 7 : il garde sa volonté, RD-06, I-121)"
+ },
+ {
+  "mot": "intangible",
+  "sort": "Clairvoyance",
+  "fichier": "clairvoyance",
+  "cercle": "intouchable",
+  "dit": "plein « intangible »",
+  "extrait": "and it can't be attacked or otherwise interacted with ; vrai du capteur, donc en satellite",
+  "clause_entiere": "and it can't be attacked or otherwise interacted with ; vrai du capteur, donc en satellite (V14)"
+ },
+ {
+  "mot": "invisibilité",
+  "sort": "Invisibilité supérieure",
+  "fichier": "greater-invisibility",
+  "cercle": "invisibilite",
+  "dit": "plein « invisibilité »",
+  "extrait": "a creature you touch becomes invisible until the spell ends. » Aucune rupture dans la source : plein",
+  "clause_entiere": "« a creature you touch becomes invisible until the spell ends. » Aucune rupture dans la source : plein (RD-04), là où Invisibilité s'arrête à 9."
+ },
+ {
+  "mot": "invisibilité",
+  "sort": "Invisibilité",
+  "fichier": "invisibility",
+  "cercle": "invisibilite",
+  "dit": "9 « invisibilité »",
+  "extrait": "becomes invisible",
+  "clause_entiere": "« A creature you touch becomes invisible until the spell ends. » Un bienfait : Cible 2, sans angle ; le contact est la Localisation 2 mètres."
+ },
+ {
+  "mot": "invisibilité",
+  "sort": "Séquestration",
+  "fichier": "sequester__etre",
+  "cercle": "invisibilite",
+  "dit": "plein « invisibilité »",
+  "extrait": "it becomes invisible",
+  "clause_entiere": "it becomes invisible (plein : ni attaquer ni lancer un sort ne le révèle, E10, RD-04 ; un bienfait, pas d'angle)"
+ },
+ {
+  "mot": "lancer",
+  "sort": "Boule de feu à explosion retardée",
+  "fichier": "delayed-blast-fireball",
+  "cercle": "renvoi-lancer",
+  "dit": "plein « lancer »",
+  "extrait": "On a successful save, the creature can throw the bead up to 40 feet",
+  "clause_entiere": "On a successful save, the creature can throw the bead up to 40 feet (la zone se déplace : satellite complexe sur la Forme)"
+ },
+ {
+  "mot": "lancer",
+  "sort": "Sphère glacée",
+  "fichier": "freezing-sphere__garde-en-main",
+  "cercle": "jet-lancer",
+  "dit": "plein « lancer »",
+  "extrait": "At any time, you or a creature you give the globe to can throw the globe (to a range of 40 feet)",
+  "clause_entiere": "At any time, you or a creature you give the globe to can throw the globe (to a range of 40 feet)"
+ },
+ {
+  "mot": "langue",
+  "sort": "Éveil",
+  "fichier": "awaken__bete",
+  "cercle": "langue",
+  "dit": "5 « langue »",
+  "extrait": "The target also gains the ability to speak one language you know",
+  "clause_entiere": "The target also gains the ability to speak one language you know (5 : elle comprend et parle une langue, RD-06 ; « langue » seul, X33, comme Appel de destrier pour « one language ... that you speak »)"
+ },
+ {
+  "mot": "langue",
+  "sort": "Compréhension des langues",
+  "fichier": "comprehend-languages",
+  "cercle": "lue",
+  "dit": "4 « langue · écrit · compréhension »",
+  "extrait": "You also understand any written language",
+  "clause_entiere": "« You also understand any written language » (R21)."
+ },
+ {
+  "mot": "langue",
+  "sort": "Sanctification",
+  "fichier": "hallow__langues",
+  "cercle": "langue",
+  "dit": "plein « langue »",
+  "extrait": "Tongues. Affected creatures can communicate with any other creature in the area",
+  "clause_entiere": "Tongues. Affected creatures can communicate with any other creature in the area (X32)"
+ },
+ {
+  "mot": "lenteur",
+  "sort": "Main magique",
+  "fichier": "arcane-hand",
+  "cercle": "passage-lent",
+  "dit": "5 « lenteur · traversée » (imparable)",
+  "extrait": "If its Strength score is higher than the hand's Strength score, the target can move toward you through the hand's space, but that space is difficult terrain for the target",
+  "clause_entiere": "If its Strength score is higher than the hand's Strength score, the target can move toward you through the hand's space, but that space is difficult terrain for the target (Impact sous condition, RE-17 ; « sauf · seuil » : au-dessus du seuil ; Force 26 : bonus 8, la moitié : 4, DG-11 ; terrain difficile : lenteur 5 « imparable », DG-39)"
+ },
+ {
+  "mot": "lenteur",
+  "sort": "Croissance végétale",
+  "fichier": "plant-growth__foisonnement",
+  "cercle": "lenteur",
+  "dit": "7 « lenteur » (imparable)",
+  "extrait": "A creature moving through the area must spend 4 feet of movement for every 1 foot it moves",
+  "clause_entiere": "A creature moving through the area must spend 4 feet of movement for every 1 foot it moves (un quart : 7, RD-15 ; aucun jet : « imparable » ; la gêne reste avec les plantes : RC-19, RC-36)"
+ },
+ {
+  "mot": "lenteur",
+  "sort": "Rayon de givre",
+  "fichier": "ray-of-frost",
+  "cercle": "lenteur",
+  "dit": "3 « lenteur »",
+  "extrait": "its speed is reduced by 10 feet",
+  "clause_entiere": "and its speed is reduced by 10 feet (−3 m : « lenteur » 3, charte DG-37 ; en même temps que la blessure, RE-18)"
+ },
+ {
+  "mot": "lien",
+  "sort": "Projection astrale",
+  "fichier": "astral-projection",
+  "cercle": "lien",
+  "dit": "plein « lien · corps »",
+  "extrait": "This cord is your tether to your material body. As long as the tether remains intact, you can find your way home",
+  "clause_entiere": "This cord is your tether to your material body. As long as the tether remains intact, you can find your way home"
+ },
+ {
+  "mot": "lien",
+  "sort": "Appel de familier",
+  "fichier": "find-familiar__esprit-fee",
+  "cercle": "telepathie",
+  "dit": "plein « lien · télépathie »",
+  "extrait": "While your familiar is within 100 feet of you, you can communicate with it telepathically",
+  "clause_entiere": "While your familiar is within 100 feet of you, you can communicate with it telepathically (100 pieds = 30 m = 3 décamètres, comme le côté de Contrôle de l'eau)"
+ },
+ {
+  "mot": "lien",
+  "sort": "Appel de destrier",
+  "fichier": "find-steed__esprit-fee",
+  "cercle": "telepathie",
+  "dit": "plein « lien · télépathie »",
+  "extrait": "within 1 mile ... communicate with it telepathically",
+  "clause_entiere": "within 1 mile ... communicate with it telepathically (1 mile = 1,6 km, soit 16 hectomètres : 4 × 4)"
+ },
+ {
+  "mot": "lueur",
+  "sort": "Flamme éternelle",
+  "fichier": "continual-flame",
+  "cercle": "lueur",
+  "dit": "2 « lueur »",
+  "extrait": "equivalent in brightness to a torch",
+  "clause_entiere": "equivalent in brightness to a torch (M117 : « lueur » 2, en attente du barème, sans diamètre : la source n'en donne pas)"
+ },
+ {
+  "mot": "lueur",
+  "sort": "Lumière du jour",
+  "fichier": "daylight__objet",
+  "cercle": "lueur",
+  "dit": "2 « lueur »",
+  "extrait": "and sheds dim light for an additional 60 feet",
+  "clause_entiere": "and sheds dim light for an additional 60 feet (18 + 18 m de rayon, 72 m de diamètre ; M114)"
+ },
+ {
+  "mot": "lueur",
+  "sort": "Flammes",
+  "fichier": "produce-flame",
+  "cercle": "lueur",
+  "dit": "2 « lueur »",
+  "extrait": "and dim light for an additional 10 feet (3 + 3 = 6 m de rayon)",
+  "clause_entiere": "and dim light for an additional 10 feet (3 + 3 = 6 m de rayon)"
+ },
+ {
+  "mot": "lumière",
+  "sort": "Lumière du jour",
+  "fichier": "daylight__objet",
+  "cercle": "lumiere",
+  "dit": "2 « lumière »",
+  "extrait": "A 60-foot-radius sphere of light spreads out … The sphere is bright light",
+  "clause_entiere": "A 60-foot-radius sphere of light spreads out … The sphere is bright light (18 m de rayon, 36 m de diamètre ; M117)"
+ },
+ {
+  "mot": "lumière",
+  "sort": "Sanctification",
+  "fichier": "hallow__clarte",
+  "cercle": "lumiere",
+  "dit": "2 « lumière »",
+  "extrait": "Daylight. Bright light fills the area",
+  "clause_entiere": "Daylight. Bright light fills the area (M117)"
+ },
+ {
+  "mot": "lumière",
+  "sort": "Flammes",
+  "fichier": "produce-flame",
+  "cercle": "lumiere",
+  "dit": "2 « lumière »",
+  "extrait": "The flame sheds bright light in a 10-foot radius",
+  "clause_entiere": "The flame sheds bright light in a 10-foot radius (le sort sert à éclairer : un Impact, I-117 ; 2, la lumière vive d'une torche, DG-69, en attente du barème)"
+ },
+ {
+  "mot": "lâcher",
+  "sort": "Symbole",
+  "fichier": "symbol__peur",
+  "cercle": "lacher",
+  "dit": "plein « lâcher »",
+  "extrait": "While frightened, the target drops whatever it is holding",
+  "clause_entiere": "While frightened, the target drops whatever it is holding (E43 : un coup d'un instant)"
+ },
+ {
+  "mot": "lâcher",
+  "sort": "Terreur",
+  "fichier": "fear",
+  "cercle": "lacher",
+  "dit": "plein « lâcher »",
+  "extrait": "drop whatever it is holding",
+  "clause_entiere": "or drop whatever it is holding (un coup d'un instant : Durée vide, RC-22 ; il peut s'en défendre : aucun angle)"
+ },
+ {
+  "mot": "lâcher",
+  "sort": "Chauffer le métal",
+  "fichier": "heat-metal",
+  "cercle": "lacher",
+  "dit": "plein « lâcher »",
+  "extrait": "drop the object",
+  "clause_entiere": "If a creature is holding or wearing the object and takes the damage from it ... drop the object (« puis », RS-01 : dans la petite pile, l'Impact suit la brûlure ; on ne lâche que ce qu'on tient ou porte)"
+ },
+ {
+  "mot": "lévitation",
+  "sort": "Corde enchantée",
+  "fichier": "rope-trick",
+  "cercle": "levitation",
+  "dit": "plein « lévitation »",
+  "extrait": "rises into the air",
+  "clause_entiere": "One end of the rope then rises into the air until the whole rope hangs perpendicular to the ground (« lévitation », au plein, M76 ; la hauteur est celle de la corde)"
+ },
+ {
+  "mot": "lévitation",
+  "sort": "Lévitation",
+  "fichier": "levitate",
+  "cercle": "levitation",
+  "dit": "plein « lévitation »",
+  "extrait": "rises vertically, up to 20 feet",
+  "clause_entiere": "rises vertically, up to 20 feet (« lévitation », au plein, charte I-115 ; « jusqu'à », RN-12)"
+ },
+ {
+  "mot": "maladie",
+  "sort": "Guérison",
+  "fichier": "heal",
+  "cercle": "maladie",
+  "dit": "plein « maladie · délivrance »",
+  "extrait": "and any diseases affecting the target",
+  "clause_entiere": "and any diseases affecting the target"
+ },
+ {
+  "mot": "maladie",
+  "sort": "Festin des héros",
+  "fichier": "heroes-feast",
+  "cercle": "guerison",
+  "dit": "plein « maladie · poison · délivrance »",
+  "extrait": "cured of all diseases and poison",
+  "clause_entiere": "cured of all diseases and poison"
+ },
+ {
+  "mot": "maladie",
+  "sort": "Restauration partielle",
+  "fichier": "lesser-restoration__maladie",
+  "cercle": "maladie",
+  "dit": "plein « maladie »",
+  "extrait": "can end one disease",
+  "clause_entiere": "can end one disease (levée entière : plein, charte DG-56 ; le verbe Purifier dit qu'on lève, I-79)"
+ },
+ {
+  "mot": "malédiction",
+  "sort": "Délivrance des malédictions",
+  "fichier": "remove-curse__chose",
+  "cercle": "malediction",
+  "dit": "plein « malédiction »",
+  "extrait": "all curses affecting one object end",
+  "clause_entiere": "all curses affecting one object end (levée entière : plein, charte DG-56 ; toutes : le plein le dit déjà, comme Festin des héros ; le verbe Purifier dit qu'on lève, I-79 ; le seuil est dans l'Interaction, charte IN-17)"
+ },
+ {
+  "mot": "malédiction",
+  "sort": "Résurrection suprême",
+  "fichier": "true-resurrection__corps-present",
+  "cercle": "malediction",
+  "dit": "plein « malédiction · délivrance »",
+  "extrait": "and lifts any curses affecting the creature when it died",
+  "clause_entiere": "and lifts any curses affecting the creature when it died (charte M-78)"
+ },
+ {
+  "mot": "malédiction",
+  "sort": "Restauration supérieure",
+  "fichier": "greater-restoration__malediction",
+  "cercle": "mal",
+  "dit": "plein « malédiction » [lumineux]",
+  "extrait": "end one curse",
+  "clause_entiere": "end one curse (levée entière : plein, charte DG-56 ; une seule : satellite Quantité 1 ; le seuil est dans l'Interaction, charte IN-17)"
+ },
+ {
+  "mot": "marche",
+  "sort": "Marche sur l'onde",
+  "fichier": "water-walk",
+  "cercle": "marche",
+  "dit": "plein « marche · liquide »",
+  "extrait": "move across any liquid surface",
+  "clause_entiere": "This spell grants the ability to move across any liquid surface … gain this ability for the duration (un mode de déplacement, au plein : I-115, M92)"
+ },
+ {
+  "mot": "marque",
+  "sort": "Convocation instantanée",
+  "fichier": "instant-summons",
+  "cercle": "marque",
+  "dit": "plein « marque »",
+  "extrait": "leaves an … mark on its surface",
+  "clause_entiere": "The spell leaves an … mark on its surface"
+ },
+ {
+  "mot": "message",
+  "sort": "Message",
+  "fichier": "message",
+  "cercle": "mur-impact",
+  "dit": "plein « message · malgré · barrière »",
+  "extrait": "You can cast this spell through solid objects if you are familiar with the target and know it is beyond the barrier",
+  "clause_entiere": "You can cast this spell through solid objects if you are familiar with the target and know it is beyond the barrier (deux conditions : l'être, le lieu)"
+ },
+ {
+  "mot": "message",
+  "sort": "Communication à distance",
+  "fichier": "sending",
+  "cercle": "message",
+  "dit": "plein « message »",
+  "extrait": "You send a short message to a creature",
+  "clause_entiere": "You send a short message to a creature (il le reçoit et peut y répondre : Cible 2, RC-05)"
+ },
+ {
+  "mot": "message",
+  "sort": "Songe",
+  "fichier": "dream__message",
+  "cercle": "message",
+  "dit": "plein « message · rêve »",
+  "extrait": "the messenger appears in the target's dreams",
+  "clause_entiere": "If the target is asleep, the messenger appears in the target's dreams"
+ },
+ {
+  "mot": "mesure",
+  "sort": "Souhait",
+  "fichier": "wish__guerir",
+  "cercle": "usure-mesure",
+  "dit": "plein « mesure · sort »",
+  "extrait": "per level of that spell",
+  "clause_entiere": "per level of that spell (« mesure · sort », le montant vaut pour chaque niveau du sort, comme « puissance · mesure », X95)"
+ },
+ {
+  "mot": "mort",
+  "sort": "Projection astrale",
+  "fichier": "astral-projection",
+  "cercle": "coupure-impact",
+  "dit": "9 « mort »",
+  "extrait": "If the cord is cut … your soul and body are separated, killing you instantly",
+  "clause_entiere": "If the cord is cut … your soul and body are separated, killing you instantly (mort 9, DG-48, RE-17 ; sans angle : cela n'atteint que le lanceur et les siens, RA-13)"
+ },
+ {
+  "mot": "mort",
+  "sort": "Possession",
+  "fichier": "magic-jar",
+  "cercle": "mort-avec",
+  "dit": "9 « mort »",
+  "extrait": "you must make a charisma saving throw… On a success, you return to the container if it is within 100 feet of you. Otherwise, you die",
+  "clause_entiere": "you must make a charisma saving throw… On a success, you return to the container if it is within 100 feet of you. Otherwise, you die (Y25)"
+ },
+ {
+  "mot": "mort",
+  "sort": "Flétrissement",
+  "fichier": "blight",
+  "cercle": "mort",
+  "dit": "9 « mort » (imparable)",
+  "extrait": "simply withers and dies",
+  "clause_entiere": "a nonmagical plant that isn't a creature, such as a tree or shrub ... simply withers and dies (« mort » 9 ; « ordinaire », mot provisoire, comme Croissance végétale)"
+ },
+ {
+  "mot": "mouvement",
+  "sort": "Éveil",
+  "fichier": "awaken__plante",
+  "cercle": "mouvement",
+  "dit": "plein « mouvement »",
+  "extrait": "If the target is a plant, it gains the ability to move its limbs, roots, vines, creepers, and so forth ; l'effet reste",
+  "clause_entiere": "If the target is a plant, it gains the ability to move its limbs, roots, vines, creepers, and so forth ; l'effet reste (RC-22)"
+ },
+ {
+  "mot": "métamorphose",
+  "sort": "Faisceau astral",
+  "fichier": "moonbeam",
+  "cercle": "origine",
+  "dit": "plein « métamorphose · origine »",
+  "extrait": "If it fails, it also instantly reverts to its original form",
+  "clause_entiere": "If it fails, it also instantly reverts to its original form (ni « assuré » ni « imparable » : la réussite l'empêche, I-34)"
+ },
+ {
+  "mot": "métamorphose",
+  "sort": "Appel de familier",
+  "fichier": "find-familiar__changer-de-forme",
+  "cercle": "metamorphose",
+  "dit": "plein « métamorphose · bête »",
+  "extrait": "Your familiar transforms into the chosen creature",
+  "clause_entiere": "you instead cause it to adopt a new form ... Your familiar transforms into the chosen creature (« métamorphose · bête » sous Transformer)"
+ },
+ {
+  "mot": "métamorphose",
+  "sort": "Métamorphose",
+  "fichier": "polymorph",
+  "cercle": "forme",
+  "dit": "plein « métamorphose · bête »",
+  "extrait": "The target's game statistics, including mental ability scores, are replaced by the statistics of the chosen beast",
+  "clause_entiere": "The target's game statistics, including mental ability scores, are replaced by the statistics of the chosen beast ; Y1, plein : l'esprit est pris aussi."
+ },
+ {
+  "mot": "nage",
+  "sort": "Modification d'apparence",
+  "fichier": "alter-self",
+  "cercle": "nage",
+  "dit": "plein « nage »",
+  "extrait": "gain a swimming speed equal to your walking speed",
+  "clause_entiere": "gain a swimming speed equal to your walking speed (M72 : sans distance)"
+ },
+ {
+  "mot": "nausée",
+  "sort": "Protections et sceaux",
+  "fichier": "guards-and-wards__nuage-puant",
+  "cercle": "nausee",
+  "dit": "plein « nausée »",
+  "extrait": "the creature spends its action that turn retching and reeling",
+  "clause_entiere": "stinking cloud : the creature spends its action that turn retching and reeling (E35)"
+ },
+ {
+  "mot": "nausée",
+  "sort": "Nuage puant",
+  "fichier": "stinking-cloud",
+  "cercle": "nausee",
+  "dit": "plein « nausée »",
+  "extrait": "the creature spends its action that turn retching and reeling",
+  "clause_entiere": "On a failed save, the creature spends its action that turn retching and reeling (E35 : DG-44)"
+ },
+ {
+  "mot": "obscurité",
+  "sort": "Brume mortelle",
+  "fichier": "cloudkill",
+  "cercle": "obscurite",
+  "dit": "7 « obscurité » (imparable)",
+  "extrait": "Its area is heavily obscured",
+  "clause_entiere": "Its area is heavily obscured (Z12 : DG-42 ; aucun jet : « imparable »)"
+ },
+ {
+  "mot": "obscurité",
+  "sort": "Sanctification",
+  "fichier": "hallow__tenebres",
+  "cercle": "obscurite",
+  "dit": "9 « obscurité » (imparable)",
+  "extrait": "Darkness. Darkness fills the area",
+  "clause_entiere": "Darkness. Darkness fills the area (M118 ; médaillon sous Dissimuler : sous Purifier, « obscurité » se lirait « levée », RS-09)"
+ },
+ {
+  "mot": "obscurité",
+  "sort": "Nappe de brouillard",
+  "fichier": "fog-cloud",
+  "cercle": "obscurite",
+  "dit": "7 « obscurité » (imparable)",
+  "extrait": "its area is heavily obscured",
+  "clause_entiere": "its area is heavily obscured (M119, DG-42 ; aucun jet : « imparable », EV-07)"
+ },
+ {
+  "mot": "oubli",
+  "sort": "Métamorphose suprême",
+  "fichier": "true-polymorph__creature-en-objet",
+  "cercle": "oubli",
+  "dit": "4 « oubli »",
+  "extrait": "the creature has no memory of time spent in this form",
+  "clause_entiere": "the creature has no memory of time spent in this form, after the spell ends and it returns to its normal form (Y9, X27)"
+ },
+ {
+  "mot": "oubli",
+  "sort": "Modification de mémoire",
+  "fichier": "modify-memory__oubli",
+  "cercle": "memoire",
+  "dit": "4 « oubli »",
+  "extrait": "eliminate all memory of the event",
+  "clause_entiere": "You can permanently eliminate all memory of the event (oubli 4 : quelques minutes, une heure ; X27, RD-06)"
+ },
+ {
+  "mot": "ouverture",
+  "sort": "Thaumaturgie",
+  "fichier": "thaumaturgy__ouvrir",
+  "cercle": "ouverture",
+  "dit": "plein « ouverture »",
+  "extrait": "You ... cause a ... door or window to fly open",
+  "clause_entiere": "You ... cause a ... door or window to fly open"
+ },
+ {
+  "mot": "ouverture",
+  "sort": "Déblocage",
+  "fichier": "knock",
+  "cercle": "ouverture",
+  "dit": "plein « ouverture »",
+  "extrait": "becomes unlocked",
+  "clause_entiere": "« held shut by a mundane lock… becomes unlocked » (X104, T17)."
+ },
+ {
+  "mot": "ouïe",
+  "sort": "Clignotement",
+  "fichier": "blink",
+  "cercle": "ecoute",
+  "dit": "plein « ouïe · plan · origine »",
+  "extrait": "While on the Ethereal Plane, you can see and hear the plane you originated from… and you can't see anything there more than 60 feet away",
+  "clause_entiere": "While on the Ethereal Plane, you can see and hear the plane you originated from… and you can't see anything there more than 60 feet away"
+ },
+ {
+  "mot": "ouïe",
+  "sort": "Forme éthérée",
+  "fichier": "etherealness",
+  "cercle": "ecoute",
+  "dit": "plein « ouïe · plan · origine »",
+  "extrait": "You can see and hear the plane you originated from… and you can't see anything more than 60 feet away",
+  "clause_entiere": "You can see and hear the plane you originated from… and you can't see anything more than 60 feet away (M56)"
+ },
+ {
+  "mot": "ouïe",
+  "sort": "Clairvoyance",
+  "fichier": "clairvoyance",
+  "cercle": "ouie",
+  "dit": "plein « ouïe »",
+  "extrait": "You can use the chosen sense through the sensor as if you were in its space",
+  "clause_entiere": "You can use the chosen sense through the sensor as if you were in its space (V1, RC-06)"
+ },
+ {
+  "mot": "paralysie",
+  "sort": "Restauration partielle",
+  "fichier": "lesser-restoration__paralysie",
+  "cercle": "paralysie",
+  "dit": "plein « paralysie »",
+  "extrait": "can end one condition afflicting it : paralyzed",
+  "clause_entiere": "can end one condition afflicting it : paralyzed (levée entière : plein, charte DG-56 ; le verbe Purifier dit qu'on lève, I-79)"
+ },
+ {
+  "mot": "paralysie",
+  "sort": "Immobilisation de monstre",
+  "fichier": "hold-monster",
+  "cercle": "paralysie",
+  "dit": "plein « paralysie »",
+  "extrait": "be paralyzed",
+  "clause_entiere": "or be paralyzed for the duration of the spell (E28, DG-35 ; pas de satellite Durée, D-20)"
+ },
+ {
+  "mot": "paralysie",
+  "sort": "Immobilisation de personne",
+  "fichier": "hold-person",
+  "cercle": "paralysie",
+  "dit": "plein « paralysie »",
+  "extrait": "be paralyzed",
+  "clause_entiere": "or be paralyzed for the duration (E28, DG-35 ; pas de satellite Durée, D-20)"
+ },
+ {
+  "mot": "partage",
+  "sort": "Appel de destrier",
+  "fichier": "find-steed__esprit-fee",
+  "cercle": "partage",
+  "dit": "plein « partage · sort »",
+  "extrait": "While mounted ... any spell you cast that targets only you also target your steed",
+  "clause_entiere": "While mounted ... any spell you cast that targets only you also target your steed (« tantque · cavalier » ; satellite Cible 1 : les sorts que le lanceur ne lance que sur lui-même)"
+ },
+ {
+  "mot": "partage",
+  "sort": "Lien de protection",
+  "fichier": "warding-bond",
+  "cercle": "partage",
+  "dit": "plein « partage · blessure »",
+  "extrait": "you take the same amount of damage",
+  "clause_entiere": "each time it takes damage, you take the same amount of damage (au plein, RC-36, M-09 ; Cible 1 : le lanceur, RL-13)"
+ },
+ {
+  "mot": "partage",
+  "sort": "Contrôle de l'eau",
+  "fichier": "control-water",
+  "cercle": "partage",
+  "dit": "plein « partage »",
+  "extrait": "cause water in the area to move apart and create a trench",
+  "clause_entiere": "Part Water : You cause water in the area to move apart and create a trench. The trench extends across the spell's area"
+ },
+ {
+  "mot": "passage",
+  "sort": "Projection astrale",
+  "fichier": "astral-projection",
+  "cercle": "passage",
+  "dit": "plein « passage · plan · astral »",
+  "extrait": "into the Astral Plane",
+  "clause_entiere": "into the Astral Plane (M53)"
+ },
+ {
+  "mot": "passage",
+  "sort": "Clignotement",
+  "fichier": "blink",
+  "cercle": "passage",
+  "dit": "plein « passage · plan · éthéré »",
+  "extrait": "Roll a d20 at the end of each of your turns for the duration of the spell. On a roll of 11 or higher, you vanish from your current plane of existence and appear in the Ethereal Plane",
+  "clause_entiere": "Roll a d20 at the end of each of your turns for the duration of the spell. On a roll of 11 or higher, you vanish from your current plane of existence and appear in the Ethereal Plane (10 sur 20 : une fois sur deux, RE-10)"
+ },
+ {
+  "mot": "passage",
+  "sort": "Cage de force",
+  "fichier": "forcecage__boite",
+  "cercle": "ether",
+  "dit": "plein « passage · plan · éthéré »",
+  "extrait": "also extends into the Ethereal Plane, blocking ethereal travel",
+  "clause_entiere": "also extends into the Ethereal Plane, blocking ethereal travel"
+ },
+ {
+  "mot": "perte",
+  "sort": "Coffre secret",
+  "fichier": "secret-chest",
+  "cercle": "perte",
+  "dit": "plein « perte »",
+  "extrait": "If the spell ends and the larger chest is on the Ethereal Plane, it is irretrievably lost",
+  "clause_entiere": "If the spell ends and the larger chest is on the Ethereal Plane, it is irretrievably lost (A20) ; deux conditions sur cet Impact : l'arrêt, et le coffre là-bas (RC-25, RC-26) ; rappelé à temps, il n'est pas perdu"
+ },
+ {
+  "mot": "perte",
+  "sort": "Restauration supérieure",
+  "fichier": "greater-restoration__vie-diminuee",
+  "cercle": "mal",
+  "dit": "plein « perte · vie · espérance » [lumineux]",
+  "extrait": "end one effect reducing the target's hit point maximum",
+  "clause_entiere": "end one effect reducing the target's hit point maximum (levée entière : plein, charte DG-56 ; le mot du mal seul, I-79 : « perte · vie · espérance », le mot même de Mise à mal ; « espérance » est une manière, RC-34 ; un seul effet : satellite Quantité 1)"
+ },
+ {
+  "mot": "perte",
+  "sort": "Souhait",
+  "fichier": "wish__guerir",
+  "cercle": "vie-rognee",
+  "dit": "plein « perte · vie · espérance · délivrance »",
+  "extrait": "you end all effects on them described in the greater restoration spell",
+  "clause_entiere": "and you end all effects on them described in the greater restoration spell (« all » : le plein, sans Quantité 1 ; « délivrance » sous un autre verbe que Purifier, M-78)"
+ },
+ {
+  "mot": "peur",
+  "sort": "Dissipation du mal et du bien",
+  "fichier": "dispel-evil-and-good",
+  "cercle": "delivrance",
+  "dit": "plein « peur · charme · conduite · délivrance »",
+  "extrait": "that is charmed, frightened, or possessed by a celestial, an elemental, a fey, a fiend, or an undead. The creature you touch is no longer charmed, frightened, or possessed by such creatures",
+  "clause_entiere": "that is charmed, frightened, or possessed by a celestial, an elemental, a fey, a fiend, or an undead. The creature you touch is no longer charmed, frightened, or possessed by such creatures (« délivrance » au plein, M-78)"
+ },
+ {
+  "mot": "peur",
+  "sort": "Sanctification",
+  "fichier": "hallow__clarte",
+  "cercle": "emprise",
+  "dit": "plein « peur · charme · conduite »",
+  "extrait": "nor can such creatures charm, frighten, or possess creatures within it",
+  "clause_entiere": "nor can such creatures charm, frighten, or possess creatures within it (G9)"
+ },
+ {
+  "mot": "peur",
+  "sort": "Cercle magique",
+  "fichier": "magic-circle__refuge-elementaires",
+  "cercle": "emprise",
+  "dit": "plein « peur · charme · conduite »",
+  "extrait": "Targets within the cylinder can't be charmed, frightened, or possessed by the creature : ce que la barrière arrête, au plein sous une garde entière",
+  "clause_entiere": "Targets within the cylinder can't be charmed, frightened, or possessed by the creature : ce que la barrière arrête, au plein sous une garde entière (RE-19 ; charte S-39, S-48) ; possession : « conduite » (charte I-90)"
+ },
+ {
+  "mot": "poison",
+  "sort": "Restauration partielle",
+  "fichier": "lesser-restoration__poison",
+  "cercle": "poison",
+  "dit": "plein « poison » [Ammoniac]",
+  "extrait": "can end one condition afflicting it : poisoned",
+  "clause_entiere": "can end one condition afflicting it : poisoned (levée entière : plein, charte DG-56 ; le verbe Purifier dit qu'on lève, I-79 ; symbole Ammoniac, en attente, B062)"
+ },
+ {
+  "mot": "poison",
+  "sort": "Protection contre le poison",
+  "fichier": "protection-from-poison",
+  "cercle": "levee",
+  "dit": "plein « poison · délivrance » [Ammoniac]",
+  "extrait": "If it is poisoned, you neutralize the poison",
+  "clause_entiere": "If it is poisoned, you neutralize the poison (levée : « poison · délivrance », charte M-78 ; elle n'a lieu qu'au lancement : Durée vide, RC-22)"
+ },
+ {
+  "mot": "poison",
+  "sort": "Rappel à la vie",
+  "fichier": "raise-dead",
+  "cercle": "poison",
+  "dit": "plein « poison · délivrance » [Ammoniac]",
+  "extrait": "This spell also neutralizes any poisons ... that affected the creature at the time it died",
+  "clause_entiere": "This spell also neutralizes any poisons ... that affected the creature at the time it died (« poison · délivrance », charte M-78)"
+ },
+ {
+  "mot": "portail",
+  "sort": "Demi-plan",
+  "fichier": "demiplane__nouveau",
+  "cercle": "porte",
+  "dit": "plein « portail · demiplan »",
+  "extrait": "the door leads to a demiplane",
+  "clause_entiere": "When opened, the door leads to a demiplane"
+ },
+ {
+  "mot": "portail",
+  "sort": "Manoir somptueux",
+  "fichier": "magnificent-mansion",
+  "cercle": "porte",
+  "dit": "plein « portail · demiplan »",
+  "extrait": "its one entrance (la source ne gradue pas)",
+  "clause_entiere": "« in range », « You choose where its one entrance is located » ; 300 feet : 90 m ; P16."
+ },
+ {
+  "mot": "portail",
+  "sort": "Cercle de téléportation",
+  "fichier": "teleportation-circle__passage",
+  "cercle": "portail",
+  "dit": "plein « portail · cercle »",
+  "extrait": "link your location to a permanent teleportation circle",
+  "clause_entiere": "that link your location to a permanent teleportation circle (« portail · cercle », P4)"
+ },
+ {
+  "mot": "possession",
+  "sort": "Possession",
+  "fichier": "magic-jar",
+  "cercle": "possession",
+  "dit": "plein « possession »",
+  "extrait": "you control it",
+  "clause_entiere": "On a failure, your soul moves into the target's body ; Once you possess a creature's body, you control it"
+ },
+ {
+  "mot": "prison",
+  "sort": "Cercle magique",
+  "fichier": "magic-circle__geole-elementaires",
+  "cercle": "prison",
+  "dit": "7 « prison »",
+  "extrait": "preventing a creature of the specified type from leaving the cylinder",
+  "clause_entiere": "operate in the reverse direction, preventing a creature of the specified type from leaving the cylinder ; can't willingly ; by nonmagical means : cette réserve n'est pas sur le glyphe, voir la clause 11 (RN-03) ; degré 7 : l'être agit encore, mais plus selon sa volonté (RD-04)"
+ },
+ {
+  "mot": "prison",
+  "sort": "Cage de force",
+  "fichier": "forcecage__boite",
+  "cercle": "prison",
+  "dit": "plein « prison » (imparable)",
+  "extrait": "can't leave it by nonmagical means",
+  "clause_entiere": "can't leave it by nonmagical means ; plein (RD-04)"
+ },
+ {
+  "mot": "prison",
+  "sort": "Emprisonnement",
+  "fichier": "imprisonment__confinement-minuscule",
+  "cercle": "gemme",
+  "dit": "plein « prison · gemme »",
+  "extrait": "is imprisoned inside a gemstone",
+  "clause_entiere": "and is imprisoned inside a gemstone"
+ },
+ {
+  "mot": "propreté",
+  "sort": "Prestidigitation",
+  "fichier": "prestidigitation__nettoyer",
+  "cercle": "proprete",
+  "dit": "plein « propreté »",
+  "extrait": "You instantaneously clean … an object",
+  "clause_entiere": "You instantaneously clean … an object (K8)"
+ },
+ {
+  "mot": "protection",
+  "sort": "Main magique",
+  "fichier": "arcane-hand",
+  "cercle": "abri",
+  "dit": "1 « protection »",
+  "extrait": "providing you with half cover against the target",
+  "clause_entiere": "providing you with half cover against the target (+2 à la garde et à l'adresse : 1, DG-11, DG-12 ; E60, U16)"
+ },
+ {
+  "mot": "protection",
+  "sort": "Barrière de lames",
+  "fichier": "blade-barrier__mur-droit",
+  "cercle": "couvert",
+  "dit": "3 « protection »",
+  "extrait": "The wall provides three-quarters cover to creatures behind it",
+  "clause_entiere": "The wall provides three-quarters cover to creatures behind it (+5 à la garde et aux sauvegardes d'adresse : 3, U16 ; le couvert vient du sort, il s'écrit)"
+ },
+ {
+  "mot": "protection",
+  "sort": "Hâte",
+  "fichier": "haste",
+  "cercle": "protection",
+  "dit": "1 « protection »",
+  "extrait": "it gains a +2 bonus to AC ; la moitié du bonus : 1",
+  "clause_entiere": "it gains a +2 bonus to AC ; la moitié du bonus : 1 (DG-11, DG-12)"
+ },
+ {
+  "mot": "précision",
+  "sort": "Fabrication",
+  "fichier": "fabricate__bois",
+  "cercle": "art-impact",
+  "dit": "plein « précision »",
+  "extrait": "You also can't use it to create items that ordinarily require a high degree of craftsmanship … unless you have proficiency with the type of artisan's tools used to craft such objects",
+  "clause_entiere": "You also can't use it to create items that ordinarily require a high degree of craftsmanship … unless you have proficiency with the type of artisan's tools used to craft such objects (RE-17)"
+ },
+ {
+  "mot": "puissance",
+  "sort": "Portail",
+  "fichier": "gate__etre-nomme",
+  "cercle": "puissance",
+  "dit": "plein « puissance · mesure »",
+  "extrait": "a specific creature : la puissance est à la mesure de l'être",
+  "clause_entiere": "a specific creature : la puissance est à la mesure de l'être (S-41)"
+ },
+ {
+  "mot": "puissance",
+  "sort": "Simulacre",
+  "fichier": "simulacrum",
+  "cercle": "puissance",
+  "dit": "plein « puissance · mesure »",
+  "extrait": "Otherwise, the illusion uses all the statistics of the creature it duplicates",
+  "clause_entiere": "Otherwise, the illusion uses all the statistics of the creature it duplicates (« puissance · mesure », charte S-41)"
+ },
+ {
+  "mot": "puissance",
+  "sort": "Métamorphose",
+  "fichier": "polymorph",
+  "cercle": "force",
+  "dit": "plein « puissance · mesure »",
+  "extrait": "whose challenge rating is equal to or less than the target's",
+  "clause_entiere": "whose challenge rating is equal to or less than the target's (or the target's level, if it doesn't have a challenge rating) ; X95."
+ },
+ {
+  "mot": "pénombre",
+  "sort": "Protections et sceaux",
+  "fichier": "guards-and-wards__bouche-magique",
+  "cercle": "penombre",
+  "dit": "2 « pénombre » (imparable)",
+  "extrait": "web : lightly obscure their area",
+  "clause_entiere": "web : lightly obscure their area (M120)"
+ },
+ {
+  "mot": "pénombre",
+  "sort": "Fléau d'insectes",
+  "fichier": "insect-plague",
+  "cercle": "penombre",
+  "dit": "2 « pénombre » (imparable)",
+  "extrait": "its area is lightly obscured",
+  "clause_entiere": "its area is lightly obscured (Z12 : DG-42 ; aucun jet : « imparable »)"
+ },
+ {
+  "mot": "pénombre",
+  "sort": "Petite hutte",
+  "fichier": "tiny-hut__energie-pure",
+  "cercle": "penombre",
+  "dit": "2 « pénombre » (imparable)",
+  "extrait": "Until the spell ends, you can command the interior to become dimly lit or dark",
+  "clause_entiere": "Until the spell ends, you can command the interior to become dimly lit or dark (l'un ou l'autre, à changer en route : un seul glyphe, RS-17 ; deux liens « choix » vers le dôme, qui sert d'ancrage, RE-07, X126)"
+ },
+ {
+  "mot": "pétrification",
+  "sort": "Embruns prismatiques",
+  "fichier": "prismatic-spray",
+  "cercle": "indigo-petrification",
+  "dit": "plein « pétrification »",
+  "extrait": "If it fails its save three times, it permanently turns to stone (petrified)",
+  "clause_entiere": "If it fails its save three times, it permanently turns to stone (petrified) (trois échecs : trois instants au plus tôt ; le glyphe écrit le délai le plus court)"
+ },
+ {
+  "mot": "pétrification",
+  "sort": "Mur prismatique",
+  "fichier": "prismatic-wall__mur-energie-pure",
+  "cercle": "indigo-pierre",
+  "dit": "plein « pétrification »",
+  "extrait": "If it fails its save three times, it permanently turns to stone and is subjected to the petrified condition",
+  "clause_entiere": "If it fails its save three times, it permanently turns to stone and is subjected to the petrified condition (trois instants au plus tôt : le délai le plus court, E86, D-42)"
+ },
+ {
+  "mot": "pétrification",
+  "sort": "Chair en pierre",
+  "fichier": "flesh-to-stone",
+  "cercle": "pierre",
+  "dit": "plein « pétrification »",
+  "extrait": "it is turned to stone",
+  "clause_entiere": "You attempt to turn one creature into stone ; If it fails its saves three times, it is turned to stone and subjected to the petrified condition (trois instants : D-42, E86)"
+ },
+ {
+  "mot": "rappel",
+  "sort": "Projection astrale",
+  "fichier": "astral-projection",
+  "cercle": "rappel",
+  "dit": "plein « rappel »",
+  "extrait": "If you enter a new plane or return to the plane you were on when casting this spell, your body … transported along the silver cord, allowing you to re-enter your body as you enter the new plane",
+  "clause_entiere": "If you enter a new plane or return to the plane you were on when casting this spell, your body … transported along the silver cord, allowing you to re-enter your body as you enter the new plane"
+ },
+ {
+  "mot": "rappel",
+  "sort": "Clignotement",
+  "fichier": "blink",
+  "cercle": "rappel",
+  "dit": "plein « rappel »",
+  "extrait": "At the start of your next turn… you return",
+  "clause_entiere": "At the start of your next turn… you return (D-42 ; « rappel », car « retour » est réservé aux morts)"
+ },
+ {
+  "mot": "rappel",
+  "sort": "Appel de familier",
+  "fichier": "find-familiar__esprit-fee",
+  "cercle": "rappel",
+  "dit": "plein « rappel »",
+  "extrait": "where it awaits your summons ; while it is temporarily dismissed, you can cause it to reappear ... within 30 feet of you",
+  "clause_entiere": "where it awaits your summons ; while it is temporarily dismissed, you can cause it to reappear ... within 30 feet of you (« tantque · renvoi » : satellite Condition sur l'Impact, RC-26, RL-16 ; le lieu où il reparaît : satellite Localisation, comme la Localisation de la pile)"
+ },
+ {
+  "mot": "rebond",
+  "sort": "Chaîne d'éclairs",
+  "fichier": "chain-lightning",
+  "cercle": "rebond",
+  "dit": "plein « rebond » (assuré)",
+  "extrait": "Three bolts then leap from that target to other targets",
+  "clause_entiere": "Three bolts then leap from that target to other targets (la conséquence de la première décharge : satellite complexe, RE-16 ; un rebond a lieu ou non : plein, RC-36)"
+ },
+ {
+  "mot": "recul",
+  "sort": "Cage de force",
+  "fichier": "forcecage__boite",
+  "cercle": "ecart",
+  "dit": "plein « recul » (imparable)",
+  "extrait": "Creatures only partially within the area are pushed away from the center until they are completely outside",
+  "clause_entiere": "Creatures only partially within the area are pushed away from the center until they are completely outside ; U11"
+ },
+ {
+  "mot": "recul",
+  "sort": "Mur de force",
+  "fichier": "wall-of-force__dome",
+  "cercle": "ecart",
+  "dit": "plein « recul » (imparable)",
+  "extrait": "If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall",
+  "clause_entiere": "If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (U11 ; aucun jet : imparable, EV-07)"
+ },
+ {
+  "mot": "recul",
+  "sort": "Mur de glace",
+  "fichier": "wall-of-ice__dome",
+  "cercle": "ecart",
+  "dit": "plein « recul » (imparable)",
+  "extrait": "If the wall cuts through a creature's space when it appears, the creature within its area is pushed to one side of the wall",
+  "clause_entiere": "If the wall cuts through a creature's space when it appears, the creature within its area is pushed to one side of the wall (U11 ; aucun jet : imparable, EV-07)"
+ },
+ {
+  "mot": "renfort",
+  "sort": "Modification d'apparence",
+  "fichier": "alter-self",
+  "cercle": "renfort",
+  "dit": "1 « renfort »",
+  "extrait": "you have a +1 bonus to the attack … rolls you make using it",
+  "clause_entiere": "you have a +1 bonus to the attack … rolls you make using it (E56)"
+ },
+ {
+  "mot": "renfort",
+  "sort": "Lueur d'espoir",
+  "fichier": "beacon-of-hope",
+  "cercle": "soins",
+  "dit": "plein « renfort »",
+  "extrait": "bestows … vitality",
+  "clause_entiere": "« bestows … vitality » ; « regains the maximum number of hit points possible from any healing » ; R23. Le sort ne soigne pas lui-même."
+ },
+ {
+  "mot": "renfort",
+  "sort": "Assistance",
+  "fichier": "guidance",
+  "cercle": "renfort",
+  "dit": "2 « renfort »",
+  "extrait": "the target can roll a d4 and add the number rolled to one ability check ; +1d4 = degré 2",
+  "clause_entiere": "the target can roll a d4 and add the number rolled to one ability check ; +1d4 = degré 2 (DG-73)"
+ },
+ {
+  "mot": "renversement",
+  "sort": "Contrôle de l'eau",
+  "fichier": "control-water",
+  "cercle": "renversement",
+  "dit": "2 « renversement »",
+  "extrait": "vehicles struck by the wave have a 25 percent chance of capsizing",
+  "clause_entiere": "vehicles struck by the wave have a 25 percent chance of capsizing (Condition 4 « chance · fractionné », RE-10)"
+ },
+ {
+  "mot": "renversement",
+  "sort": "Fusion dans la pierre",
+  "fichier": "meld-into-stone",
+  "cercle": "renversement",
+  "dit": "5 « renversement »",
+  "extrait": "If expelled, you fall prone",
+  "clause_entiere": "If expelled, you fall prone (« puis » : seulement après l'un des deux chocs, RS-01)"
+ },
+ {
+  "mot": "renversement",
+  "sort": "Tremblement de terre",
+  "fichier": "earthquake",
+  "cercle": "chute",
+  "dit": "5 « renversement »",
+  "extrait": "knocked prone",
+  "clause_entiere": "When you cast this spell and at the end of each turn you spend concentrating on it, each creature on the ground in the area … On a failed save, the creature is knocked prone (E31 : M-82 ; RC-24)"
+ },
+ {
+  "mot": "retour",
+  "sort": "Clone",
+  "fichier": "clone__meme-age",
+  "cercle": "retour",
+  "dit": "plein « retour »",
+  "extrait": "At any time after the clone matures, if the original creature dies, its soul transfers to the clone ; as a safeguard against death",
+  "clause_entiere": "At any time after the clone matures, if the original creature dies, its soul transfers to the clone ; as a safeguard against death ; RS-01 : le retour vient après la croissance"
+ },
+ {
+  "mot": "retour",
+  "sort": "Rappel à la vie",
+  "fichier": "raise-dead",
+  "cercle": "retour",
+  "dit": "5 « retour »",
+  "extrait": "You return a dead creature to life",
+  "clause_entiere": "You return a dead creature to life (charte I-75 ; degré 5 d'aujourd'hui, en attente)"
+ },
+ {
+  "mot": "retour",
+  "sort": "Résurrection",
+  "fichier": "resurrection",
+  "cercle": "retour",
+  "dit": "7 « retour »",
+  "extrait": "the target returns to life",
+  "clause_entiere": "the target returns to life (charte I-75 ; degré 7 d'aujourd'hui, en attente)"
+ },
+ {
+  "mot": "ruine",
+  "sort": "Tremblement de terre",
+  "fichier": "earthquake",
+  "cercle": "ruine",
+  "dit": "plein « ruine »",
+  "extrait": "automatically collapse",
+  "clause_entiere": "A fissure that opens beneath a structure causes it to automatically collapse"
+ },
+ {
+  "mot": "régénération",
+  "sort": "Protections et sceaux",
+  "fichier": "guards-and-wards__bouche-magique",
+  "cercle": "repousse-impact",
+  "dit": "plein « régénération »",
+  "extrait": "These strands regrow in 10 minutes if they are burned or torn away while guards and wards lasts",
+  "clause_entiere": "These strands regrow in 10 minutes if they are burned or torn away while guards and wards lasts"
+ },
+ {
+  "mot": "régénération",
+  "sort": "Résurrection",
+  "fichier": "resurrection",
+  "cercle": "membres",
+  "dit": "plein « régénération »",
+  "extrait": "and restores any missing body parts",
+  "clause_entiere": "and restores any missing body parts (« régénération », ce qui revient dans la Cible : RC-09 ; toutes les parties du corps, donc « membre · organe », comme Résurrection suprême)"
+ },
+ {
+  "mot": "régénération",
+  "sort": "Résurrection suprême",
+  "fichier": "true-resurrection__corps-present",
+  "cercle": "membres",
+  "dit": "plein « régénération »",
+  "extrait": "The spell replaces damaged or missing organs and limbs",
+  "clause_entiere": "The spell replaces damaged or missing organs and limbs (« régénération », ce qui revient dans la Cible : RC-09)"
+ },
+ {
+  "mot": "réparation",
+  "sort": "Réparation",
+  "fichier": "mending",
+  "cercle": "reparation",
+  "dit": "plein « réparation »",
+  "extrait": "This spell repairs",
+  "clause_entiere": "« This spell repairs », « you mend it » ; plein (X102, RC-36)."
+ },
+ {
+  "mot": "réponse",
+  "sort": "Communication à distance",
+  "fichier": "sending",
+  "cercle": "reponse",
+  "dit": "plein « réponse »",
+  "extrait": "and can answer in a like manner immediately",
+  "clause_entiere": "and can answer in a like manner immediately (second Impact empilé, RS-01 ; il revient au lanceur, RL-13 ; la même longueur)"
+ },
+ {
+  "mot": "répétition",
+  "sort": "Souhait",
+  "fichier": "wish__instant",
+  "cercle": "reprise",
+  "dit": "plein « répétition · destin · choix »",
+  "extrait": "forcing a reroll of any roll",
+  "clause_entiere": "You undo a single recent event by forcing a reroll of any roll (« répétition · destin », M-40 ; Quantité 1)"
+ },
+ {
+  "mot": "réserve",
+  "sort": "Main magique",
+  "fichier": "arcane-hand",
+  "cercle": "reserve",
+  "dit": "plein « réserve · mesure »",
+  "extrait": "and hit points equal to your hit point maximum",
+  "clause_entiere": "and hit points equal to your hit point maximum (« réserve · mesure » plein : X84)"
+ },
+ {
+  "mot": "résistance",
+  "sort": "Bouclier de feu",
+  "fichier": "fire-shield__chaud",
+  "cercle": "resistance",
+  "dit": "5 « résistance » [Glace]",
+  "extrait": "The flames are around you a heat shield ; The heat shield gives you cold damage resistance",
+  "clause_entiere": "The flames are around you a heat shield ; The heat shield gives you cold damage resistance (degré 5, M-49, DG-28 ; symbole de la Glace : ce contre quoi il protège)"
+ },
+ {
+  "mot": "résistance",
+  "sort": "Forme gazeuse",
+  "fichier": "gaseous-form",
+  "cercle": "resistance",
+  "dit": "5 « résistance · blessure · ordinaire »",
+  "extrait": "The target has resistance to nonmagical damage",
+  "clause_entiere": "The target has resistance to nonmagical damage (E63)"
+ },
+ {
+  "mot": "résistance",
+  "sort": "Sanctification",
+  "fichier": "hallow__protection",
+  "cercle": "resistance",
+  "dit": "5 « résistance » [feu]",
+  "extrait": "Energy Protection. Affected creatures in the area have resistance to one damage type",
+  "clause_entiere": "Energy Protection. Affected creatures in the area have resistance to one damage type (E62 : 5, la moitié passe encore)"
+ },
+ {
+  "mot": "saisie",
+  "sort": "Appel de la foudre",
+  "fichier": "call-lightning__orage-deja-la",
+  "cercle": "saisie",
+  "dit": "plein « saisie » [Orage]",
+  "extrait": "the spell gives you control over the existing storm instead of creating a new one",
+  "clause_entiere": "the spell gives you control over the existing storm instead of creating a new one (« saisie », au plein, RC-36 ; symbole de l'Orage ; Cible « orage », comme Contrôle du climat)"
+ },
+ {
+  "mot": "saisie",
+  "sort": "Contrôle du climat",
+  "fichier": "control-weather",
+  "cercle": "saisie",
+  "dit": "plein « saisie »",
+  "extrait": "within 5 miles of you ; Range: Self",
+  "clause_entiere": "within 5 miles of you ; Range: Self (8 km de rayon, 16 km de diamètre)"
+ },
+ {
+  "mot": "saisie",
+  "sort": "Modification d'apparence",
+  "fichier": "alter-self",
+  "cercle": "prise",
+  "dit": "plein « saisie »",
+  "extrait": "You assume a different form (la source ne gradue pas)",
+  "clause_entiere": "You assume a different form ; Range: Self (Cible 1, le lanceur ; Localisation vide, RC-17)"
+ },
+ {
+  "mot": "sans",
+  "sort": "Antipathie/sympathie",
+  "fichier": "antipathy-sympathy__sympathie-lieu",
+  "cercle": "retenue-fuite",
+  "dit": "plein « sans · fuite »",
+  "extrait": "When the creature has done so, it can't willingly move away from the target",
+  "clause_entiere": "When the creature has done so, it can't willingly move away from the target (« sans · fuite » : s'en aller de soi-même)"
+ },
+ {
+  "mot": "sans",
+  "sort": "Bannissement",
+  "fichier": "banishment",
+  "cercle": "inaction",
+  "dit": "plein « sans · geste »",
+  "extrait": "While there, the target is incapacitated",
+  "clause_entiere": "While there, the target is incapacitated (« sans · geste » au plein, M-59, RC-36)"
+ },
+ {
+  "mot": "sans",
+  "sort": "Songe",
+  "fichier": "dream__cauchemar",
+  "cercle": "transe",
+  "dit": "plein « sans · geste · mouvement »",
+  "extrait": "enters a trance state ; can't take actions or move",
+  "clause_entiere": "enters a trance state ; can't take actions or move (« sans · geste · mouvement », plein, charte M-59, RC-36)"
+ },
+ {
+  "mot": "savoir",
+  "sort": "Aura magique",
+  "fichier": "arcanists-magic-aura__pour-toujours",
+  "cercle": "presence",
+  "dit": "2 « savoir · présence »",
+  "extrait": "you can make the false magic apparent to any creature that handles the item",
+  "clause_entiere": "« you can make the false magic apparent to any creature that handles the item » ; I25, RE-17, M29"
+ },
+ {
+  "mot": "savoir",
+  "sort": "Détection de la magie",
+  "fichier": "detect-magic__energie-pure",
+  "cercle": "lecture",
+  "dit": "7 « savoir · lecture · école »",
+  "extrait": "and you learn its school of magic",
+  "clause_entiere": "and you learn its school of magic ; V11"
+ },
+ {
+  "mot": "savoir",
+  "sort": "Détection des poisons et maladies",
+  "fichier": "detect-poison-and-disease",
+  "cercle": "direction",
+  "dit": "4 « savoir · direction »",
+  "extrait": "you can sense the presence and location ; la direction dit aussi la présence",
+  "clause_entiere": "you can sense the presence and location ; la direction dit aussi la présence (V5)"
+ },
+ {
+  "mot": "savoirfaire",
+  "sort": "Passage sans trace",
+  "fichier": "pass-without-trace",
+  "cercle": "discretion",
+  "dit": "5 « savoirfaire · discrétion »",
+  "extrait": "+10 bonus to Dexterity (Stealth) checks",
+  "clause_entiere": "For the duration … has a +10 bonus to Dexterity (Stealth) checks (+10 : la moitié, 5, DG-11, DG-14)"
+ },
+ {
+  "mot": "secousse",
+  "sort": "Thaumaturgie",
+  "fichier": "thaumaturgy__secousses",
+  "cercle": "secousse",
+  "dit": "1 « secousse »",
+  "extrait": "You cause ... tremors in the ground",
+  "clause_entiere": "You cause ... tremors in the ground (1 : on le sent, rien ne change, RD-05)"
+ },
+ {
+  "mot": "sens",
+  "sort": "Éveil",
+  "fichier": "awaken__plante",
+  "cercle": "sens",
+  "dit": "plein « sens · humanoïde »",
+  "extrait": "and it gains senses similar to a human's",
+  "clause_entiere": "and it gains senses similar to a human's (« humanoïde » : mot provisoire) ; l'effet reste (RC-22)"
+ },
+ {
+  "mot": "sens",
+  "sort": "Détection des pensées",
+  "fichier": "detect-thoughts",
+  "cercle": "sens",
+  "dit": "plein « sens »",
+  "extrait": "Range: Self ; For the duration, you can read the thoughts of certain creatures.",
+  "clause_entiere": "Range: Self ; For the duration, you can read the thoughts of certain creatures."
+ },
+ {
+  "mot": "sens",
+  "sort": "Possession",
+  "fichier": "magic-jar",
+  "cercle": "sens-objet",
+  "dit": "plein « sens · récipient »",
+  "extrait": "While your soul inhabits the container, you are aware of your surroundings as if you were in the container's space",
+  "clause_entiere": "While your soul inhabits the container, you are aware of your surroundings as if you were in the container's space (Y23)"
+ },
+ {
+  "mot": "seuil",
+  "sort": "Main magique",
+  "fichier": "arcane-hand",
+  "cercle": "garde",
+  "dit": "5 « seuil »",
+  "extrait": "The hand is an object that has AC 20",
+  "clause_entiere": "The hand is an object that has AC 20 (10 au-dessus de 10, la moitié : 5 ; X83, DG-29, DG-11)"
+ },
+ {
+  "mot": "seuil",
+  "sort": "Armure de mage",
+  "fichier": "mage-armor",
+  "cercle": "seuil",
+  "dit": "2 « seuil »",
+  "extrait": "base AC becomes 13 (10 + 3)",
+  "clause_entiere": "base AC becomes 13 (10 + 3) ; seuil 2 = moitié de 3 arrondie au-dessus (charte DG-11, DG-28, DG-29), en attente du barème ; le mot « seuil » dit la défense relevée, pas la force qui entoure l'être : à revoir avec le barème (D6)"
+ },
+ {
+  "mot": "seuil",
+  "sort": "Mur de glace",
+  "fichier": "wall-of-ice__dome",
+  "cercle": "garde",
+  "dit": "1 « seuil »",
+  "extrait": "It has AC 12 (2 au-dessus de 10 : 1, X83, U9)",
+  "clause_entiere": "It has AC 12 (2 au-dessus de 10 : 1, X83, U9)"
+ },
+ {
+  "mot": "silence",
+  "sort": "Silence",
+  "fichier": "silence",
+  "cercle": "silence",
+  "dit": "plein « silence » (imparable)",
+  "extrait": "no sound can be created within",
+  "clause_entiere": "no sound can be created within (M123 : DG-42 ; aucun jet : « imparable »)"
+ },
+ {
+  "mot": "sommeil",
+  "sort": "Emprisonnement",
+  "fichier": "imprisonment__sommeil",
+  "cercle": "sommeil",
+  "dit": "plein « sommeil »",
+  "extrait": "falls asleep and can't be awoken",
+  "clause_entiere": "The target falls asleep and can't be awoken (E32 : le plein)"
+ },
+ {
+  "mot": "sommeil",
+  "sort": "Sommeil",
+  "fichier": "sleep",
+  "cercle": "sommeil",
+  "dit": "9 « sommeil » (imparable)",
+  "extrait": "falls unconscious",
+  "clause_entiere": "This spell sends creatures into a magical slumber ; falls unconscious (DG-33, E32)"
+ },
+ {
+  "mot": "sommeil",
+  "sort": "Symbole",
+  "fichier": "symbol__sommeil",
+  "cercle": "sommeil",
+  "dit": "9 « sommeil »",
+  "extrait": "falls unconscious",
+  "clause_entiere": "and falls unconscious for 10 minutes on a failed save (« sommeil » 9, E32)"
+ },
+ {
+  "mot": "sort",
+  "sort": "Lenteur",
+  "fichier": "slow",
+  "cercle": "retard",
+  "dit": "plein « sort · différé »",
+  "extrait": "the spell doesn't take effect until the creature's next turn",
+  "clause_entiere": "the spell doesn't take effect until the creature's next turn (délai 1 instant, D-42)"
+ },
+ {
+  "mot": "sort",
+  "sort": "Glyphe de garde",
+  "fichier": "glyph-of-warding__sort",
+  "cercle": "sort-garde",
+  "dit": "plein « sort · différé »",
+  "extrait": "The spell being stored has no immediate effect",
+  "clause_entiere": "The spell being stored has no immediate effect when cast in this way (« différé »)"
+ },
+ {
+  "mot": "sort",
+  "sort": "Contingence",
+  "fichier": "contingency",
+  "cercle": "sort-garde",
+  "dit": "plein « sort · différé »",
+  "extrait": "the contingent spell doesn't come into effect",
+  "clause_entiere": "« but the contingent spell doesn't come into effect » : « différé »."
+ },
+ {
+  "mot": "souffle",
+  "sort": "Respiration aquatique",
+  "fichier": "water-breathing",
+  "cercle": "souffle",
+  "dit": "plein « souffle » [eau]",
+  "extrait": "the ability to breathe underwater until the end of its term",
+  "clause_entiere": "the ability to breathe underwater until the end of its term (« souffle » et le symbole de l'eau : M125)"
+ },
+ {
+  "mot": "souffle",
+  "sort": "Modification d'apparence",
+  "fichier": "alter-self",
+  "cercle": "souffle",
+  "dit": "plein « souffle » [eau]",
+  "extrait": "You can breathe underwater",
+  "clause_entiere": "You can breathe underwater (M125)"
+ },
+ {
+  "mot": "souhait",
+  "sort": "Souhait",
+  "fichier": "wish__reproduire",
+  "cercle": "copie",
+  "dit": "plein « souhait · sort »",
+  "extrait": "duplicate any other spell",
+  "clause_entiere": "The basic use of this spell is to duplicate any other spell"
+ },
+ {
+  "mot": "souvenir",
+  "sort": "Songe",
+  "fichier": "dream__cauchemar",
+  "cercle": "souvenir",
+  "dit": "4 « souvenir · rêve »",
+  "extrait": "The target recalls the dream perfectly upon waking",
+  "clause_entiere": "The target recalls the dream perfectly upon waking (dit du sort entier ; premier étage d'Impact : aucun essai ne l'évite, RS-01 ; degré en attente du barème ; le souvenir reste, RC-22)"
+ },
+ {
+  "mot": "souvenir",
+  "sort": "Modification de mémoire",
+  "fichier": "modify-memory__souvenir-change",
+  "cercle": "memoire",
+  "dit": "4 « souvenir · changement »",
+  "extrait": "change its memory of the details of the event",
+  "clause_entiere": "change its memory of the details of the event (« souvenir · changement », H22 ; X28)"
+ },
+ {
+  "mot": "stase",
+  "sort": "Projection astrale",
+  "fichier": "astral-projection",
+  "cercle": "stase",
+  "dit": "plein « stase »",
+  "extrait": "The material body you leave behind is unconscious and in a state of suspended animation",
+  "clause_entiere": "The material body you leave behind is unconscious and in a state of suspended animation (un seul Impact pour tout l'état, M93, RM-06)"
+ },
+ {
+  "mot": "stase",
+  "sort": "Séquestration",
+  "fichier": "sequester__etre",
+  "cercle": "stase",
+  "dit": "plein « stase »",
+  "extrait": "If the target is a creature, it falls into a state of suspended animation",
+  "clause_entiere": "If the target is a creature, it falls into a state of suspended animation (un seul Impact pour tout l'état, RM-06)"
+ },
+ {
+  "mot": "statue",
+  "sort": "Cône de froid",
+  "fichier": "cone-of-cold",
+  "cercle": "statue",
+  "dit": "plein « statue » [Glace]",
+  "extrait": "becomes a frozen statue",
+  "clause_entiere": "becomes a frozen statue (binaire : au plein, RC-36 ; la glace : son symbole, sans le mot, RX-02)"
+ },
+ {
+  "mot": "stature",
+  "sort": "Métamorphose suprême",
+  "fichier": "true-polymorph__objet-en-creature",
+  "cercle": "grandeur",
+  "dit": "plein « stature · mesure »",
+  "extrait": "as long as the creature's size is no larger than the object's size",
+  "clause_entiere": "as long as the creature's size is no larger than the object's size (« stature · mesure » au plein, Y7, M-70)"
+ },
+ {
+  "mot": "stature",
+  "sort": "Insecte géant",
+  "fichier": "giant-insect__araignees",
+  "cercle": "stature",
+  "dit": "4 « stature · gigantesque »",
+  "extrait": "a spider becomes a giant spider",
+  "clause_entiere": "into giant versions of their natural forms ; a spider becomes a giant spider (« stature » : la taille d'un être, M-70)"
+ },
+ {
+  "mot": "stature",
+  "sort": "Emprisonnement",
+  "fichier": "imprisonment__confinement-minuscule",
+  "cercle": "reduction",
+  "dit": "plein « stature »",
+  "extrait": "The target shrinks to a height of 1 inch",
+  "clause_entiere": "The target shrinks to a height of 1 inch (2,5 cm = un quarantième de mètre)"
+ },
+ {
+  "mot": "suggestion",
+  "sort": "Allié planaire",
+  "fichier": "planar-ally__elementaire",
+  "cercle": "suggestion",
+  "dit": "4 « suggestion »",
+  "extrait": "You can ask the creature to perform a service …, but it isn't obliged to do so",
+  "clause_entiere": "You can ask the creature to perform a service …, but it isn't obliged to do so (« suggestion » 4 : l'être se négocie, X77, I-121, DG-51)"
+ },
+ {
+  "mot": "suggestion",
+  "sort": "Protections et sceaux",
+  "fichier": "guards-and-wards__suggestion",
+  "cercle": "suggestion",
+  "dit": "4 « suggestion »",
+  "extrait": "it pursues the course of action you described to the best of its ability",
+  "clause_entiere": "suggestion : it pursues the course of action you described to the best of its ability (4 : DG-51)"
+ },
+ {
+  "mot": "suggestion",
+  "sort": "Suggestion de groupe",
+  "fichier": "mass-suggestion",
+  "cercle": "suggestion",
+  "dit": "4 « suggestion »",
+  "extrait": "it pursues the course of action you described to the best of its ability",
+  "clause_entiere": "it pursues the course of action you described to the best of its ability (4 : DG-51)"
+ },
+ {
+  "mot": "surdité",
+  "sort": "Appel de familier",
+  "fichier": "find-familiar__esprit-fee",
+  "cercle": "sens-surdite",
+  "dit": "plein « surdité »",
+  "extrait": "During this time, you are deaf and blind with regard to your own senses",
+  "clause_entiere": "During this time, you are deaf and blind with regard to your own senses (conséquence du lien, RE-16 ; « surdité », RC-41 bis)"
+ },
+ {
+  "mot": "surdité",
+  "sort": "Guérison",
+  "fichier": "heal",
+  "cercle": "surdite",
+  "dit": "plein « surdité · délivrance »",
+  "extrait": "deafness",
+  "clause_entiere": "deafness"
+ },
+ {
+  "mot": "surdité",
+  "sort": "Restauration partielle",
+  "fichier": "lesser-restoration__surdite",
+  "cercle": "surdite",
+  "dit": "plein « surdité »",
+  "extrait": "can end one condition afflicting it : deafened",
+  "clause_entiere": "can end one condition afflicting it : deafened (levée entière : plein, charte DG-56 ; le verbe Purifier dit qu'on lève, I-79)"
+ },
+ {
+  "mot": "sursis",
+  "sort": "Coursier fantôme",
+  "fichier": "phantom-steed",
+  "cercle": "sursis",
+  "dit": "plein « sursis »",
+  "extrait": "When the spell ends, the steed gradually fades, giving the rider 1 minute to dismount",
+  "clause_entiere": "When the spell ends, the steed gradually fades, giving the rider 1 minute to dismount (A20, RN-14)"
+ },
+ {
+  "mot": "suspension",
+  "sort": "Doux repos",
+  "fichier": "gentle-repose",
+  "cercle": "suspension",
+  "dit": "plein « suspension »",
+  "extrait": "days spent under the influence of this spell don't count against the time limit of spells such as raise dead",
+  "clause_entiere": "days spent under the influence of this spell don't count against the time limit of spells such as raise dead"
+ },
+ {
+  "mot": "suspension",
+  "sort": "Déblocage",
+  "fichier": "knock",
+  "cercle": "suspension",
+  "dit": "plein « suspension »",
+  "extrait": "held shut with arcane lock, that spell is suppressed for 10 minutes",
+  "clause_entiere": "« held shut with arcane lock, that spell is suppressed for 10 minutes » (X104, T17, RC-22)."
+ },
+ {
+  "mot": "suspension",
+  "sort": "Apaisement des émotions",
+  "fichier": "calm-emotions__apaisement",
+  "cercle": "suspension",
+  "dit": "plein « suspension »",
+  "extrait": "You can suppress any effect causing a target to be charmed or frightened",
+  "clause_entiere": "You can suppress any effect causing a target to be charmed or frightened (plein : toutes, RC-36)"
+ },
+ {
+  "mot": "séisme",
+  "sort": "Tremblement de terre",
+  "fichier": "earthquake",
+  "cercle": "seisme",
+  "dit": "plein « séisme »",
+  "extrait": "an intense tremor rips through the ground",
+  "clause_entiere": "You create a seismic disturbance ; For the duration, an intense tremor rips through the ground (plein : RC-36)"
+ },
+ {
+  "mot": "tache",
+  "sort": "Prestidigitation",
+  "fichier": "prestidigitation__salir",
+  "cercle": "tache",
+  "dit": "plein « tache »",
+  "extrait": "You instantaneously … soil an object",
+  "clause_entiere": "You instantaneously … soil an object (K8)"
+ },
+ {
+  "mot": "transfert",
+  "sort": "Marque du chasseur",
+  "fichier": "hunters-mark",
+  "cercle": "proie-suivante-impact",
+  "dit": "plein « transfert »",
+  "extrait": "If the target drops to 0 hit points before this spell ends, you can … mark a new creature",
+  "clause_entiere": "If the target drops to 0 hit points before this spell ends, you can … mark a new creature"
+ },
+ {
+  "mot": "traversée",
+  "sort": "Œil magique",
+  "fichier": "arcane-eye",
+  "cercle": "fente",
+  "dit": "plein « traversée · fissure »",
+  "extrait": "A solid barrier blocks the eye's movement, but the eye can pass through an opening as small as 1 inch in diameter",
+  "clause_entiere": "A solid barrier blocks the eye's movement, but the eye can pass through an opening as small as 1 inch in diameter (M91)"
+ },
+ {
+  "mot": "traversée",
+  "sort": "Contrôle de l'eau",
+  "fichier": "control-water",
+  "cercle": "traversee",
+  "dit": "plein « traversée »",
+  "extrait": "travels from one side of the area to the other",
+  "clause_entiere": "travels from one side of the area to the other (« puis », RS-01)"
+ },
+ {
+  "mot": "traversée",
+  "sort": "Forme gazeuse",
+  "fichier": "gaseous-form",
+  "cercle": "traversee",
+  "dit": "plein « traversée · fissure »",
+  "extrait": "can pass through small holes, narrow openings, and even mere cracks",
+  "clause_entiere": "can pass through small holes, narrow openings, and even mere cracks (M91)"
+ },
+ {
+  "mot": "téléportation",
+  "sort": "Cage de force",
+  "fichier": "forcecage__boite",
+  "cercle": "evasion",
+  "dit": "9 « téléportation · passage · plan »",
+  "extrait": "teleportation or interplanar travel … On a success, the creature can use that magic to exit ; 9 : il reste une échappatoire",
+  "clause_entiere": "teleportation or interplanar travel … On a success, the creature can use that magic to exit ; 9 : il reste une échappatoire (RD-04)"
+ },
+ {
+  "mot": "téléportation",
+  "sort": "Foulée brumeuse",
+  "fichier": "misty-step",
+  "cercle": "teleportation",
+  "dit": "plein « téléportation »",
+  "extrait": "you teleport",
+  "clause_entiere": "« you teleport » (M80)"
+ },
+ {
+  "mot": "téléportation",
+  "sort": "Porte dimensionnelle",
+  "fichier": "dimension-door",
+  "cercle": "teleportation",
+  "dit": "plein « téléportation »",
+  "extrait": "You teleport yourself from your current location to any other spot",
+  "clause_entiere": "« You teleport yourself from your current location to any other spot » (M80, M81)"
+ },
+ {
+  "mot": "verrou",
+  "sort": "Protections et sceaux",
+  "fichier": "guards-and-wards__bouche-magique",
+  "cercle": "verrou",
+  "dit": "5 « verrou »",
+  "extrait": "the object is more difficult to break or force open",
+  "clause_entiere": "arcane lock : the object is more difficult to break or force open (X103 : 5 en attente ; on peut le forcer, donc ni plein ni angle)"
+ },
+ {
+  "mot": "verrou",
+  "sort": "Verrou magique",
+  "fichier": "arcane-lock",
+  "cercle": "verrou",
+  "dit": "5 « verrou »",
+  "extrait": "the DC to break it or pick any locks on it increases by 10",
+  "clause_entiere": "the object is more difficult to break or force open; the DC to break it or pick any locks on it increases by 10 (le degré du verrou le dit, X103)"
+ },
+ {
+  "mot": "vie",
+  "sort": "Réincarnation",
+  "fichier": "reincarnate",
+  "cercle": "vie",
+  "dit": "plein « vie »",
+  "extrait": "restored to life : la source ne donne aucun montant ni aucune limite, et le corps est neuf",
+  "clause_entiere": "restored to life : la source ne donne aucun montant ni aucune limite, et le corps est neuf"
+ },
+ {
+  "mot": "vie",
+  "sort": "Résurrection",
+  "fichier": "resurrection",
+  "cercle": "vie",
+  "dit": "plein « vie »",
+  "extrait": "with all its hit points",
+  "clause_entiere": "with all its hit points"
+ },
+ {
+  "mot": "vie",
+  "sort": "Résurrection suprême",
+  "fichier": "true-resurrection__corps-present",
+  "cercle": "vie",
+  "dit": "plein « vie »",
+  "extrait": "with all its hit points",
+  "clause_entiere": "with all its hit points"
+ },
+ {
+  "mot": "vigueur",
+  "sort": "Lueur d'espoir",
+  "fichier": "beacon-of-hope",
+  "cercle": "espoir",
+  "dit": "2 « vigueur · espoir »",
+  "extrait": "bestows hope",
+  "clause_entiere": "« bestows hope » ; « For the duration, each target has advantage on wisdom saving throws » ; E46, E48."
+ },
+ {
+  "mot": "vigueur",
+  "sort": "Charme-personne",
+  "fichier": "charm-person",
+  "cercle": "vigueur",
+  "dit": "2 « vigueur »",
+  "extrait": "and does so with advantage if you or your companions are fighting it",
+  "clause_entiere": "and does so with advantage if you or your companions are fighting it (E52 : 2, en attente du barème)"
+ },
+ {
+  "mot": "vigueur",
+  "sort": "Domination de bête",
+  "fichier": "dominate-beast",
+  "cercle": "vigueur",
+  "dit": "2 « vigueur »",
+  "extrait": "If you or creatures that are friendly to you are fighting it, it has advantage on the saving throw",
+  "clause_entiere": "If you or creatures that are friendly to you are fighting it, it has advantage on the saving throw"
+ },
+ {
+  "mot": "vision",
+  "sort": "Œil magique",
+  "fichier": "arcane-eye",
+  "cercle": "nuit",
+  "dit": "plein « vision · malgré · obscurité »",
+  "extrait": "and darkvision out to 30 feet",
+  "clause_entiere": "and darkvision out to 30 feet (M94, M-58) ; vrai de l'œil et non du lanceur, donc en satellite (V14)"
+ },
+ {
+  "mot": "vision",
+  "sort": "Clignotement",
+  "fichier": "blink",
+  "cercle": "regard",
+  "dit": "plein « vision · plan · origine »",
+  "extrait": "While on the Ethereal Plane, you can see and hear the plane you originated from… and you can't see anything there more than 60 feet away",
+  "clause_entiere": "While on the Ethereal Plane, you can see and hear the plane you originated from… and you can't see anything there more than 60 feet away"
+ },
+ {
+  "mot": "vision",
+  "sort": "Forme éthérée",
+  "fichier": "etherealness",
+  "cercle": "regard",
+  "dit": "plein « vision · plan · origine »",
+  "extrait": "You can see and hear the plane you originated from… and you can't see anything more than 60 feet away",
+  "clause_entiere": "You can see and hear the plane you originated from… and you can't see anything more than 60 feet away (M56)"
+ },
+ {
+  "mot": "vol",
+  "sort": "Messager animal",
+  "fichier": "animal-messenger__aile",
+  "cercle": "trajet",
+  "dit": "plein « vol »",
+  "extrait": "The target beast travels for the duration of the spell toward the specified location",
+  "clause_entiere": "The target beast travels for the duration of the spell toward the specified location (« vol », plein, I-115)"
+ },
+ {
+  "mot": "vol",
+  "sort": "Forme éthérée",
+  "fichier": "etherealness",
+  "cercle": "vol",
+  "dit": "plein « vol »",
+  "extrait": "During this time, you can move in any direction",
+  "clause_entiere": "During this time, you can move in any direction (à son allure habituelle : aucune distance, M72)"
+ },
+ {
+  "mot": "vol",
+  "sort": "Forme gazeuse",
+  "fichier": "gaseous-form",
+  "cercle": "vol",
+  "dit": "plein « vol »",
+  "extrait": "the target's only method of movement is a flying speed of 10 feet : 3 mètres",
+  "clause_entiere": "the target's only method of movement is a flying speed of 10 feet : 3 mètres (M71, Y17)"
+ },
+ {
+  "mot": "vue",
+  "sort": "Clairvoyance",
+  "fichier": "clairvoyance",
+  "cercle": "vue",
+  "dit": "plein « vue »",
+  "extrait": "You can use the chosen sense through the sensor as if you were in its space",
+  "clause_entiere": "You can use the chosen sense through the sensor as if you were in its space (V1, RC-06)"
+ },
+ {
+  "mot": "vulnérabilité",
+  "sort": "Mur de glace",
+  "fichier": "wall-of-ice__dome",
+  "cercle": "fonte",
+  "dit": "plein « vulnérabilité » [feu]",
+  "extrait": "and it is vulnerable to fire damage",
+  "clause_entiere": "and it is vulnerable to fire damage (E65)"
+ },
+ {
+  "mot": "vulnérabilité",
+  "sort": "Sanctification",
+  "fichier": "hallow__vulnerabilite",
+  "cercle": "vulnerabilite",
+  "dit": "plein « vulnérabilité » [feu]",
+  "extrait": "have vulnerability to one damage type",
+  "clause_entiere": "Energy Vulnerability. Affected creatures in the area have vulnerability to one damage type (E65 ; médaillon sous Corrompre : sous Purifier, « vulnérabilité » se lirait « levée », RS-09 ; sans angle : un jet en libère)"
+ },
+ {
+  "mot": "écart",
+  "sort": "Téléportation",
+  "fichier": "teleport__entrevu",
+  "cercle": "semblable",
+  "dit": "plein « écart · lieu · semblable »",
+  "extrait": "Similar Area 44-53 ; You and your group wind up in a different area that's visually or thematically similar to the target area ; 10 sur 100 : une chance sur 10, « chance · fractionné » 10",
+  "clause_entiere": "Similar Area 44-53 ; You and your group wind up in a different area that's visually or thematically similar to the target area ; 10 sur 100 : une chance sur 10, « chance · fractionné » 10 (RE-10)"
+ },
+ {
+  "mot": "échange",
+  "sort": "Gourdin magique",
+  "fichier": "shillelagh",
+  "cercle": "echange",
+  "dit": "plein « échange »",
+  "extrait": "you can use your spellcasting ability instead of Strength for the attack and damage rolls",
+  "clause_entiere": "For the duration, you can use your spellcasting ability instead of Strength for the attack and damage rolls"
+ },
+ {
+  "mot": "éclat",
+  "sort": "Embruns prismatiques",
+  "fichier": "prismatic-spray",
+  "cercle": "eclat",
+  "dit": "plein « éclat »",
+  "extrait": "multicolored rays of light flash from your hand",
+  "clause_entiere": "Eight multicolored rays of light flash from your hand"
+ },
+ {
+  "mot": "égarement",
+  "sort": "Protections et sceaux",
+  "fichier": "guards-and-wards__bouche-magique",
+  "cercle": "egarement",
+  "dit": "plein « égarement » (imparable)",
+  "extrait": "at each intersection or branching passage offering a choice of direction, there is a 50 percent chance that a creature … will believe it is going in the opposite direction from the one it chooses",
+  "clause_entiere": "at each intersection or branching passage offering a choice of direction, there is a 50 percent chance that a creature … will believe it is going in the opposite direction from the one it chooses (une chance sur deux : RE-10 ; aucun jet : « imparable »)"
+ },
+ {
+  "mot": "élévation",
+  "sort": "Marche sur l'onde",
+  "fichier": "water-walk",
+  "cercle": "remontee",
+  "dit": "plein « élévation »",
+  "extrait": "the spell carries the target to the surface of the liquid",
+  "clause_entiere": "If you target a creature submerged in a liquid, the spell carries the target to the surface of the liquid (R17)"
+ },
+ {
+  "mot": "énergie",
+  "sort": "Modification d'apparence",
+  "fichier": "alter-self",
+  "cercle": "arme-magique",
+  "dit": "plein « énergie · pure »",
+  "extrait": "the natural weapon is magic",
+  "clause_entiere": "the natural weapon is magic (« énergie · pure », E57 ; c'est l'arme, et non le lanceur, qui devient magique : satellite Cible, RC-09)"
+ },
+ {
+  "mot": "énergie",
+  "sort": "Arme magique",
+  "fichier": "magic-weapon",
+  "cercle": "magie",
+  "dit": "plein « énergie · pure »",
+  "extrait": "Until the spell ends, that weapon becomes a magic weapon",
+  "clause_entiere": "Until the spell ends, that weapon becomes a magic weapon (E57)"
+ },
+ {
+  "mot": "énergie",
+  "sort": "Gourdin magique",
+  "fichier": "shillelagh",
+  "cercle": "magie",
+  "dit": "plein « énergie · pure »",
+  "extrait": "The weapon also becomes magical",
+  "clause_entiere": "The weapon also becomes magical (E57)"
+ },
+ {
+  "mot": "épuisement",
+  "sort": "Restauration supérieure",
+  "fichier": "greater-restoration__epuisement",
+  "cercle": "mal",
+  "dit": "2 « épuisement » [lumineux]",
+  "extrait": "reduce the target's exhaustion level by one",
+  "clause_entiere": "reduce the target's exhaustion level by one (levée partielle : le degré enlevé, un niveau = 2, charte DG-56, DG-58 ; en attente du barème)"
+ },
+ {
+  "mot": "étourdissement",
+  "sort": "Contagion",
+  "fichier": "contagion__mort-visqueuse",
+  "cercle": "etourdissement",
+  "dit": "9 « étourdissement · maladie »",
+  "extrait": "it is stunned",
+  "clause_entiere": "whenever the creature takes damage, it is stunned until the end of its next turn (degré 9, RD-07 ; 6 secondes, D-19)"
+ },
+ {
+  "mot": "étourdissement",
+  "sort": "Mot divin",
+  "fichier": "divine-word",
+  "cercle": "etourdissement-30",
+  "dit": "9 « étourdissement »",
+  "extrait": "stunned",
+  "clause_entiere": "« 30 hit points or fewer: blinded, deafened, and stunned for 1 hour » ; étourdissement 9 : RD-07"
+ },
+ {
+  "mot": "étourdissement",
+  "sort": "Symbole",
+  "fichier": "symbol__etourdissement",
+  "cercle": "etourdissement",
+  "dit": "9 « étourdissement »",
+  "extrait": "becomes stunned",
+  "clause_entiere": "and becomes stunned for 1 minute on a failed save (« étourdissement » 9, E30)"
+ },
+ {
+  "mot": "éveil",
+  "sort": "Éveil",
+  "fichier": "awaken__bete",
+  "cercle": "eveil",
+  "dit": "None () « éveil »",
+  "extrait": "The target gains an Intelligence of 10",
+  "clause_entiere": "The target gains an Intelligence of 10 (« éveil » sur la « raison », en attente du barème, comme Appel de destrier)"
+ },
+ {
+  "mot": "éveil",
+  "sort": "Appel de destrier",
+  "fichier": "find-steed__esprit-fee",
+  "cercle": "esprit",
+  "dit": "None () « éveil »",
+  "extrait": "unusually intelligent ; if Intelligence 5 or less, it becomes 6",
+  "clause_entiere": "unusually intelligent ; if Intelligence 5 or less, it becomes 6 (« éveil » ; Intelligence : « raison », charte LX-23, dans la Cible, RC-09 ; degré en attente du barème, RO-04)"
+ }
+]

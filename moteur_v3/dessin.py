@@ -2757,6 +2757,7 @@ class Pile:
         hauteur = r1 - r0
         segs = [((cx + x1, cy + y1), (cx + x2, cy + y2)) for (x1, y1), (x2, y2) in TR.strokes(rin_suivant, spec_suivant)] if spec_suivant else []
         bloque = [False] * 720
+        touche = [False] * 720                    # les places où un trait touche vraiment la lettre
         for (x1, y1), (x2, y2) in segs:
             dx, dy = x2 - x1, y2 - y1
             L = math.hypot(dx, dy) or 1
@@ -2771,6 +2772,9 @@ class Pile:
                 le_long = cosang > math.cos(math.radians(25)) and (r0 - hauteur <= rho <= r1 + hauteur)
                 if dedans or le_long:
                     demi = math.degrees((TROU + EP_S) / max(rho, 1))
+                    if dedans:
+                        for b_ in range(int((a - demi) * 2), int((a + demi) * 2) + 1):
+                            touche[b_ % 720] = True
                     if le_long and not dedans:
                         demi += math.degrees(adv(ak) / max(rho, 1))
                     for b_ in range(int((a - demi) * 2), int((a + demi) * 2) + 1):
@@ -2798,6 +2802,18 @@ class Pile:
                             break
                 zones[e] = (ok, z)
             return zones[e][0]
+
+        def place(e):
+            """Pour le nom seul d'un cercle vide : « libre » ; « seule » (rien ne touche la lettre, mais elle longe un côté : RG-18 à RG-20
+            visent une suite de mots, une lettre seule ne dessine pas de ligne) ; « satellite » ; « prise »."""
+            if libre(e):
+                return "libre"
+            z = zones[e][1]
+            if any(G.dist_zone(z, x, y) < rr + 0.5 for x, y, rr in disques):
+                return "satellite"
+            if any(touche[int(round((z["a0"] + (z["a1"] - z["a0"]) * j / 20) * 2)) % 720] for j in range(21)) or zone_touche(z, pts_struct, 0.5):
+                return "prise"
+            return "seule"
         # RG-27 : les espaces libres entre les traits de la forme suivante ; les mots s'y centrent (pour départager deux bases)
         arcs_libres = []
         if any(bloque) and not all(bloque):
@@ -2843,7 +2859,7 @@ class Pile:
                     meilleur = (cle, b, ok)
         b, copies = (meilleur[1], meilleur[2]) if meilleur else (4, [])
         if len(c.mots) == 1:
-            b, copies = self.repartir_nom(b, copies, libre, chevauche, decentrage)
+            b, copies = self.repartir_nom(b, copies, place, chevauche, decentrage)
         occ = {e: [] for e in B.emplacements(b)}
         for e in copies:
             occ[B.accrocher(e, b)[0]].append("annotation")
@@ -2854,14 +2870,14 @@ class Pile:
         return d
 
     @staticmethod
-    def repartir_nom(b, copies, libre, chevauche, decentrage):
-        """RG-17 (24 décembre, 7 h 59) : le nom d'un cercle vide. Autant de copies que la place en donne, ramenées entre 6 et 12, choisies
-        parmi les emplacements libres des bases pour que les écarts soient les plus égaux, en gardant la symétrie verticale. Si aucune base
-        n'en loge 6 (sans en serrer deux à moins d'un demi-écart), le cercle reste tel quel."""
+    def repartir_nom(b, copies, place, chevauche, decentrage):
+        """RG-17 (24 décembre, 7 h 59, puis 10 h) : le nom d'un cercle vide, 6 fois au moins et 12 au plus, à écarts égaux, en miroir. L'égalité
+        des écarts passe avant le nombre ; à égalité, le nombre le plus proche de ce que la place donnait. Un satellite posé sur une place
+        du rythme en tient lieu. Une lettre seule peut longer un côté (« seule ») si l'égalité le demande. À défaut d'écarts égaux,
+        les moins inégaux. Un cercle qui en donnait moins de 6 et n'en loge pas 6 à écarts égaux reste tel quel."""
         bas, haut = COPIES_VIDE
-        libres = {b_: B.symetrique([e for e in B.emplacements(b_) if libre(e)]) for b_ in B.ORDRE_BASES}
         n0 = len(copies)
-        nombres = [n0] if bas <= n0 <= haut else range(haut, bas - 1, -1)
+        but = min(max(n0, bas), haut)
 
         def inegal(ens):
             s = sorted(ens)
@@ -2871,19 +2887,30 @@ class Pile:
         def serre(ens):
             s = sorted(ens)
             return min((y - x) % 360 for x, y in zip(s, s[1:] + s[:1])) < 180 / len(s)
-        choix = [((inegal(copies), 0, round(decentrage(copies) / 3.0), -1), b, copies)] if n0 in nombres else []
-        for n in nombres:
-            for rang, b_ in enumerate(B.ORDRE_BASES):
-                if len(libres[b_]) < n:
+        choix = []
+        for rang, b_ in enumerate(B.ORDRE_BASES):         # les écarts égaux : une couche entière d'une base
+            for ens in B.couches(b_):
+                etats = [place(e) for e in ens]
+                reste = [e for e, s in zip(ens, etats) if s != "satellite"]
+                manque = [k for k, s in enumerate(etats) if s == "satellite"]
+                if ("prise" in etats or not bas <= len(reste) <= haut or len(manque) > 2 or chevauche(reste)
+                        or any(abs(k - k2) in (1, b_ - 1) for k in manque for k2 in manque) or len(B.symetrique(reste)) != len(reste)):
                     continue
-                for dep in (90.0, 90.0 + 180.0 / n):          # une copie au nord, ou le nord entre deux copies
-                    ens = {min(libres[b_], key=lambda e: (round(ecart(e, dep + k * 360 / n), 3), abs(ecart(e, 90)))) for k in range(n)}
-                    ens = B.symetrique(ens)
-                    if len(ens) != n or chevauche(ens) or (n0 < bas and serre(ens)):      # deux copies l'une contre l'autre n'en font pas une de plus
-                        continue
-                    choix.append(((inegal(ens), n0 - n if n0 > haut else 0, round(decentrage(ens) / 3.0), rang), b_, sorted(ens)))
-            if n0 < bas and choix:                            # la place n'en donnait pas 6 : une base plus fine en loge assez
-                break
+                choix.append(((0, len(manque), abs(len(reste) - but), etats.count("seule"), round(decentrage(reste) / 3.0), rang), b_, sorted(reste)))
+        if not choix and n0 >= bas:
+            if n0 <= haut:
+                choix.append(((inegal(copies), 0, 0, 0, round(decentrage(copies) / 3.0), -1), b, copies))
+            for strict in (True, False):
+                libres = {b_: B.symetrique([e for e in B.emplacements(b_) if place(e) == "libre" or (not strict and place(e) == "seule")]) for b_ in B.ORDRE_BASES}
+                for n in range(haut, bas - 1, -1):
+                    for rang, b_ in enumerate(B.ORDRE_BASES):
+                        if len(libres[b_]) < n:
+                            continue
+                        for dep in (90.0, 90.0 + 180.0 / n):          # une copie au nord, ou le nord entre deux copies
+                            ens = {min(libres[b_], key=lambda e: (round(ecart(e, dep + k * 360 / n), 3), abs(ecart(e, 90)))) for k in range(n)}
+                            ens = B.symetrique(ens)
+                            if len(ens) == n and not chevauche(ens) and not serre(ens):      # deux copies serrées n'en font pas une de plus
+                                choix.append(((inegal(ens), abs(n - but), 0, 0 if strict else 1, round(decentrage(ens) / 3.0), rang), b_, sorted(ens)))
         if not choix:
             return b, copies
         cle, b, copies = min(choix, key=lambda x: x[0])

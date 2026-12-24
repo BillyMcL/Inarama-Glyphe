@@ -11,7 +11,7 @@ Pour chaque glyphe, il liste :
   6. tout texte plus petit que le seuil de lisibilité (SEUIL_AK), et tout mot écrit en cercle qui s'enroule (plus de 24°
      par syllabe autour du centre de son cercle) ;
   7. toute annotation posée en diagonale, avec sa raison (RG-12) ;
-  8. tout mot de cercle vide qui court le long du tracé d'une forme, parallèle à lui (RG-18) ;
+  8. tout mot de cercle vide qui court le long du tracé d'une forme, parallèle à lui (RG-18), sauf une lettre seule ;
   9. toutes formes trop serrées dans leur cercle (une tache noire) (RS-06) ; et tout trait d'orbite peint sur un satellite ;
  10. toute forme cachée en partie sous la pièce de papier d'une étiquette de son propre cercle (RT-03 bis) ;
  11. toute pointe de polygone cachée : ses deux côtés ne se voient pas sur 8 unités depuis le sommet (RG-24, demandé par
@@ -435,7 +435,7 @@ def controler(geo):
     # 8 : mots de cercle vide le long d'une forme
     formes = [it for it in geo if it["t"] == "trait" and it.get("quoi") == "forme" and it["forme"] == "seg"]
     for t in textes:
-        if not t.get("vide"):
+        if not t.get("vide") or len(t["boites"]) == 1:     # RG-18 vise des mots, pris pour un trait annoté : une lettre seule (RG-17) ne dessine pas de ligne
             continue
         z = t["hull"]
         a_mid = math.radians((z["a0"] + z["a1"]) / 2)
